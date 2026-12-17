@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "name": "valid -> 200 JSON ok:true",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "user": {
+            "identifier": "demo@basles.ir"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong password -> 401",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "ok": false,
+          "error": "invalid_credentials",
+          "message": "شناسه کاربری یا رمز عبور نادرست است."
+        }
+      }
+    },
+    {
+      "name": "unknown user -> 401 same body",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "ok": false,
+          "error": "invalid_credentials",
+          "message": "شناسه کاربری یا رمز عبور نادرست است."
+        }
+      }
+    },
+    {
+      "name": "missing password -> 400",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "ok": false,
+          "error": "invalid_request",
+          "message": "شناسه کاربری و رمز عبور الزامی است."
+        }
+      }
+    },
+    {
+      "name": "malformed JSON -> 400",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "ok": false,
+          "error": "invalid_request",
+          "message": "بدنه درخواست معتبر نیست."
+        }
+      }
+    },
+    {
+      "name": "GET on login path -> 405",
+      "pass": true,
+      "detail": {
+        "status": 405,
+        "body": {
+          "ok": false,
+          "error": "method_not_allowed"
+        }
+      }
+    },
+    {
+      "name": "GET / serves index.html -> 200",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    }
+  ]
+}

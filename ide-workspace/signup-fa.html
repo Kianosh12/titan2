@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثبت‌نام | پارس‌آوا</title>
+<style>
+  :root{
+    --orange-700:#c2410c;
+    --orange-800:#9a3412;
+    --orange-50:#fff7ed;
+    --ink:#1f2328;
+    --ink-muted:#545b63;
+    --danger:#b42318;
+    --surface:#ffffff;
+    --ok-bg:#ecfdf3;
+    --ok-ink:#1c6b3c;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--orange-50);
+    color:var(--ink);
+    font-family:"Vazirmatn","IRANSans","Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+  .shell{width:100%;max-width:26rem;margin:0 auto}
+  .card{
+    background:var(--surface);
+    border:1px solid #f2e2d5;
+    border-top:4px solid var(--orange-700);
+    border-radius:16px;
+    padding:28px 22px 24px;
+    box-shadow:0 10px 30px rgba(154,52,18,.08);
+  }
+  .brand{display:flex;align-items:center;gap:10px;margin-block-end:18px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:var(--orange-700);
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#ffffff;font-weight:700;font-size:18px;line-height:1;
+    flex:0 0 auto;
+  }
+  .brand-name{font-weight:700;font-size:17px;color:var(--ink)}
+  h1{font-size:22px;line-height:1.5;margin:0 0 6px;color:var(--ink)}
+  .subtitle{margin:0 0 22px;color:var(--ink-muted);font-size:14px}
+  .field{margin-block-end:16px}
+  label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:#2b3038;
+    margin-block-end:6px;
+  }
+  .input{
+    display:block;width:100%;
+    padding:12px 14px;
+    font:inherit;font-size:16px;
+    color:var(--ink);
+    background:#ffffff;
+    border:1.5px solid #d8dde3;
+    border-radius:10px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .input::placeholder{color:#8a9199}
+  .input:focus{
+    border-color:var(--orange-700);
+    box-shadow:0 0 0 3px rgba(194,65,12,.22);
+  }
+  .input[aria-invalid="true"]{
+    border-color:var(--danger);
+    box-shadow:0 0 0 3px rgba(180,35,24,.14);
+  }
+  .error{
+    margin:6px 0 0;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--danger);
+  }
+  .btn{
+    display:block;width:100%;
+    margin-block-start:6px;
+    padding:13px 18px;
+    font:inherit;font-size:16px;font-weight:700;
+    color:#ffffff;
+    background:var(--orange-700);
+    border:0;border-radius:10px;
+    cursor:pointer;
+    transition:background-color .15s ease, transform .05s ease;
+  }
+  .btn:hover{background:var(--orange-800)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--orange-800);outline-offset:2px}
+  .success{
+    margin-block-start:6px;
+    padding:14px 16px;
+    border:1px solid #b7e4c7;
+    border-radius:12px;
+    background:var(--ok-bg);
+    color:var(--ok-ink);
+  }
+  .success-title{margin:0 0 2px;font-weight:700;font-size:15px}
+  .success-text{margin:0;font-size:13.5px;line-height:1.7}
+  .hint{margin:14px 0 0;font-size:13px;color:var(--ink-muted);text-align:center}
+  @media (max-width:480px){
+    body{padding:16px 12px}
+    .card{padding:22px 16px 20px}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <div class="card">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">پ</span>
+        <span class="brand-name">پارس‌آوا</span>
+      </div>
+      <h1>ساخت حساب کاربری</h1>
+      <p class="subtitle">برای ادامه، اطلاعات زیر را کامل کنید.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="full-name">نام و نام خانوادگی</label>
+          <input class="input" id="full-name" name="name" type="text" autocomplete="name" placeholder="مثلاً سارا محمدی" aria-describedby="err-name">
+          <p class="error" id="err-name" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="contact">ایمیل یا شماره موبایل</label>
+          <input class="input" id="contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com یا 09121234567" aria-describedby="err-contact">
+          <p class="error" id="err-contact" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="حداقل ۸ نویسه" aria-describedby="err-password">
+          <p class="error" id="err-password" role="alert" hidden></p>
+        </div>
+
+        <button class="btn" id="submit-btn" type="submit">ثبت‌نام</button>
+
+        <div class="success" id="success" role="status" aria-live="polite" hidden>
+          <p class="success-title">ثبت‌نام شما با موفقیت انجام شد</p>
+          <p class="success-text">اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد.</p>
+        </div>
+      </form>
+
+      <p class="hint">با ثبت‌نام، قوانین استفاده از سرویس را می‌پذیرید.</p>
+    </div>
+  </main>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById("signup-form");
+  var success = document.getElementById("success");
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  var PHONE_RE = /^(?:\+98|0098|0)?9\d{9}$/;
+  var PASSWORD_MIN = 8;
+
+  var fields = [
+    {
+      input: document.getElementById("full-name"),
+      error: document.getElementById("err-name"),
+      validate: function(v){
+        var val = v.trim();
+        if(!val){ return "نام خود را وارد کنید."; }
+        if(val.length < 2){ return "نام باید حداقل ۲ نویسه باشد."; }
+        return "";
+      }
+    },
+    {
+      input: document.getElementById("contact"),
+      error: document.getElementById("err-contact"),
+      validate: function(v){
+        var val = v.trim();
+        if(!val){ return "ایمیل یا شماره موبایل را وارد کنید."; }
+        var digits = val.replace(/[\s\-()]/g, "");
+        if(EMAIL_RE.test(val) || PHONE_RE.test(digits)){ return ""; }
+        return "ایمیل یا شماره موبایل معتبر وارد کنید.";
+      }
+    },
+    {
+      input: document.getElementById("password"),
+      error: document.getElementById("err-password"),
+      validate: function(v){
+        if(!v){ return "رمز عبور را وارد کنید."; }
+        if(v.length < PASSWORD_MIN){ return "رمز عبور باید حداقل ۸ نویسه باشد."; }
+        return "";
+      }
+    }
+  ];
+
+  function setError(field, message){
+    field.error.textContent = message;
+    field.error.hidden = false;
+    field.input.setAttribute("aria-invalid", "true");
+  }
+  function clearError(field){
+    field.error.textContent = "";
+    field.error.hidden = true;
+    field.input.removeAttribute("aria-invalid");
+  }
+  function validateAll(){
+    var invalid = [];
+    fields.forEach(function(field){
+      var message = field.validate(field.input.value);
+      if(message){ setError(field, message); invalid.push(field); }
+      else { clearError(field); }
+    });
+    return invalid;
+  }
+
+  fields.forEach(function(field){
+    field.input.addEventListener("input", function(){
+      if(field.error.hidden){ return; }
+      var message = field.validate(field.input.value);
+      if(message){ setError(field, message); } else { clearError(field); }
+    });
+  });
+
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+    var invalid = validateAll();
+    if(invalid.length > 0){
+      success.hidden = true;
+      invalid[0].input.focus();
+      return;
+    }
+    success.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

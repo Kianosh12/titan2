@@ -1,0 +1,2590 @@
+{
+  "base": "http://127.0.0.1:44936",
+  "db": "data/accounting.db",
+  "startedAt": "2026-12-13T09:27:44.969Z",
+  "viewports": [
+    {
+      "dir": "rtl",
+      "lang": "fa",
+      "compatDirection": "rtl",
+      "viewportWidth": 390,
+      "docScrollWidth": 390,
+      "horizontalOverflow": false,
+      "clipped": [],
+      "offscreen": [],
+      "gridColumns": {
+        "count": 1,
+        "tracks": [
+          "358px"
+        ]
+      },
+      "cards": [
+        {
+          "label": "درآمد",
+          "valueText": "۱۶۸۵۰۰۰۰۰۰",
+          "rect": {
+            "x": 16,
+            "y": 676,
+            "w": 358,
+            "h": 132
+          }
+        },
+        {
+          "label": "هزینه",
+          "valueText": "۶۵۸۳۰۰۰۰۰",
+          "rect": {
+            "x": 16,
+            "y": 824,
+            "w": 358,
+            "h": 132
+          }
+        },
+        {
+          "label": "سود خالص",
+          "valueText": "۱۰۲۶۷۰۰۰۰۰",
+          "rect": {
+            "x": 16,
+            "y": 972,
+            "w": 358,
+            "h": 132
+          }
+        },
+        {
+          "label": "موجودی نقد",
+          "valueText": "۱۱۶۱۷۰۰۰۰۰",
+          "rect": {
+            "x": 16,
+            "y": 1121,
+            "w": 358,
+            "h": 132
+          }
+        },
+        {
+          "label": "مطالبات",
+          "valueText": "۴۶۵۰۰۰۰۰۰",
+          "rect": {
+            "x": 16,
+            "y": 1269,
+            "w": 358,
+            "h": 132
+          }
+        },
+        {
+          "label": "بدهی‌ها",
+          "valueText": "۰",
+          "rect": {
+            "x": 16,
+            "y": 1417,
+            "w": 358,
+            "h": 132
+          }
+        }
+      ],
+      "charts": [
+        {
+          "id": "(no id)",
+          "heading": "درآمد در برابر هزینه",
+          "role": "img",
+          "labelledBy": "chart-ive-title chart-ive-desc",
+          "hasAriaLabel": true,
+          "summary": "درآمد و هزینه در هر ماه ۱۴۰۴ شهریور: درآمد ۵۷۵۰۰۰۰۰۰، هزینه ۲۴۰۰۰۰۰۰۰؛ ۱۴۰۴ مهر: درآمد ۴۸۵۰۰۰۰۰۰، هزینه ۱۱۴۵۰۰۰۰۰؛ ۱۴۰۴ آبان: درآمد ۲۷۵۰۰۰۰۰۰، هزینه ۲۸۸۰۰۰۰۰۰؛ ۱۴۰۴ آذر: درآمد ۳۵۰۰۰۰۰۰۰، هزینه ۱۵۸۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 11
+        },
+        {
+          "id": "(no id)",
+          "heading": "جریان نقدی ماهانه",
+          "role": "img",
+          "labelledBy": "chart-mcf-title chart-mcf-desc",
+          "hasAriaLabel": true,
+          "summary": "جریان نقدی خالص ماهانه ۱۴۰۴ شهریور: خالص ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: خالص ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: خالص −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: خالص ۳۳۴۲۰۰۰۰۰",
+          "rects": 4,
+          "circles": 0,
+          "marks": 7
+        },
+        {
+          "id": "(no id)",
+          "heading": "روند سود",
+          "role": "img",
+          "labelledBy": "chart-ptr-title chart-ptr-desc",
+          "hasAriaLabel": true,
+          "summary": "روند سود ۱۴۰۴ شهریور: سود ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: سود ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: سود −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: سود ۳۳۴۲۰۰۰۰۰",
+          "rects": 0,
+          "circles": 4,
+          "marks": 8
+        },
+        {
+          "id": "(no id)",
+          "heading": "توزیع هزینه",
+          "role": "img",
+          "labelledBy": "chart-edist-title chart-edist-desc",
+          "hasAriaLabel": true,
+          "summary": "توزیع هزینه بر پایه دسته‌بندی حقوق و دستمزد: ۳۷۰۰۰۰۰۰۰؛ اجاره محل: ۱۸۰۰۰۰۰۰۰؛ بازاریابی: ۸۰۰۰۰۰۰۰؛ آب و برق و گاز: ۲۸۳۰۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 8
+        }
+      ],
+      "paintedVisualizations": 4,
+      "tables": {
+        "transactions": 8,
+        "invoices": 4,
+        "accounts": 0
+      },
+      "stackedTables": {
+        "applies": true,
+        "cells": 176,
+        "withLabelAttr": 176,
+        "withPseudoLabel": 176,
+        "wrappingOverflow": 0,
+        "tableDisplay": "flex"
+      },
+      "interactive": [
+        {
+          "sel": "html>body>a.skip-link",
+          "x": 203,
+          "y": -80,
+          "w": 179,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 284,
+          "y": 80,
+          "w": 90,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 209,
+          "y": 80,
+          "w": 72,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 125,
+          "y": 80,
+          "w": 80,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 46,
+          "y": 80,
+          "w": 74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 303,
+          "y": 128,
+          "w": 72,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 221,
+          "y": 128,
+          "w": 78,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "main#main.app-main>header.topbar>div.topbar__controls>button#refresh-all.button.button--ghost",
+          "x": 264,
+          "y": 386,
+          "w": 110,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "main#main.app-main>form#range-form.range-form>div.field>input#range-from.field__input",
+          "x": 203,
+          "y": 495,
+          "w": 158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "main#main.app-main>form#range-form.range-form>div.field>input#range-to.field__input",
+          "x": 37,
+          "y": 495,
+          "w": 158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.app-shell>main#main.app-main>form#range-form.range-form>button.button",
+          "x": 266,
+          "y": 547,
+          "w": 95,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div.app-shell>main#main.app-main>form#range-form.range-form>button#range-clear.button.button--ghost",
+          "x": 168,
+          "y": 547,
+          "w": 90,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div#accounts-body>ul.accounts>li.account>button.button.button--ghost",
+          "x": 33,
+          "y": 5015,
+          "w": 324,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div#accounts-body>ul.accounts>li.account>button.button.button--ghost",
+          "x": 33,
+          "y": 5170,
+          "w": 324,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>input.control",
+          "x": 201,
+          "y": 8518,
+          "w": 173,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 16,
+          "y": 8518,
+          "w": 173,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 201,
+          "y": 8622,
+          "w": 173,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 16,
+          "y": 8622,
+          "w": 173,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>input.control",
+          "x": 201,
+          "y": 8726,
+          "w": 173,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>input.control",
+          "x": 16,
+          "y": 8726,
+          "w": 173,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 201,
+          "y": 8830,
+          "w": 173,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "section#write-section.section>div.section__block>form#form-filters.form.form--filters>button.button",
+          "x": 16,
+          "y": 8802,
+          "w": 173,
+          "h": 92,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 9177,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 9177,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 9454,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 9454,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 9731,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 9731,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 10008,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 10008,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 10285,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 10285,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 10562,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 10562,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 10839,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 10839,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 11116,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 11116,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 11393,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 11393,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 11670,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 11670,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 11947,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 11947,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 12224,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 12224,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 12501,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 12501,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 12778,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 12778,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 13055,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 13055,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 13332,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 13332,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 13609,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 13609,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 174,
+          "y": 13886,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 33,
+          "y": 13886,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>input.control",
+          "x": 29,
+          "y": 14064,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 29,
+          "y": 14167,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>input.control",
+          "x": 29,
+          "y": 14271,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>input.control",
+          "x": 29,
+          "y": 14375,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 29,
+          "y": 14479,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 29,
+          "y": 14583,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 29,
+          "y": 14686,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-transaction.form>button.button",
+          "x": 29,
+          "y": 14762,
+          "w": 332,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-account.form>label.field>input.control",
+          "x": 29,
+          "y": 14932,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-account.form>label.field>input.control",
+          "x": 29,
+          "y": 15036,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-account.form>button.button",
+          "x": 29,
+          "y": 15112,
+          "w": 332,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-transfer.form>label.field>select.control",
+          "x": 29,
+          "y": 15018,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transfer.form>label.field>select.control",
+          "x": 29,
+          "y": 15122,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transfer.form>label.field>input.control",
+          "x": 29,
+          "y": 15226,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-transfer.form>button.button",
+          "x": 29,
+          "y": 15302,
+          "w": 332,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 29,
+          "y": 15104,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>select.control",
+          "x": 29,
+          "y": 15208,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 29,
+          "y": 15312,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 29,
+          "y": 15416,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 29,
+          "y": 15519,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-invoice.form>button.button",
+          "x": 29,
+          "y": 15595,
+          "w": 332,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-payment.form>label.field>select.control",
+          "x": 29,
+          "y": 15190,
+          "w": 332,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-payment.form>label.field>input.control",
+          "x": 29,
+          "y": 15294,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-payment.form>label.field>input.control",
+          "x": 29,
+          "y": 15398,
+          "w": 332,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-payment.form>button.button",
+          "x": 29,
+          "y": 15474,
+          "w": 332,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-payment.form>button.button.button--ghost",
+          "x": 29,
+          "y": 15530,
+          "w": 332,
+          "h": 44,
+          "tag": "button"
+        }
+      ],
+      "smallTapTargets": [],
+      "fontChecks": {
+        "base": "Vazirmatn, \"Persian UI\", \"Noto Naskh Arabic\", \"Segoe UI\", system-ui, sans-serif",
+        "bundledLoaded": true,
+        "vazirLoaded": true
+      },
+      "scopeChips": [
+        {
+          "id": "currency-chip",
+          "scope": "live",
+          "text": "واحد پول: IRT"
+        },
+        {
+          "id": "scope-chip",
+          "scope": "live",
+          "text": "داده زنده · رکوردهای نمایشی در محاسبات نیستند"
+        },
+        {
+          "id": "overview-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "charts-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "transactions-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "accounts-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "invoices-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "reports-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "filter-rows",
+          "scope": "live",
+          "text": "2025-12-08قبض آب و برق آذرهزینه۱۵٬۸۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-12-06مشاوره آذردرآمد۱۴۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-12-02فروش آذردرآمد۲۱۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-22اجاره آبانهزینه۶۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-15تبلیغات آبانهزینه۳۸٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-09فروش آباندرآمد۲۷۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-04حقوق کارکنان مهرهزینه۱۹۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-27پروژه نرم‌افزاریدرآمد۳۲۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-19قبض آب و برقهزینه۱۲٬۵۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-11اجاره مهرهزینه۶۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-08فروش خرده‌فروشیدرآمد۱۶۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-05تقویت صندوق فروشگاهtransfer۴۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-05تقویت صندوق فروشگاهtransfer۴۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-02کمپین تبلیغاتی مهرهزینه۴۲٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-20قرارداد مشاورهدرآمد۹۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-12حقوق کارکنان شهریورهزینه۱۸۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-05اجاره شهریورهزینه۶۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-03فروش عمده پاییزدرآمد۴۸۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال"
+        }
+      ],
+      "emptyNotices": [],
+      "viewport": "phone",
+      "consoleErrors": [],
+      "focusTrail": [
+        {
+          "tag": "a",
+          "id": null,
+          "text": "نمای کلی",
+          "x": 284,
+          "y": 80
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "نمودارها",
+          "x": 209,
+          "y": 80
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "تراکنش‌ها",
+          "x": 125,
+          "y": 80
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "حساب‌ها",
+          "x": 46,
+          "y": 80
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "فاکتورها",
+          "x": 303,
+          "y": 128
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "گزارش‌ها",
+          "x": 221,
+          "y": 128
+        },
+        {
+          "tag": "button",
+          "id": "refresh-all",
+          "text": "به‌روزرسانی همه",
+          "x": 264,
+          "y": 386
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 203,
+          "y": 495
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 203,
+          "y": 495
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 203,
+          "y": 495
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 203,
+          "y": 495
+        },
+        {
+          "tag": "input",
+          "id": "range-to",
+          "text": "to",
+          "x": 37,
+          "y": 495
+        },
+        {
+          "tag": "input",
+          "id": "range-to",
+          "text": "to",
+          "x": 37,
+          "y": 495
+        },
+        {
+          "tag": "input",
+          "id": "range-to",
+          "text": "to",
+          "x": 37,
+          "y": 495
+        }
+      ]
+    },
+    {
+      "dir": "rtl",
+      "lang": "fa",
+      "compatDirection": "rtl",
+      "viewportWidth": 1440,
+      "docScrollWidth": 1440,
+      "horizontalOverflow": false,
+      "clipped": [],
+      "offscreen": [],
+      "gridColumns": {
+        "count": 3,
+        "tracks": [
+          "384px",
+          "384px",
+          "384px"
+        ]
+      },
+      "cards": [
+        {
+          "label": "درآمد",
+          "valueText": "۱۶۸۵۰۰۰۰۰۰",
+          "rect": {
+            "x": 824,
+            "y": 287,
+            "w": 384,
+            "h": 132
+          }
+        },
+        {
+          "label": "هزینه",
+          "valueText": "۶۵۸۳۰۰۰۰۰",
+          "rect": {
+            "x": 424,
+            "y": 287,
+            "w": 384,
+            "h": 132
+          }
+        },
+        {
+          "label": "سود خالص",
+          "valueText": "۱۰۲۶۷۰۰۰۰۰",
+          "rect": {
+            "x": 24,
+            "y": 287,
+            "w": 384,
+            "h": 132
+          }
+        },
+        {
+          "label": "موجودی نقد",
+          "valueText": "۱۱۶۱۷۰۰۰۰۰",
+          "rect": {
+            "x": 824,
+            "y": 435,
+            "w": 384,
+            "h": 132
+          }
+        },
+        {
+          "label": "مطالبات",
+          "valueText": "۴۶۵۰۰۰۰۰۰",
+          "rect": {
+            "x": 424,
+            "y": 435,
+            "w": 384,
+            "h": 132
+          }
+        },
+        {
+          "label": "بدهی‌ها",
+          "valueText": "۰",
+          "rect": {
+            "x": 24,
+            "y": 435,
+            "w": 384,
+            "h": 132
+          }
+        }
+      ],
+      "charts": [
+        {
+          "id": "(no id)",
+          "heading": "درآمد در برابر هزینه",
+          "role": "img",
+          "labelledBy": "chart-ive-title chart-ive-desc",
+          "hasAriaLabel": true,
+          "summary": "درآمد و هزینه در هر ماه ۱۴۰۴ شهریور: درآمد ۵۷۵۰۰۰۰۰۰، هزینه ۲۴۰۰۰۰۰۰۰؛ ۱۴۰۴ مهر: درآمد ۴۸۵۰۰۰۰۰۰، هزینه ۱۱۴۵۰۰۰۰۰؛ ۱۴۰۴ آبان: درآمد ۲۷۵۰۰۰۰۰۰، هزینه ۲۸۸۰۰۰۰۰۰؛ ۱۴۰۴ آذر: درآمد ۳۵۰۰۰۰۰۰۰، هزینه ۱۵۸۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 11
+        },
+        {
+          "id": "(no id)",
+          "heading": "جریان نقدی ماهانه",
+          "role": "img",
+          "labelledBy": "chart-mcf-title chart-mcf-desc",
+          "hasAriaLabel": true,
+          "summary": "جریان نقدی خالص ماهانه ۱۴۰۴ شهریور: خالص ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: خالص ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: خالص −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: خالص ۳۳۴۲۰۰۰۰۰",
+          "rects": 4,
+          "circles": 0,
+          "marks": 7
+        },
+        {
+          "id": "(no id)",
+          "heading": "روند سود",
+          "role": "img",
+          "labelledBy": "chart-ptr-title chart-ptr-desc",
+          "hasAriaLabel": true,
+          "summary": "روند سود ۱۴۰۴ شهریور: سود ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: سود ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: سود −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: سود ۳۳۴۲۰۰۰۰۰",
+          "rects": 0,
+          "circles": 4,
+          "marks": 8
+        },
+        {
+          "id": "(no id)",
+          "heading": "توزیع هزینه",
+          "role": "img",
+          "labelledBy": "chart-edist-title chart-edist-desc",
+          "hasAriaLabel": true,
+          "summary": "توزیع هزینه بر پایه دسته‌بندی حقوق و دستمزد: ۳۷۰۰۰۰۰۰۰؛ اجاره محل: ۱۸۰۰۰۰۰۰۰؛ بازاریابی: ۸۰۰۰۰۰۰۰؛ آب و برق و گاز: ۲۸۳۰۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 8
+        }
+      ],
+      "paintedVisualizations": 4,
+      "tables": {
+        "transactions": 8,
+        "invoices": 4,
+        "accounts": 0
+      },
+      "stackedTables": {
+        "applies": false,
+        "cells": 176,
+        "withLabelAttr": 176,
+        "withPseudoLabel": 0,
+        "wrappingOverflow": 0,
+        "tableDisplay": "table-cell"
+      },
+      "interactive": [
+        {
+          "sel": "html>body>a.skip-link",
+          "x": 1253,
+          "y": -80,
+          "w": 179,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 1334,
+          "y": 84,
+          "w": 90,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 1352,
+          "y": 132,
+          "w": 72,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 1344,
+          "y": 180,
+          "w": 80,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 1350,
+          "y": 228,
+          "w": 74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 1353,
+          "y": 276,
+          "w": 72,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "nav>ul#nav-list.nav>li>a.nav__link",
+          "x": 1346,
+          "y": 324,
+          "w": 78,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "sel": "main#main.app-main>header.topbar>div.topbar__controls>button#refresh-all.button.button--ghost",
+          "x": 24,
+          "y": 49,
+          "w": 110,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "main#main.app-main>form#range-form.range-form>div.field>input#range-from.field__input",
+          "x": 1037,
+          "y": 158,
+          "w": 158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "main#main.app-main>form#range-form.range-form>div.field>input#range-to.field__input",
+          "x": 871,
+          "y": 158,
+          "w": 158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.app-shell>main#main.app-main>form#range-form.range-form>button.button",
+          "x": 768,
+          "y": 158,
+          "w": 95,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div.app-shell>main#main.app-main>form#range-form.range-form>button#range-clear.button.button--ghost",
+          "x": 670,
+          "y": 158,
+          "w": 90,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div#accounts-body>ul.accounts>li.account>button.button.button--ghost",
+          "x": 639,
+          "y": 2021,
+          "w": 552,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div#accounts-body>ul.accounts>li.account>button.button.button--ghost",
+          "x": 41,
+          "y": 2021,
+          "w": 552,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>input.control",
+          "x": 1021,
+          "y": 3529,
+          "w": 187,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 821,
+          "y": 3529,
+          "w": 187,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 622,
+          "y": 3529,
+          "w": 187,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 423,
+          "y": 3529,
+          "w": 187,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>input.control",
+          "x": 223,
+          "y": 3529,
+          "w": 187,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>input.control",
+          "x": 24,
+          "y": 3529,
+          "w": 187,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__block>form#form-filters.form.form--filters>label.field>select.control",
+          "x": 1021,
+          "y": 3632,
+          "w": 187,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "section#write-section.section>div.section__block>form#form-filters.form.form--filters>button.button",
+          "x": 821,
+          "y": 3605,
+          "w": 187,
+          "h": 92,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 3802,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 3802,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 3871,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 3871,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 3940,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 3940,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4009,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4009,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4078,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4078,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4147,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4147,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4216,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4216,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4285,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4285,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4354,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4354,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4423,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4423,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4492,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4492,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4561,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4561,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4630,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4630,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4699,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4699,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4768,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4768,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4837,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4837,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4906,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4906,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 195,
+          "y": 4975,
+          "w": 64,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "tbody#filter-rows>tr>td>button.button.button--small",
+          "x": 141,
+          "y": 4975,
+          "w": 55,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>input.control",
+          "x": 37,
+          "y": 5143,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 37,
+          "y": 5247,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>input.control",
+          "x": 37,
+          "y": 5351,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>input.control",
+          "x": 37,
+          "y": 5455,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 37,
+          "y": 5559,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 37,
+          "y": 5662,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transaction.form>label.field>select.control",
+          "x": 37,
+          "y": 5766,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-transaction.form>button.button",
+          "x": 37,
+          "y": 5842,
+          "w": 1158,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-account.form>label.field>input.control",
+          "x": 37,
+          "y": 6012,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-account.form>label.field>input.control",
+          "x": 37,
+          "y": 6116,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-account.form>button.button",
+          "x": 37,
+          "y": 6192,
+          "w": 1158,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-transfer.form>label.field>select.control",
+          "x": 37,
+          "y": 6098,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transfer.form>label.field>select.control",
+          "x": 37,
+          "y": 6202,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-transfer.form>label.field>input.control",
+          "x": 37,
+          "y": 6306,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-transfer.form>button.button",
+          "x": 37,
+          "y": 6382,
+          "w": 1158,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 37,
+          "y": 6184,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>select.control",
+          "x": 37,
+          "y": 6288,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 37,
+          "y": 6392,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 37,
+          "y": 6495,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-invoice.form>label.field>input.control",
+          "x": 37,
+          "y": 6599,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-invoice.form>button.button",
+          "x": 37,
+          "y": 6675,
+          "w": 1158,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "details.panel>form#form-payment.form>label.field>select.control",
+          "x": 37,
+          "y": 6270,
+          "w": 1158,
+          "h": 44,
+          "tag": "select"
+        },
+        {
+          "sel": "details.panel>form#form-payment.form>label.field>input.control",
+          "x": 37,
+          "y": 6374,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "details.panel>form#form-payment.form>label.field>input.control",
+          "x": 37,
+          "y": 6478,
+          "w": 1158,
+          "h": 44,
+          "tag": "input"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-payment.form>button.button",
+          "x": 37,
+          "y": 6554,
+          "w": 1158,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "sel": "div.section__grid>details.panel>form#form-payment.form>button.button.button--ghost",
+          "x": 37,
+          "y": 6610,
+          "w": 1158,
+          "h": 44,
+          "tag": "button"
+        }
+      ],
+      "smallTapTargets": [],
+      "fontChecks": {
+        "base": "Vazirmatn, \"Persian UI\", \"Noto Naskh Arabic\", \"Segoe UI\", system-ui, sans-serif",
+        "bundledLoaded": true,
+        "vazirLoaded": true
+      },
+      "scopeChips": [
+        {
+          "id": "currency-chip",
+          "scope": "live",
+          "text": "واحد پول: IRT"
+        },
+        {
+          "id": "scope-chip",
+          "scope": "live",
+          "text": "داده زنده · رکوردهای نمایشی در محاسبات نیستند"
+        },
+        {
+          "id": "overview-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "charts-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "transactions-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "accounts-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "invoices-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "reports-scope",
+          "scope": "live",
+          "text": "داده زنده"
+        },
+        {
+          "id": "filter-rows",
+          "scope": "live",
+          "text": "2025-12-08قبض آب و برق آذرهزینه۱۵٬۸۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-12-06مشاوره آذردرآمد۱۴۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-12-02فروش آذردرآمد۲۱۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-22اجاره آبانهزینه۶۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-15تبلیغات آبانهزینه۳۸٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-09فروش آباندرآمد۲۷۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-11-04حقوق کارکنان مهرهزینه۱۹۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-27پروژه نرم‌افزاریدرآمد۳۲۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-19قبض آب و برقهزینه۱۲٬۵۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-11اجاره مهرهزینه۶۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-08فروش خرده‌فروشیدرآمد۱۶۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-05تقویت صندوق فروشگاهtransfer۴۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-05تقویت صندوق فروشگاهtransfer۴۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-10-02کمپین تبلیغاتی مهرهزینه۴۲٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-20قرارداد مشاورهدرآمد۹۵٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-12حقوق کارکنان شهریورهزینه۱۸۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-05اجاره شهریورهزینه۶۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال2025-09-03فروش عمده پاییزدرآمد۴۸۰٬۰۰۰٬۰۰۰ثبت‌شدهویرایشابطال"
+        }
+      ],
+      "emptyNotices": [],
+      "viewport": "desktop",
+      "consoleErrors": [],
+      "focusTrail": [
+        {
+          "tag": "a",
+          "id": null,
+          "text": "نمای کلی",
+          "x": 1334,
+          "y": 84
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "نمودارها",
+          "x": 1352,
+          "y": 132
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "تراکنش‌ها",
+          "x": 1344,
+          "y": 180
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "حساب‌ها",
+          "x": 1350,
+          "y": 228
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "فاکتورها",
+          "x": 1353,
+          "y": 276
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "text": "گزارش‌ها",
+          "x": 1346,
+          "y": 324
+        },
+        {
+          "tag": "button",
+          "id": "refresh-all",
+          "text": "به‌روزرسانی همه",
+          "x": 24,
+          "y": 49
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 1037,
+          "y": 158
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 1037,
+          "y": 158
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 1037,
+          "y": 158
+        },
+        {
+          "tag": "input",
+          "id": "range-from",
+          "text": "from",
+          "x": 1037,
+          "y": 158
+        },
+        {
+          "tag": "input",
+          "id": "range-to",
+          "text": "to",
+          "x": 871,
+          "y": 158
+        },
+        {
+          "tag": "input",
+          "id": "range-to",
+          "text": "to",
+          "x": 871,
+          "y": 158
+        },
+        {
+          "tag": "input",
+          "id": "range-to",
+          "text": "to",
+          "x": 871,
+          "y": 158
+        }
+      ]
+    }
+  ],
+  "api": {
+    "overview": {
+      "income_minor": 1685000000,
+      "expense_minor": 658300000,
+      "net_profit_minor": 1026700000,
+      "cash_balance_minor": 1161700000,
+      "receivables_minor": 465000000,
+      "payables_minor": 0,
+      "period": {
+        "from": null,
+        "to": null
+      }
+    },
+    "chartSeries": {
+      "incomeVsExpenses": 4,
+      "monthlyCashFlow": 4,
+      "profitTrend": 4,
+      "expenseDistribution": 4
+    },
+    "transactions": 8,
+    "invoices": 4
+  },
+  "checks": [
+    {
+      "id": "phone:rtl-direction",
+      "ok": true,
+      "detail": {
+        "dir": "rtl",
+        "computed": "rtl"
+      }
+    },
+    {
+      "id": "phone:persian-lang",
+      "ok": true,
+      "detail": "fa"
+    },
+    {
+      "id": "phone:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "docScrollWidth": 390,
+        "viewportWidth": 390
+      }
+    },
+    {
+      "id": "phone:no-clipped-text",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "phone:nothing-offscreen",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "phone:six-metric-cards",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "id": "phone:metric-grid-1-col",
+      "ok": true,
+      "detail": {
+        "count": 1,
+        "tracks": [
+          "358px"
+        ]
+      }
+    },
+    {
+      "id": "phone:four-charts-with-summary",
+      "ok": true,
+      "detail": [
+        {
+          "id": "(no id)",
+          "heading": "درآمد در برابر هزینه",
+          "role": "img",
+          "labelledBy": "chart-ive-title chart-ive-desc",
+          "hasAriaLabel": true,
+          "summary": "درآمد و هزینه در هر ماه ۱۴۰۴ شهریور: درآمد ۵۷۵۰۰۰۰۰۰، هزینه ۲۴۰۰۰۰۰۰۰؛ ۱۴۰۴ مهر: درآمد ۴۸۵۰۰۰۰۰۰، هزینه ۱۱۴۵۰۰۰۰۰؛ ۱۴۰۴ آبان: درآمد ۲۷۵۰۰۰۰۰۰، هزینه ۲۸۸۰۰۰۰۰۰؛ ۱۴۰۴ آذر: درآمد ۳۵۰۰۰۰۰۰۰، هزینه ۱۵۸۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 11
+        },
+        {
+          "id": "(no id)",
+          "heading": "جریان نقدی ماهانه",
+          "role": "img",
+          "labelledBy": "chart-mcf-title chart-mcf-desc",
+          "hasAriaLabel": true,
+          "summary": "جریان نقدی خالص ماهانه ۱۴۰۴ شهریور: خالص ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: خالص ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: خالص −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: خالص ۳۳۴۲۰۰۰۰۰",
+          "rects": 4,
+          "circles": 0,
+          "marks": 7
+        },
+        {
+          "id": "(no id)",
+          "heading": "روند سود",
+          "role": "img",
+          "labelledBy": "chart-ptr-title chart-ptr-desc",
+          "hasAriaLabel": true,
+          "summary": "روند سود ۱۴۰۴ شهریور: سود ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: سود ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: سود −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: سود ۳۳۴۲۰۰۰۰۰",
+          "rects": 0,
+          "circles": 4,
+          "marks": 8
+        },
+        {
+          "id": "(no id)",
+          "heading": "توزیع هزینه",
+          "role": "img",
+          "labelledBy": "chart-edist-title chart-edist-desc",
+          "hasAriaLabel": true,
+          "summary": "توزیع هزینه بر پایه دسته‌بندی حقوق و دستمزد: ۳۷۰۰۰۰۰۰۰؛ اجاره محل: ۱۸۰۰۰۰۰۰۰؛ بازاریابی: ۸۰۰۰۰۰۰۰؛ آب و برق و گاز: ۲۸۳۰۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 8
+        }
+      ]
+    },
+    {
+      "id": "phone:charts-bind-returned-series",
+      "ok": true,
+      "detail": [
+        {
+          "heading": "درآمد در برابر هزینه",
+          "rects": 8,
+          "circles": 0,
+          "expected": {
+            "rects": 8
+          },
+          "ok": true
+        },
+        {
+          "heading": "جریان نقدی ماهانه",
+          "rects": 4,
+          "circles": 0,
+          "expected": {
+            "rects": 4
+          },
+          "ok": true
+        },
+        {
+          "heading": "روند سود",
+          "rects": 0,
+          "circles": 4,
+          "expected": {
+            "circles": 4
+          },
+          "ok": true
+        },
+        {
+          "heading": "توزیع هزینه",
+          "rects": 8,
+          "circles": 0,
+          "expected": {
+            "rects": 8
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "phone:transactions-rows-match-api",
+      "ok": true,
+      "detail": {
+        "rendered": 8,
+        "api": 8
+      }
+    },
+    {
+      "id": "phone:invoices-rows-match-api",
+      "ok": true,
+      "detail": {
+        "rendered": 4,
+        "api": 4
+      }
+    },
+    {
+      "id": "phone:tap-targets-44",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "phone:stacked-tables-labelled",
+      "ok": true,
+      "detail": {
+        "applies": true,
+        "cells": 176,
+        "withLabelAttr": 176,
+        "withPseudoLabel": 176,
+        "wrappingOverflow": 0,
+        "tableDisplay": "flex"
+      }
+    },
+    {
+      "id": "phone:no-console-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "phone:metric-values-equal-api",
+      "ok": true,
+      "detail": [
+        {
+          "label": "درآمد",
+          "rendered": "۱۶۸۵۰۰۰۰۰۰",
+          "digits": "1685000000",
+          "matchedField": "income_minor"
+        },
+        {
+          "label": "هزینه",
+          "rendered": "۶۵۸۳۰۰۰۰۰",
+          "digits": "658300000",
+          "matchedField": "expense_minor"
+        },
+        {
+          "label": "سود خالص",
+          "rendered": "۱۰۲۶۷۰۰۰۰۰",
+          "digits": "1026700000",
+          "matchedField": "net_profit_minor"
+        },
+        {
+          "label": "موجودی نقد",
+          "rendered": "۱۱۶۱۷۰۰۰۰۰",
+          "digits": "1161700000",
+          "matchedField": "cash_balance_minor"
+        },
+        {
+          "label": "مطالبات",
+          "rendered": "۴۶۵۰۰۰۰۰۰",
+          "digits": "465000000",
+          "matchedField": "receivables_minor"
+        },
+        {
+          "label": "بدهی‌ها",
+          "rendered": "۰",
+          "digits": "0",
+          "matchedField": "payables_minor"
+        }
+      ]
+    },
+    {
+      "id": "phone:rtl-focus-order",
+      "ok": true,
+      "detail": {
+        "stops": 14,
+        "violations": []
+      }
+    },
+    {
+      "id": "desktop:rtl-direction",
+      "ok": true,
+      "detail": {
+        "dir": "rtl",
+        "computed": "rtl"
+      }
+    },
+    {
+      "id": "desktop:persian-lang",
+      "ok": true,
+      "detail": "fa"
+    },
+    {
+      "id": "desktop:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "docScrollWidth": 1440,
+        "viewportWidth": 1440
+      }
+    },
+    {
+      "id": "desktop:no-clipped-text",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "desktop:nothing-offscreen",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "desktop:six-metric-cards",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "id": "desktop:metric-grid-3-cols",
+      "ok": true,
+      "detail": {
+        "count": 3,
+        "tracks": [
+          "384px",
+          "384px",
+          "384px"
+        ]
+      }
+    },
+    {
+      "id": "desktop:four-charts-with-summary",
+      "ok": true,
+      "detail": [
+        {
+          "id": "(no id)",
+          "heading": "درآمد در برابر هزینه",
+          "role": "img",
+          "labelledBy": "chart-ive-title chart-ive-desc",
+          "hasAriaLabel": true,
+          "summary": "درآمد و هزینه در هر ماه ۱۴۰۴ شهریور: درآمد ۵۷۵۰۰۰۰۰۰، هزینه ۲۴۰۰۰۰۰۰۰؛ ۱۴۰۴ مهر: درآمد ۴۸۵۰۰۰۰۰۰، هزینه ۱۱۴۵۰۰۰۰۰؛ ۱۴۰۴ آبان: درآمد ۲۷۵۰۰۰۰۰۰، هزینه ۲۸۸۰۰۰۰۰۰؛ ۱۴۰۴ آذر: درآمد ۳۵۰۰۰۰۰۰۰، هزینه ۱۵۸۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 11
+        },
+        {
+          "id": "(no id)",
+          "heading": "جریان نقدی ماهانه",
+          "role": "img",
+          "labelledBy": "chart-mcf-title chart-mcf-desc",
+          "hasAriaLabel": true,
+          "summary": "جریان نقدی خالص ماهانه ۱۴۰۴ شهریور: خالص ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: خالص ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: خالص −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: خالص ۳۳۴۲۰۰۰۰۰",
+          "rects": 4,
+          "circles": 0,
+          "marks": 7
+        },
+        {
+          "id": "(no id)",
+          "heading": "روند سود",
+          "role": "img",
+          "labelledBy": "chart-ptr-title chart-ptr-desc",
+          "hasAriaLabel": true,
+          "summary": "روند سود ۱۴۰۴ شهریور: سود ۳۳۵۰۰۰۰۰۰؛ ۱۴۰۴ مهر: سود ۳۷۰۵۰۰۰۰۰؛ ۱۴۰۴ آبان: سود −۱۳۰۰۰۰۰۰؛ ۱۴۰۴ آذر: سود ۳۳۴۲۰۰۰۰۰",
+          "rects": 0,
+          "circles": 4,
+          "marks": 8
+        },
+        {
+          "id": "(no id)",
+          "heading": "توزیع هزینه",
+          "role": "img",
+          "labelledBy": "chart-edist-title chart-edist-desc",
+          "hasAriaLabel": true,
+          "summary": "توزیع هزینه بر پایه دسته‌بندی حقوق و دستمزد: ۳۷۰۰۰۰۰۰۰؛ اجاره محل: ۱۸۰۰۰۰۰۰۰؛ بازاریابی: ۸۰۰۰۰۰۰۰؛ آب و برق و گاز: ۲۸۳۰۰۰۰۰",
+          "rects": 8,
+          "circles": 0,
+          "marks": 8
+        }
+      ]
+    },
+    {
+      "id": "desktop:charts-bind-returned-series",
+      "ok": true,
+      "detail": [
+        {
+          "heading": "درآمد در برابر هزینه",
+          "rects": 8,
+          "circles": 0,
+          "expected": {
+            "rects": 8
+          },
+          "ok": true
+        },
+        {
+          "heading": "جریان نقدی ماهانه",
+          "rects": 4,
+          "circles": 0,
+          "expected": {
+            "rects": 4
+          },
+          "ok": true
+        },
+        {
+          "heading": "روند سود",
+          "rects": 0,
+          "circles": 4,
+          "expected": {
+            "circles": 4
+          },
+          "ok": true
+        },
+        {
+          "heading": "توزیع هزینه",
+          "rects": 8,
+          "circles": 0,
+          "expected": {
+            "rects": 8
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "desktop:transactions-rows-match-api",
+      "ok": true,
+      "detail": {
+        "rendered": 8,
+        "api": 8
+      }
+    },
+    {
+      "id": "desktop:invoices-rows-match-api",
+      "ok": true,
+      "detail": {
+        "rendered": 4,
+        "api": 4
+      }
+    },
+    {
+      "id": "desktop:tap-targets-44",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "desktop:tables-not-stacked",
+      "ok": true,
+      "detail": {
+        "applies": false,
+        "cells": 176,
+        "withLabelAttr": 176,
+        "withPseudoLabel": 0,
+        "wrappingOverflow": 0,
+        "tableDisplay": "table-cell"
+      }
+    },
+    {
+      "id": "desktop:no-console-errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "desktop:metric-values-equal-api",
+      "ok": true,
+      "detail": [
+        {
+          "label": "درآمد",
+          "rendered": "۱۶۸۵۰۰۰۰۰۰",
+          "digits": "1685000000",
+          "matchedField": "income_minor"
+        },
+        {
+          "label": "هزینه",
+          "rendered": "۶۵۸۳۰۰۰۰۰",
+          "digits": "658300000",
+          "matchedField": "expense_minor"
+        },
+        {
+          "label": "سود خالص",
+          "rendered": "۱۰۲۶۷۰۰۰۰۰",
+          "digits": "1026700000",
+          "matchedField": "net_profit_minor"
+        },
+        {
+          "label": "موجودی نقد",
+          "rendered": "۱۱۶۱۷۰۰۰۰۰",
+          "digits": "1161700000",
+          "matchedField": "cash_balance_minor"
+        },
+        {
+          "label": "مطالبات",
+          "rendered": "۴۶۵۰۰۰۰۰۰",
+          "digits": "465000000",
+          "matchedField": "receivables_minor"
+        },
+        {
+          "label": "بدهی‌ها",
+          "rendered": "۰",
+          "digits": "0",
+          "matchedField": "payables_minor"
+        }
+      ]
+    },
+    {
+      "id": "desktop:rtl-focus-order",
+      "ok": true,
+      "detail": {
+        "stops": 14,
+        "violations": []
+      }
+    },
+    {
+      "id": "empty-range:range-scoped-sections-empty",
+      "ok": true,
+      "detail": {
+        "emptyChipCount": 2,
+        "chipScopes": {
+          "currency-chip": "live",
+          "scope-chip": "live",
+          "overview-scope": "live",
+          "charts-scope": "empty",
+          "transactions-scope": "empty",
+          "accounts-scope": "live",
+          "invoices-scope": "live",
+          "reports-scope": "live",
+          "filter-rows": "live"
+        },
+        "transactionRows": 0,
+        "invoiceRows": 4,
+        "cards": [
+          "۰",
+          "۰",
+          "۰",
+          "۱۱۶۱۷۰۰۰۰۰",
+          "۴۶۵۰۰۰۰۰۰",
+          "۰"
+        ],
+        "emptyNotices": [
+          "برای این بازه نموداری وجود ندارددر بازهٔ انتخاب‌شده تراکنش درآمد یا هزینه‌ای ثبت نشده است.",
+          "برای این بازه نموداری وجود ندارد",
+          "تراکنشی ثبت نشده استپس از ثبت اولین تراکنش، آخرین ردیف‌ها اینجا نمایش داده می‌شوند.",
+          "تراکنشی ثبت نشده است"
+        ]
+      }
+    },
+    {
+      "id": "empty-range:explicit-empty-state",
+      "ok": true,
+      "detail": {
+        "emptyChipCount": 2,
+        "chipScopes": {
+          "currency-chip": "live",
+          "scope-chip": "live",
+          "overview-scope": "live",
+          "charts-scope": "empty",
+          "transactions-scope": "empty",
+          "accounts-scope": "live",
+          "invoices-scope": "live",
+          "reports-scope": "live",
+          "filter-rows": "live"
+        },
+        "transactionRows": 0,
+        "invoiceRows": 4,
+        "cards": [
+          "۰",
+          "۰",
+          "۰",
+          "۱۱۶۱۷۰۰۰۰۰",
+          "۴۶۵۰۰۰۰۰۰",
+          "۰"
+        ],
+        "emptyNotices": [
+          "برای این بازه نموداری وجود ندارددر بازهٔ انتخاب‌شده تراکنش درآمد یا هزینه‌ای ثبت نشده است.",
+          "برای این بازه نموداری وجود ندارد",
+          "تراکنشی ثبت نشده استپس از ثبت اولین تراکنش، آخرین ردیف‌ها اینجا نمایش داده می‌شوند.",
+          "تراکنشی ثبت نشده است"
+        ]
+      }
+    },
+    {
+      "id": "error-state:alert-with-retry",
+      "ok": true,
+      "detail": {
+        "alerts": [
+          "دریافت داده انجام نشدارتباط با سرور برقرار نشد. (NETWORK · بدون پاسخ)Failed to fetchتلاش د",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "retryButtons": [
+          "تلاش دوباره"
+        ],
+        "liveChips": 8,
+        "offlineChips": 1
+      }
+    },
+    {
+      "id": "error-state:retry-recovers",
+      "ok": true,
+      "detail": {
+        "clicked": true,
+        "recovered": true,
+        "afterRetry": {
+          "liveChips": 9,
+          "offlineChips": 0,
+          "alerts": 27
+        }
+      }
+    }
+  ],
+  "emptyRange": {
+    "emptyChipCount": 2,
+    "chipScopes": {
+      "currency-chip": "live",
+      "scope-chip": "live",
+      "overview-scope": "live",
+      "charts-scope": "empty",
+      "transactions-scope": "empty",
+      "accounts-scope": "live",
+      "invoices-scope": "live",
+      "reports-scope": "live",
+      "filter-rows": "live"
+    },
+    "transactionRows": 0,
+    "invoiceRows": 4,
+    "cards": [
+      "۰",
+      "۰",
+      "۰",
+      "۱۱۶۱۷۰۰۰۰۰",
+      "۴۶۵۰۰۰۰۰۰",
+      "۰"
+    ],
+    "emptyNotices": [
+      "برای این بازه نموداری وجود ندارددر بازهٔ انتخاب‌شده تراکنش درآمد یا هزینه‌ای ثبت نشده است.",
+      "برای این بازه نموداری وجود ندارد",
+      "تراکنشی ثبت نشده استپس از ثبت اولین تراکنش، آخرین ردیف‌ها اینجا نمایش داده می‌شوند.",
+      "تراکنشی ثبت نشده است"
+    ]
+  },
+  "retry": {
+    "clicked": true,
+    "recovered": true,
+    "afterRetry": {
+      "liveChips": 9,
+      "offlineChips": 0,
+      "alerts": 27
+    }
+  },
+  "finishedAt": "2026-12-13T09:27:55.599Z",
+  "totals": {
+    "checks": 36,
+    "passed": 36,
+    "failed": 0
+  }
+}

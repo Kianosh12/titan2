@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به حساب کاربری</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 55%, #e0f2fe 100%);
+    color: #0f172a;
+    font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page { width: 100%; max-width: 420px; }
+  .card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.45);
+  }
+  .card h1 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.5; }
+  .subtitle { margin: 0 0 22px; font-size: 0.9rem; color: #64748b; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; min-width: 0; }
+  .field label { font-size: 0.9rem; font-weight: 600; color: #1e293b; }
+  .field input[type="email"],
+  .field input[type="password"] {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #0f172a;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .field input[type="email"] { direction: ltr; text-align: left; }
+  .field input::placeholder { color: #94a3b8; }
+  .field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  }
+  .field input[aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
+  .field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18); }
+  .hint { margin: 0; font-size: 0.78rem; color: #94a3b8; }
+  .error { margin: 0; font-size: 0.85rem; font-weight: 600; color: #b91c1c; }
+  .checkbox { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 0.85rem; color: #334155; cursor: pointer; }
+  .checkbox input { width: 16px; height: 16px; margin: 0; accent-color: #2563eb; }
+  .submit {
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 10px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .submit:hover { background: #1e40af; }
+  .submit:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 2px; }
+  .status { min-height: 1.2em; margin: 12px 0 0; font-size: 0.85rem; color: #15803d; }
+  @media (max-width: 420px) {
+    body { padding: 16px 12px; }
+    .card { padding: 22px 16px 18px; border-radius: 14px; }
+    .card h1 { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+      <h1 id="form-title">ورود به حساب کاربری</h1>
+      <p class="subtitle">برای ادامه، ایمیل و رمز عبور خود را وارد کنید.</p>
+
+      <form id="login-form" method="post" action="" novalidate>
+        <div class="field">
+          <label for="email">ایمیل</label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" placeholder="you@example.com" aria-describedby="email-hint">
+          <p class="hint" id="email-hint">نشانی ایمیلی که با آن ثبت‌نام کرده‌اید</p>
+          <div class="error-slot" data-error-for="email"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" aria-describedby="password-hint">
+          <p class="hint" id="password-hint">رمز عبور خود را وارد کنید</p>
+          <div class="error-slot" data-error-for="password"></div>
+          <label class="checkbox" for="show-password">
+            <input type="checkbox" id="show-password">
+            نمایش رمز عبور
+          </label>
+        </div>
+
+        <button type="submit" class="submit">ورود</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+<script>
+  (function () {
+    "use strict";
+
+    var form = document.getElementById("login-form");
+    var emailInput = document.getElementById("email");
+    var passwordInput = document.getElementById("password");
+    var showPassword = document.getElementById("show-password");
+    var statusEl = document.getElementById("form-status");
+
+    var slots = {
+      email: document.querySelector('[data-error-for="email"]'),
+      password: document.querySelector('[data-error-for="password"]')
+    };
+
+    var inputs = { email: emailInput, password: passwordInput };
+    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+    function clearError(field) {
+      slots[field].textContent = "";
+      inputs[field].removeAttribute("aria-invalid");
+    }
+
+    function setError(field, message) {
+      clearError(field);
+      var node = document.createElement("p");
+      node.className = "error";
+      node.setAttribute("role", "alert");
+      node.setAttribute("data-error-field", field);
+      node.textContent = message;
+      slots[field].appendChild(node);
+      inputs[field].setAttribute("aria-invalid", "true");
+    }
+
+    function validateEmail() {
+      var value = emailInput.value.trim();
+      if (value === "") {
+        setError("email", "ایمیل را وارد کنید.");
+        return false;
+      }
+      if (!EMAIL_PATTERN.test(value)) {
+        setError("email", "ایمیل واردشده معتبر نیست؛ نمونهٔ درست: you@example.com");
+        return false;
+      }
+      clearError("email");
+      return true;
+    }
+
+    function validatePassword() {
+      if (passwordInput.value === "") {
+        setError("password", "رمز عبور را وارد کنید.");
+        return false;
+      }
+      clearError("password");
+      return true;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      statusEl.textContent = "";
+      var emailOk = validateEmail();
+      var passwordOk = validatePassword();
+      if (emailOk && passwordOk) {
+        statusEl.textContent = "اطلاعات معتبر است. این فرم نمونه است و ورود را به هیچ سرویسی ارسال نمی‌کند.";
+      } else if (!emailOk) {
+        emailInput.focus();
+      } else {
+        passwordInput.focus();
+      }
+    });
+
+    emailInput.addEventListener("input", function () {
+      if (emailInput.getAttribute("aria-invalid") === "true") { validateEmail(); }
+    });
+
+    passwordInput.addEventListener("input", function () {
+      if (passwordInput.getAttribute("aria-invalid") === "true") { validatePassword(); }
+    });
+
+    showPassword.addEventListener("change", function () {
+      passwordInput.type = showPassword.checked ? "text" : "password";
+    });
+  })();
+</script>
+</body>
+</html>

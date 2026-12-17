@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورود به حساب کاربری</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="login-title">
+      <h1 id="login-title">ورود به حساب</h1>
+      <p class="subtitle">برای ادامه، ایمیل و رمز عبور خود را وارد کنید.</p>
+
+      <form id="login-form" novalidate data-state="idle" data-submit-count="0">
+        <div class="field">
+          <label for="identifier">ایمیل</label>
+          <input
+            id="identifier"
+            name="identifier"
+            type="email"
+            dir="ltr"
+            autocomplete="username"
+            placeholder="you@example.com"
+            aria-describedby="identifier-error"
+            aria-invalid="false"
+            required>
+          <p class="error" id="identifier-error" data-error-for="identifier"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            dir="ltr"
+            autocomplete="current-password"
+            aria-describedby="password-error"
+            aria-invalid="false"
+            required>
+          <p class="error" id="password-error" data-error-for="password"></p>
+        </div>
+
+        <button type="submit" class="submit" id="submit-button">ورود</button>
+
+        <p class="status" id="form-status" role="status" aria-live="polite" data-kind="none"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="validation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

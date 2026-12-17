@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "title": "ورود به بسلز",
+  "formCount": 1,
+  "inputs": [
+    {
+      "id": "identifier",
+      "type": "text",
+      "required": true,
+      "label": "شناسه کاربری یا ایمیل",
+      "describedby": "identifier-error"
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "required": true,
+      "label": "رمز عبور",
+      "describedby": "password-error"
+    }
+  ],
+  "direction": "rtl",
+  "labelsFa": {
+    "id": "شناسه کاربری یا ایمیل",
+    "pass": "رمز عبور",
+    "btn": "ورود به بسلز"
+  },
+  "emptySubmit": {
+    "idInvalid": "true",
+    "passInvalid": "true",
+    "idErrorVisible": true,
+    "idErrorText": "لطفاً شناسه کاربری یا ایمیل خود را وارد کنید.",
+    "idDescribedby": "identifier-error",
+    "focusId": "identifier",
+    "statusHidden": true
+  },
+  "secondSubmit": {
+    "idInvalid": "false",
+    "passInvalid": "true",
+    "passErrorText": "لطفاً رمز عبور خود را وارد کنید.",
+    "focusId": "password"
+  },
+  "mobileOverflow": {
+    "scrollWidth": 390,
+    "clientWidth": 390
+  },
+  "desktopOverflow": {
+    "scrollWidth": 1280,
+    "clientWidth": 1280
+  },
+  "consoleErrors": []
+}

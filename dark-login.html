@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ورود به حساب</title>
+<style>
+  :root{
+    --bg:#0a0b0f;
+    --bg-2:#0f1116;
+    --panel:#14161d;
+    --panel-2:#191c24;
+    --line:#262a35;
+    --line-2:#313645;
+    --ink:#f2f4f8;
+    --ink-2:#a8b0c0;
+    --ink-3:#6f7889;
+    --brand:#6d5efc;
+    --brand-2:#8b7dff;
+    --brand-soft:rgba(109,94,252,.14);
+    --danger:#ff6b6b;
+    --danger-soft:rgba(255,107,107,.10);
+    --ok:#3fd68a;
+    --r:14px;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.85);
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    min-height:100dvh;
+    display:grid;
+    place-items:center;
+    padding:clamp(16px,4vw,40px);
+    font:400 15px/1.6 "Vazirmatn","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 600px at 15% -10%, rgba(109,94,252,.20), transparent 62%),
+      radial-gradient(760px 520px at 95% 112%, rgba(70,120,255,.14), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{ width:100%; max-width:404px; }
+
+  .brand{ display:flex; align-items:center; gap:10px; margin:0 2px 22px; }
+  .logo{
+    width:34px; height:34px; flex:none;
+    display:grid; place-items:center;
+    border-radius:10px;
+    background:linear-gradient(150deg, var(--brand-2), var(--brand));
+    box-shadow:0 10px 22px -10px rgba(109,94,252,.9);
+  }
+  .logo svg{ width:17px; height:17px; display:block; }
+  .brand-name{ font-size:14.5px; font-weight:700; letter-spacing:-.01em; }
+
+  .card{
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:clamp(24px,4.5vw,34px) clamp(20px,4vw,30px) clamp(22px,4vw,28px);
+    box-shadow:var(--shadow);
+  }
+
+  h1{ margin:0 0 6px; font-size:22px; font-weight:750; letter-spacing:-.02em; }
+  .sub{ margin:0 0 24px; font-size:13.5px; color:var(--ink-2); }
+
+  .field{ margin-bottom:16px; }
+  .lbl-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:7px; }
+  label{ font-size:12.5px; font-weight:650; color:var(--ink-2); }
+  .forgot{ font-size:12.5px; font-weight:600; color:var(--brand-2); text-decoration:none; border-radius:6px; padding:1px 2px; }
+  .forgot:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .forgot:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+
+  .wrap{ position:relative; display:flex; }
+  .glyph{
+    position:absolute; right:13px; top:50%; transform:translateY(-50%);
+    display:grid; place-items:center; color:var(--ink-3);
+    pointer-events:none; transition:color .15s ease;
+  }
+  .glyph svg{ width:17px; height:17px; display:block; }
+
+  input[type=email],input[type=password],input[type=text]{
+    width:100%; height:48px;
+    padding:0 40px 0 14px;
+    font:inherit; font-size:14.5px;
+    color:var(--ink);
+    background:#0d0f14;
+    border:1px solid var(--line-2);
+    border-radius:var(--r);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    -webkit-appearance:none;
+  }
+  input::placeholder{ color:var(--ink-3); }
+  input:hover:not(:disabled){ border-color:#3d4353; }
+  input:focus{
+    border-color:var(--brand);
+    background:#101219;
+    box-shadow:0 0 0 3.5px var(--brand-soft);
+  }
+  .wrap:focus-within .glyph{ color:var(--brand-2); }
+
+  input[aria-invalid="true"]{ border-color:var(--danger); background:var(--danger-soft); }
+  input[aria-invalid="true"]:focus{ box-shadow:0 0 0 3.5px rgba(255,107,107,.16); }
+  input:disabled{ opacity:.55; cursor:not-allowed; }
+
+  #password{ padding-left:48px; }
+  .toggle{
+    position:absolute; left:5px; top:5px;
+    width:38px; height:38px;
+    display:grid; place-items:center;
+    border:0; border-radius:10px;
+    background:transparent; color:var(--ink-3);
+    cursor:pointer;
+    transition:background .14s ease, color .14s ease;
+  }
+  .toggle:hover{ background:var(--brand-soft); color:var(--brand-2); }
+  .toggle:focus-visible{ outline:2px solid var(--brand); outline-offset:1px; }
+  .toggle svg{ width:18px; height:18px; display:block; }
+
+  .err{ display:none; margin:7px 0 0; font-size:12px; font-weight:600; color:var(--danger); }
+  .err.on{ display:block; }
+
+  .row{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:18px 0 22px; }
+  .remember{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:550; color:var(--ink-2);
+    cursor:pointer; user-select:none;
+  }
+  .remember input{
+    appearance:none; -webkit-appearance:none;
+    width:17px; height:17px; margin:0; flex:none;
+    border:1.5px solid #3d4353; border-radius:5px;
+    background:#0d0f14; cursor:pointer; position:relative;
+    transition:background .14s ease, border-color .14s ease;
+  }
+  .remember input:checked{ background:var(--brand); border-color:var(--brand); }
+  .remember input:checked::after{
+    content:""; position:absolute;
+    left:5px; top:1.5px;
+    width:4px; height:9px;
+    border:solid #fff; border-width:0 2px 2px 0;
+    transform:rotate(43deg);
+  }
+  .remember input:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+
+  .btn{
+    width:100%; height:48px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font:inherit; font-size:15px; font-weight:700;
+    color:#fff; border:0; border-radius:var(--r);
+    cursor:pointer; position:relative;
+    background:linear-gradient(180deg, var(--brand-2), var(--brand));
+    box-shadow:0 14px 28px -14px rgba(109,94,252,.95);
+    transition:transform .13s ease, box-shadow .13s ease, filter .13s ease;
+  }
+  .btn:hover:not(:disabled){ filter:brightness(1.07); transform:translateY(-1px); }
+  .btn:active:not(:disabled){ transform:translateY(0); }
+  .btn:focus-visible{ outline:2px solid var(--brand-2); outline-offset:3px; }
+  .btn:disabled{ cursor:not-allowed; opacity:.85; }
+  .btn[data-busy="true"] .btn-text{ visibility:hidden; }
+  .spinner{
+    display:none; position:absolute; left:50%; top:50%;
+    width:18px; height:18px; margin:-9px 0 0 -9px;
+    border:2.2px solid rgba(255,255,255,.35);
+    border-top-color:#fff; border-radius:50%;
+    animation:spin .62s linear infinite;
+  }
+  .btn[data-busy="true"] .spinner{ display:block; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .sep{ display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--ink-3); font-size:12px; }
+  .sep::before,.sep::after{ content:""; height:1px; flex:1; background:var(--line); }
+
+  .social{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .social button{
+    height:44px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font:inherit; font-size:13.5px; font-weight:600;
+    color:var(--ink-2);
+    background:#0d0f14;
+    border:1px solid var(--line-2);
+    border-radius:var(--r);
+    cursor:pointer;
+    transition:background .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .social button:hover{ background:#12151c; border-color:#3d4353; color:var(--ink); }
+  .social button:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+  .social svg{ width:16px; height:16px; }
+
+  .status{
+    display:none; margin-top:14px; padding:11px 13px;
+    border-radius:10px; font-size:12.5px; font-weight:600; line-height:1.6;
+  }
+  .status.on{ display:block; }
+  .status.bad{ color:var(--danger); background:var(--danger-soft); border:1px solid rgba(255,107,107,.25); }
+  .status.good{ color:var(--ok); background:rgba(63,214,138,.10); border:1px solid rgba(63,214,138,.25); }
+
+  .foot{ margin:22px 0 0; text-align:center; font-size:13px; color:var(--ink-3); }
+  .foot a{ color:var(--brand-2); font-weight:650; text-decoration:none; }
+  .foot a:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .foot a:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; border-radius:6px; }
+
+  @media (max-width:400px){
+    .card{ border-radius:18px; }
+    h1{ font-size:20px; }
+    .social{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      transition-duration:.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.4c2.6 2.9 4 5.4 4 7.4a4 4 0 1 1-8 0c0-2 1.4-4.5 4-7.4Z"/>
+        <path d="M12 14.2v6.4"/>
+      </svg>
+    </span>
+    <span class="brand-name">نووا</span>
+  </div>
+
+  <main class="card">
+    <h1>خوش آمدید</h1>
+    <p class="sub">برای ادامه وارد حساب کاربری خود شوید.</p>
+
+    <form id="form" novalidate>
+
+      <div class="field">
+        <div class="lbl-row">
+          <label for="email">ایمیل</label>
+        </div>
+        <div class="wrap">
+          <span class="glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5.5" width="18" height="13" rx="2.6"/>
+              <path d="m4 7.3 6.9 4.8a2 2 0 0 0 2.2 0L20 7.3"/>
+            </svg>
+          </span>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+                 autocomplete="email" inputmode="email" spellcheck="false"
+                 aria-describedby="emailErr" required />
+        </div>
+        <p class="err" id="emailErr" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <div class="lbl-row">
+          <label for="password">رمز عبور</label>
+          <a class="forgot" href="#reset" id="forgot">فراموش کرده‌اید؟</a>
+        </div>
+        <div class="wrap">
+          <span class="glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4.3" y="10.4" width="15.4" height="9.6" rx="2.5"/>
+              <path d="M8 10.4V7.9a4 4 0 0 1 8 0v2.5"/>
+            </svg>
+          </span>
+          <input type="password" id="password" name="password" placeholder="••••••••"
+                 autocomplete="current-password" aria-describedby="passwordErr" required />
+          <button type="button" class="toggle" id="toggle"
+                  aria-label="نمایش رمز عبور" aria-pressed="false" aria-controls="password">
+            <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 12S6.3 5.9 12 5.9 21.5 12 21.5 12 17.7 18.1 12 18.1 2.5 12 2.5 12Z"/>
+              <circle cx="12" cy="12" r="2.9"/>
+            </svg>
+            <svg id="eyeOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <path d="M10.6 6.1A10.6 10.6 0 0 1 12 5.9c5.7 0 9.5 6.1 9.5 6.1a17.8 17.8 0 0 1-3.2 4"/>
+              <path d="M6.6 7.1A17.9 17.9 0 0 0 2.5 12S6.3 18.1 12 18.1a10.3 10.3 0 0 0 4.3-.9"/>
+              <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+              <path d="M3.3 3.3 20.7 20.7"/>
+            </svg>
+          </button>
+        </div>
+        <p class="err" id="passwordErr" role="alert"></p>
+      </div>
+
+      <div class="row">
+        <label class="remember" for="remember">
+          <input type="checkbox" id="remember" name="remember" />
+          <span>مرا به خاطر بسپار</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn" id="submit">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-text">ورود</span>
+      </button>
+
+      <div class="sep">یا</div>
+
+      <div class="social">
+        <button type="button" data-provider="Google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.4-1.7 4.1-5.5 4.1A6.2 6.2 0 0 1 12 5.8c1.8 0 3 .8 3.7 1.4l2.5-2.4A9.6 9.6 0 0 0 12 2.2a9.8 9.8 0 1 0 0 19.6c5.7 0 9.4-4 9.4-9.6 0-.6-.06-1.1-.15-1.6H12Z"/>
+          </svg>
+          گوگل
+        </button>
+        <button type="button" data-provider="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.9 9.9 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/>
+          </svg>
+          گیت‌هاب
+        </button>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="foot">حساب کاربری ندارید؟ <a href="#signup" id="signup">ثبت‌نام کنید</a></p>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEMO = { email: "demo@nova.app", password: "nova12345" };
+  var MIN = 8;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+  var form     = document.getElementById("form");
+  var email    = document.getElementById("email");
+  var password = document.getElementById("password");
+  var emailErr = document.getElementById("emailErr");
+  var passErr  = document.getElementById("passwordErr");
+  var toggle   = document.getElementById("toggle");
+  var eyeOpen  = document.getElementById("eyeOpen");
+  var eyeOff   = document.getElementById("eyeOff");
+  var remember = document.getElementById("remember");
+  var submit   = document.getElementById("submit");
+  var statusEl = document.getElementById("status");
+
+  function setError(input, node, msg) {
+    if (msg) {
+      node.textContent = msg;
+      node.classList.add("on");
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      node.textContent = "";
+      node.classList.remove("on");
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function setStatus(msg, kind) {
+    if (!msg) {
+      statusEl.textContent = "";
+      statusEl.className = "status";
+      return;
+    }
+    statusEl.textContent = msg;
+    statusEl.className = "status on " + (kind === "good" ? "good" : "bad");
+  }
+
+  function validEmail(report) {
+    var v = email.value.trim();
+    var m = "";
+    if (!v) m = "ایمیل را وارد کنید.";
+    else if (!EMAIL_RE.test(v)) m = "ایمیل معتبر نیست.";
+    if (report) setError(email, emailErr, m);
+    return !m;
+  }
+
+  function validPassword(report) {
+    var v = password.value;
+    var m = "";
+    if (!v) m = "رمز عبور را وارد کنید.";
+    else if (v.length < MIN) m = "رمز عبور باید حداقل " + MIN + " کاراکتر باشد.";
+    if (report) setError(password, passErr, m);
+    return !m;
+  }
+
+  function setBusy(on) {
+    submit.disabled = on;
+    submit.dataset.busy = on ? "true" : "false";
+    submit.setAttribute("aria-busy", on ? "true" : "false");
+    email.disabled = on;
+    password.disabled = on;
+    toggle.disabled = on;
+    remember.disabled = on;
+  }
+
+  email.addEventListener("input", function () {
+    setStatus("");
+    if (email.value.trim()) validEmail(true);
+    else setError(email, emailErr, "");
+  });
+
+  password.addEventListener("input", function () {
+    setStatus("");
+    if (password.value) validPassword(true);
+    else setError(password, passErr, "");
+  });
+
+  toggle.addEventListener("click", function () {
+    var hidden = password.type === "password";
+    password.type = hidden ? "text" : "password";
+    eyeOpen.style.display = hidden ? "none" : "block";
+    eyeOff.style.display  = hidden ? "block" : "none";
+    toggle.setAttribute("aria-pressed", hidden ? "true" : "false");
+    toggle.setAttribute("aria-label", hidden ? "پنهان کردن رمز عبور" : "نمایش رمز عبور");
+    password.focus();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    setStatus("");
+
+    var okEmail = validEmail(true);
+    var okPass  = validPassword(true);
+
+    if (!okEmail || !okPass) {
+      (!okEmail ? email : password).focus();
+      setStatus("لطفاً فیلدهای مشخص‌شده را اصلاح کنید.", "bad");
+      return;
+    }
+
+    setBusy(true);
+
+    window.setTimeout(function () {
+      var mail = email.value.trim();
+      var pass = password.value;
+
+      if (mail.toLowerCase() !== DEMO.email || pass !== DEMO.password) {
+        setBusy(false);
+        setError(password, passErr, "رمز عبور این حساب نادرست است.");
+        password.focus();
+        setStatus("ایمیل یا رمز عبور نادرست است.", "bad");
+        return;
+      }
+
+      setBusy(false);
+      setStatus("ورود موفق. در حال انتقال به داشبورد…", "good");
+    }, 850);
+  });
+
+  document.getElementById("forgot").addEventListener("click", function (e) {
+    e.preventDefault();
+    setStatus("لینک بازیابی به ایمیل شما ارسال می‌شود. (نمونه — چیزی ارسال نشد.)", "good");
+  });
+
+  document.getElementById("signup").addEventListener("click", function (e) {
+    e.preventDefault();
+    setStatus("ثبت‌نام در این نمونه فعال نیست.", "good");
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".social button"), function (b) {
+    b.addEventListener("click", function () {
+      setStatus("ورود با " + b.dataset.provider + " در این نمونه فعال نیست.", "good");
+    });
+  });
+})();
+</script>
+</body>
+</html>

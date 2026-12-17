@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ورود — نسخه شیشه‌ای</title>
+    <meta
+      name="description"
+      content="فرم ورود فارسی با سطح شیشه‌ای — خودکفا، بدون درخواست شبکه و بدون ذخیره‌سازی محلی"
+    />
+    <!-- No favicon request: keeps the page to a single document request. -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <style>
+      /* ---------------------------------------------------------------------------
+         Glass login variant of the calculate-yar design system.
+
+         Design-system alignment (tokens mirrored from styles/tokens.css):
+           - typography scale, 4px space rhythm, radius and tap-target tokens are
+             unchanged; nothing here introduces a second type or spacing scale.
+           - the pairing is deliberately inverted for this screen: "ink" becomes the
+             light foreground and "paper" becomes the lit backdrop, because a glass
+             surface only reads on a darker, coloured field. Every text/backdrop pair
+             below is checked against the 4.5:1 floor (see --glass-* tokens).
+           - layout uses LOGICAL properties only (inline/block), so RTL needs no
+             second stylesheet.
+           This file stands alone: no webfont download, no external stylesheet,
+         no script src, no image over http(s). The bundled face is optional and is
+         simply used when the reader already has it.
+         --------------------------------------------------------------------------- */
+      :root {
+        --font-family-base: "Vazirmatn", "Persian UI", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif;
+        --font-size-2xs: 0.75rem;
+        --font-size-xs: 0.8125rem;
+        --font-size-sm: 0.875rem;
+        --font-size-md: 1rem;
+        --font-size-lg: 1.125rem;
+        --font-size-2xl: 1.75rem;
+        --line-height-tight: 1.25;
+        --line-height-base: 1.7;
+        --font-weight-regular: 400;
+        --font-weight-medium: 500;
+        --font-weight-bold: 700;
+
+        /* Core palette (unchanged values from tokens.css). */
+        --color-accent: #0f6b5c;
+        --color-accent-ink: #0a4f44;
+        --color-focus-ring: #1a7f6d;
+        --color-negative: #a5332a;
+        --color-positive: #0f6b4a;
+
+        /* Glass layer — the only new tokens. Alpha values are load-bearing. */
+        --glass-panel-bg-top: rgba(255, 255, 255, 0.16);
+        --glass-panel-bg-bottom: rgba(255, 255, 255, 0.06);
+        --glass-panel-scrim: rgba(6, 16, 20, 0.28);
+        --glass-panel-border: rgba(255, 255, 255, 0.55);
+        --glass-blur: 18px;
+        --glass-field-bg: rgba(255, 255, 255, 0.12);
+        --glass-field-border: rgba(255, 255, 255, 0.45);
+        --glass-ink: #ffffff;
+        --glass-ink-soft: #eaf2f0;
+        --glass-ink-faint: #d3e2e0;
+
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.25rem;
+        --space-6: 1.5rem;
+        --space-7: 2rem;
+
+        --radius-sm: 10px;
+        --radius-md: 14px;
+        --radius-lg: 20px;
+        --shadow-glass: 0 28px 70px -28px rgba(0, 0, 0, 0.78), 0 2px 0 0 rgba(255, 255, 255, 0.22) inset;
+        --layout-tap-min: 44px;
+        --motion-fast: 120ms ease;
+
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-block-size: 100dvh;
+        display: grid;
+        place-items: center;
+        padding-block: var(--space-6);
+        padding-inline: var(--space-4);
+        color: var(--glass-ink);
+        font-family: var(--font-family-base);
+        font-size: var(--font-size-md);
+        line-height: var(--line-height-base);
+        -webkit-text-size-adjust: 100%;
+        /* Belt and braces: nothing may create a horizontal scrollbar. */
+        overflow-x: hidden;
+        overflow-wrap: break-word;
+      }
+
+      /* Coloured field behind the glass --------------------------------------- */
+      .scene {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(58% 52% at 78% 16%, rgba(26, 127, 109, 0.62), transparent 62%),
+          radial-gradient(52% 48% at 12% 82%, rgba(15, 107, 92, 0.58), transparent 66%),
+          radial-gradient(46% 44% at 88% 92%, rgba(38, 62, 110, 0.52), transparent 62%),
+          linear-gradient(150deg, #07171a 0%, #0a2427 46%, #071319 100%);
+      }
+
+      /* Glass surface ---------------------------------------------------------- */
+      .panel {
+        inline-size: 100%;
+        max-inline-size: 26rem;
+        min-inline-size: 0;
+        padding-block: clamp(var(--space-5), 4vw, var(--space-7));
+        padding-inline: clamp(var(--space-4), 5vw, var(--space-6));
+        border-radius: var(--radius-lg);
+        /* Two layers: the white sheen that reads as glass, plus a dark scrim that
+           holds the composite behind the text dark enough for the contrast floor. */
+        background-color: var(--glass-panel-scrim);
+        background-image: linear-gradient(160deg, var(--glass-panel-bg-top), var(--glass-panel-bg-bottom));
+        border: 1px solid var(--glass-panel-border);
+        box-shadow: var(--shadow-glass);
+        -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+        backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      }
+
+      .panel__head {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin-block-end: var(--space-2);
+      }
+
+      .panel__mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        flex: 0 0 auto;
+        border-radius: var(--radius-sm);
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid var(--glass-field-border);
+        color: var(--glass-ink);
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-lg);
+      }
+
+      .panel__title {
+        margin: 0;
+        font-size: var(--font-size-2xl);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-bold);
+        letter-spacing: -0.01em;
+      }
+
+      .panel__hint {
+        margin: 0 0 var(--space-6);
+        color: var(--glass-ink-soft);
+        font-size: var(--font-size-xs);
+      }
+
+      /* Form ------------------------------------------------------------------- */
+      .form {
+        display: grid;
+        gap: var(--space-5);
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        min-inline-size: 0;
+      }
+
+      .field__label {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        color: var(--glass-ink-soft);
+      }
+
+      .field__input {
+        inline-size: 100%;
+        min-inline-size: 0;
+        min-block-size: var(--layout-tap-min);
+        padding-inline: var(--space-3);
+        padding-block: var(--space-2);
+        border: 1px solid var(--glass-field-border);
+        border-radius: var(--radius-sm);
+        background: var(--glass-field-bg);
+        color: var(--glass-ink);
+        font-family: inherit;
+        font-size: var(--font-size-md);
+        line-height: var(--line-height-tight);
+        transition: border-color var(--motion-fast), background var(--motion-fast);
+      }
+
+      /* The identifier is latin text; keep it left-to-right inside an RTL page. */
+      .field__input[type="email"] {
+        direction: ltr;
+        text-align: start;
+      }
+
+      .field__input::placeholder {
+        color: var(--glass-ink-faint);
+        opacity: 1;
+      }
+
+      .field__input:hover {
+        border-color: rgba(255, 255, 255, 0.68);
+      }
+
+      .field__input:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+        background: rgba(255, 255, 255, 0.18);
+        border-color: #ffffff;
+      }
+
+      .field__input[aria-invalid="true"] {
+        border-color: #ffb4a8;
+        background: rgba(165, 51, 42, 0.34);
+      }
+
+      .field__error {
+        margin: 0;
+        color: #ffccc2;
+        font-size: var(--font-size-xs);
+        line-height: var(--line-height-tight);
+        display: none;
+        min-block-size: 0;
+      }
+
+      .field__error[data-shown="true"] {
+        display: block;
+      }
+
+      /* Button ----------------------------------------------------------------- */
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        inline-size: 100%;
+        min-block-size: var(--layout-tap-min);
+        padding-inline: var(--space-4);
+        padding-block: var(--space-2);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: var(--radius-sm);
+        background: linear-gradient(180deg, #15806d, var(--color-accent-ink));
+        color: #ffffff;
+        font-family: inherit;
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-tight);
+        cursor: pointer;
+        transition: filter var(--motion-fast), opacity var(--motion-fast);
+      }
+
+      .button:hover:not(:disabled) {
+        filter: brightness(1.12);
+      }
+
+      .button:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .button:disabled {
+        cursor: progress;
+        opacity: 0.74;
+      }
+
+      /* Result message — exactly one slot, never a claim of a real session. */
+      .status {
+        margin: 0;
+        display: none;
+        padding-block: var(--space-2);
+        padding-inline: var(--space-3);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-xs);
+        line-height: var(--line-height-base);
+      }
+
+      .status[data-tone="notice"] {
+        display: block;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--glass-field-border);
+        color: var(--glass-ink-soft);
+      }
+
+      .status[data-tone="invalid"] {
+        display: block;
+        background: rgba(165, 51, 42, 0.34);
+        border: 1px solid #ffb4a8;
+        color: #ffd6ce;
+      }
+
+      .panel__foot {
+        margin: var(--space-5) 0 0;
+        color: var(--glass-ink-faint);
+        font-size: var(--font-size-2xs);
+        line-height: var(--line-height-base);
+      }
+
+      /* Small phones: tighter gutters, same 44px targets, no horizontal overflow. */
+      @media (max-width: 420px) {
+        body {
+          padding-inline: var(--space-3);
+          padding-block: var(--space-4);
+        }
+        .panel {
+          padding-inline: var(--space-4);
+          border-radius: var(--radius-md);
+        }
+        .panel__title {
+          font-size: var(--font-size-lg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .button,
+        .field__input {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true"></div>
+
+    <main class="panel">
+      <div class="panel__head">
+        <span class="panel__mark" aria-hidden="true">ح</span>
+        <h1 class="panel__title">ورود به حساب‌یار</h1>
+      </div>
+      <p class="panel__hint">برای ادامه، شناسه کاربری و رمز عبور خود را وارد کنید.</p>
+
+      <form class="form" id="login-form" novalidate data-state="idle">
+        <div class="field">
+          <label class="field__label" for="identifier">شناسه کاربر (ایمیل)</label>
+          <input
+            class="field__input"
+            id="identifier"
+            name="identifier"
+            type="email"
+            inputmode="email"
+            placeholder="name@example.com"
+            autocomplete="username"
+            spellcheck="false"
+            autocapitalize="off"
+            aria-label="شناسه کاربر (ایمیل)"
+            aria-describedby="identifier-error"
+            aria-invalid="false"
+          />
+          <p class="field__error" id="identifier-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">رمز عبور</label>
+          <input
+            class="field__input"
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            aria-label="رمز عبور"
+            aria-describedby="password-error"
+            aria-invalid="false"
+          />
+          <p class="field__error" id="password-error" role="alert"></p>
+        </div>
+
+        <button class="button" id="submit-button" type="submit">
+          <span class="button__label">ورود</span>
+        </button>
+
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="panel__foot">این فرم نمایشی و کاملاً محلی است؛ اطلاعات شما به هیچ سروری ارسال و هیچ‌جا ذخیره نمی‌شود.</p>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var form = document.getElementById("login-form");
+        var identifier = document.getElementById("identifier");
+        var password = document.getElementById("password");
+        var identifierError = document.getElementById("identifier-error");
+        var passwordError = document.getElementById("password-error");
+        var button = document.getElementById("submit-button");
+        var buttonLabel = button.querySelector(".button__label");
+        var status = document.getElementById("form-status");
+
+        var MIN_PASSWORD_LENGTH = 6;
+        var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        var messages = {
+          identifierRequired: "شناسه کاربر را وارد کنید.",
+          identifierFormat: "قالب ایمیل درست نیست؛ نمونه: name@example.com",
+          passwordRequired: "رمز عبور را وارد کنید.",
+          passwordTooShort: "رمز عبور باید حداقل ۶ کاراکتر باشد.",
+          // Deliberately makes no claim of a real login: there is no backend here.
+          localOnly: "فرم در همین صفحه بررسی شد و هیچ درخواستی ارسال نشد؛ این نسخه به سرور متصل نیست."
+        };
+
+        var submitting = false;
+        var submitTimer = null;
+
+        function setFieldError(input, errorNode, message) {
+          if (message) {
+            errorNode.textContent = message;
+            errorNode.setAttribute("data-shown", "true");
+            input.setAttribute("aria-invalid", "true");
+          } else {
+            errorNode.textContent = "";
+            errorNode.removeAttribute("data-shown");
+            input.setAttribute("aria-invalid", "false");
+          }
+        }
+
+        function identifierMessage() {
+          var value = identifier.value.trim();
+          if (!value) return messages.identifierRequired;
+          if (!EMAIL_PATTERN.test(value)) return messages.identifierFormat;
+          return "";
+        }
+
+        function passwordMessage() {
+          var value = password.value;
+          if (!value) return messages.passwordRequired;
+          if (value.length < MIN_PASSWORD_LENGTH) return messages.passwordTooShort;
+          return "";
+        }
+
+        function showStatus(tone, message) {
+          status.setAttribute("data-tone", tone);
+          status.textContent = message;
+        }
+
+        function clearStatus() {
+          status.removeAttribute("data-tone");
+          status.textContent = "";
+        }
+
+        /** Drop the password from the DOM entirely — value, default and attribute. */
+        function purgePassword() {
+          password.defaultValue = "";
+          password.value = "";
+          password.removeAttribute("value");
+        }
+
+        function finishSubmit() {
+          submitTimer = null;
+          purgePassword();
+          showStatus("notice", messages.localOnly);
+          setFieldError(password, passwordError, "");
+          button.disabled = false;
+          button.setAttribute("aria-busy", "false");
+          buttonLabel.textContent = "ورود";
+          form.setAttribute("data-state", "idle");
+          submitting = false;
+        }
+
+        // One handler on the form: a click on the submit button and Enter inside a
+        // field both dispatch exactly one `submit` event. preventDefault keeps the
+        // page from reloading; no action attribute exists on this form.
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (submitting) return;
+
+          clearStatus();
+
+          var idMessage = identifierMessage();
+          var passMessage = passwordMessage();
+
+          setFieldError(identifier, identifierError, idMessage);
+          setFieldError(password, passwordError, passMessage);
+
+          if (idMessage || passMessage) {
+            (idMessage ? identifier : password).focus();
+            return;
+          }
+
+          submitting = true;
+          form.setAttribute("data-state", "submitting");
+          button.disabled = true;
+          button.setAttribute("aria-busy", "true");
+          buttonLabel.textContent = "در حال بررسی…";
+
+          // Short local wait so the pressed state is visible. No fetch/XHR happens.
+          submitTimer = window.setTimeout(finishSubmit, 450);
+        });
+
+        identifier.addEventListener("input", function () {
+          if (identifierError.textContent && !identifierMessage()) {
+            setFieldError(identifier, identifierError, "");
+          }
+          clearStatus();
+        });
+
+        password.addEventListener("input", function () {
+          if (passwordError.textContent && !passwordMessage()) {
+            setFieldError(password, passwordError, "");
+          }
+          clearStatus();
+        });
+
+        window.addEventListener("pagehide", function () {
+          if (submitTimer !== null) window.clearTimeout(submitTimer);
+        });
+      })();
+    </script>
+  </body>
+</html>

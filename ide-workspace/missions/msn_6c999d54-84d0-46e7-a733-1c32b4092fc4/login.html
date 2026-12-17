@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود — نمونه رابط کاربری</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#12233b;--muted:#5b6b80;--line:#d3dbe6;--accent:#1f5fbf;--accent-ink:#fff;--notice-bg:#fff8e6;--notice-line:#e5c983;--notice-ink:#6b4e09;--ok-ink:#125a35;--err-ink:#96231f;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);color:var(--ink);font-family:Vazirmatn,"Segoe UI",Tahoma,"Iranian Sans","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.7;direction:rtl;}
+.card{width:100%;max-width:24rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px;box-shadow:0 6px 24px rgba(18,35,59,.08);}
+h1{margin:0 0 4px;font-size:1.35rem;text-align:start;}
+.subtitle{margin:0 0 16px;font-size:.85rem;color:var(--muted);text-align:start;}
+.notice{display:block;margin:0 0 18px;padding:10px 12px;font-size:.8rem;color:var(--notice-ink);background:var(--notice-bg);border:1px solid var(--notice-line);border-radius:10px;text-align:start;}
+.field{margin-block-end:14px;display:flex;flex-direction:column;gap:6px;align-items:stretch;}
+label{font-size:.9rem;font-weight:600;text-align:start;}
+input{width:100%;padding:10px 12px;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;text-align:start;}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+button{width:100%;margin-block-start:6px;padding:11px 12px;font:inherit;font-size:1rem;font-weight:700;color:var(--accent-ink);background:var(--accent);border:0;border-radius:9px;cursor:pointer;}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+#message{margin-block-start:14px;min-height:1.6em;font-size:.87rem;text-align:start;}
+#message.is-error{color:var(--err-ink)}
+#message.is-status{color:var(--ok-ink)}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>ورود به حساب کاربری</h1>
+  <p class="subtitle">برای ادامه، نام کاربری و رمز عبور خود را وارد کنید.</p>
+  <p class="notice" id="scope-notice" role="note">این صفحه یک نمونهٔ رابط کاربری است و هیچ احراز هویت واقعی انجام نمی‌دهد. اطلاعاتی که وارد می‌کنید ارسال یا ذخیره نمی‌شود.</p>
+  <form id="login-form" novalidate>
+    <div class="field">
+      <label for="username">نام کاربری یا ایمیل</label>
+      <input id="username" name="username" type="text" autocomplete="username" required aria-describedby="message">
+    </div>
+    <div class="field">
+      <label for="password">رمز عبور</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="message">
+    </div>
+    <button id="submit-button" type="submit">ورود</button>
+  </form>
+  <p id="message" role="status" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('login-form');
+  var username = document.getElementById('username');
+  var password = document.getElementById('password');
+  var message = document.getElementById('message');
+
+  function setMessage(text, kind) {
+    message.textContent = text;
+    message.className = kind === 'error' ? 'is-error' : 'is-status';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var userValue = username.value.trim();
+    var passValue = password.value;
+    if (userValue === '') {
+      setMessage('لطفاً نام کاربری یا ایمیل خود را وارد کنید.', 'error');
+      username.focus();
+      return;
+    }
+    if (passValue === '') {
+      setMessage('لطفاً رمز عبور خود را وارد کنید.', 'error');
+      password.focus();
+      return;
+    }
+    setMessage('این نسخه نمایشی است؛ اطلاعات شما ارسال یا ذخیره نشد.', 'status');
+  });
+})();
+</script>
+</body>
+</html>

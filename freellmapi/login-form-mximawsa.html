@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #151a2b;
+    --border: #2a3350;
+    --text: #e8ecf6;
+    --muted: #8d99b5;
+    --accent: #5b8cff;
+    --accent-2: #8b5cff;
+    --danger: #ff6b6b;
+    --ok: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 600px at 15% 10%, rgba(91,140,255,.22), transparent 60%),
+      radial-gradient(900px 500px at 85% 90%, rgba(139,92,255,.20), transparent 60%),
+      linear-gradient(160deg, #0b1020, #1e293b);
+  }
+  .card {
+    width: 100%;
+    max-width: 400px;
+    padding: 32px 28px 26px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px rgba(2,6,23,.55);
+    animation: rise .5s ease both;
+  }
+  @keyframes rise { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+  .logo {
+    width: 48px; height: 48px; margin: 0 auto 16px;
+    display: grid; place-items: center; font-size: 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 10px 24px rgba(91,140,255,.35);
+  }
+  h1 { margin: 0 0 6px; font-size: 1.4rem; text-align: center; }
+  .sub { margin: 0 0 24px; text-align: center; font-size: .86rem; color: var(--muted); }
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 7px; font-size: .82rem; font-weight: 600; color: #c4d0e4; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  input[type="email"], input[type="password"], input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: .95rem;
+    color: var(--text);
+    background: rgba(15,23,42,.55);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 11px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s, background .18s;
+  }
+  #password { padding-left: 46px; }
+  input::placeholder { color: #6b7a91; }
+  input:focus {
+    border-color: var(--accent);
+    background: rgba(15,23,42,.8);
+    box-shadow: 0 0 0 3px rgba(91,140,255,.22);
+  }
+  input.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(255,107,107,.18); }
+  .toggle {
+    position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    font-size: 1rem;
+    color: var(--muted);
+    background: transparent;
+    border: 0; border-radius: 9px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .toggle:hover { background: rgba(255,255,255,.08); color: var(--text); }
+  .error {
+    display: none;
+    margin: 6px 0 0;
+    font-size: .77rem;
+    color: var(--danger);
+  }
+  .error.show { display: block; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin: 4px 0 20px; font-size: .82rem;
+  }
+  .remember {
+    display: flex; align-items: center; gap: 7px;
+    margin: 0; font-weight: 400; color: var(--muted); cursor: pointer;
+  }
+  .remember input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+  a.forgot { color: #8fb4ff; text-decoration: none; font-weight: 600; }
+  a.forgot:hover { text-decoration: underline; }
+  button.submit {
+    width: 100%;
+    padding: 13px;
+    font-family: inherit; font-size: .95rem; font-weight: 700;
+    color: #fff;
+    border: 0; border-radius: 11px;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 12px 26px rgba(91,140,255,.32);
+    transition: transform .15s, box-shadow .15s, opacity .15s;
+  }
+  button.submit:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(91,140,255,.42); }
+  button.submit:active { transform: none; }
+  button.submit:disabled { opacity: .65; cursor: progress; transform: none; }
+  .status {
+    display: none;
+    margin-top: 16px; padding: 11px 13px;
+    border-radius: 10px;
+    font-size: .83rem; line-height: 1.6; text-align: center;
+  }
+  .status.show { display: block; }
+  .status.ok { color: #b9f5dd; background: rgba(52,211,153,.13); border: 1px solid rgba(52,211,153,.35); }
+  .status.fail { color: #ffd0d0; background: rgba(255,107,107,.12); border: 1px solid rgba(255,107,107,.33); }
+  .foot { margin: 20px 0 0; text-align: center; font-size: .8rem; color: var(--muted); }
+  .foot a { color: #8fb4ff; text-decoration: none; font-weight: 600; }
+  .foot a:hover { text-decoration: underline; }
+  @media (max-width: 420px) {
+    .card { padding: 26px 20px 22px; border-radius: 16px; }
+    h1 { font-size: 1.22rem; }
+    .row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">&#128274;</div>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to continue to your account</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+                 autocomplete="email" aria-describedby="emailError" required>
+        </div>
+        <p class="error" id="emailError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" placeholder="At least 6 characters"
+                 autocomplete="current-password" aria-describedby="passwordError" required>
+          <button type="button" class="toggle" id="togglePass" aria-label="Show password" aria-pressed="false">&#128065;</button>
+        </div>
+        <p class="error" id="passwordError" role="alert"></p>
+      </div>
+
+      <div class="row">
+        <label class="remember" for="remember">
+          <input type="checkbox" id="remember" name="remember">
+          <span>Remember me</span>
+        </label>
+        <a class="forgot" href="#" id="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">Sign in</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="foot">Don't have an account? <a href="#" id="signup">Sign up</a></p>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  var form     = document.getElementById("loginForm");
+  var email    = document.getElementById("email");
+  var password = document.getElementById("password");
+  var emailErr = document.getElementById("emailError");
+  var passErr  = document.getElementById("passwordError");
+  var status   = document.getElementById("status");
+  var submit   = document.getElementById("submitBtn");
+  var toggle   = document.getElementById("togglePass");
+  var remember = document.getElementById("remember");
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  var MIN_PASS = 6;
+  var STORAGE_KEY = "demo.login.email";
+
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) { email.value = saved; remember.checked = true; }
+  } catch (e) { /* storage may be unavailable */ }
+
+  function setError(input, node, message) {
+    if (message) {
+      node.textContent = message;
+      node.classList.add("show");
+      input.classList.add("invalid");
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      node.textContent = "";
+      node.classList.remove("show");
+      input.classList.remove("invalid");
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function hideStatus() {
+    status.classList.remove("show", "ok", "fail");
+    status.textContent = "";
+  }
+
+  function validateEmail(show) {
+    var value = email.value.trim();
+    var msg = "";
+    if (!value) { msg = "Please enter your email address."; }
+    else if (!EMAIL_RE.test(value)) { msg = "That email address doesn't look valid (e.g. you@example.com)."; }
+    if (show) setError(email, emailErr, msg);
+    return !msg;
+  }
+
+  function validatePassword(show) {
+    var value = password.value;
+    var msg = "";
+    if (!value) { msg = "Please enter your password."; }
+    else if (value.length < MIN_PASS) { msg = "Password must be at least " + MIN_PASS + " characters."; }
+    if (show) setError(password, passErr, msg);
+    return !msg;
+  }
+
+  email.addEventListener("input", function () {
+    hideStatus();
+    if (email.value.trim()) validateEmail(true);
+  });
+  password.addEventListener("input", function () {
+    hideStatus();
+    if (password.value) validatePassword(true);
+  });
+  email.addEventListener("blur", function () { if (email.value.trim()) validateEmail(true); });
+  password.addEventListener("blur", function () { if (password.value) validatePassword(true); });
+
+  toggle.addEventListener("click", function () {
+    var hidden = password.type === "password";
+    password.type = hidden ? "text" : "password";
+    toggle.textContent = hidden ? "\uD83D\uDE48" : "\uD83D\uDC41";
+    toggle.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+    toggle.setAttribute("aria-pressed", String(hidden));
+    password.focus();
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    hideStatus();
+
+    var okEmail = validateEmail(true);
+    var okPass  = validatePassword(true);
+
+    if (!okEmail || !okPass) {
+      (!okEmail ? email : password).focus();
+      status.className = "status show fail";
+      status.textContent = "Please fix the highlighted fields and try again.";
+      return; // demo only: nothing is sent anywhere
+    }
+
+    try {
+      if (remember.checked) localStorage.setItem(STORAGE_KEY, email.value.trim());
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) { /* ignore */ }
+
+    submit.disabled = true;
+    submit.textContent = "Signing in\u2026";
+
+    // Simulated request so the UI shows a realistic flow. No network calls.
+    setTimeout(function () {
+      submit.disabled = false;
+      submit.textContent = "Sign in";
+      status.className = "status show ok";
+      status.textContent = "Signed in as " + email.value.trim() + " \u2014 validation passed.";
+      form.reset();
+      password.type = "password";
+      toggle.textContent = "\uD83D\uDC41";
+      toggle.setAttribute("aria-label", "Show password");
+      toggle.setAttribute("aria-pressed", "false");
+    }, 700);
+  });
+
+  document.getElementById("forgot").addEventListener("click", function (e) {
+    e.preventDefault();
+    hideStatus();
+    status.className = "status show ok";
+    status.textContent = "A password reset link would be sent to your email (demo).";
+  });
+
+  document.getElementById("signup").addEventListener("click", function (e) {
+    e.preventDefault();
+    hideStatus();
+    status.className = "status show ok";
+    status.textContent = "Sign-up is not wired up in this demo.";
+  });
+})();
+</script>
+</body>
+</html>

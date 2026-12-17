@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به حساب کاربری</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --border: #d1d5db;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  .page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-block: 24px;
+    padding-inline: 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding-block: 28px;
+    padding-inline: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+  }
+
+  .card h1 {
+    margin-block: 0 6px;
+    font-size: 1.375rem;
+    text-align: center;
+  }
+
+  .hint {
+    margin-block: 0 22px;
+    margin-inline: 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .field { margin-block-end: 18px; }
+
+  .field label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .field input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding-block: 10px;
+    padding-inline: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .field input:focus-visible,
+  .submit:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .field input[aria-invalid="true"] {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .error {
+    margin-block: 6px 0;
+    margin-inline: 0;
+    min-height: 1.4em;
+    color: var(--danger);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .error:empty { min-height: 0; margin-block: 0; }
+
+  .submit {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-block-start: 4px;
+    padding-block: 10px;
+    padding-inline: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .submit:hover { background: var(--accent-hover); }
+
+  .success {
+    margin-block: 16px 0;
+    margin-inline: 0;
+    padding-block: 10px;
+    padding-inline: 12px;
+    color: var(--success);
+    background: var(--success-bg);
+    border: 1px solid var(--success);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .success[hidden] { display: none; }
+
+  @media (max-width: 480px) {
+    .card {
+      padding-block: 22px;
+      padding-inline: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="card" id="login-card" aria-labelledby="login-title">
+    <h1 id="login-title">ورود به حساب کاربری</h1>
+    <p class="hint">برای ادامه، شناسه و گذرواژهٔ خود را وارد کنید.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="identifier">شناسهٔ کاربری (ایمیل یا شمارهٔ موبایل)</label>
+        <input
+          id="identifier"
+          name="identifier"
+          type="text"
+          dir="ltr"
+          autocapitalize="off"
+          spellcheck="false"
+          autocomplete="username"
+          placeholder="مثلاً user@example.com"
+          required
+          aria-describedby="identifier-error">
+        <p class="error" id="identifier-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">گذرواژه</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          dir="ltr"
+          autocomplete="current-password"
+          placeholder="گذرواژهٔ خود را وارد کنید"
+          required
+          aria-describedby="password-error">
+        <p class="error" id="password-error" role="alert"></p>
+      </div>
+
+      <button type="submit" id="submit-button" class="submit">ورود به حساب</button>
+      <p class="success" id="success-message" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+</main>
+
+<script>
+  (function () {
+    'use strict';
+
+    var MIN_PASSWORD = 6;
+
+    var form = document.getElementById('login-form');
+    var identifier = document.getElementById('identifier');
+    var password = document.getElementById('password');
+    var identifierError = document.getElementById('identifier-error');
+    var passwordError = document.getElementById('password-error');
+    var successMessage = document.getElementById('success-message');
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var MOBILE_RE = /^09\d{9}$/;
+    var USERNAME_RE = /^[A-Za-z0-9._-]{5,}$/;
+
+    function normalizeDigits(value) {
+      var fa = '۰۱۲۳۴۵۶۷۸۹';
+      var ar = '٠١٢٣٤٥٦٧٨٩';
+      var out = '';
+      for (var i = 0; i < value.length; i += 1) {
+        var ch = value.charAt(i);
+        var fi = fa.indexOf(ch);
+        var ai = ar.indexOf(ch);
+        if (fi !== -1) {
+          out += String(fi);
+        } else if (ai !== -1) {
+          out += String(ai);
+        } else {
+          out += ch;
+        }
+      }
+      return out;
+    }
+
+    function setFieldError(input, errorNode, message) {
+      if (message) {
+        errorNode.textContent = message;
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        errorNode.textContent = '';
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    function clearSuccess() {
+      successMessage.hidden = true;
+      successMessage.textContent = '';
+    }
+
+    function validateIdentifier() {
+      var raw = identifier.value.trim();
+      var value = normalizeDigits(raw);
+
+      if (raw === '') {
+        setFieldError(identifier, identifierError, 'شناسهٔ کاربری را وارد کنید.');
+        return false;
+      }
+
+      var looksValid = EMAIL_RE.test(value) || MOBILE_RE.test(value) || USERNAME_RE.test(value);
+      if (!looksValid) {
+        setFieldError(
+          identifier,
+          identifierError,
+          'شناسه معتبر نیست. ایمیل، شمارهٔ موبایل (۰۹...) یا نام کاربری با حداقل ۵ نویسه وارد کنید.'
+        );
+        return false;
+      }
+
+      setFieldError(identifier, identifierError, '');
+      return true;
+    }
+
+    function validatePassword() {
+      var value = password.value;
+
+      if (value === '') {
+        setFieldError(password, passwordError, 'گذرواژه را وارد کنید.');
+        return false;
+      }
+
+      if (value.length < MIN_PASSWORD) {
+        setFieldError(password, passwordError, 'گذرواژه باید حداقل ۶ نویسه باشد.');
+        return false;
+      }
+
+      setFieldError(password, passwordError, '');
+      return true;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearSuccess();
+
+      var identifierOk = validateIdentifier();
+      var passwordOk = validatePassword();
+
+      if (!identifierOk) {
+        identifier.focus();
+        return;
+      }
+
+      if (!passwordOk) {
+        password.focus();
+        return;
+      }
+
+      successMessage.textContent = 'اطلاعات واردشده معتبر است. (ارسال آزمایشی — هیچ درخواستی به سرور فرستاده نشد.)';
+      successMessage.hidden = false;
+    });
+
+    identifier.addEventListener('input', function () {
+      if (identifier.getAttribute('aria-invalid') === 'true') {
+        validateIdentifier();
+      }
+      clearSuccess();
+    });
+
+    password.addEventListener('input', function () {
+      if (password.getAttribute('aria-invalid') === 'true') {
+        validatePassword();
+      }
+      clearSuccess();
+    });
+  })();
+</script>
+</body>
+</html>

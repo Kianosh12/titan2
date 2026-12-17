@@ -1,0 +1,678 @@
+{
+  "url": "http://127.0.0.1:8099/signup-fa.html",
+  "startedAt": "2026-12-13T10:33:10.570Z",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8099/signup-fa.html",
+      "type": "document"
+    }
+  ],
+  "consoleErrors": [],
+  "phases": {
+    "emptySubmit": {
+      "visibleErrors": [
+        {
+          "id": "err-name",
+          "text": "نام خود را وارد کنید."
+        },
+        {
+          "id": "err-contact",
+          "text": "ایمیل یا شماره موبایل را وارد کنید."
+        },
+        {
+          "id": "err-password",
+          "text": "رمز عبور را وارد کنید."
+        }
+      ],
+      "successVisible": false,
+      "successText": "ثبت‌نام شما با موفقیت انجام شد اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد.",
+      "path": "/signup-fa.html",
+      "inputValues": [
+        {
+          "id": "full-name",
+          "value": ""
+        },
+        {
+          "id": "contact",
+          "value": ""
+        },
+        {
+          "id": "password",
+          "value": ""
+        }
+      ],
+      "urlUnchanged": true,
+      "requests": []
+    },
+    "invalidContact": {
+      "visibleErrors": [
+        {
+          "id": "err-contact",
+          "text": "ایمیل یا شماره موبایل معتبر وارد کنید."
+        }
+      ],
+      "successVisible": false,
+      "successText": "ثبت‌نام شما با موفقیت انجام شد اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد.",
+      "path": "/signup-fa.html",
+      "inputValues": [
+        {
+          "id": "full-name",
+          "value": "سارا محمدی"
+        },
+        {
+          "id": "contact",
+          "value": "not-an-email"
+        },
+        {
+          "id": "password",
+          "value": "secret12345"
+        }
+      ],
+      "urlUnchanged": true,
+      "requests": []
+    },
+    "validSubmit": {
+      "visibleErrors": [],
+      "successVisible": true,
+      "successText": "ثبت‌نام شما با موفقیت انجام شد اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد.",
+      "path": "/signup-fa.html",
+      "inputValues": [
+        {
+          "id": "full-name",
+          "value": "سارا محمدی"
+        },
+        {
+          "id": "contact",
+          "value": "sara@example.com"
+        },
+        {
+          "id": "password",
+          "value": "secret12345"
+        }
+      ],
+      "urlUnchanged": true,
+      "requests": []
+    },
+    "validPhone": {
+      "visibleErrors": [],
+      "successVisible": true,
+      "successText": "ثبت‌نام شما با موفقیت انجام شد اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد.",
+      "path": "/signup-fa.html",
+      "inputValues": [
+        {
+          "id": "full-name",
+          "value": "سارا محمدی"
+        },
+        {
+          "id": "contact",
+          "value": "09121234567"
+        },
+        {
+          "id": "password",
+          "value": "secret12345"
+        }
+      ],
+      "requests": []
+    }
+  },
+  "static": {
+    "urlPath": "/signup-fa.html",
+    "title": "ثبت‌نام | پارس‌آوا",
+    "lang": "fa",
+    "dirAttr": "rtl",
+    "computedDirection": "rtl",
+    "bodyDirection": "rtl",
+    "button": {
+      "text": "ثبت‌نام",
+      "disabled": false,
+      "bg": "rgb(194, 65, 12)",
+      "fg": "rgb(255, 255, 255)",
+      "hsl": {
+        "h": 17.5,
+        "s": 88.3,
+        "l": 40.4
+      },
+      "textPersian": true,
+      "accessibleName": "ثبت‌نام"
+    },
+    "labelCount": 3,
+    "inputCount": 3,
+    "labelTexts": [
+      "نام و نام خانوادگی",
+      "ایمیل یا شماره موبایل",
+      "رمز عبور"
+    ],
+    "allLabelsPersian": true,
+    "allButtonTextPersian": true,
+    "associations": [
+      {
+        "id": "full-name",
+        "type": "text",
+        "label": "نام و نام خانوادگی"
+      },
+      {
+        "id": "contact",
+        "type": "text",
+        "label": "ایمیل یا شماره موبایل"
+      },
+      {
+        "id": "password",
+        "type": "password",
+        "label": "رمز عبور"
+      }
+    ],
+    "text": {
+      "labelColor": "rgb(43, 48, 56)",
+      "labelBg": "rgb(255, 255, 255)",
+      "bodyColor": "rgb(31, 35, 40)",
+      "bodyBg": "rgb(255, 247, 237)"
+    },
+    "orangeSurfaces": [
+      {
+        "tag": "body",
+        "cls": null,
+        "color": "rgb(255, 247, 237)",
+        "h": 33.3,
+        "s": 100
+      },
+      {
+        "tag": "span",
+        "cls": "brand-mark",
+        "color": "rgb(194, 65, 12)",
+        "h": 17.5,
+        "s": 88.3
+      },
+      {
+        "tag": "button",
+        "cls": "btn",
+        "color": "rgb(194, 65, 12)",
+        "h": 17.5,
+        "s": 88.3
+      }
+    ],
+    "styleTagCount": 1,
+    "inlineScriptCount": 1,
+    "externalAssetRefs": [],
+    "resourceEntries": [],
+    "initial": {
+      "successHidden": true,
+      "errorsHidden": true,
+      "successVisible": false
+    },
+    "contrast": {
+      "label": 13.27,
+      "body": 14.88,
+      "buttonText": 5.18
+    }
+  },
+  "geometry": {
+    "375": {
+      "viewportWidth": 375,
+      "scrollWidth": 375,
+      "noHorizontalOverflow": true,
+      "controls": [
+        {
+          "tag": "input",
+          "id": "full-name",
+          "x": 29,
+          "y": 257.4,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 310.6,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "contact",
+          "x": 29,
+          "y": 356.4,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 409.6,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "x": 29,
+          "y": 455.4,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 508.5,
+          "insideViewport": true
+        },
+        {
+          "tag": "button",
+          "id": "submit-btn",
+          "x": 29,
+          "y": 524.5,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 577.7,
+          "insideViewport": true
+        }
+      ],
+      "stacked": true,
+      "overlaps": []
+    },
+    "1280": {
+      "viewportWidth": 1280,
+      "scrollWidth": 1280,
+      "noHorizontalOverflow": true,
+      "controls": [
+        {
+          "tag": "input",
+          "id": "full-name",
+          "x": 455,
+          "y": 303.9,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 357.1,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "contact",
+          "x": 455,
+          "y": 402.9,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 456.1,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "x": 455,
+          "y": 501.9,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 555,
+          "insideViewport": true
+        },
+        {
+          "tag": "button",
+          "id": "submit-btn",
+          "x": 455,
+          "y": 571,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 624.2,
+          "insideViewport": true
+        }
+      ],
+      "stacked": true,
+      "overlaps": []
+    }
+  },
+  "checks": [
+    {
+      "id": "single-inline-style-and-script",
+      "ok": true,
+      "detail": {
+        "styleTagCount": 1,
+        "inlineScriptCount": 1
+      }
+    },
+    {
+      "id": "no-external-asset-refs",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "no-failed-requests",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "http-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "id": "button-bg-orange-hue-15-45-sat-gt-50",
+      "ok": true,
+      "detail": {
+        "color": "rgb(194, 65, 12)",
+        "hsl": {
+          "h": 17.5,
+          "s": 88.3,
+          "l": 40.4
+        }
+      }
+    },
+    {
+      "id": "at-least-3-orange-surfaces",
+      "ok": true,
+      "detail": [
+        {
+          "tag": "body",
+          "cls": null,
+          "color": "rgb(255, 247, 237)",
+          "h": 33.3,
+          "s": 100
+        },
+        {
+          "tag": "span",
+          "cls": "brand-mark",
+          "color": "rgb(194, 65, 12)",
+          "h": 17.5,
+          "s": 88.3
+        },
+        {
+          "tag": "button",
+          "cls": "btn",
+          "color": "rgb(194, 65, 12)",
+          "h": 17.5,
+          "s": 88.3
+        }
+      ]
+    },
+    {
+      "id": "label-contrast-4.5",
+      "ok": true,
+      "detail": 13.27
+    },
+    {
+      "id": "body-contrast-4.5",
+      "ok": true,
+      "detail": 14.88
+    },
+    {
+      "id": "button-text-contrast-4.5",
+      "ok": true,
+      "detail": 5.18
+    },
+    {
+      "id": "dir-rtl",
+      "ok": true,
+      "detail": {
+        "dirAttr": "rtl",
+        "computedDirection": "rtl",
+        "bodyDirection": "rtl"
+      }
+    },
+    {
+      "id": "persian-labels-and-button",
+      "ok": true,
+      "detail": [
+        "نام و نام خانوادگی",
+        "ایمیل یا شماره موبایل",
+        "رمز عبور"
+      ]
+    },
+    {
+      "id": "three-inputs-three-labels",
+      "ok": true,
+      "detail": {
+        "inputCount": 3,
+        "labelCount": 3
+      }
+    },
+    {
+      "id": "inputs-labelled-name-contact-password",
+      "ok": true,
+      "detail": [
+        {
+          "id": "full-name",
+          "type": "text",
+          "label": "نام و نام خانوادگی"
+        },
+        {
+          "id": "contact",
+          "type": "text",
+          "label": "ایمیل یا شماره موبایل"
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": "رمز عبور"
+        }
+      ]
+    },
+    {
+      "id": "button-enabled-on-load",
+      "ok": true,
+      "detail": {
+        "text": "ثبت‌نام",
+        "disabled": false,
+        "bg": "rgb(194, 65, 12)",
+        "fg": "rgb(255, 255, 255)",
+        "hsl": {
+          "h": 17.5,
+          "s": 88.3,
+          "l": 40.4
+        },
+        "textPersian": true,
+        "accessibleName": "ثبت‌نام"
+      }
+    },
+    {
+      "id": "initial-state-clean",
+      "ok": true,
+      "detail": {
+        "successHidden": true,
+        "errorsHidden": true,
+        "successVisible": false
+      }
+    },
+    {
+      "id": "empty-submit->at-least-3-distinct-errors",
+      "ok": true,
+      "detail": [
+        {
+          "id": "err-name",
+          "text": "نام خود را وارد کنید."
+        },
+        {
+          "id": "err-contact",
+          "text": "ایمیل یا شماره موبایل را وارد کنید."
+        },
+        {
+          "id": "err-password",
+          "text": "رمز عبور را وارد کنید."
+        }
+      ]
+    },
+    {
+      "id": "empty-submit-distinct-error-nodes",
+      "ok": true,
+      "detail": [
+        "err-name",
+        "err-contact",
+        "err-password"
+      ]
+    },
+    {
+      "id": "invalid-contact->exactly-one-contact-error",
+      "ok": true,
+      "detail": [
+        {
+          "id": "err-contact",
+          "text": "ایمیل یا شماره موبایل معتبر وارد کنید."
+        }
+      ]
+    },
+    {
+      "id": "invalid-contact->no-success",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "id": "valid-submit->success-visible-no-errors",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "successVisible": true,
+        "successText": "ثبت‌نام شما با موفقیت انجام شد اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد."
+      }
+    },
+    {
+      "id": "valid-email-and-phone-accepted",
+      "ok": true,
+      "detail": {
+        "email": true,
+        "phone": true
+      }
+    },
+    {
+      "id": "url-path-unchanged",
+      "ok": true,
+      "detail": {
+        "empty": true,
+        "invalid": true,
+        "valid": true,
+        "path": "/signup-fa.html"
+      }
+    },
+    {
+      "id": "no-requests-during-submits",
+      "ok": true,
+      "detail": {
+        "empty": [],
+        "invalid": [],
+        "valid": [],
+        "phone": []
+      }
+    },
+    {
+      "id": "no-external-origin-requests",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "375-no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 375,
+        "viewportWidth": 375
+      }
+    },
+    {
+      "id": "375-controls-inside-viewport",
+      "ok": true,
+      "detail": [
+        {
+          "tag": "input",
+          "id": "full-name",
+          "x": 29,
+          "y": 257.4,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 310.6,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "contact",
+          "x": 29,
+          "y": 356.4,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 409.6,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "x": 29,
+          "y": 455.4,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 508.5,
+          "insideViewport": true
+        },
+        {
+          "tag": "button",
+          "id": "submit-btn",
+          "x": 29,
+          "y": 524.5,
+          "w": 317,
+          "h": 53.2,
+          "bottom": 577.7,
+          "insideViewport": true
+        }
+      ]
+    },
+    {
+      "id": "1280-controls-inside-viewport",
+      "ok": true,
+      "detail": [
+        {
+          "tag": "input",
+          "id": "full-name",
+          "x": 455,
+          "y": 303.9,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 357.1,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "contact",
+          "x": 455,
+          "y": 402.9,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 456.1,
+          "insideViewport": true
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "x": 455,
+          "y": 501.9,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 555,
+          "insideViewport": true
+        },
+        {
+          "tag": "button",
+          "id": "submit-btn",
+          "x": 455,
+          "y": 571,
+          "w": 370,
+          "h": 53.2,
+          "bottom": 624.2,
+          "insideViewport": true
+        }
+      ]
+    },
+    {
+      "id": "controls-stacked-no-overlap",
+      "ok": true,
+      "detail": {
+        "w375": [],
+        "w1280": []
+      }
+    },
+    {
+      "id": "1280-no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 1280,
+        "viewportWidth": 1280
+      }
+    },
+    {
+      "id": "no-secret-patterns-in-page",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "status": 200,
+  "finishedAt": "2026-12-13T10:33:12.885Z",
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": [],
+    "allRequests": [
+      {
+        "url": "http://127.0.0.1:8099/signup-fa.html",
+        "type": "document"
+      }
+    ]
+  }
+}

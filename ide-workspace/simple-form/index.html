@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فرم تماس ساده</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1d252c;
+      --muted: #5b6b78;
+      --accent: #2563eb;
+      --accent-dark: #1e4fd0;
+      --border: #ccd6e0;
+      --error: #b3261e;
+      --success: #146c43;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(16, 35, 56, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .hint {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .req { color: var(--error); }
+
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    input[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .error {
+      margin: 0;
+      color: var(--error);
+      font-size: 13px;
+    }
+
+    .error[hidden] { display: none; }
+
+    button {
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover { background: var(--accent-dark); }
+    button:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.35); outline-offset: 2px; }
+
+    .success {
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid #a7d7bd;
+      border-radius: 8px;
+      background: #eaf7f0;
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .success[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>فرم تماس ساده</h1>
+    <p class="hint">لطفاً اطلاعات خود را وارد کنید. همه فیلدها الزامی هستند.</p>
+
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="name">نام <span class="req" aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-error">
+        <p class="error" id="name-error" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="email">ایمیل <span class="req" aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-error">
+        <p class="error" id="email-error" role="alert" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="message">پیام <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" required aria-required="true" aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error" role="alert" hidden></p>
+      </div>
+
+      <button type="submit" id="submit-btn">ارسال</button>
+
+      <p class="success" id="form-success" role="status" aria-live="polite" hidden>فرم با موفقیت ارسال شد. ممنون از پیام شما.</p>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var success = document.getElementById('form-success');
+
+      var fields = [
+        {
+          input: document.getElementById('name'),
+          error: document.getElementById('name-error'),
+          validate: function (value) {
+            if (value.trim() === '') return 'نام را وارد کنید.';
+            if (value.trim().length < 2) return 'نام باید حداقل ۲ نویسه باشد.';
+            return '';
+          }
+        },
+        {
+          input: document.getElementById('email'),
+          error: document.getElementById('email-error'),
+          validate: function (value) {
+            if (value.trim() === '') return 'ایمیل را وارد کنید.';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())) return 'ایمیل معتبر نیست.';
+            return '';
+          }
+        },
+        {
+          input: document.getElementById('message'),
+          error: document.getElementById('message-error'),
+          validate: function (value) {
+            if (value.trim() === '') return 'متن پیام را وارد کنید.';
+            if (value.trim().length < 5) return 'پیام باید حداقل ۵ نویسه باشد.';
+            return '';
+          }
+        }
+      ];
+
+      function setError(field, message) {
+        if (message) {
+          field.error.textContent = message;
+          field.error.hidden = false;
+          field.input.setAttribute('aria-invalid', 'true');
+        } else {
+          field.error.textContent = '';
+          field.error.hidden = true;
+          field.input.removeAttribute('aria-invalid');
+        }
+      }
+
+      fields.forEach(function (field) {
+        field.input.addEventListener('input', function () {
+          setError(field, field.validate(field.input.value));
+        });
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        success.hidden = true;
+
+        var firstInvalid = null;
+        fields.forEach(function (field) {
+          var message = field.validate(field.input.value);
+          setError(field, message);
+          if (message && !firstInvalid) firstInvalid = field.input;
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        success.hidden = false;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

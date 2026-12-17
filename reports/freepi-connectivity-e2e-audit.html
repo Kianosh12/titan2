@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreePi Connectivity Restoration &amp; E2E Audit Report</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; color:#1a1a2e; max-width:800px; margin:2rem auto; line-height:1.55; padding:0 1rem; }
+  h1 { font-size:1.6rem; border-bottom:3px solid #2b5ea7; padding-bottom:.4rem; }
+  h2 { font-size:1.15rem; color:#2b5ea7; margin-top:1.8rem; }
+  table { border-collapse:collapse; width:100%; font-family: system-ui, sans-serif; font-size:.82rem; margin:1rem 0; }
+  th,td { border:1px solid #c9d4e3; padding:.45rem .6rem; text-align:left; vertical-align:top; }
+  th { background:#eef3fa; }
+  .pass { color:#137a33; font-weight:600; }
+  .partial { color:#9a6700; font-weight:600; }
+  .fail { color:#b02a2a; font-weight:600; }
+  code { background:#f1f3f7; padding:.1rem .3rem; border-radius:3px; font-size:.85em; }
+  .meta { color:#5a6473; font-size:.85rem; }
+  ul { margin:.4rem 0; padding-left:1.2rem; }
+  @media print { body { margin:0; max-width:none; } }
+</style>
+</head>
+<body>
+<h1>FreePi Connectivity Restoration &amp; E2E Audit</h1>
+<p class="meta">Date: 2026-11-26 · Repo: freellmapi + agent-ui (local dev) · No commit, push or deploy performed</p>
+
+<h2>Priority 1 — FreePi Connectivity: RESTORED</h2>
+<ul>
+  <li><strong>Root cause 1 (network):</strong> the free-pi CLI calls its own backend <code>https://api.freepi.ai</code>, which the workspace allowlist blocked (DNS failure, curl exit 6). Every bridge request then burned its 240&nbsp;s timeout (<code>[bridge] fail … request timed out</code>), the worker answered 502, and the Agent UI stayed in Running.</li>
+  <li><strong>Fix:</strong> allow-listed <code>api.freepi.ai</code> (user-approved one-tap). Verified reachable afterward (HTTP 404 on root = server answering).</li>
+  <li><strong>Root cause 2 (router order):</strong> HTTP 402 is <em>legitimate billing</em> (upstream: "This request requires more credits"). All <code>rate_limit_cooldowns</code> rows were expired (<code>active: 0</code>) — the cooldown was stale, not blocking. Paid models (<code>deepseek/deepseek-v3.2</code>, <code>qwen/qwen3-coder-next</code>) ranked above the working free models, so the router exhausted itself on 402s.</li>
+  <li><strong>Fix:</strong> demoted only those two models in <em>local dev D1</em> (<code>intelligence_rank = 99</code>). No code changed, billing not bypassed.</li>
+  <li><strong>D1 key/provider config (no secrets exposed):</strong> OpenRouter key id&nbsp;3 status <code>ok</code>; freemodel key id&nbsp;5 status <code>error</code> (the 402). <code>UNIFIED_API_KEY</code> in <code>.dev.vars</code> matches the request chain.</li>
+  <li><strong>Live UI test:</strong> real message sent via browser at 1280&nbsp;px → team run completed, real assistant reply rendered, Running state exited. D1 <code>requests</code> rows show <code>nvidia/nemotron-3.5-super-vl:free</code> and <code>baidu/ernie-5.5-flash-preview:free</code> status <code>ok</code>.</li>
+  <li><strong>Error/timeout handling:</strong> agent-ui suite 29/29 passed (<code>npx vitest run</code>), including <code>useChatEngine.test.tsx:72</code> (failed run → error message + failed steps, never stuck) and :86 (abort path).</li>
+</ul>
+
+<h2>Priority 2 — E2E Audit Results</h2>
+<table>
+  <tr><th>Capability</th><th>Status</th><th>Evidence</th></tr>
+  <tr><td>Terminal Engine (<code>terminal_exec</code>)</td><td class="pass">PASS</td><td>Run <code>4ef53d4d…</code>: real <code>node -e</code> execution created <code>/tmp/freepi-workspace/e2e-final/sum.js</code> + test on disk (verified with <code>ls</code>/<code>cat</code>).</td></tr>
+  <tr><td>Autonomous multi-step agent</td><td class="partial">PARTIAL</td><td>Agent picked its own tools and routed around broken workspace fs tools via terminal; stopped before diagnosing the failing test.</td></tr>
+  <tr><td>Workspace fs tools (<code>write_file</code>, <code>list_files</code>, …)</td><td class="fail">BLOCKED</td><td><code>WORKSPACE_ROOT</code> unset in worker env → <code>not_configured</code> (<code>src/tools/workspace.ts:56</code>). Fix: add <code>WORKSPACE_ROOT</code> to <code>.dev.vars</code>.</td></tr>
+  <tr><td>Test Runner</td><td class="fail">FAIL</td><td>Generated test used bare <code>test</code>/<code>expect</code> without imports; <code>node --test</code>: <code>fail 1</code>. Tool itself not exercised in this run.</td></tr>
+  <tr><td>Agent UI end-to-end</td><td class="pass">PASS</td><td>Real message → team run completed → reply rendered → Running exited (browser check, 1280&nbsp;px, no console errors).</td></tr>
+  <tr><td>Docstrings (4 files)</td><td class="pass">PASS</td><td><code>orchestrator.ts</code>, <code>bridge-hub.ts</code>, <code>agent-registry.ts</code>, <code>useChatEngine.ts</code> all match real behavior; no edits needed.</td></tr>
+</table>
+
+<h2>Open Items</h2>
+<ul>
+  <li>Add <code>WORKSPACE_ROOT</code> to <code>.dev.vars</code> and re-run the workspace-tools path.</li>
+  <li>Paid-model 402 is a provider billing limit: add OpenRouter credits, or keep using the <code>:free</code> models.</li>
+  <li>Test Runner tool not exercised in the challenge run — not verified.</li>
+</ul>
+<p class="meta">Assumed: demoting paid models in local D1 is acceptable since they legitimately 402; free models remain genuinely available.</p>
+</body>
+</html>

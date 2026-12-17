@@ -1,0 +1,88 @@
+/**
+ * Public surface of the Agent Max engine (Nora). Phase 1 contract: the
+ * engine owns identity, registry, lifecycle, contracts, events and
+ * persistence boundaries; consumers never reach past this module.
+ */
+
+export * from './domain/identifiers.js'
+export * from './domain/errors.js'
+export * from './domain/agents/agent-definition.js'
+export * from './domain/executions/execution.js'
+export * from './domain/executions/execution-status.js'
+export * from './domain/conversations/conversation.js'
+export * from './domain/events/domain-events.js'
+
+export * from './engine/lifecycle/execution-lifecycle.js'
+export * from './engine/registry/agent-registry.js'
+export * from './engine/events/event-bus.js'
+export * from './engine/contracts/model-provider.js'
+export * from './engine/contracts/tool-provider.js'
+export * from './engine/contracts/stores.js'
+export * from './engine/contracts/tool-invocation-store.js'
+export * from './domain/tools/tool-invocation.js'
+export * from './application/execution/event-retention-service.js'
+export { SqliteToolInvocationStore } from './infrastructure/persistence/sqlite-tool-invocation-store.js'
+export * from './engine/contracts/runtime.js'
+export * from './engine/contracts/engine-configuration.js'
+export * from './engine/core/engine-core.js'
+
+export * from './application/composition/compose-engine.js'
+export * from './infrastructure/persistence/in-memory-stores.js'
+export * from './infrastructure/persistence/in-memory-personal-bot-store.js'
+
+// Phase 2 (AMX-P2-002): Personal Bot System.
+export * from './domain/bots/personal-bot.js'
+export * from './domain/bots/personal-bot-configuration.js'
+export * from './application/bots/personal-bot-service.js'
+export * from './application/api/personal-bot-api.js'
+export { SqliteAgentStore } from './infrastructure/persistence/sqlite-agent-store.js'
+export { SqlitePersonalBotStore } from './infrastructure/persistence/sqlite-personal-bot-store.js'
+
+// Phase 3 (AMX-P3-001): Conversation + execution backend.
+export * from './engine/context/context-assembler.js'
+export * from './engine/tools/tool-executor.js'
+export * from './engine/runtime/nora-runtime.js'
+export * from './infrastructure/model/openai-compatible-model-provider.js'
+export * from './infrastructure/persistence/in-memory-conversation-store.js'
+export { SqliteConversationStore } from './infrastructure/persistence/sqlite-conversation-store.js'
+export { SqliteExecutionStore, SqliteEventRecordStore } from './infrastructure/persistence/sqlite-execution-store.js'
+export * from './application/conversations/conversation-service.js'
+export * from './application/execution/nora-execution-service.js'
+export * from './application/api/nora-execution-api.js'
+export * from './application/composition/compose-execution-services.js'
+export * from './infrastructure/composition/compose-sqlite-backend.js'
+
+// Phase 6 (Persistent Intelligence): memory, experiences, skills, schedules, recovery.
+export * from './domain/memory/persistent-intelligence.js'
+export * from './engine/contracts/persistent-intelligence-store.js'
+export * from './engine/contracts/intelligence-runtime.js'
+export * from './application/intelligence/nora-memory-service.js'
+export * from './application/intelligence/nora-experience-service.js'
+export * from './application/intelligence/nora-skill-service.js'
+export * from './application/intelligence/nora-intelligence-service.js'
+export * from './application/intelligence/nora-schedule-service.js'
+export * from './application/intelligence/nora-recovery-service.js'
+export { SqliteIntelligenceStore } from './infrastructure/persistence/sqlite-intelligence-store.js'
+
+// Phase B/C (AMX-NORA-COMPLETION): Agent Factory + Bot Intelligence.
+export * from './domain/factory/factory.js'
+export * from './domain/factory/factory-capability-audit.js'
+export * from './domain/intelligence/bot-intelligence-profile.js'
+export * from './domain/intelligence/bot-evaluation.js'
+export * from './engine/contracts/factory-store.js'
+export * from './engine/contracts/bot-intelligence-store.js'
+export * from './engine/contracts/bot-intelligence-runtime.js'
+export * from './engine/contracts/structured-reasoner.js'
+export { ModelProviderStructuredReasoner } from './engine/intelligence/model-provider-reasoner.js'
+export * from './application/factory/factory-service.js'
+export * from './application/factory/factory-capability-policy.js'
+export * from './application/api/nora-factory-api.js'
+export * from './application/intelligence/nora-bot-intelligence-profile-service.js'
+export * from './application/intelligence/nora-model-selector.js'
+export * from './application/intelligence/nora-model-planner.js'
+export * from './application/intelligence/nora-evaluation-service.js'
+export * from './application/intelligence/nora-bot-improvement-service.js'
+export * from './application/intelligence/nora-bot-intelligence-context.js'
+export * from './application/intelligence/nora-bot-intelligence-service.js'
+export { SqliteFactoryStore } from './infrastructure/persistence/sqlite-factory-store.js'
+export { SqliteBotIntelligenceStore } from './infrastructure/persistence/sqlite-bot-intelligence-store.js'

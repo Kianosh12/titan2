@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>داشبورد دانشگاه — سامانه آموزشی</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --panel:#fff; --line:#e3e8f2; --text:#16203a; --muted:#5f6c85;
+    --accent:#3457d5; --good:#0e9f6e; --warn:#b45309; --bad:#dc2626; --soft:#eef2fb;
+    --radius:14px; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
+  .wrap{max-width:1160px;margin:0 auto;padding:26px 18px 48px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+  h1{font-size:21px;margin:0}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 18px}
+  .k-label{color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+  .k-value{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:.2px}
+  .k-value small{font-size:12px;font-weight:500;color:var(--muted)}
+  .k-value.good{color:var(--good)} .k-value.warn{color:var(--warn)}
+  .panels{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:12px}
+  @media (max-width:900px){.panels{grid-template-columns:1fr}}
+  h2{font-size:14.5px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:11.5px;margin:0 0 10px}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px}
+  .toolbar{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;margin:0 0 12px}
+  @media (max-width:700px){.toolbar{grid-template-columns:1fr}}
+  label{display:block;font-size:11.5px;color:var(--muted)}
+  input,select{width:100%;margin-top:3px;padding:9px 10px;font:inherit;font-size:13px;
+    color:var(--text);background:#fff;border:1px solid var(--line);border-radius:9px}
+  input:focus,select:focus{outline:2px solid #c9d6f5;outline-offset:1px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:11.5px;font-weight:500;background:var(--soft)}
+  tbody tr:hover{background:#fafcff}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .chip.active{color:var(--good);border-color:#bfe9d8;background:#f2fbf7}
+  .chip.probation{color:var(--warn);border-color:#f3dfbf;background:#fdf8ef}
+  .chip.graduated{color:var(--accent);border-color:#cfd9f6;background:#f3f6ff}
+  .empty,.error{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+  .error{color:var(--bad)}
+  .tablecard{padding:0;overflow:hidden}
+  .tablehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 10px;flex-wrap:wrap}
+  .count{color:var(--muted);font-size:12px}
+  .footer{margin-top:16px;color:var(--muted);font-size:12px}
+  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:9px;padding:8px 16px;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>داشبورد دانشگاه</h1>
+      <div class="sub">سامانه آموزشی — نمای دانشجویان، دروس و ثبت‌نام‌ها</div>
+    </div>
+    <div class="pill"><span class="dot" id="dot"></span><span id="status">در حال دریافت…</span></div>
+  </header>
+
+  <section class="kpis" aria-label="شاخص‌ها">
+    <div class="card"><div class="k-label">دانشجویان</div><div class="k-value" id="k-students">—</div></div>
+    <div class="card"><div class="k-label">دانشجویان فعال</div><div class="k-value good" id="k-active">—</div></div>
+    <div class="card"><div class="k-label">دروس ارائه‌شده</div><div class="k-value" id="k-courses">—</div></div>
+    <div class="card"><div class="k-label">استادان</div><div class="k-value" id="k-profs">—</div></div>
+    <div class="card"><div class="k-label">میانگین معدل</div><div class="k-value" id="k-gpa">—</div></div>
+    <div class="card"><div class="k-label">پرشدن ظرفیت</div><div class="k-value" id="k-cap">—</div></div>
+  </section>
+
+  <div class="panels">
+    <section class="card" aria-label="دانشجویان به تفکیک دانشکده">
+      <h2>دانشجویان به تفکیک دانشکده</h2>
+      <p class="hint">تعداد دانشجو در هر دانشکده</p>
+      <svg id="chart-faculty" viewBox="0 0 640 240" role="img" aria-label="نمودار دانشجویان هر دانشکده"></svg>
+    </section>
+    <section class="card" aria-label="ثبت‌نام هر نیم‌سال">
+      <h2>ثبت‌نام هر نیم‌سال</h2>
+      <p class="hint">کل ثبت‌نام در برابر نمره‌داده‌شده</p>
+      <svg id="chart-terms" viewBox="0 0 640 240" role="img" aria-label="نمودار ثبت‌نام نیم‌سال‌ها"></svg>
+      <div class="legend"><span><i style="background:#3457d5"></i>ثبت‌نام</span><span><i style="background:#9db1ea"></i>نمره‌داده‌شده</span></div>
+    </section>
+  </div>
+
+  <section class="card tablecard" aria-label="فهرست دانشجویان">
+    <div class="tablehead">
+      <div>
+        <h2>دانشجویان</h2>
+        <p class="hint" style="margin:0">جست‌وجو بر اساس نام یا شماره دانشجویی · مرتب‌سازی بر اساس معدل</p>
+      </div>
+      <span class="count" id="count">—</span>
+    </div>
+    <div style="padding:0 16px 12px" class="toolbar">
+      <div><label for="q">جست‌وجو</label><input id="q" placeholder="نام یا شماره دانشجویی…" autocomplete="off" /></div>
+      <div><label for="faculty">دانشکده</label><select id="faculty"><option value="">همه</option></select></div>
+      <div><label for="status">وضعیت</label><select id="status">
+        <option value="">همه</option><option value="فعال">فعال</option>
+        <option value="مشروط">مشروط</option><option value="فارغ‌التحصیل">فارغ‌التحصیل</option>
+      </select></div>
+    </div>
+    <table>
+      <thead><tr>
+        <th>نام</th><th>شماره دانشجویی</th><th>دانشکده</th><th>وضعیت</th>
+        <th>معدل</th><th>واحد گذرانده</th><th>دروس</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="empty">در حال بارگذاری…</td></tr></tbody>
+    </table>
+  </section>
+
+  <p class="footer">داده‌ها از API محلی: <code>/api/summary</code>، <code>/api/faculties</code>، <code>/api/terms</code>، <code>/api/students</code></p>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const nf = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 2 });
+  const num = (v) => (v === null || v === undefined ? '—' : nf.format(v));
+
+  function setStatus(kind, text) {
+    $('status').textContent = text;
+    $('dot').style.background = kind === 'error' ? '#dc2626' : kind === 'loading' ? '#94a3b8' : '#0e9f6e';
+  }
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  function axes(svg, W, H, pad) {
+    svg.appendChild(el('line', { x1: pad.l, x2: W - pad.r, y1: H - pad.b, y2: H - pad.b, stroke: '#e3e8f2' }));
+  }
+
+  function drawFaculty(items) {
+    const svg = $('chart-faculty'); svg.innerHTML = '';
+    const W = 640, H = 240, pad = { l: 8, r: 8, t: 12, b: 34 };
+    const plotH = H - pad.t - pad.b;
+    const max = Math.max(1, ...items.map((i) => i.students));
+    const gw = (W - pad.l - pad.r) / items.length;
+    const bw = Math.min(48, gw * 0.5);
+    items.forEach((it, i) => {
+      const cx = pad.l + gw * i + gw / 2;
+      const h = (it.students / max) * plotH;
+      svg.appendChild(el('rect', {
+        x: cx - bw / 2, y: H - pad.b - h, width: bw, height: Math.max(h, 2),
+        rx: 6, fill: '#3457d5',
+      })).appendChild(el('title', {}, `${it.name}: ${it.students} دانشجو`));
+      svg.appendChild(el('text', {
+        x: cx, y: H - pad.b - h - 6, 'text-anchor': 'middle', 'font-size': '11', fill: '#5f6c85',
+      }, num(it.students)));
+      svg.appendChild(el('text', {
+        x: cx, y: H - 12, 'text-anchor': 'middle', 'font-size': '10.5', fill: '#5f6c85',
+      }, it.name.length > 14 ? it.name.slice(0, 13) + '…' : it.name));
+    });
+    axes(svg, W, H, pad);
+  }
+
+  function drawTerms(items) {
+    const svg = $('chart-terms'); svg.innerHTML = '';
+    const W = 640, H = 240, pad = { l: 8, r: 8, t: 12, b: 34 };
+    const plotH = H - pad.t - pad.b;
+    const max = Math.max(1, ...items.flatMap((i) => [i.enrollments, i.graded]));
+    const gw = (W - pad.l - pad.r) / items.length;
+    const bw = Math.min(40, gw / 3.2);
+    items.forEach((it, i) => {
+      const cx = pad.l + gw * i + gw / 2;
+      const pairs = [[it.enrollments, '#3457d5', 'ثبت‌نام'], [it.graded, '#9db1ea', 'نمره‌داده‌شده']];
+      pairs.forEach(([v, fill, label], j) => {
+        const h = (v / max) * plotH;
+        const x = j === 0 ? cx - bw - 4 : cx + 4;
+        svg.appendChild(el('rect', { x, y: H - pad.b - h, width: bw, height: Math.max(h, 2), rx: 5, fill }))
+          .appendChild(el('title', {}, `${it.name} — ${label}: ${v}`));
+        svg.appendChild(el('text', { x: x + bw / 2, y: H - pad.b - h - 6, 'text-anchor': 'middle', 'font-size': '10.5', fill: '#5f6c85' }, num(v)));
+      });
+      svg.appendChild(el('text', { x: cx, y: H - 12, 'text-anchor': 'middle', 'font-size': '11', fill: '#5f6c85' }, it.name));
+    });
+    axes(svg, W, H, pad);
+  }
+
+  function renderRows(data) {
+    const rows = $('rows');
+    if (!data.items.length) {
+      rows.innerHTML = '<tr><td colspan="7" class="empty">دانشجویی با این فیلتر پیدا نشد</td></tr>';
+    } else {
+      rows.innerHTML = data.items.map((s) => {
+        const cls = s.status === 'فعال' ? 'active' : s.status === 'مشروط' ? 'probation' : 'graduated';
+        return `<tr>
+          <td>${s.name}</td>
+          <td class="num">${s.studentNo}</td>
+          <td>${s.facultyName}</td>
+          <td><span class="chip ${cls}">${s.status}</span></td>
+          <td class="num">${num(s.gpa)}</td>
+          <td class="num">${num(s.creditsEarned)}</td>
+          <td class="num">${num(s.courseCount)}</td>
+        </tr>`;
+      }).join('');
+    }
+    $('count').textContent = `${num(data.total)} دانشجو`;
+  }
+
+  let timer = null;
+  function loadStudents() {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const params = new URLSearchParams();
+      const q = $('q').value.trim();
+      if (q) params.set('q', q);
+      if ($('faculty').value) params.set('faculty', $('faculty').value);
+      if ($('status').value) params.set('status', $('status').value);
+      params.set('limit', '100');
+      try {
+        const r = await fetch('/api/students?' + params);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        renderRows(await r.json());
+      } catch (e) {
+        $('rows').innerHTML = `<tr><td colspan="7" class="error">بارگذاری ناموفق (${e.message})</td></tr>`;
+      }
+    }, 200);
+  }
+
+  async function load() {
+    setStatus('loading', 'در حال دریافت…');
+    try {
+      const [summary, faculties, terms] = await Promise.all([
+        fetch('/api/summary').then((r) => { if (!r.ok) throw new Error('summary ' + r.status); return r.json(); }),
+        fetch('/api/faculties').then((r) => { if (!r.ok) throw new Error('faculties ' + r.status); return r.json(); }),
+        fetch('/api/terms').then((r) => { if (!r.ok) throw new Error('terms ' + r.status); return r.json(); }),
+      ]);
+      $('k-students').textContent = num(summary.students);
+      $('k-active').textContent = num(summary.activeStudents);
+      $('k-courses').textContent = num(summary.courses);
+      $('k-profs').textContent = num(summary.professors);
+      $('k-gpa').innerHTML = `${num(summary.avgGpa)} <small>از ۲۰</small>`;
+      $('k-cap').innerHTML = `${num(summary.capacityUsedPct)}٪ <small>${num(summary.seatsUsed)}/${num(summary.capacity)}</small>`;
+
+      drawFaculty(faculties.items);
+      drawTerms(terms.items);
+
+      const sel = $('faculty');
+      if (sel.options.length === 1) {
+        for (const f of faculties.items) {
+          const o = document.createElement('option');
+          o.value = f.id; o.textContent = f.name;
+          sel.appendChild(o);
+        }
+      }
+      setStatus('ok', 'به‌روزرسانی شد');
+      loadStudents();
+    } catch (e) {
+      setStatus('error', 'خطا در دریافت داده');
+      $('rows').innerHTML = `<tr><td colspan="7" class="error">بارگذاری ناموفق (${e.message})
+        <div style="margin-top:8px"><button id="retry">تلاش دوباره</button></div></td></tr>`;
+      $('retry').onclick = load;
+    }
+  }
+
+  $('q').addEventListener('input', loadStudents);
+  $('faculty').addEventListener('change', loadStudents);
+  $('status').addEventListener('change', loadStudents);
+  load();
+})();
+</script>
+</body>
+</html>

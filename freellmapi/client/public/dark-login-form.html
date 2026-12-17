@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ورود — فرم لاگین دارک مود</title>
+    <style>
+      /* Design tokens mirrored 1:1 from client/src/index.css (.dark theme) */
+      :root {
+        --background: oklch(0.135 0 0);
+        --foreground: oklch(0.98 0 0);
+        --card: oklch(0.175 0 0);
+        --card-foreground: oklch(0.98 0 0);
+        --primary: oklch(0.93 0 0);
+        --primary-foreground: oklch(0.18 0 0);
+        --muted: oklch(0.22 0 0);
+        --muted-foreground: oklch(0.68 0 0);
+        --accent: oklch(0.24 0 0);
+        --destructive: oklch(0.704 0.191 22.216);
+        --border: oklch(1 0 0 / 10%);
+        --input: oklch(1 0 0 / 14%);
+        --ring: oklch(0.6 0 0);
+        --radius: 0.5rem;
+        --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 380px;
+        padding: 28px 24px;
+        background-color: var(--card);
+        color: var(--card-foreground);
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 3);
+        box-shadow: 0 16px 48px oklch(0 0 0 / 55%);
+      }
+
+      .login-title {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .login-subtitle {
+        margin: 0 0 22px;
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+
+      .field {
+        display: block;
+        margin-bottom: 16px;
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--foreground);
+      }
+
+      .field-input {
+        display: block;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--foreground);
+        background-color: var(--muted);
+        border: 1px solid var(--input);
+        border-radius: var(--radius);
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+        transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+      }
+
+      .field-input::placeholder {
+        color: var(--muted-foreground);
+      }
+
+      .field-input:hover {
+        border-color: var(--ring);
+      }
+
+      .field-input:focus-visible,
+      .field-input:focus {
+        border-color: var(--ring);
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .field-input[aria-invalid='true'] {
+        border-color: var(--destructive);
+      }
+
+      .field-input[aria-invalid='true']:focus {
+        outline-color: var(--destructive);
+      }
+
+      .field-error {
+        display: none;
+        margin-top: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--destructive);
+      }
+
+      .field-error[data-visible='true'] {
+        display: block;
+      }
+
+      .submit-button {
+        display: block;
+        width: 100%;
+        min-height: 40px;
+        margin-top: 4px;
+        padding: 8px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-foreground);
+        background-color: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: var(--radius);
+        cursor: pointer;
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+        transition: background-color 120ms ease, opacity 120ms ease;
+      }
+
+      .submit-button:hover {
+        background-color: oklch(0.98 0 0);
+      }
+
+      .submit-button:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .submit-button:active {
+        background-color: oklch(0.88 0 0);
+      }
+
+      .form-status {
+        display: none;
+        margin-top: 14px;
+        padding: 10px 12px;
+        font-size: 12.5px;
+        color: var(--foreground);
+        background-color: var(--accent);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .form-status[data-visible='true'] {
+        display: block;
+      }
+
+      @media (max-width: 420px) {
+        body {
+          padding: 16px 12px;
+        }
+
+        .login-card {
+          padding: 22px 18px;
+          border-radius: calc(var(--radius) * 2);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-card">
+      <h1 class="login-title">ورود به حساب</h1>
+      <p class="login-subtitle">برای ادامه، شناسه کاربری و رمز عبور خود را وارد کنید.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="login-identifier">ایمیل یا نام کاربری</label>
+          <input
+            class="field-input"
+            id="login-identifier"
+            name="identifier"
+            type="text"
+            inputmode="email"
+            autocomplete="username"
+            placeholder="name@example.com"
+            aria-describedby="login-identifier-error"
+            aria-invalid="false"
+          />
+          <p class="field-error" id="login-identifier-error" role="alert" data-visible="false"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="login-password">رمز عبور</label>
+          <input
+            class="field-input"
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            aria-describedby="login-password-error"
+            aria-invalid="false"
+          />
+          <p class="field-error" id="login-password-error" role="alert" data-visible="false"></p>
+        </div>
+
+        <button class="submit-button" type="submit">ورود</button>
+        <p class="form-status" id="login-status" role="status" data-visible="false"></p>
+      </form>
+    </main>
+
+    <script>
+      (function () {
+        var form = document.getElementById('login-form');
+        var identifier = document.getElementById('login-identifier');
+        var password = document.getElementById('login-password');
+        var status = document.getElementById('login-status');
+
+        function setError(input, message) {
+          var error = document.getElementById(input.id + '-error');
+          if (message) {
+            input.setAttribute('aria-invalid', 'true');
+            error.textContent = message;
+            error.setAttribute('data-visible', 'true');
+          } else {
+            input.setAttribute('aria-invalid', 'false');
+            error.textContent = '';
+            error.setAttribute('data-visible', 'false');
+          }
+        }
+
+        function clearStatus() {
+          status.textContent = '';
+          status.setAttribute('data-visible', 'false');
+        }
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        form.addEventListener('submit', function (event) {
+          // Presentation-only form: nothing leaves the browser.
+          event.preventDefault();
+          clearStatus();
+
+          var identifierValue = identifier.value.trim();
+          var passwordValue = password.value;
+          var valid = true;
+
+          if (!identifierValue) {
+            setError(identifier, 'شناسه کاربری را وارد کنید.');
+            valid = false;
+          } else if (identifierValue.indexOf('@') !== -1 && !emailPattern.test(identifierValue)) {
+            setError(identifier, 'ایمیل وارد‌شده معتبر نیست.');
+            valid = false;
+          } else {
+            setError(identifier, '');
+          }
+
+          if (!passwordValue) {
+            setError(password, 'رمز عبور را وارد کنید.');
+            valid = false;
+          } else if (passwordValue.length < 6) {
+            setError(password, 'رمز عبور باید حداقل ۶ نویسه باشد.');
+            valid = false;
+          } else {
+            setError(password, '');
+          }
+
+          if (!valid) {
+            var firstInvalid = form.querySelector('[aria-invalid="true"]');
+            if (firstInvalid) {
+              firstInvalid.focus();
+            }
+            return;
+          }
+
+          status.textContent =
+            'ورودی‌ها در مرورگر معتبر شدند. این فرم نمایشی است و به هیچ سروری متصل نیست.';
+          status.setAttribute('data-visible', 'true');
+        });
+
+        identifier.addEventListener('input', function () {
+          if (identifier.getAttribute('aria-invalid') === 'true') {
+            setError(identifier, '');
+          }
+        });
+
+        password.addEventListener('input', function () {
+          if (password.getAttribute('aria-invalid') === 'true') {
+            setError(password, '');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+data/
+artifacts/
+missions/
+staging/
+iso-i/
+iso-j/
+.logs/
+*.log
+t4-*.md
+t6-*.md
+.DS_Store

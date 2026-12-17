@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-13T03:41:28.805Z",
+  "runtime": "wrangler dev, real local D1 (SQLite-backed)",
+  "tables": {
+    "experiences": {
+      "n": 1
+    },
+    "knowledge": {
+      "n": 2
+    },
+    "tombstones": {
+      "n": 1
+    },
+    "adaptations": {
+      "n": 2
+    },
+    "experiments": {
+      "n": 1
+    }
+  },
+  "assertions": {
+    "idempotent_experience": true,
+    "revision_cas": true,
+    "restart_recovery": true,
+    "lease_fencing": true,
+    "tombstoned_deletion": true
+  }
+}

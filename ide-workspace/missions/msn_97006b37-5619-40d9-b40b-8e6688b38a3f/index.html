@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>داشبورد — فرم ساده</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b62d6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <h1 class="topbar__title">داشبورد ساده</h1>
+      <p class="topbar__sub">این صفحه یک فرم ساده برای ثبت اطلاعات تماس است.</p>
+    </header>
+
+    <main class="content">
+      <section class="card" aria-labelledby="form-title">
+        <h2 class="card__title" id="form-title">فرم اطلاعات</h2>
+
+        <p class="status status--error" id="form-status" role="alert" hidden></p>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="full-name">نام و نام خانوادگی</label>
+            <input class="field__control" id="full-name" name="fullName" type="text" autocomplete="name" aria-describedby="full-name-error" />
+            <p class="field__error" id="full-name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="email">ایمیل</label>
+            <input class="field__control" id="email" name="email" type="text" inputmode="email" autocomplete="email" dir="ltr" aria-describedby="email-error" />
+            <p class="field__error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="message">پیام</label>
+            <textarea class="field__control field__control--area" id="message" name="message" rows="4" aria-describedby="message-error"></textarea>
+            <p class="field__error" id="message-error" hidden></p>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="submit-btn" type="submit">ثبت اطلاعات</button>
+            <button class="btn btn--ghost" id="reset-btn" type="reset">پاک کردن</button>
+          </div>
+        </form>
+
+        <p class="status status--success" id="success-message" role="status" hidden></p>
+      </section>
+    </main>
+
+    <footer class="footnote">
+      <p>این فرم نمونه است و اطلاعات را در جایی ذخیره نمی‌کند.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

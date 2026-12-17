@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-12-13T03:41:37.726Z",
+  "runtime": "wrangler dev, real local D1 (SQLite-backed)",
+  "tables": {
+    "records": {
+      "n": 179
+    },
+    "tombstones": {
+      "n": 3
+    },
+    "tombstone_digests": {
+      "n": 3
+    }
+  },
+  "d1_latency": {
+    "runtime": "wrangler dev, real local D1 (SQLite-backed), one HTTP round trip per operation",
+    "rows": {
+      "bulk": 150
+    },
+    "mean_ms": {
+      "append": 14.496,
+      "get": 7.04,
+      "listPage": 27.578,
+      "count": 5.655,
+      "list_full": 52.177,
+      "search": 1023.789
+    },
+    "samples": {
+      "append": 20,
+      "get": 50,
+      "listPage": 20,
+      "count": 20,
+      "list_full": 10,
+      "search": 3
+    }
+  },
+  "assertions": {
+    "capture_persistence": true,
+    "idempotent_capture": true,
+    "revision_cas": true,
+    "restart_recovery": true,
+    "tombstoned_hiding": true,
+    "digest_corruption_refusal": true,
+    "row_identity_binding": true,
+    "keyset_pagination_150": true,
+    "retrieval_beyond_first_page": true,
+    "concurrent_forget_single_winner": true,
+    "tombstone_digest_verification": true
+  }
+}

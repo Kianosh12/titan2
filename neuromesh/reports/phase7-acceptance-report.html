@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NeuroMesh Phase 7 — Acceptance Report</title>
+<style>
+  :root { --ink:#12161c; --muted:#5a6472; --line:#dde2ea; --accent:#1f5eff; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f4f6f9; color:var(--ink);
+    font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 900px; margin: 32px auto; background:var(--bg); padding: 56px 64px;
+    box-shadow: 0 1px 3px rgba(16,24,40,.08); }
+  h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); margin:0 0 28px; font-size:15px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; padding-top: 14px; border-top:1px solid var(--line); }
+  h3 { font-size:16px; margin:22px 0 8px; }
+  p, li { margin: 8px 0; }
+  table { width:100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 14px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { background:#f7f9fc; font-weight:600; }
+  code { background:#f2f4f8; padding:1px 5px; border-radius:4px; font-size:13px; overflow-wrap:anywhere; }
+  td, th { overflow-wrap:anywhere; }
+  @media (max-width: 640px) {
+    main { margin: 10px; padding: 24px 18px; }
+    h1 { font-size: 24px; }
+    table { display:block; overflow-x:auto; max-width:100%; }
+    th, td { padding: 7px 8px; }
+  }
+  .verdict { display:inline-block; background:#e8f0ff; color:#123a9e; border:1px solid #c7d8ff;
+    padding: 10px 16px; border-radius: 8px; font-weight:600; margin: 10px 0 4px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .tag { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  footer { margin-top: 34px; color:var(--muted); font-size:13px; }
+  @media print {
+    body { background:#fff; }
+    main { box-shadow:none; margin:0; padding: 0 8mm; max-width:none; }
+    h2 { break-after: avoid; }
+    table, .grid { break-inside: avoid; }
+    @page { size: A4; margin: 16mm; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>NeuroMesh — Phase 7</h1>
+  <p class="sub">Integration, Reliability &amp; Validation · Final acceptance report · 2026-12-06 · scope: <code>neuromesh/</code> only</p>
+
+  <div class="verdict">Recommendation: ACCEPT WITH RECORDED LIMITATIONS</div>
+
+  <h2>1. What Phase 7 added</h2>
+  <p>No accepted subsystem was rewritten. The only new production module is an additive composition seam that calls the
+  Phase 3–6 engines and owns four things they did not: lifecycle order, boundary rules, audit, traceability.</p>
+  <table>
+    <tr><th>Artifact</th><th>Role</th></tr>
+    <tr><td><code>src/integration/contracts.ts</code></td><td>15 ordered stages, audit/result/traceability contracts, error codes, version 1.0.0</td></tr>
+    <tr><td><code>src/integration/audit.ts</code></td><td>bounded, redacted, truncation-aware mission audit trail</td></tr>
+    <tr><td><code>src/integration/lifecycle.ts</code></td><td>mission lifecycle seam over planning, hierarchy, collaboration, memory and plasticity</td></tr>
+    <tr><td><code>src/index.ts</code></td><td>one additive export line; Phase 1 exports unchanged</td></tr>
+    <tr><td>4 test files, 27 tests</td><td>integration scenarios, fault injection, security, contract compatibility</td></tr>
+    <tr><td>3 research documents + ADR 0080, AD-87…AD-90</td><td>architecture, test matrix, security audit, decisions</td></tr>
+  </table>
+
+  <h2>2. Boundary rules proven by tests</h2>
+  <ul>
+    <li>A rejected plan produces no delegation and no execution.</li>
+    <li>Only tasks accepted by central evaluation can promote experience.</li>
+    <li>Promotion needs a non-owner validator citing ≥2 distinct evidence bodies the record holds.</li>
+    <li>A brain whose reward claim failed integrity cannot promote its own memory.</li>
+    <li>Learning-driven change cannot target evaluation, reward or evidence policy.</li>
+    <li>Cancellation stops new stages; committed evidence is preserved.</li>
+    <li>A duplicate capture reuses the stored revision; nothing is overwritten.</li>
+    <li>Recovery restores state and marks expired authority for revalidation — it never restores permissions.</li>
+  </ul>
+
+  <h2>3. Two defects found and fixed</h2>
+  <table>
+    <tr><th>Defect</th><th>Fix</th></tr>
+    <tr><td>Empty provenance refused every capture at the seam</td><td>derive an internal-note source naming the mission</td></tr>
+    <tr><td>Reward-integrity flag recorded but not enforced on promotion</td><td>flag now refuses promotion with a stated reason</td></tr>
+  </table>
+  <p>One test expectation was corrected against an established contract (duplicate capture reuses the record; validation
+  legitimately increments the revision). No assertion was weakened and no adversarial case was removed.</p>
+
+  <h2>4. Validation, final tree</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td><code>npx tsc --noEmit</code></td><td>exit 0</td></tr>
+    <tr><td><code>npx vitest run</code></td><td>57 files · 568 tests passed</td></tr>
+    <tr><td>D1 spike</td><td>68 passed · 0 failed</td></tr>
+    <tr><td>Durable / Mesh / Learning D1 suites</td><td>3 files · 11 tests passed (real local D1)</td></tr>
+    <tr><td>Baseline + isolation</td><td>passed inside the full suite (isolation: 6 tests)</td></tr>
+  </table>
+
+  <h2>5. Evidence classification</h2>
+  <div class="grid">
+    <div><span class="tag">Level 1</span><p>Implemented — Phase 1–6 engines untouched; seam additive.</p></div>
+    <div><span class="tag">Level 2</span><p>Unit tested — every engine, as accepted earlier.</p></div>
+    <div><span class="tag">Level 3</span><p>Integration tested — boundaries A, D, E, H/N, O.</p></div>
+    <div><span class="tag">Level 4</span><p>End-to-end tested — scenarios 1, 2, 3, 8 (synthetic inputs).</p></div>
+    <div><span class="tag">Level 5</span><p>Fault-injection tested — execution, authority, storage, duplicates, cancellation, recovery.</p></div>
+    <div><span class="tag">Level 6</span><p>Locally durable — real local D1 suites; remote D1 untested.</p></div>
+    <div><span class="tag">Level 7</span><p>Measured performance — none; §11 items marked unmeasured.</p></div>
+    <div><span class="tag">Level 8</span><p>Synthetic evidence only — fixtures, no model inference.</p></div>
+    <div><span class="tag">Level 9</span><p>Unverified — multi-colo, distributed delivery, extension isolation, quotas, production latency.</p></div>
+    <div><span class="tag">Level 10</span><p>Known limitations — listed below.</p></div>
+  </div>
+
+  <h2>6. Known limitations</h2>
+  <ul>
+    <li>No automatic Phase 5 plan → Phase 3 mission-plan converter; the caller supplies both and traceability links them by plan id and task domain.</li>
+    <li>Recovery is single-process and local only.</li>
+    <li>The seam does not call the Phase 6 → Phase 5 validated-lessons bridge directly; that path stays proven by the Phase 6 suite.</li>
+    <li>Mid-unit pause belongs to the M2.2 runtime; the seam stops between stages.</li>
+    <li>Audit redaction is pattern-based; an unknown secret format would not be caught.</li>
+  </ul>
+
+  <h2>7. Assessment</h2>
+  <p>NeuroMesh now behaves as one integrated cognitive system at the boundaries that matter: what may execute, what may
+  become trusted knowledge, what may change policy, and what recovery may restore. It is an integrated, tested
+  architecture — not a production-deployed service, and no distributed or performance guarantee is claimed.</p>
+
+  <footer>Evidence: <code>neuromesh/research/phase7-acceptance-report.md</code>, <code>phase7-integration-test-matrix.md</code>,
+  <code>phase7-security-audit.md</code>, <code>phase7-integration-reliability-architecture.md</code>, AD-87…AD-90.
+  Drafted from checks run on the final tree; nothing outside <code>neuromesh/</code> was touched.</footer>
+</main>
+</body>
+</html>

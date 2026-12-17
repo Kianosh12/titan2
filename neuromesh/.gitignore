@@ -1,0 +1,9 @@
+
+# M2.0 D1 spike local state
+spike/d1/.wrangler/
+
+# M2.3 local D1 state (evidence JSON stays tracked)
+tests/d1/.wrangler/
+tests/d1-mesh/.wrangler/
+tests/d1-learning/.wrangler/
+tests/d1-memory/.wrangler/

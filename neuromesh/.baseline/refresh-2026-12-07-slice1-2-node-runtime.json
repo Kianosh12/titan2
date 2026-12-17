@@ -1,0 +1,104 @@
+{
+  "id": "slice1-2-node-runtime",
+  "reviewed_at": "2026-12-07",
+  "captured_at": "2026-12-07T22:03:51Z",
+  "summary": "Slice 1 portability seams (implemented earlier in this programme and recorded here for the first time) and Slice 2 Node/Ubuntu runtime. No behaviour change on the Cloudflare target: the full Worker suite passes and the contract test passes; the Node runtime is verified by scripts/neuromesh-node-smoke.ts.",
+  "verification": {
+    "cloudflare_suite": "80 files / 792 passed / 10 skipped",
+    "worker_typecheck": "npm run typecheck -> exit 0",
+    "node_smoke": "npm run verify:node -> 11/11 checks, three consecutive identical runs",
+    "immutable_originals": "all four unchanged"
+  },
+  "files": {
+    "freellmapi/cloudflare/src/neuromesh/capability-probe.ts": {
+      "sha256_before": "5fc977d2bfd79271764142ded27106bfa84dc88806cb7db44b29874d6a3a3b63",
+      "sha256_after": "2938d66a713da6390d72d59f7756a313643fef21da228f43357e134f1574d5a7",
+      "reason": "Slice 1 portability: the probe takes the model channel contract instead of the Worker provider module."
+    },
+    "freellmapi/cloudflare/src/neuromesh/checkpoint.ts": {
+      "sha256_before": "086a68f354d99e02596937c5972752571ea0109c3c9f2fc230a84f793cd3c544",
+      "sha256_after": "b739e17b45862d9cb7acea05895a512724cca85b7b82f23dbff40ce14f5ba280",
+      "reason": "Slice 1 portability: the checkpoint store takes the SQL port instead of D1Database."
+    },
+    "freellmapi/cloudflare/src/neuromesh/host.ts": {
+      "sha256_before": "23f201dc45e023334d6e89d2356dae73ddcb8bb41a71e09164e8a007d6f93765",
+      "sha256_after": "032b958eb7e4b7aa677fd2d2d164556a92e02b9a12dee07054aafaa995183cf9",
+      "reason": "Slice 1 portability: the host depends on SqlDatabasePort/ModelChannel/ExecutionContextPort ports instead of Worker binding types, and requires an injected provider; mission behaviour, routes and events unchanged."
+    },
+    "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts": {
+      "sha256_before": "c12f1f78a9fd5583c0c00723e030b8453d0c457e9a8dd2b8a516a6f887c0e627",
+      "sha256_after": "868ff5b5e8f6e76b575cf2be90c39b0bb5d2fb7ae746de2b1fb97c551ce69fb9",
+      "reason": "Slice 1 portability: re-exports the runtime-neutral model channel contract and keeps the Worker channels."
+    },
+    "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts": {
+      "sha256_before": "b6904870ddd4249d52389c6d337ed27eff82d76b37c58e399fb9e59618a618dd",
+      "sha256_after": "9cca44fb86bf2528439df48c8fb7e33badb8aebc8e951c60846432ac26dbcfad",
+      "reason": "Slice 1 portability: the mission and memory stores take the SQL port instead of D1Database."
+    },
+    "freellmapi/cloudflare/src/neuromesh/routes.ts": {
+      "sha256_before": "9a70755fbf3578b9f242e4d2aaf05fcb0a36667292d65e516ec315d7a42cb99f",
+      "sha256_after": "43e5672b311ad70711ab5808d3625b64a3bc4ee89773b322790801ed5b8a8d23",
+      "reason": "Slice 2: imports the shared projection and re-exports it; routes, bodies and status codes unchanged (contract test green)."
+    },
+    "freellmapi/cloudflare/src/providers/freepi-bridge.ts": {
+      "sha256_before": "e797d7056f3143c0ca5c62485a5a2b4c0100d8a954b8d64d6eeb3fd07e90bc6d",
+      "sha256_after": "0ce97a555bca0ef50c8af3e5c93c2d6ff3c29d7feb305405b3cd112e6864a825",
+      "reason": "Slice 1 portability: the bridge call takes the hub namespace as a port argument."
+    },
+    "freellmapi/cloudflare/src/neuromesh/model-channel.ts": {
+      "sha256_before": null,
+      "sha256_after": "8d732b0c6d9f739b8d094dfed740a8d0b14942294a44d1305ba72d5605ccdeab",
+      "reason": "Slice 1: new runtime-neutral model channel contract (request/completion types, ModelRouteError)."
+    },
+    "freellmapi/cloudflare/src/neuromesh/ports.ts": {
+      "sha256_before": null,
+      "sha256_after": "86f61a3845b09aa5d75c560e0cbdc7cd7eb9fd736a53f6e034dd8afa86f98607",
+      "reason": "Slice 1: new runtime ports (execution context, bridge hub, SQL database) that Worker bindings satisfy structurally."
+    },
+    "freellmapi/cloudflare/src/neuromesh/serialize.ts": {
+      "sha256_before": null,
+      "sha256_after": "59822c6f5e958f33d9b82f46fb0c8675a45b96d6d88bcab2468bdb4124f1d85b",
+      "reason": "Slice 2: serializeMission moved out of routes.ts into a runtime-neutral module; routes.ts imports and re-exports it so the mission JSON is identical on both targets."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/main.ts": {
+      "sha256_before": null,
+      "sha256_after": "d62d6f9e80966539db94cfd0c3e2bf9720a511522eace96e5def56e58ea208aa",
+      "reason": "Slice 2: process entry point (environment configuration, recovery, SIGTERM handling)."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/provider.ts": {
+      "sha256_before": null,
+      "sha256_after": "9225ce801153fdbdbbd96e58220fad57cb8e26771ddc9323f50c164471795a94",
+      "reason": "Slice 2: OpenAI-compatible HTTP model channel with invocation-level attribution."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/runtime.ts": {
+      "sha256_before": null,
+      "sha256_after": "d9aeabb0e4ddd2698e8e53fe67a4306de7ced8affa17e89e98ee0565ade2d3b0",
+      "reason": "Slice 2: Node runtime lifecycle (startup recovery, bounded concurrency, graceful shutdown) around the shared host."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/server.ts": {
+      "sha256_before": null,
+      "sha256_after": "da334623b84531d870e0bbd528dfd1c64408c7bdedc5cf8c270303cc59401472",
+      "reason": "Slice 2: HTTP server serving the documented /v1/neuromesh routes plus the Node-only SSE stream."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/sqlite.ts": {
+      "sha256_before": null,
+      "sha256_after": "4b7bf791732d172e7b5840af39e7e258eef8820d44bf096364b40a1e8a7aa70b",
+      "reason": "Slice 2: SqlDatabasePort over better-sqlite3, applying the shipped D1 migrations."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/stream.ts": {
+      "sha256_before": null,
+      "sha256_after": "0c8dc88a1094bf8cd957cace21c7ed14f4e96bd14ad52e97e0bb9e6c70438f9d",
+      "reason": "Slice 2: SSE reader over the persisted event log, with Last-Event-ID replay and a bounded stream registry."
+    },
+    "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": {
+      "sha256_before": null,
+      "sha256_after": "2fd0d0cd515ed957e2f38c53e084e172e833e8193d1f48d455163b2279f2b4da",
+      "reason": "Slice 1: contract test proving openapi.yaml matches the /v1/neuromesh handler; added before this task and not modified by it."
+    },
+    "freellmapi/docs/neuromesh-node-runtime.md": {
+      "sha256_before": null,
+      "sha256_after": "3c23711ce1b186e9358337e71c7e7dc2676b868a7fcabfdcf138b47b59b41e47",
+      "reason": "Slice 2: documentation for the Ubuntu deployment target."
+    }
+  }
+}

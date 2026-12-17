@@ -1,0 +1,430 @@
+/* The bot conversation page (ایجنت مکس). Copies the Groke bots chat mockup:
+   floating glass header with the bot's own mark, grey/black bubbles and a
+   round composer. The phone status bar and the mockup's grey footer are
+   deliberately not part of the page. */
+
+.botchat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #fff;
+  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+
+/* Header floats over the thread, which scrolls underneath it. */
+.botchat__bar {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 max(16px, calc((100% - 560px) / 2));
+  pointer-events: none;
+}
+
+.botchat__bar > * {
+  pointer-events: auto;
+}
+
+.botchat__glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: #111;
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.07);
+}
+
+.botchat__back,
+.botchat__device {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.botchat__back { margin-left: -6px; }
+
+.botchat__back:active,
+.botchat__device:active { transform: scale(0.95); }
+
+.botchat__who {
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 0 4px;
+  border-radius: 21px;
+  margin-left: 2px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botchat__who:active { transform: scale(0.97); }
+
+.botchat__who-name {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.botchat__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.botchat__scroll::-webkit-scrollbar { width: 0; height: 0; }
+
+.botchat__thread {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 74px 16px 22px;
+  box-sizing: border-box;
+}
+
+.botchat__bubble {
+  max-width: 80%;
+  margin: 0;
+  padding: 13px 17px;
+  border-radius: 22px;
+  background: #f1f1f2;
+  color: #111;
+  font-size: 16.5px;
+  line-height: 1.42;
+  letter-spacing: -0.1px;
+}
+
+.botchat__bubble--user {
+  align-self: flex-end;
+  background: #0b0b0b;
+  color: #fff;
+}
+
+/* Activity stream rows: same timeline, visually distinct from chat bubbles. */
+.botchat__activity {
+  align-self: center;
+  max-width: 86%;
+  margin: 2px 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.05);
+  color: #55575c;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.app--max-dark .botchat__activity {
+  background: rgba(255, 255, 255, 0.07);
+  color: #a7a9ae;
+}
+
+.botchat__bubble--card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 82%;
+}
+
+.botchat__bubble-text {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.42;
+}
+
+.botchat__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 16.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.botchat__action-tick { color: #12a35a; flex: none; }
+
+.botchat__connect {
+  max-width: 84%;
+  padding: 15px 16px 16px;
+  border-radius: 22px;
+  background: #f1f1f2;
+}
+
+.botchat__connect-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.botchat__appicon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #e6eefc;
+  color: #2a55d6;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.botchat__connect-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.botchat__connect-desc {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #5c5d63;
+}
+
+.botchat__warn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: #5c5d63;
+}
+
+.botchat__warn svg { color: #b8862b; flex: none; }
+
+.botchat__retry {
+  margin-top: 14px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0b0b;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.botchat__composer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px max(16px, calc((100% - 560px) / 2)) max(18px, env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+.botchat__plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.botchat__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 6px 0 18px;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.botchat__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: #111;
+  font: inherit;
+  font-size: 16.5px;
+}
+
+.botchat__input::placeholder { color: #85858b; }
+
+.botchat__mic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f1f2;
+  color: #4a4a4f;
+  cursor: pointer;
+}
+
+.botchat__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #0b0b0b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.botchat__send:disabled {
+  background: #e8e8ea;
+  color: #a2a2a8;
+  cursor: default;
+}
+
+/* The dock holds the composer and the @ mention card that floats above it. */
+.botchat__dock {
+  position: relative;
+  flex: none;
+  background: #fff;
+}
+
+.botchat__mentions {
+  position: absolute;
+  left: calc(max(16px, (100% - 560px) / 2) + 56px);
+  right: max(16px, calc((100% - 560px) / 2));
+  bottom: calc(100% + 10px);
+  z-index: 6;
+  padding: 6px 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16), 0 2px 10px rgba(0, 0, 0, 0.06);
+  max-height: 330px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.botchat__mentions::-webkit-scrollbar { width: 0; height: 0; }
+
+.botchat__mention {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 13px 22px;
+  border: 0;
+  background: none;
+  color: #101010;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.botchat__mention + .botchat__mention { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+
+.botchat__mention:hover,
+.botchat__mention:focus-visible { background: rgba(0, 0, 0, 0.04); outline: none; }
+
+.botchat__mention svg { flex: none; }
+
+.botchat__mention-name { flex: 1; min-width: 0; }
+
+@media (max-width: 420px) {
+  .botchat__bubble,
+  .botchat__bubble-text,
+  .botchat__action { font-size: 16px; }
+  .botchat__thread { padding-top: 70px; }
+}
+
+/* ---------- Agent Max chat, dark ---------- */
+.app--max-dark .botchat {
+  background: #0f1011;
+  color: #f2f2f3;
+}
+
+.app--max-dark .botchat__glass {
+  color: #f2f2f3;
+  background: rgba(32, 34, 36, 0.74);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.app--max-dark .botchat__bubble {
+  background: #1c1e20;
+  color: #f2f2f3;
+}
+
+.app--max-dark .botchat__bubble--user {
+  background: #ededf0;
+  color: #101112;
+}
+
+.app--max-dark .botchat__action {
+  background: #26282b;
+  color: #f2f2f3;
+}
+
+.app--max-dark .botchat__connect { background: #1c1e20; }
+.app--max-dark .botchat__appicon { background: #1d2b47; color: #93b4ff; }
+.app--max-dark .botchat__connect-desc,
+.app--max-dark .botchat__warn { color: #a8aaaf; }
+.app--max-dark .botchat__warn svg { color: #e0b062; }
+.app--max-dark .botchat__retry { background: #ededf0; color: #101112; }
+
+.app--max-dark .botchat__composer { background: #0f1011; }
+
+.app--max-dark .botchat__plus,
+.app--max-dark .botchat__field {
+  background: #1b1d1f;
+  color: #f2f2f3;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.app--max-dark .botchat__input { color: #f2f2f3; }
+.app--max-dark .botchat__input::placeholder { color: #8b8d92; }
+.app--max-dark .botchat__mic { background: #26282b; color: #c2c4c9; }
+.app--max-dark .botchat__send { background: #ededf0; color: #101112; }
+.app--max-dark .botchat__send:disabled { background: #26282b; color: #6f7177; }
+
+.app--max-dark .botchat__dock { background: #0f1011; }
+
+.app--max-dark .botchat__mentions {
+  background: #1b1d1f;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.app--max-dark .botchat__mention { color: #f2f2f3; }
+.app--max-dark .botchat__mention + .botchat__mention { border-top-color: rgba(255, 255, 255, 0.08); }
+.app--max-dark .botchat__mention:hover,
+.app--max-dark .botchat__mention:focus-visible { background: rgba(255, 255, 255, 0.06); }

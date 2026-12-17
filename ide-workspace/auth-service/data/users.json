@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "usr_mxmk829b_cvbiuu4d",
+      "email": "reviewer@example.com",
+      "passwordHash": "scrypt$32768$8$1$IKGUkuoMcctcaSBK9RlV2g==$6N6cs87Wh5zNmGJZ+GFjK1MiDqCmX8N+nv9DwnqmHg9tsTSH4g2GbUxEh7azxy6fVXzx85o0Wtc5Y9RQG7w4AQ==",
+      "createdAt": "2026-12-14T00:54:11.567Z"
+    },
+    {
+      "id": "usr_mxmk893q_1a6anf9z",
+      "email": "user@example.com",
+      "passwordHash": "scrypt$32768$8$1$26cbugp8FR29KXSsZF2TRw==$dezxupc+h+VkOraIUAYEODTOWdLETeGRvSFW3z6RkB8NRzyDscMloeKVoJ1B5jLhtDAmiWBXLyjXf2A4JD/H+g==",
+      "createdAt": "2026-12-14T00:54:20.438Z"
+    }
+  ]
+}

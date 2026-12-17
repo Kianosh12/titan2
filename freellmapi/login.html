@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Sign in</title>
+<style>
+  :root {
+    --o-50:  #fff7ed;
+    --o-100: #ffedd5;
+    --o-200: #fed7aa;
+    --o-300: #fdba74;
+    --o-400: #fb923c;
+    --o-500: #f97316;
+    --o-600: #ea580c;
+    --o-700: #c2410c;
+    --ink:      #2b1a0e;
+    --ink-soft: #7d6552;
+    --ink-2:    #a58f7f;
+    --line:     #f1e0cf;
+    --danger:   #dc2626;
+    --danger-bg:#fef2f2;
+    --ok:       #15803d;
+    --ok-bg:    #f0fdf4;
+    --surface:  #fffdfb;
+    --radius:   14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 28px 18px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background:
+      radial-gradient(1000px 560px at 12% -12%, var(--o-100) 0%, transparent 58%),
+      radial-gradient(860px 520px at 94% 108%, #ffd9b0 0%, transparent 56%),
+      linear-gradient(165deg, #fff9f3 0%, #fdece0 54%, #fbe2cf 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 30px 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow:
+      0 1px 2px rgba(120, 60, 10, .05),
+      0 14px 30px -14px rgba(120, 60, 10, .22),
+      0 40px 80px -44px rgba(120, 60, 10, .35);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(140deg, var(--o-400), var(--o-600));
+    box-shadow: 0 6px 14px -6px rgba(234, 88, 12, .55);
+    flex: none;
+  }
+
+  .brand-mark svg { width: 20px; height: 20px; display: block; }
+
+  .brand-name  { font-size: .98rem; font-weight: 700; letter-spacing: -.01em; }
+  .brand-tag   { font-size: .76rem; color: var(--ink-soft); }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -.02em;
+  }
+
+  .sub { margin: 0 0 22px; font-size: .87rem; color: var(--ink-soft); }
+
+  .field { margin-bottom: 15px; }
+
+  .label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  label {
+    font-size: .82rem;
+    font-weight: 650;
+    color: #573a29;
+  }
+
+  .input-wrap { position: relative; display: flex; align-items: center; }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #ead8c7;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+
+  input::placeholder { color: #bda897; }
+
+  input:hover:not(:disabled) { border-color: #ddc3ac; }
+
+  input:focus {
+    border-color: var(--o-500);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, .18);
+    background: #fffdfb;
+  }
+
+  input:disabled { background: #faf3ec; color: var(--ink-2); cursor: not-allowed; }
+
+  #password { padding-right: 52px; }
+
+  .peek {
+    position: absolute;
+    right: 6px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .peek:hover:not(:disabled) { background: var(--o-50); color: var(--o-700); }
+  .peek:focus-visible { outline: 2px solid var(--o-500); outline-offset: 1px; }
+  .peek:disabled { opacity: .5; cursor: not-allowed; }
+  .peek svg { width: 19px; height: 19px; display: block; }
+
+  input[aria-invalid="true"] {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, .14);
+  }
+
+  .err {
+    display: none;
+    margin: 6px 0 0;
+    font-size: .78rem;
+    font-weight: 550;
+    color: var(--danger);
+  }
+  .err.show { display: block; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 0 20px;
+    font-size: .83rem;
+  }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .check input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    border: 1.5px solid #dcc5af;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    flex: none;
+    transition: background .15s ease, border-color .15s ease;
+  }
+
+  .check input:checked {
+    background: var(--o-500);
+    border-color: var(--o-500);
+  }
+
+  .check input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1.5px;
+    width: 4px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .check input:focus-visible {
+    outline: 2px solid var(--o-500);
+    outline-offset: 2px;
+  }
+
+  a.link {
+    color: var(--o-600);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  a.link:hover { text-decoration: underline; }
+  a.link:focus-visible { outline: 2px solid var(--o-500); outline-offset: 2px; }
+
+  .submit {
+    position: relative;
+    width: 100%;
+    padding: 13px 16px;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    color: #fff;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: linear-gradient(140deg, var(--o-500), var(--o-600));
+    box-shadow: 0 10px 22px -10px rgba(234, 88, 12, .66);
+    transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
+  }
+
+  .submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -10px rgba(234, 88, 12, .72);
+    filter: saturate(1.05);
+  }
+  .submit:active:not(:disabled) { transform: translateY(0); }
+  .submit:focus-visible { outline: 2px solid var(--o-700); outline-offset: 3px; }
+  .submit:disabled { cursor: not-allowed; opacity: .92; }
+
+  .submit[data-loading="true"] .submit-text { visibility: hidden; }
+
+  .spinner {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2.5px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  .submit[data-loading="true"] .spinner { display: block; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .note {
+    display: none;
+    margin-top: 15px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    font-size: .83rem;
+    font-weight: 550;
+    text-align: center;
+  }
+  .note.show { display: block; }
+  .note.err-state { color: var(--danger); background: var(--danger-bg); border: 1px solid #fecaca; }
+  .note.ok-state  { color: var(--ok);     background: var(--ok-bg);    border: 1px solid #bbf7d0; }
+
+  .foot {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: .82rem;
+    color: var(--ink-soft);
+  }
+
+  .hint {
+    margin: 17px 0 0;
+    padding-top: 15px;
+    border-top: 1px dashed var(--line);
+    font-size: .76rem;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .hint code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .75rem;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--o-50);
+    color: var(--o-700);
+  }
+
+  .done { display: none; text-align: center; padding: 8px 0 4px; }
+  .done.show { display: block; }
+
+  .done .badge {
+    width: 60px;
+    height: 60px;
+    margin: 4px auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--o-400), var(--o-600));
+    box-shadow: 0 12px 26px -10px rgba(234, 88, 12, .72);
+    animation: pop .34s cubic-bezier(.2,.9,.3,1.4) both;
+  }
+  .done .badge svg { width: 29px; height: 29px; }
+
+  @keyframes pop {
+    from { transform: scale(.5); opacity: 0; }
+    to   { transform: scale(1);  opacity: 1; }
+  }
+
+  .done h2 {
+    margin: 0 0 8px;
+    font-size: 1.28rem;
+    font-weight: 750;
+    letter-spacing: -.02em;
+  }
+  .done p { margin: 0 0 20px; font-size: .88rem; color: var(--ink-soft); }
+  .done p strong { color: var(--ink); font-weight: 650; }
+
+  .ghost {
+    width: 100%;
+    padding: 11px 16px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 650;
+    color: var(--o-700);
+    background: var(--o-50);
+    border: 1px solid var(--o-200);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .ghost:hover { background: var(--o-100); border-color: var(--o-300); }
+  .ghost:focus-visible { outline: 2px solid var(--o-600); outline-offset: 2px; }
+
+  @media (max-width: 430px) {
+    body { padding: 16px 12px; }
+    .card { padding: 26px 20px 22px; border-radius: 18px; }
+    h1 { font-size: 1.32rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 3.5v17M3.5 12h17"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Citrus</div>
+      <div class="brand-tag">Internal tools</div>
+    </div>
+  </div>
+
+  <!-- Sign-in view -->
+  <div id="signInView">
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to continue to your Citrus workspace.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <div class="label-row"><label for="email">Email address</label></div>
+        <div class="input-wrap">
+          <input type="email" id="email" name="email" placeholder="you@company.com"
+                 autocomplete="email" spellcheck="false"
+                 aria-describedby="emailError" required>
+        </div>
+        <p class="err" id="emailError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row"><label for="password">Password</label></div>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password"
+                 placeholder="At least 8 characters"
+                 autocomplete="current-password"
+                 aria-describedby="passwordError" required>
+          <button type="button" class="peek" id="peek" aria-label="Show password" aria-pressed="false">
+            <svg id="iconEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="iconEyeOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <path d="M10.6 5.7A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.9"/>
+              <path d="M6.6 6.7A17 17 0 0 0 2.5 12S6 18.5 12 18.5a9.7 9.7 0 0 0 4.2-.95"/>
+              <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+              <path d="M3 3l18 18"/>
+            </svg>
+          </button>
+        </div>
+        <p class="err" id="passwordError" role="alert"></p>
+      </div>
+
+      <div class="row">
+        <label class="check" for="remember">
+          <input type="checkbox" id="remember" name="remember">
+          <span>Remember me</span>
+        </label>
+        <a class="link" href="#reset" id="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">
+        <span class="submit-text">Sign in</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+
+      <div class="note" id="note" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="foot">No account yet? <a class="link" href="#signup" id="signup">Request access</a></p>
+
+    <p class="hint">
+      Demo account — <code>demo@citrus.app</code> / <code>orange123</code>
+    </p>
+  </div>
+
+  <!-- Signed-in view -->
+  <div class="done" id="doneView" role="status" aria-live="polite">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 12.5l5 5 10-10.5"/>
+      </svg>
+    </div>
+    <h2>You're signed in</h2>
+    <p>Welcome back, <strong id="whoEmail">—</strong>.</p>
+    <button type="button" class="ghost" id="signOut">Sign out</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEMO_EMAIL    = "demo@citrus.app";
+  var DEMO_PASSWORD = "orange123";
+  var MIN_PW        = 8;
+  var EMAIL_RE      = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  var STORE_KEY     = "citrus.rememberedEmail";
+
+  var form       = document.getElementById("loginForm");
+  var email      = document.getElementById("email");
+  var password   = document.getElementById("password");
+  var emailErr   = document.getElementById("emailError");
+  var passErr    = document.getElementById("passwordError");
+  var note       = document.getElementById("note");
+  var submit     = document.getElementById("submitBtn");
+  var peek       = document.getElementById("peek");
+  var iconEye    = document.getElementById("iconEye");
+  var iconEyeOff = document.getElementById("iconEyeOff");
+  var remember   = document.getElementById("remember");
+  var signInView = document.getElementById("signInView");
+  var doneView   = document.getElementById("doneView");
+  var whoEmail   = document.getElementById("whoEmail");
+  var signOut    = document.getElementById("signOut");
+
+  // Restore remembered email, if any.
+  try {
+    var saved = window.localStorage.getItem(STORE_KEY);
+    if (saved) { email.value = saved; remember.checked = true; }
+  } catch (e) { /* storage may be unavailable — ignore */ }
+
+  function setError(input, node, message) {
+    if (message) {
+      node.textContent = message;
+      node.classList.add("show");
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      node.textContent = "";
+      node.classList.remove("show");
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function clearNote() {
+    note.className = "note";
+    note.textContent = "";
+  }
+
+  function showNote(message, kind) {
+    note.textContent = message;
+    note.className = "note show " + (kind === "ok" ? "ok-state" : "err-state");
+  }
+
+  function validateEmail(show) {
+    var v = email.value.trim();
+    var msg = "";
+    if (!v)            msg = "Please enter your email address.";
+    else if (!EMAIL_RE.test(v)) msg = "That doesn't look like a valid email address.";
+    if (show) setError(email, emailErr, msg);
+    return !msg;
+  }
+
+  function validatePassword(show) {
+    var v = password.value;
+    var msg = "";
+    if (!v)            msg = "Please enter your password.";
+    else if (v.length < MIN_PW) msg = "Password must be at least " + MIN_PW + " characters.";
+    if (show) setError(password, passErr, msg);
+    return !msg;
+  }
+
+  function setLoading(on) {
+    submit.disabled = on;
+    submit.dataset.loading = on ? "true" : "false";
+    submit.setAttribute("aria-busy", on ? "true" : "false");
+    email.disabled = on;
+    password.disabled = on;
+    peek.disabled = on;
+    remember.disabled = on;
+  }
+
+  // Live validation as the user types.
+  email.addEventListener("input", function () {
+    clearNote();
+    if (email.value.trim()) validateEmail(true);
+    else setError(email, emailErr, "");
+  });
+
+  password.addEventListener("input", function () {
+    clearNote();
+    if (password.value) validatePassword(true);
+    else setError(password, passErr, "");
+  });
+
+  email.addEventListener("blur", function () {
+    if (email.value.trim()) validateEmail(true);
+  });
+
+  password.addEventListener("blur", function () {
+    if (password.value) validatePassword(true);
+  });
+
+  // Show / hide password.
+  peek.addEventListener("click", function () {
+    var hidden = password.type === "password";
+    password.type = hidden ? "text" : "password";
+    iconEye.style.display = hidden ? "none" : "block";
+    iconEyeOff.style.display = hidden ? "block" : "none";
+    peek.setAttribute("aria-pressed", hidden ? "true" : "false");
+    peek.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+    password.focus();
+  });
+
+  // Submit.
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearNote();
+
+    var okEmail = validateEmail(true);
+    var okPass  = validatePassword(true);
+
+    if (!okEmail || !okPass) {
+      (!okEmail ? email : password).focus();
+      showNote("Please fix the highlighted fields and try again.", "err");
+      return;
+    }
+
+    setLoading(true);
+
+    // Simulated request — nothing leaves the page.
+    window.setTimeout(function () {
+      var mail = email.value.trim();
+      var pass = password.value;
+
+      if (mail.toLowerCase() !== DEMO_EMAIL || pass !== DEMO_PASSWORD) {
+        setLoading(false);
+        if (pass !== DEMO_PASSWORD) {
+          setError(password, passErr, "Incorrect password for this account.");
+          password.focus();
+        }
+        showNote("Email or password is incorrect. Try the demo account below.", "err");
+        return;
+      }
+
+      try {
+        if (remember.checked) window.localStorage.setItem(STORE_KEY, mail);
+        else window.localStorage.removeItem(STORE_KEY);
+      } catch (e) { /* ignore */ }
+
+      whoEmail.textContent = mail;
+      signInView.style.display = "none";
+      doneView.classList.add("show");
+      setLoading(false);
+      signOut.focus();
+    }, 850);
+  });
+
+  // Sign out.
+  signOut.addEventListener("click", function () {
+    doneView.classList.remove("show");
+    signInView.style.display = "";
+    form.reset();
+    setError(email, emailErr, "");
+    setError(password, passErr, "");
+    clearNote();
+    password.type = "password";
+    iconEye.style.display = "block";
+    iconEyeOff.style.display = "none";
+    peek.setAttribute("aria-pressed", "false");
+    peek.setAttribute("aria-label", "Show password");
+    email.focus();
+  });
+
+  // Non-navigating secondary links.
+  document.getElementById("forgot").addEventListener("click", function (e) {
+    e.preventDefault();
+    showNote("A reset link would be sent to your inbox. (Demo — nothing was sent.)", "ok");
+  });
+
+  document.getElementById("signup").addEventListener("click", function (e) {
+    e.preventDefault();
+    showNote("Access requests go to your admin. (Demo — nothing was sent.)", "ok");
+  });
+})();
+</script>
+</body>
+</html>

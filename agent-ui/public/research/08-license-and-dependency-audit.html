@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence &amp; dependency audit — NeuroMesh Open-Source Agent Discovery</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body class="doc-page">
+<header class="doc-topbar">
+  <a class="back" href="./"><span aria-hidden="true">←</span> Open-Source Agent Discovery</a>
+  <span class="doc-count">NeuroMesh · 2026-12-06</span>
+</header>
+<main class="doc-shell">
+  <p class="doc-eyebrow">Document 08 of 09</p>
+  <h1 class="doc-title">Licence &amp; dependency audit</h1>
+  <p class="doc-lede">What can be imported, what must stay reference-only, and the runtime coupling.</p>
+  <article class="prose">
+<p>This audit is about <strong>redistribution risk and framework coupling</strong>, not about permission to import anything: the mission forbade importing. Every statement below comes from the repository licence files and the definition bodies actually read.</p>
+<h2 id="81-repository-licences">8.1 Repository licences</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Licence (API)</th>
+<th>Implication for reuse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>msitarzewski/agency-agents</td>
+<td>MIT</td>
+<td>permissive; attribution + licence text retained</td>
+</tr>
+<tr>
+<td>wshobson/agents</td>
+<td>MIT</td>
+<td>permissive</td>
+</tr>
+<tr>
+<td>VoltAgent/awesome-codex-subagents</td>
+<td>MIT</td>
+<td>permissive</td>
+</tr>
+<tr>
+<td>autohandai/awesome-sub-agents</td>
+<td>MIT</td>
+<td>permissive, but a mirror (see 06)</td>
+</tr>
+<tr>
+<td>yeaight7/awesome-ai-devtools</td>
+<td>MIT (catalog)</td>
+<td>catalogue MIT; <strong>each listed tool carries its own licence</strong></td>
+</tr>
+<tr>
+<td>mattpocock/skills</td>
+<td>MIT</td>
+<td>permissive</td>
+</tr>
+<tr>
+<td>obra/superpowers</td>
+<td>MIT</td>
+<td>permissive</td>
+</tr>
+<tr>
+<td>addyosmani/agent-skills</td>
+<td>MIT</td>
+<td>permissive</td>
+</tr>
+<tr>
+<td>anthropics/skills</td>
+<td>see repository</td>
+<td>not verified in this run (metadata tier)</td>
+</tr>
+<tr>
+<td>lst97/claude-code-sub-agents</td>
+<td>see repository</td>
+<td>not verified in this run (metadata tier)</td>
+</tr>
+<tr>
+<td>hashicorp/agent-skills</td>
+<td>MPL-2.0 (per API)</td>
+<td>file-level copyleft on modified MPL files</td>
+</tr>
+<tr>
+<td>cloudflare/security-audit-skill</td>
+<td>see repository</td>
+<td>not verified in this run (metadata tier)</td>
+</tr>
+<tr>
+<td>affaan-m/ECC</td>
+<td>see repository</td>
+<td>not verified in this run (metadata tier)</td>
+</tr>
+<tr>
+<td>davepoon/buildwithclaude</td>
+<td>see repository</td>
+<td>not verified in this run (metadata tier)</td>
+</tr>
+</tbody>
+</table>
+<p>Exact per-repository values read from the GitHub API in this run: see <code>09-research-evidence.json</code> → <code>repositories</code>.</p>
+<h2 id="82-licence-distribution-across-the-1519-read-records">8.2 Licence distribution across the 1,519 read records</h2>
+<table>
+<thead>
+<tr>
+<th>Licence</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIT</td>
+<td>1253</td>
+</tr>
+<tr>
+<td>not specified</td>
+<td>124</td>
+</tr>
+<tr>
+<td>Apache-2.0</td>
+<td>106</td>
+</tr>
+<tr>
+<td>AGPL-3.0</td>
+<td>14</td>
+</tr>
+<tr>
+<td>NOASSERTION</td>
+<td>7</td>
+</tr>
+<tr>
+<td>GPL-3.0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>FSL-1.1-ALv2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>GPL-3.0-or-later</td>
+<td>1</td>
+</tr>
+<tr>
+<td>BSD-3-Clause</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Elastic-2.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MIT-0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>CC0-1.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SSPL-1.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>LicenseRef-PolyForm-Shield-1.0.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>BUSL-1.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MIT AND Apache-2.0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>W3C</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="83-non-permissive-entries-blocking-for-direct-reuse">8.3 Non-permissive entries (blocking for direct reuse)</h2>
+<ul>
+<li>Agent Notifications — GPL-3.0-or-later — yeaight7/awesome-ai-devtools <code>data/tools.yml#agent-notifications</code></li>
+<li>Agent QA — FSL-1.1-ALv2 — yeaight7/awesome-ai-devtools <code>data/tools.yml#agent-qa</code></li>
+<li>AIGNE DocSmith — Elastic-2.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#aigne-docsmith</code></li>
+<li>Browserless — SSPL-1.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#browserless</code></li>
+<li>DESIGN:OS CLI — LicenseRef-PolyForm-Shield-1.0.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#design-os-cli</code></li>
+<li>Dify — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#dify</code></li>
+<li>dotskills — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#dotskills</code></li>
+<li>Firecrawl — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#firecrawl</code></li>
+<li>Grafana GenAI Observability — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#grafana-genai-observability</code></li>
+<li>HyperAgent — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#hyperagent</code></li>
+<li>Ivy Tendril — FSL-1.1-ALv2 — yeaight7/awesome-ai-devtools <code>data/tools.yml#ivy-tendril</code></li>
+<li>KoboldCpp — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#koboldcpp</code></li>
+<li>Langfuse — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#langfuse</code></li>
+<li>Langtrace — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#langtrace</code></li>
+<li>LangWatch — BUSL-1.1 — yeaight7/awesome-ai-devtools <code>data/tools.yml#langwatch</code></li>
+<li>Local LLM Docker (mythrantic) — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#local-llm-docker-mythrantic</code></li>
+<li>MCP GitHub Actions — GPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#mcp-github-actions</code></li>
+<li>mcp-cli (wong2) — GPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#mcp-cli-wong2</code></li>
+<li>Open WebUI Platform — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#open-webui-platform</code></li>
+<li>OpenObserve LLM Observability — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#openobserve-llm-observability</code></li>
+<li>Orbi — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#orbi</code></li>
+<li>Pleng — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#pleng</code></li>
+<li>PostHog LLM Analytics — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#posthog-llm-analytics</code></li>
+<li>Refact.ai — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#refact-ai</code></li>
+<li>Renovate — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#renovate</code></li>
+<li>Skyvern — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#skyvern</code></li>
+<li>Smithery CLI — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#smithery-cli</code></li>
+<li>Smithery MCP Installer Server — GPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#smithery-mcp-installer-server</code></li>
+<li>Sweep — NOASSERTION — yeaight7/awesome-ai-devtools <code>data/tools.yml#sweep</code></li>
+<li>TabbyAPI — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#tabbyapi</code></li>
+<li>text-generation-webui — AGPL-3.0 — yeaight7/awesome-ai-devtools <code>data/tools.yml#text-generation-webui</code></li>
+</ul>
+<p><strong>31 records</strong> carry a copyleft/non-standard licence. They stay REFERENCE ONLY regardless of quality score.</p>
+<p><strong>0 records</strong> have no licence field at all; a missing licence means <em>all rights reserved</em> by default and must be treated as non-reusable.</p>
+<h2 id="84-framework-coupling">8.4 Framework coupling</h2>
+<table>
+<thead>
+<tr>
+<th>Coupling signal</th>
+<th>Definitions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declares model</td>
+<td>416</td>
+</tr>
+<tr>
+<td>declares tools frontmatter</td>
+<td>202</td>
+</tr>
+<tr>
+<td>claude-code coupling</td>
+<td>33</td>
+</tr>
+<tr>
+<td>subagent/Task API coupling</td>
+<td>27</td>
+</tr>
+<tr>
+<td>plugin manifest reference</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<p>Only ~3% of definitions hard-depend on a specific agent runtime; the rest are portable markdown/TOML text. That is the single most important portability finding: the corpus is <strong>text, not code</strong>, so adaptation cost is editorial, not architectural.</p>
+<p>Tool entries are a different matter: they are links to external products with their own licences, service terms and often paid APIs. None were fetched or installed.</p>
+
+  </article>
+<nav class="doc-pager">
+<a class="pager-prev" href="07-recommendations.html"><span>Previous</span>Recommendations</a>
+<a class="pager-next" href="09-research-evidence.html"><span>Next</span>Research evidence</a>
+</nav>
+<footer class="doc-foot">NeuroMesh Software Engineering Unit · read-only research, evidence pinned to the commits in the source index.</footer>
+</main>
+</body>
+</html>

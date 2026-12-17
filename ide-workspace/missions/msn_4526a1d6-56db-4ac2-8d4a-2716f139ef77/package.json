@@ -1,0 +1,12 @@
+{
+  "name": "login-form",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persian RTL login form with client-side validation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/validation.test.js tests/dom-interaction.test.js"
+  }
+}

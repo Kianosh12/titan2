@@ -1,0 +1,257 @@
+{
+  "db": "data/writeflow.db",
+  "startedAt": "2026-12-12T08:31:12.010Z",
+  "checks": [
+    {
+      "id": "db.migrated",
+      "ok": true,
+      "detail": "data/writeflow.db"
+    },
+    {
+      "id": "api.account.create",
+      "ok": true,
+      "detail": {
+        "a": 201,
+        "b": 201
+      }
+    },
+    {
+      "id": "api.party.create",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "id": "fixture.expense.created",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "id": "ui.writeSection.rendered",
+      "ok": true,
+      "detail": "6 forms"
+    },
+    {
+      "id": "ui.noConsoleErrors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "tx.create.confirmedByServer",
+      "ok": true,
+      "detail": {
+        "text": "تراکنش ثبت شد. شناسه 2",
+        "kind": "success"
+      }
+    },
+    {
+      "id": "tx.create.persistsAfterReload",
+      "ok": true,
+      "detail": "2026-03-01فروش نقدی تست t5درآمد۲۵۰٬۰۰۰ثبت‌شدهویرایشابطال"
+    },
+    {
+      "id": "tx.create.sameValuesAfterReload",
+      "ok": true,
+      "detail": "202603015250000"
+    },
+    {
+      "id": "filter.{\"type\":\"income\"}.renderedEqualsBackend",
+      "ok": true,
+      "detail": {
+        "ui": {
+          "rendered": 1,
+          "backendTotal": 1,
+          "rowsInDom": 1
+        },
+        "backend": 1
+      }
+    },
+    {
+      "id": "filter.{\"type\":\"income\"}.narrowed",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "id": "filter.{\"type\":\"expense\"}.renderedEqualsBackend",
+      "ok": true,
+      "detail": {
+        "ui": {
+          "rendered": 1,
+          "backendTotal": 1,
+          "rowsInDom": 1
+        },
+        "backend": 1
+      }
+    },
+    {
+      "id": "filter.{\"type\":\"expense\"}.narrowed",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "id": "filter.{\"q\":\"فروش\"}.renderedEqualsBackend",
+      "ok": true,
+      "detail": {
+        "ui": {
+          "rendered": 1,
+          "backendTotal": 1,
+          "rowsInDom": 1
+        },
+        "backend": 1
+      }
+    },
+    {
+      "id": "filter.{\"q\":\"فروش\"}.narrowed",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "id": "filter.{\"q\":\"ZZZ-NO-SUCH-RECORD\"}.emptyStateExplicit",
+      "ok": true,
+      "detail": {
+        "rendered": 0,
+        "backendTotal": 0,
+        "rowsInDom": 0,
+        "message": "برای این فیلتر ردیفی وجود ندارد.",
+        "scope": "empty"
+      }
+    },
+    {
+      "id": "filter.{\"from\":\"2020-01-01\",\"to\":\"2020-01-31\"}.emptyStateExplicit",
+      "ok": true,
+      "detail": {
+        "rendered": 0,
+        "backendTotal": 0,
+        "rowsInDom": 0,
+        "message": "برای این فیلتر ردیفی وجود ندارد.",
+        "scope": "empty"
+      }
+    },
+    {
+      "id": "validation.invalidAmount.inlineMessage",
+      "ok": true,
+      "detail": "مبلغ نامعتبر است؛ فقط رقم وارد کنید."
+    },
+    {
+      "id": "validation.invalidAmount.countUnchanged",
+      "ok": true,
+      "detail": {
+        "before": 2,
+        "after": 2
+      }
+    },
+    {
+      "id": "transfer.sameAccount.refusedInline",
+      "ok": true,
+      "detail": "حساب مبدأ و مقصد باید متفاوت باشند."
+    },
+    {
+      "id": "transfer.real.posted",
+      "ok": true,
+      "detail": 1700000
+    },
+    {
+      "id": "transfer.incomeExpenseNeutral",
+      "ok": true,
+      "detail": {
+        "before": [
+          250000,
+          50000
+        ],
+        "after": [
+          250000,
+          50000
+        ]
+      }
+    },
+    {
+      "id": "transfer.cashTotalUnchanged",
+      "ok": true,
+      "detail": {
+        "before": 1700000,
+        "after": 1700000
+      }
+    },
+    {
+      "id": "invoice.partyRequired.inlineMessage",
+      "ok": true,
+      "detail": "partyId is required"
+    },
+    {
+      "id": "invoice.create.viaForm",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "id": 1,
+        "total": 400000
+      }
+    },
+    {
+      "id": "invoice.create.successBanner",
+      "ok": true,
+      "detail": {
+        "banner": "فاکتور INV-UI-274182 ثبت شد.",
+        "errors": [],
+        "party": "1",
+        "expectedNumber": "INV-UI-274182"
+      }
+    },
+    {
+      "id": "invoice.create.viaApi",
+      "ok": true,
+      "detail": "201 {\"id\":2,\"number\":\"INV-T5-001\",\"party_id\":1,\"issue_date\":\"2026-03-01\",\"due_date\":\"2026-03-20\",\"total_minor\":400000,\"status\":\"unpaid\",\"is_demo\":0,\"created_at\":\"20"
+    },
+    {
+      "id": "payment.first.accepted",
+      "ok": true,
+      "detail": "پرداخت ثبت شد. برای ثبت پرداخت تازه دکمه «پرداخت جدید» را بزنید."
+    },
+    {
+      "id": "payment.second.duplicateVisible",
+      "ok": true,
+      "detail": {
+        "banner": "این پرداخت قبلاً ثبت شده است (پرداخت تکراری). (کد DUPLICATE_PAYMENT)",
+        "inline": "این پرداخت قبلاً ثبت شده است (پرداخت تکراری)."
+      }
+    },
+    {
+      "id": "payment.second.outstandingUnchanged",
+      "ok": true,
+      "detail": {
+        "before": 250000,
+        "after": 250000
+      }
+    },
+    {
+      "id": "phone.noHorizontalOverflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "controlsUnder44": 0,
+        "forms": 6
+      }
+    },
+    {
+      "id": "phone.tapTargetsAtLeast44",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "id": "browser.noUnexpectedPageErrors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "notes": [
+    "first payment outstanding on screen: مانده فاکتور INV-T5-001: ۲۵۰٬۰۰۰ · وضعیت: partially_paid | server: 250000"
+  ],
+  "base": "http://127.0.0.1:65396",
+  "expectedConsoleResponses": 2,
+  "finishedAt": "2026-12-12T08:31:20.482Z",
+  "totals": {
+    "total": 33,
+    "pass": 33,
+    "fail": 0,
+    "level": "browser"
+  }
+}

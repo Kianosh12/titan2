@@ -1,0 +1,52 @@
+/* Twin-orbit loader: a core dot with two dots circling it. */
+.twin-orbit {
+  position: relative;
+  display: inline-block;
+  width: var(--twin-orbit-size, 30px);
+  height: var(--twin-orbit-size, 30px);
+  flex: none;
+  vertical-align: middle;
+  color: currentColor;
+}
+
+.twin-orbit__core,
+.twin-orbit__moon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.twin-orbit__moon {
+  transform: rotate(0deg) translate(155%);
+  animation: twin-orbit-spin var(--twin-orbit-duration, 1s) ease infinite;
+  will-change: transform;
+}
+
+.twin-orbit__moon--b {
+  animation-delay: calc(var(--twin-orbit-duration, 1s) * -0.5);
+}
+
+@keyframes twin-orbit-spin {
+  from {
+    transform: rotate(0deg) translate(155%);
+  }
+  to {
+    transform: rotate(360deg) translate(155%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twin-orbit__moon {
+    animation: none;
+  }
+  .twin-orbit__moon--a {
+    transform: rotate(0deg) translate(155%);
+  }
+  .twin-orbit__moon--b {
+    transform: rotate(180deg) translate(155%);
+  }
+}

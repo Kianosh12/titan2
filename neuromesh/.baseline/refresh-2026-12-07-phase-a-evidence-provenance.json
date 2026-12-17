@@ -1,0 +1,78 @@
+{
+  "kind": "baseline_refresh",
+  "mission": "NEUROMESH-MASTER-COMPLETION-001",
+  "phase": "A — evidence provenance, D — collective synthesis and review-node acceptance, with the unrecorded Phase B acceptance drift they follow",
+  "recorded_at": "2026-12-07",
+  "previous_stamp": "2026-12-06 master-completion-001 phase C negotiation commit",
+  "new_stamp": "2026-12-07 master-completion-001 phases A+D validation, review nodes and scenario matrix",
+  "git": {
+    "workspace": "b3d7f9e4c7e783f6d2194aff082e7c6207de05b9",
+    "freellmapi": "e984c83295c81512404979130b80577d40d8ee34"
+  },
+  "policy": "Accepted-source baseline (tools/record-baseline.mjs; research/runtime-maturity-acceptance.md:80). A refresh is allowed only when the drift is exactly the mission's files, each named here, and protected_paths plus unrelated dirty content are untouched.",
+  "counts": { "before": 900, "after": 904 },
+  "unexpected": { "changed": [], "added": [], "removed": [] },
+  "entries": [
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/host.ts",
+      "change": "modified",
+      "sha256_before": "642b0f34090f8a42ec702b584fb383bc873879b3afb5d239e19366fbe6a91515",
+      "sha256_after": "b5b47e85c3610d6ac9859758bf92699560fd6ff6309370c307902837f78632c6",
+      "reason": "Phase B: task verdicts pass through deterministic acceptance-criteria coverage and completion fails on any failed verdict. Phase A: every verification invocation gets its own evaluator identity (core-verifier-N) and evidence id (task-independent-N) instead of a constant verifier, with N restored from the committed verdicts, and the verifier evidence records its attempt lineage as that invocation identity instead of null. Phase D: after pass 2 the host builds the mission synthesis from committed outcomes, artifacts, verdicts and ledger evidence, stores it in the result and appends a synthesis_finished stage."
+    },
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts",
+      "change": "modified",
+      "sha256_before": null,
+      "sha256_after": "1f96218788250f76faf4d0f52ca20d2d36dbb1805ec657cde6b608891fdd8fc7",
+      "reason": "Phase B: verifier reports are mapped into the acceptance coverage the worker checks. This file's Phase B drift was never recorded in its own refresh record; the prior hash is therefore not available rather than guessed."
+    },
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/acceptance.ts",
+      "change": "added",
+      "sha256_after": "05e28241fde388d29e48645c85a3daa2f1e410022b6a165c20b8d4459580fe10",
+      "reason": "Phase B: deterministic acceptance-criteria coverage; a verifier success that does not evidence every planned criterion is refused."
+    },
+    {
+      "file": "freellmapi/cloudflare/tests/neuromesh-host.test.ts",
+      "change": "modified",
+      "sha256_before": null,
+      "sha256_after": "07b88819438fbbd28191e66ad353e165608239860d4b191e944a3610b7d39a51",
+      "reason": "Phase B: host fixture names the default acceptance criteria. Phase A: asserts that each task's verification carries a distinct per-invocation evaluator id. Phase D: asserts the result carries a synthesis built from the committed records and a synthesis_finished stage. Review-node pass: adds a scripted verifier refusal hook and proves an advisory review failure leaves the mission completed. Prior hash unavailable for the same reason as verifier-adapter.ts."
+    },
+    {
+      "file": "freellmapi/cloudflare/tests/neuromesh-acceptance.test.ts",
+      "change": "added",
+      "sha256_after": "cdb16c5286ab311bbb218375b2b77bd98b80c343cf8fde3eff86b9b694a748e7",
+      "reason": "Phase B: coverage refusal, full coverage and missing-criteria tests."
+    },
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/synthesis-adapter.ts",
+      "change": "added",
+      "sha256_after": "2a838da8e42a79e68e2d41edb2c8532412661460feadb2ef9eea6cbbcc316d23",
+      "reason": "Phase D: maps committed outcomes, artifacts, verdicts and ledger evidence into neuromesh/src/collaboration/synthesis.ts; skipped tasks are listed with reasons and never turned into findings. Validation pass: findings carry verification_status 'verified' with confidence/uncertainty null instead of an invented 1/0, and the exact records are returned for audit."
+    },
+    {
+      "file": "freellmapi/cloudflare/tests/neuromesh-synthesis.test.ts",
+      "change": "added",
+      "sha256_after": "5bd282789d7185c0c09e57892f425e0eed12848798dd933788fae652754a5150",
+      "reason": "Phase D: cross-team contradiction, tampered-digest evidence, skipped tasks and artifact traceability. Validation pass: verifier-refused task, empty synthesis, no invented scores and deterministic output."
+    },
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts",
+      "change": "modified",
+      "sha256_before": null,
+      "sha256_after": "77a35dfcb6298c6319a7c3b48a3f752cbfbd111ee255972140f2277c3da7e7ad",
+      "reason": "Review-node pass: plan origins mark review nodes advisory so a failed review verdict is recorded without rejecting satisfied producers. Prior hash unavailable (the baseline was re-recorded without a drift dump before this entry existed)."
+    }
+  ],
+  "protected_paths_absorbed": "none",
+  "protected_files_unchanged": {
+    "agent-ui/src/hooks/useChatEngine.ts": "55db5486a5d2a1ee450e6becccea21de57313b0c6d46edf01a4b0e910c9cd8a3",
+    "agent-ui/src/api/orchestrator.ts": "6abb62909b89742d1cd487f5e4c8142c15d1a42ab2f0ae70b0467479bf47e8ad",
+    "freellmapi/cloudflare/src/agent-core/agent-registry.ts": "2b26b4056e1a06cbfad8df234da52d11324a33ba460d767e496e3ac5d78f5afd",
+    "freellmapi/cloudflare/src/bridge-hub.ts": "81c8e786f3b5b351aa4371aa555dbc0cc7f754131884e07051e535d5cb604d45"
+  },
+  "note": "Phase A core changes (neuromesh/src/hierarchy/evaluation.ts, runtime.ts, tests) are outside protected_paths; the guard's unprotected scope is covered by the neuromesh suite.",
+  "drift_detection_after_refresh": "neuromesh/tests/baseline.test.ts keeps hashing every protected_path (file_count > 800) and pins both git HEADS, so any later unexpected change still fails the guard."
+}

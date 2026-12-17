@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations — NeuroMesh Open-Source Agent Discovery</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body class="doc-page">
+<header class="doc-topbar">
+  <a class="back" href="./"><span aria-hidden="true">←</span> Open-Source Agent Discovery</a>
+  <span class="doc-count">NeuroMesh · 2026-12-06</span>
+</header>
+<main class="doc-shell">
+  <p class="doc-eyebrow">Document 07 of 09</p>
+  <h1 class="doc-title">Recommendations</h1>
+  <p class="doc-lede">Per-specialty verdicts: adopt, adapt, compose or reference.</p>
+  <article class="prose">
+<p>One decision per specialty, produced from the measured rows in <code>05</code> and the buckets in <code>02</code>. The rule applied:</p>
+<ul>
+<li>≥3 sources scoring ≥24 → <strong>ADOPT the strongest, ADAPT a second, build nothing</strong></li>
+<li>1–2 sources or scores &lt;24 → <strong>ADAPT/COMPOSE</strong>; the missing Core role must be authored</li>
+<li>0 sources → <strong>BUILD FROM SCRATCH</strong> (a real gap, not a quota to fill)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Specialty</th>
+<th>Sources</th>
+<th>Core (≥24)</th>
+<th>Recommended action</th>
+<th>Anchor source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network Engineering</td>
+<td>Network Architecture &amp; Design</td>
+<td>3</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Network Engineer</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>TCP/IP &amp; Network Protocols</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>connectivity-triage</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>Routing &amp; Switching</td>
+<td>3</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Network Engineer</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>Network Automation &amp; Programmability</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>observability-monitoring-network-engineer</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>SDN &amp; NFV</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>Distributed Networking</td>
+<td>9</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>cloud-infrastructure-kubernetes-architect</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>Network Monitoring &amp; Observability</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>protocol-reverse-engineering</td>
+</tr>
+<tr>
+<td>Network Engineering</td>
+<td>Network Security</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>hybrid-cloud-networking</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Linux Engineering</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Windows Engineering</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>ad-security-reviewer</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Kernel &amp; System Internals</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>System Programming</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>posix-shell-pro</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Process &amp; Memory Management</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>c-pro</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Drivers &amp; Hardware Interfaces</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>Embedded Firmware Engineer</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Filesystem Engineering</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Shell &amp; Command-line Tooling</td>
+<td>21</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Developer Advocate</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>System Administration &amp; Automation</td>
+<td>10</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>IT Service Manager</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>Virtualization</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>hybrid-cloud-architect</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>RAG &amp; Knowledge Engineering</td>
+<td>12</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>RAG Pipeline Engineer</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>Transformer &amp; Model Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>Fine-tuning &amp; Model Training</td>
+<td>10</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>llm-finetuning-eval-engineer</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>Agentic AI &amp; Cognitive Systems</td>
+<td>19</td>
+<td>3</td>
+<td>ADOPT <code>Agentic Identity &amp; Trust Architect</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Agentic Identity &amp; Trust Architect</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>AI Infrastructure &amp; Inference</td>
+<td>6</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>ml-engineer</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>AI Evaluation &amp; Alignment</td>
+<td>12</td>
+<td>3</td>
+<td>ADOPT <code>Project Shepherd</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Project Shepherd</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>Computer Vision &amp; Multimodal AI</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>ai-engineer</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>AI Data Engineering</td>
+<td>3</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>dataset-curation</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Backend Architecture &amp; System Design</td>
+<td>8</td>
+<td>3</td>
+<td>ADOPT <code>prompt-engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>prompt-engineer</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>API Engineering</td>
+<td>19</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Payments &amp; Billing Engineer</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Microservices Architecture</td>
+<td>31</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Backend Architect</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Distributed Systems &amp; Event-driven Architecture</td>
+<td>17</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>api-scaffolding-backend-architect</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Database Engineering</td>
+<td>10</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>database-design-database-architect</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Database Optimization &amp; Query Engineering</td>
+<td>7</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>Database Optimizer</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Cloud Backend &amp; Serverless</td>
+<td>10</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>FinOps Engineer</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Edge Computing</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>hybrid-cloud-architect</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Caching &amp; Concurrency</td>
+<td>23</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Drupal Performance Engineer</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Storage &amp; Data Persistence</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Message Brokers &amp; Streaming</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>monitor-setup</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>Backend Performance Engineering</td>
+<td>6</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Database Reliability Engineer</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>Web Frontend Engineering</td>
+<td>39</td>
+<td>13</td>
+<td>ADOPT <code>Internationalization Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Internationalization Engineer</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>Mobile Application Engineering</td>
+<td>23</td>
+<td>9</td>
+<td>ADOPT <code>Mobile App Builder</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Mobile App Builder</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>UI/UX &amp; Interaction Engineering</td>
+<td>9</td>
+<td>4</td>
+<td>ADOPT <code>UX Researcher</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>UX Researcher</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>Design Systems &amp; Component Engineering</td>
+<td>10</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>UI Finish-Gate Reviewer</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>Frontend Performance Engineering</td>
+<td>6</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Drupal Performance Engineer</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>JavaScript &amp; Web Platform Engineering</td>
+<td>5</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>javascript-testing-patterns</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>3D &amp; Immersive Web Engineering</td>
+<td>7</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Godot Shader Developer</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>Frontend Quality &amp; Accessibility</td>
+<td>17</td>
+<td>3</td>
+<td>ADOPT <code>Accessibility Auditor</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Accessibility Auditor</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Application Security</td>
+<td>23</td>
+<td>5</td>
+<td>ADOPT <code>Application Security Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Application Security Engineer</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Secure Software Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>Penetration Tester</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Identity &amp; Access Management</td>
+<td>9</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Identity &amp; Access Engineer</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Authentication &amp; Authorization</td>
+<td>13</td>
+<td>4</td>
+<td>ADOPT <code>Senior SecOps Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Senior SecOps Engineer</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Vulnerability Research</td>
+<td>5</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Blockchain Security Auditor</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Secure Coding &amp; Code Review</td>
+<td>9</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Application Security Engineer</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Cloud &amp; Infrastructure Security</td>
+<td>11</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>FedRAMP &amp; RMF Compliance Engineer</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Cryptography Engineering</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>Ad Creative Strategist</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Security Testing</td>
+<td>4</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Security Architect</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>Supply Chain Security</td>
+<td>6</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>Supply Chain Strategist</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Cloudflare Workers &amp; Pages</td>
+<td>4</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>Persona Walkthrough Specialist</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>VPS Engineering</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Linux &amp; Windows Server Deployment</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Docker &amp; Container Engineering</td>
+<td>2</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>WordPress Performance Engineer</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Kubernetes Engineering</td>
+<td>11</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>k8s-security-policies</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Serverless Deployment</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Hosting Platforms Engineering</td>
+<td>5</td>
+<td>3</td>
+<td>ADOPT <code>API Platform Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>API Platform Engineer</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>CI/CD &amp; Release Engineering</td>
+<td>36</td>
+<td>4</td>
+<td>ADOPT <code>Mobile Release Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Mobile Release Engineer</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Deployment Verification</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>quantized-export</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>Rollback &amp; Recovery Engineering</td>
+<td>27</td>
+<td>3</td>
+<td>ADOPT <code>Incident Response Commander</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Incident Response Commander</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>User Acceptance Testing (UAT)</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Functional Testing</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>ui-ux-tester</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>UI &amp; UX Testing</td>
+<td>2</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>UX Researcher</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>API Testing</td>
+<td>3</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>API Tester</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Integration Testing</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>temporal-python-testing</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>End-to-End Testing</td>
+<td>20</td>
+<td>3</td>
+<td>ADOPT <code>Test Automation Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Test Automation Engineer</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Unit &amp; Component Testing</td>
+<td>7</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>pr-enhance</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Regression Testing</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>ui-visual-validator</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Performance &amp; Load Testing</td>
+<td>7</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>API Tester</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Stress Testing</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Compatibility Testing</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>minecraft-bukkit-pro</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Security Testing</td>
+<td>5</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Application Security Engineer</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Reliability &amp; Resilience Testing</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>SRE (Site Reliability Engineer)</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Accessibility Testing</td>
+<td>3</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Section 508 Accessibility Specialist</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Automation &amp; Test Framework Engineering</td>
+<td>8</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Test Automation Engineer</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Test Data &amp; Scenario Engineering</td>
+<td>1</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Test Automation Engineer</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Exploratory Testing</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>Acceptance &amp; Release Validation</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Quality Standards</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Code Quality Analysis</td>
+<td>28</td>
+<td>9</td>
+<td>ADOPT <code>Application Security Engineer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>Application Security Engineer</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Static Analysis</td>
+<td>10</td>
+<td>6</td>
+<td>ADOPT <code>tdd-workflows-code-reviewer</code>, ADAPT a second, COMPOSE the third; no authoring needed for Core</td>
+<td>tdd-workflows-code-reviewer</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Technical Debt Assessment</td>
+<td>4</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>tech-debt</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Maintainability Assessment</td>
+<td>8</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>refactor-clean</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Quality Metrics</td>
+<td>2</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Test Results Analyzer</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Architecture Quality Review</td>
+<td>4</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>design-review</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>Software Quality Governance</td>
+<td>4</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Retail Customer Returns</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Microservices Architecture</td>
+<td>22</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Backend Architect</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Modular Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>python-design-patterns</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Monolithic &amp; Modular Monolith Architecture</td>
+<td>3</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>python-design-patterns</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Distributed Systems Architecture</td>
+<td>5</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Model QA Specialist</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Event-Driven Architecture</td>
+<td>3</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>event-sourcing-architect</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Serverless Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Cloud-Native Architecture</td>
+<td>20</td>
+<td>2</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Security Architect</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Edge Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Microkernel &amp; Plugin Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>minecraft-bukkit-pro</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Hexagonal Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>architecture-patterns</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Clean Architecture</td>
+<td>3</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>comprehensive-review-architect-review</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Layered Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Service-Oriented Architecture (SOA)</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Data Architecture</td>
+<td>1</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Salesforce Architect</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Database Architecture</td>
+<td>3</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Backend Architect</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>AI &amp; Cognitive Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Agentic &amp; Multi-Agent Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Network &amp; Infrastructure Architecture</td>
+<td>2</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>idp-architect</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Security Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>ADAPT the candidates as reference; author all Core roles; treat as thin coverage</td>
+<td>threat-modeling-expert</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Enterprise Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>BUILD FROM SCRATCH — no external definition exists</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>High-Availability &amp; Resilient Architecture</td>
+<td>2</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Database Reliability Engineer</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Scalable Systems Architecture</td>
+<td>1</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Operations Manager</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>Real-Time Systems Architecture</td>
+<td>2</td>
+<td>1</td>
+<td>ADOPT/ADAPT the best candidate; author 1–2 Core roles; COMPOSE Sub-Agents from the cluster</td>
+<td>Video Streaming Engineer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="team-level-recommendations">Team-level recommendations</h2>
+<table>
+<thead>
+<tr>
+<th>Team</th>
+<th>What to take as-is</th>
+<th>What to adapt</th>
+<th>What to build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network Engineering</td>
+<td>network-engineer (VoltAgent)</td>
+<td>routing/observability agents as reference</td>
+<td>SDN/NFV, network automation, network architecture</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>windows-infra-admin</td>
+<td>desktop/tooling agents as reference</td>
+<td>kernel, filesystem, drivers, process/memory, virtualization</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>agent-eval / RAG specialists</td>
+<td>transformer + inference agents</td>
+<td>fine-tuning, CV/multimodal, AI data engineering</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>backend-architect, database agents</td>
+<td>microservices + event-driven</td>
+<td>edge computing, storage, backend performance</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>frontend + accessibility agents</td>
+<td>design-system and 3D agents</td>
+<td>nothing — densest coverage in the corpus</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>security-audit skill, appsec agents</td>
+<td>supply-chain + crypto agents</td>
+<td>nothing critical</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>container/k8s + ci-cd agents</td>
+<td>cloudflare workers, hosting</td>
+<td>VPS, server deployment, serverless, deployment verification</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>e2e/playwright, unit, load agents</td>
+<td>resilience + test-data agents</td>
+<td>UAT, stress, exploratory, acceptance validation</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>code-review + static-analysis agents</td>
+<td>metrics agents</td>
+<td>quality standards, quality governance</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>software-architect agent</td>
+<td>hexagonal/clean/HA as reference</td>
+<td>SOA, microkernel, layered, enterprise, agentic architecture</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+<nav class="doc-pager">
+<a class="pager-prev" href="06-duplicates-and-overlap.html"><span>Previous</span>Duplicates &amp; overlap</a>
+<a class="pager-next" href="08-license-and-dependency-audit.html"><span>Next</span>Licence &amp; dependency audit</a>
+</nav>
+<footer class="doc-foot">NeuroMesh Software Engineering Unit · read-only research, evidence pinned to the commits in the source index.</footer>
+</main>
+</body>
+</html>

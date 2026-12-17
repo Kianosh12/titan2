@@ -1,0 +1,1897 @@
+{
+  "version": "1.0.0",
+  "generated_from": "neuromesh/src/engineering-org",
+  "counts": {
+    "teams": 11,
+    "specialties": 119,
+    "agents": 357,
+    "subagents": 1190,
+    "skills": 36,
+    "tools": 36,
+    "availableTools": 4,
+    "capabilities": 133
+  },
+  "mean_score": 97.6,
+  "teams": [
+    {
+      "team_id": "tm_network",
+      "name": "Network Engineering",
+      "brain_id": "brn_team-network",
+      "file": "docs/engineering-org/teams/network.md",
+      "specialties": [
+        {
+          "id": "net.architecture-design",
+          "file": "docs/engineering-org/specialties/net.architecture-design.md",
+          "agents": [
+            "agt_net-architecture-design.lead",
+            "agt_net-architecture-design.builder",
+            "agt_net-architecture-design.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "net.tcp-ip-protocols",
+          "file": "docs/engineering-org/specialties/net.tcp-ip-protocols.md",
+          "agents": [
+            "agt_net-tcp-ip-protocols.lead",
+            "agt_net-tcp-ip-protocols.builder",
+            "agt_net-tcp-ip-protocols.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 25
+        },
+        {
+          "id": "net.routing-switching",
+          "file": "docs/engineering-org/specialties/net.routing-switching.md",
+          "agents": [
+            "agt_net-routing-switching.lead",
+            "agt_net-routing-switching.builder",
+            "agt_net-routing-switching.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 22
+        },
+        {
+          "id": "net.automation-programmability",
+          "file": "docs/engineering-org/specialties/net.automation-programmability.md",
+          "agents": [
+            "agt_net-automation-programmability.lead",
+            "agt_net-automation-programmability.builder",
+            "agt_net-automation-programmability.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 20
+        },
+        {
+          "id": "net.sdn-nfv",
+          "file": "docs/engineering-org/specialties/net.sdn-nfv.md",
+          "agents": [
+            "agt_net-sdn-nfv.lead",
+            "agt_net-sdn-nfv.builder",
+            "agt_net-sdn-nfv.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 24
+        },
+        {
+          "id": "net.distributed-networking",
+          "file": "docs/engineering-org/specialties/net.distributed-networking.md",
+          "agents": [
+            "agt_net-distributed-networking.lead",
+            "agt_net-distributed-networking.builder",
+            "agt_net-distributed-networking.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "net.monitoring-observability",
+          "file": "docs/engineering-org/specialties/net.monitoring-observability.md",
+          "agents": [
+            "agt_net-monitoring-observability.lead",
+            "agt_net-monitoring-observability.builder",
+            "agt_net-monitoring-observability.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 18
+        },
+        {
+          "id": "net.security",
+          "file": "docs/engineering-org/specialties/net.security.md",
+          "agents": [
+            "agt_net-security.lead",
+            "agt_net-security.builder",
+            "agt_net-security.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 15
+        }
+      ]
+    },
+    {
+      "team_id": "tm_os",
+      "name": "Operating Systems Engineering",
+      "brain_id": "brn_team-os",
+      "file": "docs/engineering-org/teams/os.md",
+      "specialties": [
+        {
+          "id": "os.linux",
+          "file": "docs/engineering-org/specialties/os.linux.md",
+          "agents": [
+            "agt_os-linux.lead",
+            "agt_os-linux.builder",
+            "agt_os-linux.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 22
+        },
+        {
+          "id": "os.windows",
+          "file": "docs/engineering-org/specialties/os.windows.md",
+          "agents": [
+            "agt_os-windows.lead",
+            "agt_os-windows.builder",
+            "agt_os-windows.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 20
+        },
+        {
+          "id": "os.kernel-internals",
+          "file": "docs/engineering-org/specialties/os.kernel-internals.md",
+          "agents": [
+            "agt_os-kernel-internals.lead",
+            "agt_os-kernel-internals.builder",
+            "agt_os-kernel-internals.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 26
+        },
+        {
+          "id": "os.system-programming",
+          "file": "docs/engineering-org/specialties/os.system-programming.md",
+          "agents": [
+            "agt_os-system-programming.lead",
+            "agt_os-system-programming.builder",
+            "agt_os-system-programming.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "os.process-memory",
+          "file": "docs/engineering-org/specialties/os.process-memory.md",
+          "agents": [
+            "agt_os-process-memory.lead",
+            "agt_os-process-memory.builder",
+            "agt_os-process-memory.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 22
+        },
+        {
+          "id": "os.drivers-hardware",
+          "file": "docs/engineering-org/specialties/os.drivers-hardware.md",
+          "agents": [
+            "agt_os-drivers-hardware.lead",
+            "agt_os-drivers-hardware.builder",
+            "agt_os-drivers-hardware.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 20
+        },
+        {
+          "id": "os.filesystems",
+          "file": "docs/engineering-org/specialties/os.filesystems.md",
+          "agents": [
+            "agt_os-filesystems.lead",
+            "agt_os-filesystems.builder",
+            "agt_os-filesystems.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 25
+        },
+        {
+          "id": "os.shell-tooling",
+          "file": "docs/engineering-org/specialties/os.shell-tooling.md",
+          "agents": [
+            "agt_os-shell-tooling.lead",
+            "agt_os-shell-tooling.builder",
+            "agt_os-shell-tooling.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 20
+        },
+        {
+          "id": "os.admin-automation",
+          "file": "docs/engineering-org/specialties/os.admin-automation.md",
+          "agents": [
+            "agt_os-admin-automation.lead",
+            "agt_os-admin-automation.builder",
+            "agt_os-admin-automation.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 12
+        },
+        {
+          "id": "os.virtualization",
+          "file": "docs/engineering-org/specialties/os.virtualization.md",
+          "agents": [
+            "agt_os-virtualization.lead",
+            "agt_os-virtualization.builder",
+            "agt_os-virtualization.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 20
+        }
+      ]
+    },
+    {
+      "team_id": "tm_ai",
+      "name": "AI Engineering",
+      "brain_id": "brn_team-ai",
+      "file": "docs/engineering-org/teams/ai.md",
+      "specialties": [
+        {
+          "id": "ai.rag-knowledge",
+          "file": "docs/engineering-org/specialties/ai.rag-knowledge.md",
+          "agents": [
+            "agt_ai-rag-knowledge.lead",
+            "agt_ai-rag-knowledge.builder",
+            "agt_ai-rag-knowledge.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "ai.transformer-architecture",
+          "file": "docs/engineering-org/specialties/ai.transformer-architecture.md",
+          "agents": [
+            "agt_ai-transformer-architecture.lead",
+            "agt_ai-transformer-architecture.builder",
+            "agt_ai-transformer-architecture.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "ai.fine-tuning-training",
+          "file": "docs/engineering-org/specialties/ai.fine-tuning-training.md",
+          "agents": [
+            "agt_ai-fine-tuning-training.lead",
+            "agt_ai-fine-tuning-training.builder",
+            "agt_ai-fine-tuning-training.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "ai.agentic-cognitive",
+          "file": "docs/engineering-org/specialties/ai.agentic-cognitive.md",
+          "agents": [
+            "agt_ai-agentic-cognitive.lead",
+            "agt_ai-agentic-cognitive.builder",
+            "agt_ai-agentic-cognitive.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 20
+        },
+        {
+          "id": "ai.inference-infrastructure",
+          "file": "docs/engineering-org/specialties/ai.inference-infrastructure.md",
+          "agents": [
+            "agt_ai-inference-infrastructure.lead",
+            "agt_ai-inference-infrastructure.builder",
+            "agt_ai-inference-infrastructure.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 17
+        },
+        {
+          "id": "ai.evaluation-alignment",
+          "file": "docs/engineering-org/specialties/ai.evaluation-alignment.md",
+          "agents": [
+            "agt_ai-evaluation-alignment.lead",
+            "agt_ai-evaluation-alignment.builder",
+            "agt_ai-evaluation-alignment.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 25
+        },
+        {
+          "id": "ai.vision-multimodal",
+          "file": "docs/engineering-org/specialties/ai.vision-multimodal.md",
+          "agents": [
+            "agt_ai-vision-multimodal.lead",
+            "agt_ai-vision-multimodal.builder",
+            "agt_ai-vision-multimodal.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "ai.data-engineering",
+          "file": "docs/engineering-org/specialties/ai.data-engineering.md",
+          "agents": [
+            "agt_ai-data-engineering.lead",
+            "agt_ai-data-engineering.builder",
+            "agt_ai-data-engineering.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 23
+        }
+      ]
+    },
+    {
+      "team_id": "tm_backend",
+      "name": "Backend & Distributed Systems",
+      "brain_id": "brn_team-backend",
+      "file": "docs/engineering-org/teams/backend.md",
+      "specialties": [
+        {
+          "id": "be.system-design",
+          "file": "docs/engineering-org/specialties/be.system-design.md",
+          "agents": [
+            "agt_be-system-design.lead",
+            "agt_be-system-design.builder",
+            "agt_be-system-design.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 9
+        },
+        {
+          "id": "be.api-engineering",
+          "file": "docs/engineering-org/specialties/be.api-engineering.md",
+          "agents": [
+            "agt_be-api-engineering.lead",
+            "agt_be-api-engineering.builder",
+            "agt_be-api-engineering.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 20
+        },
+        {
+          "id": "be.microservices",
+          "file": "docs/engineering-org/specialties/be.microservices.md",
+          "agents": [
+            "agt_be-microservices.lead",
+            "agt_be-microservices.builder",
+            "agt_be-microservices.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 20
+        },
+        {
+          "id": "be.distributed-event-driven",
+          "file": "docs/engineering-org/specialties/be.distributed-event-driven.md",
+          "agents": [
+            "agt_be-distributed-event-driven.lead",
+            "agt_be-distributed-event-driven.builder",
+            "agt_be-distributed-event-driven.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 15
+        },
+        {
+          "id": "be.database-engineering",
+          "file": "docs/engineering-org/specialties/be.database-engineering.md",
+          "agents": [
+            "agt_be-database-engineering.lead",
+            "agt_be-database-engineering.builder",
+            "agt_be-database-engineering.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 21
+        },
+        {
+          "id": "be.database-optimization",
+          "file": "docs/engineering-org/specialties/be.database-optimization.md",
+          "agents": [
+            "agt_be-database-optimization.lead",
+            "agt_be-database-optimization.builder",
+            "agt_be-database-optimization.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        },
+        {
+          "id": "be.cloud-serverless",
+          "file": "docs/engineering-org/specialties/be.cloud-serverless.md",
+          "agents": [
+            "agt_be-cloud-serverless.lead",
+            "agt_be-cloud-serverless.builder",
+            "agt_be-cloud-serverless.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 23
+        },
+        {
+          "id": "be.edge-computing",
+          "file": "docs/engineering-org/specialties/be.edge-computing.md",
+          "agents": [
+            "agt_be-edge-computing.lead",
+            "agt_be-edge-computing.builder",
+            "agt_be-edge-computing.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 21
+        },
+        {
+          "id": "be.caching-concurrency",
+          "file": "docs/engineering-org/specialties/be.caching-concurrency.md",
+          "agents": [
+            "agt_be-caching-concurrency.lead",
+            "agt_be-caching-concurrency.builder",
+            "agt_be-caching-concurrency.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 24
+        },
+        {
+          "id": "be.storage-persistence",
+          "file": "docs/engineering-org/specialties/be.storage-persistence.md",
+          "agents": [
+            "agt_be-storage-persistence.lead",
+            "agt_be-storage-persistence.builder",
+            "agt_be-storage-persistence.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 20
+        },
+        {
+          "id": "be.message-brokers",
+          "file": "docs/engineering-org/specialties/be.message-brokers.md",
+          "agents": [
+            "agt_be-message-brokers.lead",
+            "agt_be-message-brokers.builder",
+            "agt_be-message-brokers.verifier"
+          ],
+          "subagents": 10,
+          "skills": 15,
+          "tools": 21
+        },
+        {
+          "id": "be.performance-engineering",
+          "file": "docs/engineering-org/specialties/be.performance-engineering.md",
+          "agents": [
+            "agt_be-performance-engineering.lead",
+            "agt_be-performance-engineering.builder",
+            "agt_be-performance-engineering.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        }
+      ]
+    },
+    {
+      "team_id": "tm_frontend",
+      "name": "Frontend & UI Engineering",
+      "brain_id": "brn_team-frontend",
+      "file": "docs/engineering-org/teams/frontend.md",
+      "specialties": [
+        {
+          "id": "fe.web-frontend",
+          "file": "docs/engineering-org/specialties/fe.web-frontend.md",
+          "agents": [
+            "agt_fe-web-frontend.lead",
+            "agt_fe-web-frontend.builder",
+            "agt_fe-web-frontend.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 20
+        },
+        {
+          "id": "fe.mobile-application",
+          "file": "docs/engineering-org/specialties/fe.mobile-application.md",
+          "agents": [
+            "agt_fe-mobile-application.lead",
+            "agt_fe-mobile-application.builder",
+            "agt_fe-mobile-application.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 21
+        },
+        {
+          "id": "fe.ui-ux-engineering",
+          "file": "docs/engineering-org/specialties/fe.ui-ux-engineering.md",
+          "agents": [
+            "agt_fe-ui-ux-engineering.lead",
+            "agt_fe-ui-ux-engineering.builder",
+            "agt_fe-ui-ux-engineering.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 18
+        },
+        {
+          "id": "fe.design-systems",
+          "file": "docs/engineering-org/specialties/fe.design-systems.md",
+          "agents": [
+            "agt_fe-design-systems.lead",
+            "agt_fe-design-systems.builder",
+            "agt_fe-design-systems.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 19
+        },
+        {
+          "id": "fe.frontend-performance",
+          "file": "docs/engineering-org/specialties/fe.frontend-performance.md",
+          "agents": [
+            "agt_fe-frontend-performance.lead",
+            "agt_fe-frontend-performance.builder",
+            "agt_fe-frontend-performance.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        },
+        {
+          "id": "fe.javascript-web-platform",
+          "file": "docs/engineering-org/specialties/fe.javascript-web-platform.md",
+          "agents": [
+            "agt_fe-javascript-web-platform.lead",
+            "agt_fe-javascript-web-platform.builder",
+            "agt_fe-javascript-web-platform.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "fe.3d-immersive-web",
+          "file": "docs/engineering-org/specialties/fe.3d-immersive-web.md",
+          "agents": [
+            "agt_fe-3d-immersive-web.lead",
+            "agt_fe-3d-immersive-web.builder",
+            "agt_fe-3d-immersive-web.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 15
+        },
+        {
+          "id": "fe.frontend-quality-accessibility",
+          "file": "docs/engineering-org/specialties/fe.frontend-quality-accessibility.md",
+          "agents": [
+            "agt_fe-frontend-quality-accessibility.lead",
+            "agt_fe-frontend-quality-accessibility.builder",
+            "agt_fe-frontend-quality-accessibility.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 18
+        }
+      ]
+    },
+    {
+      "team_id": "tm_security",
+      "name": "Software Security Engineering",
+      "brain_id": "brn_team-security",
+      "file": "docs/engineering-org/teams/security.md",
+      "specialties": [
+        {
+          "id": "sec.application-security",
+          "file": "docs/engineering-org/specialties/sec.application-security.md",
+          "agents": [
+            "agt_sec-application-security.lead",
+            "agt_sec-application-security.builder",
+            "agt_sec-application-security.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 15
+        },
+        {
+          "id": "sec.secure-architecture",
+          "file": "docs/engineering-org/specialties/sec.secure-architecture.md",
+          "agents": [
+            "agt_sec-secure-architecture.lead",
+            "agt_sec-secure-architecture.builder",
+            "agt_sec-secure-architecture.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 18
+        },
+        {
+          "id": "sec.identity-access",
+          "file": "docs/engineering-org/specialties/sec.identity-access.md",
+          "agents": [
+            "agt_sec-identity-access.lead",
+            "agt_sec-identity-access.builder",
+            "agt_sec-identity-access.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "sec.authentication-authorization",
+          "file": "docs/engineering-org/specialties/sec.authentication-authorization.md",
+          "agents": [
+            "agt_sec-authentication-authorization.lead",
+            "agt_sec-authentication-authorization.builder",
+            "agt_sec-authentication-authorization.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 20
+        },
+        {
+          "id": "sec.vulnerability-research",
+          "file": "docs/engineering-org/specialties/sec.vulnerability-research.md",
+          "agents": [
+            "agt_sec-vulnerability-research.lead",
+            "agt_sec-vulnerability-research.builder",
+            "agt_sec-vulnerability-research.verifier"
+          ],
+          "subagents": 10,
+          "skills": 6,
+          "tools": 21
+        },
+        {
+          "id": "sec.secure-coding-review",
+          "file": "docs/engineering-org/specialties/sec.secure-coding-review.md",
+          "agents": [
+            "agt_sec-secure-coding-review.lead",
+            "agt_sec-secure-coding-review.builder",
+            "agt_sec-secure-coding-review.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 7
+        },
+        {
+          "id": "sec.cloud-infrastructure-security",
+          "file": "docs/engineering-org/specialties/sec.cloud-infrastructure-security.md",
+          "agents": [
+            "agt_sec-cloud-infrastructure-security.lead",
+            "agt_sec-cloud-infrastructure-security.builder",
+            "agt_sec-cloud-infrastructure-security.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 17
+        },
+        {
+          "id": "sec.cryptography-engineering",
+          "file": "docs/engineering-org/specialties/sec.cryptography-engineering.md",
+          "agents": [
+            "agt_sec-cryptography-engineering.lead",
+            "agt_sec-cryptography-engineering.builder",
+            "agt_sec-cryptography-engineering.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 18
+        },
+        {
+          "id": "sec.security-testing",
+          "file": "docs/engineering-org/specialties/sec.security-testing.md",
+          "agents": [
+            "agt_sec-security-testing.lead",
+            "agt_sec-security-testing.builder",
+            "agt_sec-security-testing.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        },
+        {
+          "id": "sec.supply-chain-security",
+          "file": "docs/engineering-org/specialties/sec.supply-chain-security.md",
+          "agents": [
+            "agt_sec-supply-chain-security.lead",
+            "agt_sec-supply-chain-security.builder",
+            "agt_sec-supply-chain-security.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 17
+        }
+      ]
+    },
+    {
+      "team_id": "tm_deployment",
+      "name": "Deployment Engineering",
+      "brain_id": "brn_team-deployment",
+      "file": "docs/engineering-org/teams/deployment.md",
+      "specialties": [
+        {
+          "id": "dep.workers-pages-deployment",
+          "file": "docs/engineering-org/specialties/dep.workers-pages-deployment.md",
+          "agents": [
+            "agt_dep-workers-pages-deployment.lead",
+            "agt_dep-workers-pages-deployment.builder",
+            "agt_dep-workers-pages-deployment.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 18
+        },
+        {
+          "id": "dep.vps",
+          "file": "docs/engineering-org/specialties/dep.vps.md",
+          "agents": [
+            "agt_dep-vps.lead",
+            "agt_dep-vps.builder",
+            "agt_dep-vps.verifier"
+          ],
+          "subagents": 10,
+          "skills": 15,
+          "tools": 16
+        },
+        {
+          "id": "dep.server-deployment",
+          "file": "docs/engineering-org/specialties/dep.server-deployment.md",
+          "agents": [
+            "agt_dep-server-deployment.lead",
+            "agt_dep-server-deployment.builder",
+            "agt_dep-server-deployment.verifier"
+          ],
+          "subagents": 10,
+          "skills": 16,
+          "tools": 22
+        },
+        {
+          "id": "dep.docker-containers",
+          "file": "docs/engineering-org/specialties/dep.docker-containers.md",
+          "agents": [
+            "agt_dep-docker-containers.lead",
+            "agt_dep-docker-containers.builder",
+            "agt_dep-docker-containers.verifier"
+          ],
+          "subagents": 10,
+          "skills": 6,
+          "tools": 16
+        },
+        {
+          "id": "dep.kubernetes",
+          "file": "docs/engineering-org/specialties/dep.kubernetes.md",
+          "agents": [
+            "agt_dep-kubernetes.lead",
+            "agt_dep-kubernetes.builder",
+            "agt_dep-kubernetes.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 12
+        },
+        {
+          "id": "dep.serverless",
+          "file": "docs/engineering-org/specialties/dep.serverless.md",
+          "agents": [
+            "agt_dep-serverless.lead",
+            "agt_dep-serverless.builder",
+            "agt_dep-serverless.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 12
+        },
+        {
+          "id": "dep.hosting-platforms",
+          "file": "docs/engineering-org/specialties/dep.hosting-platforms.md",
+          "agents": [
+            "agt_dep-hosting-platforms.lead",
+            "agt_dep-hosting-platforms.builder",
+            "agt_dep-hosting-platforms.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 13
+        },
+        {
+          "id": "dep.cicd-release",
+          "file": "docs/engineering-org/specialties/dep.cicd-release.md",
+          "agents": [
+            "agt_dep-cicd-release.lead",
+            "agt_dep-cicd-release.builder",
+            "agt_dep-cicd-release.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 14
+        },
+        {
+          "id": "dep.deployment-verification",
+          "file": "docs/engineering-org/specialties/dep.deployment-verification.md",
+          "agents": [
+            "agt_dep-deployment-verification.lead",
+            "agt_dep-deployment-verification.builder",
+            "agt_dep-deployment-verification.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 21
+        },
+        {
+          "id": "dep.rollback-recovery",
+          "file": "docs/engineering-org/specialties/dep.rollback-recovery.md",
+          "agents": [
+            "agt_dep-rollback-recovery.lead",
+            "agt_dep-rollback-recovery.builder",
+            "agt_dep-rollback-recovery.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 21
+        }
+      ]
+    },
+    {
+      "team_id": "tm_test",
+      "name": "Test Engineering",
+      "brain_id": "brn_team-test",
+      "file": "docs/engineering-org/teams/test.md",
+      "specialties": [
+        {
+          "id": "test.uat",
+          "file": "docs/engineering-org/specialties/test.uat.md",
+          "agents": [
+            "agt_test-uat.lead",
+            "agt_test-uat.builder",
+            "agt_test-uat.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 17
+        },
+        {
+          "id": "test.functional",
+          "file": "docs/engineering-org/specialties/test.functional.md",
+          "agents": [
+            "agt_test-functional.lead",
+            "agt_test-functional.builder",
+            "agt_test-functional.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 25
+        },
+        {
+          "id": "test.ui-ux",
+          "file": "docs/engineering-org/specialties/test.ui-ux.md",
+          "agents": [
+            "agt_test-ui-ux.lead",
+            "agt_test-ui-ux.builder",
+            "agt_test-ui-ux.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 23
+        },
+        {
+          "id": "test.api",
+          "file": "docs/engineering-org/specialties/test.api.md",
+          "agents": [
+            "agt_test-api.lead",
+            "agt_test-api.builder",
+            "agt_test-api.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "test.integration",
+          "file": "docs/engineering-org/specialties/test.integration.md",
+          "agents": [
+            "agt_test-integration.lead",
+            "agt_test-integration.builder",
+            "agt_test-integration.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "test.e2e",
+          "file": "docs/engineering-org/specialties/test.e2e.md",
+          "agents": [
+            "agt_test-e2e.lead",
+            "agt_test-e2e.builder",
+            "agt_test-e2e.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 17
+        },
+        {
+          "id": "test.unit-component",
+          "file": "docs/engineering-org/specialties/test.unit-component.md",
+          "agents": [
+            "agt_test-unit-component.lead",
+            "agt_test-unit-component.builder",
+            "agt_test-unit-component.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "test.regression",
+          "file": "docs/engineering-org/specialties/test.regression.md",
+          "agents": [
+            "agt_test-regression.lead",
+            "agt_test-regression.builder",
+            "agt_test-regression.verifier"
+          ],
+          "subagents": 10,
+          "skills": 7,
+          "tools": 18
+        },
+        {
+          "id": "test.performance-load",
+          "file": "docs/engineering-org/specialties/test.performance-load.md",
+          "agents": [
+            "agt_test-performance-load.lead",
+            "agt_test-performance-load.builder",
+            "agt_test-performance-load.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        },
+        {
+          "id": "test.stress",
+          "file": "docs/engineering-org/specialties/test.stress.md",
+          "agents": [
+            "agt_test-stress.lead",
+            "agt_test-stress.builder",
+            "agt_test-stress.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 19
+        },
+        {
+          "id": "test.compatibility",
+          "file": "docs/engineering-org/specialties/test.compatibility.md",
+          "agents": [
+            "agt_test-compatibility.lead",
+            "agt_test-compatibility.builder",
+            "agt_test-compatibility.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 18
+        },
+        {
+          "id": "test.security",
+          "file": "docs/engineering-org/specialties/test.security.md",
+          "agents": [
+            "agt_test-security.lead",
+            "agt_test-security.builder",
+            "agt_test-security.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        },
+        {
+          "id": "test.reliability-resilience",
+          "file": "docs/engineering-org/specialties/test.reliability-resilience.md",
+          "agents": [
+            "agt_test-reliability-resilience.lead",
+            "agt_test-reliability-resilience.builder",
+            "agt_test-reliability-resilience.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 19
+        },
+        {
+          "id": "test.accessibility",
+          "file": "docs/engineering-org/specialties/test.accessibility.md",
+          "agents": [
+            "agt_test-accessibility.lead",
+            "agt_test-accessibility.builder",
+            "agt_test-accessibility.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 18
+        },
+        {
+          "id": "test.automation-framework",
+          "file": "docs/engineering-org/specialties/test.automation-framework.md",
+          "agents": [
+            "agt_test-automation-framework.lead",
+            "agt_test-automation-framework.builder",
+            "agt_test-automation-framework.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 15
+        },
+        {
+          "id": "test.test-data",
+          "file": "docs/engineering-org/specialties/test.test-data.md",
+          "agents": [
+            "agt_test-test-data.lead",
+            "agt_test-test-data.builder",
+            "agt_test-test-data.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 23
+        },
+        {
+          "id": "test.exploratory",
+          "file": "docs/engineering-org/specialties/test.exploratory.md",
+          "agents": [
+            "agt_test-exploratory.lead",
+            "agt_test-exploratory.builder",
+            "agt_test-exploratory.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 16
+        },
+        {
+          "id": "test.release-validation",
+          "file": "docs/engineering-org/specialties/test.release-validation.md",
+          "agents": [
+            "agt_test-release-validation.lead",
+            "agt_test-release-validation.builder",
+            "agt_test-release-validation.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 17
+        }
+      ]
+    },
+    {
+      "team_id": "tm_quality",
+      "name": "Software Quality Engineering",
+      "brain_id": "brn_team-quality",
+      "file": "docs/engineering-org/teams/quality.md",
+      "specialties": [
+        {
+          "id": "qual.standards",
+          "file": "docs/engineering-org/specialties/qual.standards.md",
+          "agents": [
+            "agt_qual-standards.lead",
+            "agt_qual-standards.builder",
+            "agt_qual-standards.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 8
+        },
+        {
+          "id": "qual.code-quality",
+          "file": "docs/engineering-org/specialties/qual.code-quality.md",
+          "agents": [
+            "agt_qual-code-quality.lead",
+            "agt_qual-code-quality.builder",
+            "agt_qual-code-quality.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 25
+        },
+        {
+          "id": "qual.static-analysis",
+          "file": "docs/engineering-org/specialties/qual.static-analysis.md",
+          "agents": [
+            "agt_qual-static-analysis.lead",
+            "agt_qual-static-analysis.builder",
+            "agt_qual-static-analysis.verifier"
+          ],
+          "subagents": 10,
+          "skills": 7,
+          "tools": 18
+        },
+        {
+          "id": "qual.technical-debt",
+          "file": "docs/engineering-org/specialties/qual.technical-debt.md",
+          "agents": [
+            "agt_qual-technical-debt.lead",
+            "agt_qual-technical-debt.builder",
+            "agt_qual-technical-debt.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 21
+        },
+        {
+          "id": "qual.maintainability",
+          "file": "docs/engineering-org/specialties/qual.maintainability.md",
+          "agents": [
+            "agt_qual-maintainability.lead",
+            "agt_qual-maintainability.builder",
+            "agt_qual-maintainability.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 25
+        },
+        {
+          "id": "qual.metrics",
+          "file": "docs/engineering-org/specialties/qual.metrics.md",
+          "agents": [
+            "agt_qual-metrics.lead",
+            "agt_qual-metrics.builder",
+            "agt_qual-metrics.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 20
+        },
+        {
+          "id": "qual.architecture-review",
+          "file": "docs/engineering-org/specialties/qual.architecture-review.md",
+          "agents": [
+            "agt_qual-architecture-review.lead",
+            "agt_qual-architecture-review.builder",
+            "agt_qual-architecture-review.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "qual.governance",
+          "file": "docs/engineering-org/specialties/qual.governance.md",
+          "agents": [
+            "agt_qual-governance.lead",
+            "agt_qual-governance.builder",
+            "agt_qual-governance.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 8
+        }
+      ]
+    },
+    {
+      "team_id": "tm_architecture",
+      "name": "Architecture Engineering",
+      "brain_id": "brn_team-architecture",
+      "file": "docs/engineering-org/teams/architecture.md",
+      "specialties": [
+        {
+          "id": "arch.microservices",
+          "file": "docs/engineering-org/specialties/arch.microservices.md",
+          "agents": [
+            "agt_arch-microservices.lead",
+            "agt_arch-microservices.builder",
+            "agt_arch-microservices.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 9
+        },
+        {
+          "id": "arch.modular",
+          "file": "docs/engineering-org/specialties/arch.modular.md",
+          "agents": [
+            "agt_arch-modular.lead",
+            "agt_arch-modular.builder",
+            "agt_arch-modular.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "arch.modular-monolith",
+          "file": "docs/engineering-org/specialties/arch.modular-monolith.md",
+          "agents": [
+            "agt_arch-modular-monolith.lead",
+            "agt_arch-modular-monolith.builder",
+            "agt_arch-modular-monolith.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "arch.distributed",
+          "file": "docs/engineering-org/specialties/arch.distributed.md",
+          "agents": [
+            "agt_arch-distributed.lead",
+            "agt_arch-distributed.builder",
+            "agt_arch-distributed.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 18
+        },
+        {
+          "id": "arch.event-driven",
+          "file": "docs/engineering-org/specialties/arch.event-driven.md",
+          "agents": [
+            "agt_arch-event-driven.lead",
+            "agt_arch-event-driven.builder",
+            "agt_arch-event-driven.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 10
+        },
+        {
+          "id": "arch.serverless",
+          "file": "docs/engineering-org/specialties/arch.serverless.md",
+          "agents": [
+            "agt_arch-serverless.lead",
+            "agt_arch-serverless.builder",
+            "agt_arch-serverless.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "arch.cloud-native",
+          "file": "docs/engineering-org/specialties/arch.cloud-native.md",
+          "agents": [
+            "agt_arch-cloud-native.lead",
+            "agt_arch-cloud-native.builder",
+            "agt_arch-cloud-native.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 9
+        },
+        {
+          "id": "arch.edge",
+          "file": "docs/engineering-org/specialties/arch.edge.md",
+          "agents": [
+            "agt_arch-edge.lead",
+            "agt_arch-edge.builder",
+            "agt_arch-edge.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 10
+        },
+        {
+          "id": "arch.microkernel-plugin",
+          "file": "docs/engineering-org/specialties/arch.microkernel-plugin.md",
+          "agents": [
+            "agt_arch-microkernel-plugin.lead",
+            "agt_arch-microkernel-plugin.builder",
+            "agt_arch-microkernel-plugin.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 18
+        },
+        {
+          "id": "arch.hexagonal",
+          "file": "docs/engineering-org/specialties/arch.hexagonal.md",
+          "agents": [
+            "agt_arch-hexagonal.lead",
+            "agt_arch-hexagonal.builder",
+            "agt_arch-hexagonal.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 19
+        },
+        {
+          "id": "arch.clean",
+          "file": "docs/engineering-org/specialties/arch.clean.md",
+          "agents": [
+            "agt_arch-clean.lead",
+            "agt_arch-clean.builder",
+            "agt_arch-clean.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "arch.layered",
+          "file": "docs/engineering-org/specialties/arch.layered.md",
+          "agents": [
+            "agt_arch-layered.lead",
+            "agt_arch-layered.builder",
+            "agt_arch-layered.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 19
+        },
+        {
+          "id": "arch.soa",
+          "file": "docs/engineering-org/specialties/arch.soa.md",
+          "agents": [
+            "agt_arch-soa.lead",
+            "agt_arch-soa.builder",
+            "agt_arch-soa.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 10
+        },
+        {
+          "id": "arch.data",
+          "file": "docs/engineering-org/specialties/arch.data.md",
+          "agents": [
+            "agt_arch-data.lead",
+            "agt_arch-data.builder",
+            "agt_arch-data.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 10
+        },
+        {
+          "id": "arch.database",
+          "file": "docs/engineering-org/specialties/arch.database.md",
+          "agents": [
+            "agt_arch-database.lead",
+            "agt_arch-database.builder",
+            "agt_arch-database.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 20
+        },
+        {
+          "id": "arch.ai-cognitive",
+          "file": "docs/engineering-org/specialties/arch.ai-cognitive.md",
+          "agents": [
+            "agt_arch-ai-cognitive.lead",
+            "agt_arch-ai-cognitive.builder",
+            "agt_arch-ai-cognitive.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 9
+        },
+        {
+          "id": "arch.agentic-multi-agent",
+          "file": "docs/engineering-org/specialties/arch.agentic-multi-agent.md",
+          "agents": [
+            "agt_arch-agentic-multi-agent.lead",
+            "agt_arch-agentic-multi-agent.builder",
+            "agt_arch-agentic-multi-agent.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 10
+        },
+        {
+          "id": "arch.network-infrastructure",
+          "file": "docs/engineering-org/specialties/arch.network-infrastructure.md",
+          "agents": [
+            "agt_arch-network-infrastructure.lead",
+            "agt_arch-network-infrastructure.builder",
+            "agt_arch-network-infrastructure.verifier"
+          ],
+          "subagents": 10,
+          "skills": 10,
+          "tools": 9
+        },
+        {
+          "id": "arch.security",
+          "file": "docs/engineering-org/specialties/arch.security.md",
+          "agents": [
+            "agt_arch-security.lead",
+            "agt_arch-security.builder",
+            "agt_arch-security.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 10
+        },
+        {
+          "id": "arch.enterprise",
+          "file": "docs/engineering-org/specialties/arch.enterprise.md",
+          "agents": [
+            "agt_arch-enterprise.lead",
+            "agt_arch-enterprise.builder",
+            "agt_arch-enterprise.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 10
+        },
+        {
+          "id": "arch.high-availability",
+          "file": "docs/engineering-org/specialties/arch.high-availability.md",
+          "agents": [
+            "agt_arch-high-availability.lead",
+            "agt_arch-high-availability.builder",
+            "agt_arch-high-availability.verifier"
+          ],
+          "subagents": 10,
+          "skills": 14,
+          "tools": 20
+        },
+        {
+          "id": "arch.scalable",
+          "file": "docs/engineering-org/specialties/arch.scalable.md",
+          "agents": [
+            "agt_arch-scalable.lead",
+            "agt_arch-scalable.builder",
+            "agt_arch-scalable.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 19
+        },
+        {
+          "id": "arch.real-time",
+          "file": "docs/engineering-org/specialties/arch.real-time.md",
+          "agents": [
+            "agt_arch-real-time.lead",
+            "agt_arch-real-time.builder",
+            "agt_arch-real-time.verifier"
+          ],
+          "subagents": 10,
+          "skills": 9,
+          "tools": 23
+        }
+      ]
+    },
+    {
+      "team_id": "tm_connector",
+      "name": "Agent Connector Engineering",
+      "brain_id": "brn_team-connector",
+      "file": "docs/engineering-org/teams/connector.md",
+      "specialties": [
+        {
+          "id": "conn.platform",
+          "file": "docs/engineering-org/specialties/conn.platform.md",
+          "agents": [
+            "agt_conn-platform.lead",
+            "agt_conn-platform.builder",
+            "agt_conn-platform.verifier"
+          ],
+          "subagents": 10,
+          "skills": 13,
+          "tools": 25
+        },
+        {
+          "id": "conn.auth",
+          "file": "docs/engineering-org/specialties/conn.auth.md",
+          "agents": [
+            "agt_conn-auth.lead",
+            "agt_conn-auth.builder",
+            "agt_conn-auth.verifier"
+          ],
+          "subagents": 10,
+          "skills": 11,
+          "tools": 20
+        },
+        {
+          "id": "conn.api",
+          "file": "docs/engineering-org/specialties/conn.api.md",
+          "agents": [
+            "agt_conn-api.lead",
+            "agt_conn-api.builder",
+            "agt_conn-api.verifier"
+          ],
+          "subagents": 10,
+          "skills": 12,
+          "tools": 20
+        },
+        {
+          "id": "conn.governance",
+          "file": "docs/engineering-org/specialties/conn.governance.md",
+          "agents": [
+            "agt_conn-governance.lead",
+            "agt_conn-governance.builder",
+            "agt_conn-governance.verifier"
+          ],
+          "subagents": 10,
+          "skills": 8,
+          "tools": 17
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "skl_research-source-evaluation",
+      "name": "Source evaluation",
+      "agents": 3
+    },
+    {
+      "skill_id": "skl_gov-coverage-analysis",
+      "name": "Coverage analysis",
+      "agents": 3
+    },
+    {
+      "skill_id": "skl_analysis-root-cause",
+      "name": "Root-cause analysis",
+      "agents": 63
+    },
+    {
+      "skill_id": "skl_design-specification",
+      "name": "Specification writing",
+      "agents": 351
+    },
+    {
+      "skill_id": "skl_design-tradeoff-matrix",
+      "name": "Trade-off matrix",
+      "agents": 129
+    },
+    {
+      "skill_id": "skl_arch-decision-record",
+      "name": "Architecture decision record",
+      "agents": 129
+    },
+    {
+      "skill_id": "skl_design-interface-contract",
+      "name": "Interface contract design",
+      "agents": 240
+    },
+    {
+      "skill_id": "skl_analysis-threat-model",
+      "name": "Threat modelling",
+      "agents": 51
+    },
+    {
+      "skill_id": "skl_analysis-failure-mode",
+      "name": "Failure mode analysis",
+      "agents": 108
+    },
+    {
+      "skill_id": "skl_gov-quality-gate",
+      "name": "Quality gate definition",
+      "agents": 51
+    },
+    {
+      "skill_id": "skl_analysis-data-profiling",
+      "name": "Data profiling",
+      "agents": 147
+    },
+    {
+      "skill_id": "skl_analysis-capacity-model",
+      "name": "Capacity model",
+      "agents": 147
+    },
+    {
+      "skill_id": "skl_analysis-cost-model",
+      "name": "Cost model",
+      "agents": 132
+    },
+    {
+      "skill_id": "skl_impl-reference-slice",
+      "name": "Reference slice",
+      "agents": 96
+    },
+    {
+      "skill_id": "skl_impl-code-change",
+      "name": "Scoped code change",
+      "agents": 96
+    },
+    {
+      "skill_id": "skl_impl-configuration",
+      "name": "Configuration change",
+      "agents": 96
+    },
+    {
+      "skill_id": "skl_impl-migration-plan",
+      "name": "Migration planning",
+      "agents": 39
+    },
+    {
+      "skill_id": "skl_impl-integration-adapter",
+      "name": "Integration adapter",
+      "agents": 96
+    },
+    {
+      "skill_id": "skl_verify-test-plan",
+      "name": "Test planning",
+      "agents": 234
+    },
+    {
+      "skill_id": "skl_verify-test-design",
+      "name": "Test case design",
+      "agents": 234
+    },
+    {
+      "skill_id": "skl_verify-execution-evidence",
+      "name": "Execution evidence capture",
+      "agents": 255
+    },
+    {
+      "skill_id": "skl_verify-regression-suite",
+      "name": "Regression suite design",
+      "agents": 234
+    },
+    {
+      "skill_id": "skl_verify-load-test",
+      "name": "Load and stress test",
+      "agents": 36
+    },
+    {
+      "skill_id": "skl_verify-security-scan",
+      "name": "Security scanning and triage",
+      "agents": 39
+    },
+    {
+      "skill_id": "skl_verify-accessibility-audit",
+      "name": "Accessibility audit",
+      "agents": 21
+    },
+    {
+      "skill_id": "skl_verify-compatibility-matrix",
+      "name": "Compatibility matrix",
+      "agents": 21
+    },
+    {
+      "skill_id": "skl_ops-observability-plan",
+      "name": "Observability plan",
+      "agents": 60
+    },
+    {
+      "skill_id": "skl_ops-runbook",
+      "name": "Runbook authoring",
+      "agents": 60
+    },
+    {
+      "skill_id": "skl_ops-rollback-plan",
+      "name": "Rollback planning",
+      "agents": 81
+    },
+    {
+      "skill_id": "skl_ops-release-gate",
+      "name": "Release gate",
+      "agents": 39
+    },
+    {
+      "skill_id": "skl_ops-incident-review",
+      "name": "Incident review",
+      "agents": 60
+    },
+    {
+      "skill_id": "skl_doc-technical-writing",
+      "name": "Technical writing",
+      "agents": 117
+    },
+    {
+      "skill_id": "skl_doc-reference-generation",
+      "name": "Reference generation",
+      "agents": 117
+    },
+    {
+      "skill_id": "skl_gov-provenance-record",
+      "name": "Provenance recording",
+      "agents": 78
+    },
+    {
+      "skill_id": "skl_collab-handoff-packet",
+      "name": "Handoff packet",
+      "agents": 117
+    },
+    {
+      "skill_id": "skl_gov-dependency-audit",
+      "name": "Dependency audit",
+      "agents": 78
+    }
+  ],
+  "tools": [
+    {
+      "tool_id": "tol_repository-search",
+      "name": "Repository search",
+      "availability": "available"
+    },
+    {
+      "tool_id": "tol_file-reader",
+      "name": "File reader",
+      "availability": "available"
+    },
+    {
+      "tool_id": "tol_test-runner",
+      "name": "Test runner",
+      "availability": "available"
+    },
+    {
+      "tool_id": "tol_diff-reader",
+      "name": "Diff reader",
+      "availability": "available"
+    },
+    {
+      "tool_id": "tol_web-researcher",
+      "name": "Web researcher",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_citation-indexer",
+      "name": "Citation indexer",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_schema-validator",
+      "name": "Schema validator",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_diagram-renderer",
+      "name": "Diagram renderer",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_reachability-prober",
+      "name": "Reachability prober",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_packet-capture",
+      "name": "Packet capture",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_topology-graph",
+      "name": "Topology graph",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_syscall-tracer",
+      "name": "Syscall tracer",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_memory-profiler",
+      "name": "Memory profiler",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_disk-analyzer",
+      "name": "Disk analyser",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_vm-image-builder",
+      "name": "VM image builder",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_dataset-sampler",
+      "name": "Dataset sampler",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_embedding-batch",
+      "name": "Embedding batch",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_model-evaluator",
+      "name": "Model evaluator",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_vector-index",
+      "name": "Vector index",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_query-planner",
+      "name": "Query planner",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_schema-migrator",
+      "name": "Schema migrator",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_load-generator",
+      "name": "Load generator",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_broker-inspector",
+      "name": "Broker inspector",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_api-contract-checker",
+      "name": "API contract checker",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_browser-runner",
+      "name": "Browser runner",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_lighthouse-runner",
+      "name": "Lighthouse runner",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_a11y-scanner",
+      "name": "Accessibility scanner",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_bundle-analyzer",
+      "name": "Bundle analyser",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_container-builder",
+      "name": "Container builder",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_k8s-linter",
+      "name": "Kubernetes manifest linter",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_deploy-verifier",
+      "name": "Deployment verifier",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_secret-scanner",
+      "name": "Secret scanner",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_dependency-auditor",
+      "name": "Dependency auditor",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_fuzz-runner",
+      "name": "Fuzz runner",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_coverage-reporter",
+      "name": "Coverage reporter",
+      "availability": "unavailable"
+    },
+    {
+      "tool_id": "tol_log-correlator",
+      "name": "Log correlator",
+      "availability": "unavailable"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.workspace/
+
+# Wrangler local development state
+.wrangler/
+
+# Local development secrets
+.dev.vars
+
+# Local npm cache
+.npm/
+
+# Local database backups
+d1/backups/

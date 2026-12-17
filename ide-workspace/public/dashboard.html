@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>داشبورد حسابداری — حساب‌یار</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="styles/tokens.css" />
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel-2:#1e2230; --line:#2a2f3d;
+    --text:#e9edf5; --muted:#9aa4b8; --accent:#4f8cff; --good:#34d399; --bad:#f87171;
+    --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--font-family-base, "Persian UI", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif);line-height:1.7}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 48px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:24px}
+  h1{font-size:22px;margin:0}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .chip{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+  .grid-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi-label{color:var(--muted);font-size:13px}
+  .kpi-value{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:.2px}
+  .kpi-value.good{color:var(--good)} .kpi-value.bad{color:var(--bad)}
+  .panels{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+  @media (max-width:860px){.panels{grid-template-columns:1fr}}
+  h2{font-size:15px;margin:0 0 12px;color:var(--text)}
+  svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500;font-size:12px}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pos{color:var(--good)} .neg{color:var(--bad)}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .empty,.error{color:var(--muted);font-size:13px;padding:18px 0;text-align:center}
+  .error{color:var(--bad)}
+  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;
+    padding:9px 16px;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .foot{margin-top:22px;color:var(--muted);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+  .foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>داشبورد حسابداری</h1>
+      <div class="sub">نمای زنده از دفتر مالی · <span id="period">همه‌ی دوره‌ها</span></div>
+    </div>
+    <div class="chip"><span class="dot" id="status-dot"></span><span id="status-text">در حال دریافت…</span></div>
+  </header>
+
+  <section class="grid-kpi" aria-label="شاخص‌های کلیدی">
+    <div class="card"><div class="kpi-label">درآمد</div><div class="kpi-value good" id="kpi-income">—</div></div>
+    <div class="card"><div class="kpi-label">هزینه</div><div class="kpi-value bad" id="kpi-expense">—</div></div>
+    <div class="card"><div class="kpi-label">سود خالص</div><div class="kpi-value" id="kpi-profit">—</div></div>
+    <div class="card"><div class="kpi-label">مانده نقدی</div><div class="kpi-value" id="kpi-cash">—</div></div>
+  </section>
+
+  <div class="panels">
+    <section class="card" aria-label="درآمد و هزینه ماهانه">
+      <h2>درآمد و هزینه ماهانه</h2>
+      <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="نمودار ستونی درآمد و هزینه"></svg>
+      <div class="legend">
+        <span><i style="background:#34d399"></i>درآمد</span>
+        <span><i style="background:#f87171"></i>هزینه</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="آخرین فاکتورها">
+      <h2>آخرین فاکتورها</h2>
+      <table>
+        <thead><tr><th>شماره</th><th>طرف‌حساب</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+        <tbody id="invoice-rows"><tr><td colspan="4" class="empty">در حال بارگذاری…</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px" aria-label="آخرین تراکنش‌ها">
+    <h2>آخرین تراکنش‌ها</h2>
+    <table>
+      <thead><tr><th>تاریخ</th><th>شرح</th><th>دسته</th><th>حساب</th><th>مبلغ</th></tr></thead>
+      <tbody id="tx-rows"><tr><td colspan="5" class="empty">در حال بارگذاری…</td></tr></tbody>
+    </table>
+  </section>
+
+  <div class="foot">
+    <span>منبع داده: API محلی (<code>/api/overview</code>، <code>/api/charts</code>، <code>/api/transactions</code>، <code>/api/invoices</code>)</span>
+    <a href="/">نسخه کامل داشبورد ←</a>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const nf = new Intl.NumberFormat('fa-IR');
+  const scale = 0; // IRT: minor unit == rial, scale 0
+  const money = (minor) => {
+    const v = Number(minor || 0) / Math.pow(10, scale);
+    return nf.format(Math.round(v)) + ' ریال';
+  };
+  const monthLabel = (m) => {
+    const [y, mo] = String(m).split('-');
+    return new Intl.DateTimeFormat('fa-IR', { month: 'short' }).format(new Date(Date.UTC(+y, +mo - 1, 1)));
+  };
+  const statusMap = { paid: 'پرداخت‌شده', unpaid: 'پرداخت‌نشده', partial: 'جزئی', void: 'باطل', draft: 'پیش‌نویس' };
+
+  function setStatus(mode, text) {
+    $('status-text').textContent = text;
+    $('status-dot').style.background = mode === 'ok' ? 'var(--good)' : mode === 'error' ? 'var(--bad)' : 'var(--muted)';
+  }
+
+  function drawChart(series) {
+    const svg = $('chart');
+    const W = 640, H = 260, padB = 40, padT = 16, padR = 8, padL = 8;
+    svg.innerHTML = '';
+    if (!series.length) {
+      svg.innerHTML = '<text x="320" y="130" fill="#9aa4b8" font-size="13" text-anchor="middle">داده‌ای برای نمایش نیست</text>';
+      return;
+    }
+    const max = Math.max(1, ...series.flatMap((d) => [d.income_minor, d.expense_minor]));
+    const plotH = H - padB - padT;
+    const groupW = (W - padL - padR) / series.length;
+    const barW = Math.min(34, groupW / 3);
+    const ns = 'http://www.w3.org/2000/svg';
+    series.forEach((d, i) => {
+      const cx = padL + groupW * i + groupW / 2;
+      const hIn = (d.income_minor / max) * plotH;
+      const hEx = (d.expense_minor / max) * plotH;
+      const mk = (x, h, fill) => {
+        const r = document.createElementNS(ns, 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', H - padB - h);
+        r.setAttribute('width', barW); r.setAttribute('height', Math.max(h, 1));
+        r.setAttribute('rx', 5); r.setAttribute('fill', fill);
+        const t = document.createElementNS(ns, 'title');
+        t.textContent = `${monthLabel(d.month)} — ${fill === '#34d399' ? 'درآمد' : 'هزینه'}: ${money(fill === '#34d399' ? d.income_minor : d.expense_minor)}`;
+        r.appendChild(t); svg.appendChild(r);
+      };
+      mk(cx - barW - 4, hIn, '#34d399');
+      mk(cx + 4, hEx, '#f87171');
+      const label = document.createElementNS(ns, 'text');
+      label.setAttribute('x', cx); label.setAttribute('y', H - 16);
+      label.setAttribute('fill', '#9aa4b8'); label.setAttribute('font-size', '12');
+      label.setAttribute('text-anchor', 'middle');
+      label.textContent = monthLabel(d.month);
+      svg.appendChild(label);
+    });
+    const axis = document.createElementNS(ns, 'line');
+    axis.setAttribute('x1', padL); axis.setAttribute('x2', W - padR);
+    axis.setAttribute('y1', H - padB); axis.setAttribute('y2', H - padB);
+    axis.setAttribute('stroke', '#2a2f3d');
+    svg.appendChild(axis);
+  }
+
+  function renderTransactions(items) {
+    const body = $('tx-rows');
+    if (!items.length) { body.innerHTML = '<tr><td colspan="5" class="empty">تراکنشی ثبت نشده است</td></tr>'; return; }
+    body.innerHTML = items.map((t) => {
+      const cls = t.type === 'income' ? 'pos' : t.type === 'expense' ? 'neg' : '';
+      const sign = t.type === 'income' ? '+' : t.type === 'expense' ? '−' : '';
+      return `<tr>
+        <td class="num">${t.occurred_on}</td>
+        <td>${t.description ?? '—'}</td>
+        <td>${t.category_name ?? '—'}</td>
+        <td>${t.account_name ?? '—'}</td>
+        <td class="num ${cls}">${sign}${money(t.amount_minor)}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderInvoices(items) {
+    const body = $('invoice-rows');
+    if (!items.length) { body.innerHTML = '<tr><td colspan="4" class="empty">فاکتوری ثبت نشده است</td></tr>'; return; }
+    body.innerHTML = items.map((inv) => `<tr>
+      <td class="num">${inv.number}</td>
+      <td>${inv.party_name ?? '—'}</td>
+      <td class="num">${money(inv.total_minor)}</td>
+      <td><span class="badge">${statusMap[inv.derived_status] ?? inv.status}</span></td>
+    </tr>`).join('');
+  }
+
+  async function load() {
+    setStatus('loading', 'در حال دریافت…');
+    try {
+      const [overview, charts, txs, invoices] = await Promise.all([
+        fetch('/api/overview').then((r) => { if (!r.ok) throw new Error('overview ' + r.status); return r.json(); }),
+        fetch('/api/charts').then((r) => { if (!r.ok) throw new Error('charts ' + r.status); return r.json(); }),
+        fetch('/api/transactions?limit=8').then((r) => { if (!r.ok) throw new Error('transactions ' + r.status); return r.json(); }),
+        fetch('/api/invoices?limit=5').then((r) => { if (!r.ok) throw new Error('invoices ' + r.status); return r.json(); }),
+      ]);
+
+      $('kpi-income').textContent = money(overview.income_minor);
+      $('kpi-expense').textContent = money(overview.expense_minor);
+      const profit = $('kpi-profit');
+      profit.textContent = money(overview.net_profit_minor);
+      profit.className = 'kpi-value ' + (overview.net_profit_minor >= 0 ? 'good' : 'bad');
+      $('kpi-cash').textContent = money(overview.cash_balance_minor);
+      if (overview.period?.from || overview.period?.to) {
+        $('period').textContent = `${overview.period.from ?? '…'} تا ${overview.period.to ?? '…'}`;
+      }
+
+      drawChart(charts.incomeVsExpenses ?? []);
+      renderTransactions(txs.items ?? []);
+      renderInvoices(invoices.items ?? []);
+      setStatus('ok', 'به‌روزرسانی شد');
+    } catch (err) {
+      setStatus('error', 'خطا در دریافت داده');
+      $('chart').innerHTML = '';
+      $('tx-rows').innerHTML = `<tr><td colspan="5" class="error">بارگذاری ناموفق: ${String(err.message)}
+        <div style="margin-top:10px"><button id="retry">تلاش دوباره</button></div></td></tr>`;
+      $('invoice-rows').innerHTML = '<tr><td colspan="4" class="error">—</td></tr>';
+      $('retry').addEventListener('click', load);
+    }
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

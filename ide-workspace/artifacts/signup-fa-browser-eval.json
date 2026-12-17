@@ -1,0 +1,241 @@
+{
+ "url": "http://127.0.0.1:8099/signup-fa.html",
+ "static": {
+  "dirAttr": "rtl",
+  "computedDirection": "rtl",
+  "lang": "fa",
+  "button": {
+   "text": "ثبت‌نام",
+   "disabled": false,
+   "bg": "rgb(194, 65, 12)",
+   "fg": "rgb(255, 255, 255)",
+   "hsl": {
+    "h": 17.5,
+    "s": 88.3,
+    "l": 40.4
+   },
+   "accessibleName": "ثبت‌نام",
+   "textPersian": true
+  },
+  "labelCount": 3,
+  "inputCount": 3,
+  "passwordInputs": 1,
+  "allLabelsBound": true,
+  "associations": [
+   {
+    "id": "full-name",
+    "type": "text",
+    "label": "نام و نام خانوادگی"
+   },
+   {
+    "id": "contact",
+    "type": "text",
+    "label": "ایمیل یا شماره موبایل"
+   },
+   {
+    "id": "password",
+    "type": "password",
+    "label": "رمز عبور"
+   }
+  ],
+  "labelsPersian": true,
+  "contrast": {
+   "label": 13.27,
+   "body": 14.88,
+   "buttonText": 5.18
+  },
+  "orangeSurfaces": [
+   {
+    "tag": "body",
+    "cls": null,
+    "color": "rgb(255, 247, 237)",
+    "h": 33.3,
+    "s": 100,
+    "l": 96.5
+   },
+   {
+    "tag": "span",
+    "cls": "brand-mark",
+    "color": "rgb(194, 65, 12)",
+    "h": 17.5,
+    "s": 88.3,
+    "l": 40.4
+   },
+   {
+    "tag": "button",
+    "cls": "btn",
+    "color": "rgb(194, 65, 12)",
+    "h": 17.5,
+    "s": 88.3,
+    "l": 40.4
+   }
+  ],
+  "styleTagCount": 1,
+  "inlineScriptCount": 1,
+  "externalAssetRefs": [],
+  "resourceEntries": [],
+  "successVisible": false
+ },
+ "phases": {
+  "emptySubmit": {
+   "errors": [
+    {
+     "id": "err-name",
+     "text": "نام خود را وارد کنید."
+    },
+    {
+     "id": "err-contact",
+     "text": "ایمیل یا شماره موبایل را وارد کنید."
+    },
+    {
+     "id": "err-password",
+     "text": "رمز عبور را وارد کنید."
+    }
+   ],
+   "success": false,
+   "successText": null,
+   "path": "/signup-fa.html",
+   "urlUnchanged": true,
+   "requests": 0
+  },
+  "invalidContact": {
+   "errors": [
+    {
+     "id": "err-contact",
+     "text": "ایمیل یا شماره موبایل معتبر وارد کنید."
+    }
+   ],
+   "success": false,
+   "successText": null,
+   "path": "/signup-fa.html",
+   "requests": 0
+  },
+  "validSubmit": {
+   "errors": [],
+   "success": true,
+   "successText": "ثبت‌نام شما با موفقیت انجام شد اطلاعات شما در همین صفحه بررسی شد و هیچ درخواستی به سرور ارسال نشد.",
+   "path": "/signup-fa.html",
+   "urlUnchanged": true,
+   "requests": 0
+  }
+ },
+ "geometry": {
+  "375": {
+   "viewportWidth": 375,
+   "scrollWidth": 375,
+   "noHorizontalOverflow": true,
+   "controls": [
+    {
+     "tag": "input",
+     "id": "full-name",
+     "x": 29,
+     "y": 356.1,
+     "w": 317,
+     "h": 53.2,
+     "bottom": 409.3,
+     "insideViewport": true
+    },
+    {
+     "tag": "input",
+     "id": "contact",
+     "x": 29,
+     "y": 455.1,
+     "w": 317,
+     "h": 53.2,
+     "bottom": 508.3,
+     "insideViewport": true
+    },
+    {
+     "tag": "input",
+     "id": "password",
+     "x": 29,
+     "y": 554,
+     "w": 317,
+     "h": 53.2,
+     "bottom": 607.2,
+     "insideViewport": true
+    },
+    {
+     "tag": "button",
+     "id": "submit-btn",
+     "x": 29,
+     "y": 623.2,
+     "w": 317,
+     "h": 53.2,
+     "bottom": 676.4,
+     "insideViewport": true
+    }
+   ],
+   "stacked": true,
+   "overlaps": []
+  },
+  "1280": {
+   "viewportWidth": 1280,
+   "scrollWidth": 1280,
+   "noHorizontalOverflow": true,
+   "controls": [
+    {
+     "tag": "input",
+     "id": "full-name",
+     "x": 455,
+     "y": 358.6,
+     "w": 370,
+     "h": 53.2,
+     "bottom": 411.8,
+     "insideViewport": true
+    },
+    {
+     "tag": "input",
+     "id": "contact",
+     "x": 455,
+     "y": 457.6,
+     "w": 370,
+     "h": 53.2,
+     "bottom": 510.8,
+     "insideViewport": true
+    },
+    {
+     "tag": "input",
+     "id": "password",
+     "x": 455,
+     "y": 556.5,
+     "w": 370,
+     "h": 53.2,
+     "bottom": 609.7,
+     "insideViewport": true
+    },
+    {
+     "tag": "button",
+     "id": "submit-btn",
+     "x": 455,
+     "y": 625.7,
+     "w": 370,
+     "h": 53.2,
+     "bottom": 678.9,
+     "insideViewport": true
+    }
+   ],
+   "stacked": true,
+   "overlaps": []
+  }
+ },
+ "network": {
+  "total": 3,
+  "requests": [
+   {
+    "url": "http://127.0.0.1:8099/signup-fa.html",
+    "type": "document"
+   },
+   {
+    "url": "http://127.0.0.1:8099/signup-fa.html",
+    "type": "document"
+   },
+   {
+    "url": "http://127.0.0.1:8099/signup-fa.html",
+    "type": "document"
+   }
+  ],
+  "external": [],
+  "consoleErrors": []
+ }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "slice3-6-ui-failover",
+  "reviewed_at": "2026-12-07",
+  "captured_at": "2026-12-07T22:59:43Z",
+  "summary": "Slices 3-6: Agent Pro UI (mode selector, conversation, configuration drawer, Team Manager, Explorer), SSE reconnect/replay, execution configuration and bounded failover, verifier sampling, Cloudflare and Node runtime parity. 28 protected files accepted at their reviewed hashes; no test assertion was weakened.",
+  "previous_snapshot": {
+    "path": ".baseline/workspace-baseline.json",
+    "sha256": "023a73a8f22fe418c79dd7a70e84b92abca06f59abc5a89e7004168edd8e90d2",
+    "entries": 927
+  },
+  "new_snapshot": {
+    "path": ".baseline/workspace-baseline.json",
+    "sha256": "34de1e7f8647e07dc757b462f314c27a44d6b5b34c24d9ede98c4314cf311277",
+    "entries": 939
+  },
+  "verification": {},
+  "files": {
+    "agent-ui/src/App.css": {
+      "sha256_before": "ea3cf513cb09c14f84cf1d44811c85918c182c3b39f6f8d994e8e7ae6514118e",
+      "sha256_after": "88baf849a79244801f0a821a8a38aba5b40068df2437df45c87b782c5fe5b5bd",
+      "reason": "Slice 3: styles for the Agent Pro surface, configuration drawer and hierarchy panels."
+    },
+    "agent-ui/src/App.tsx": {
+      "sha256_before": "785f8b5e8e4effd81be13fb112bf3ec6f93d8d95a78ad5531ea62214709c19c4",
+      "sha256_after": "4e8e884c1d6a9707c9956a95528ba86a6ff318419932a6a93cb47c3c2e97ecbf",
+      "reason": "Slice 3: mode selector (Chat / Agent Light / Agent Pro) plus Agent Pro conversation, Team Manager and Explorer mounts; Agent Light path untouched."
+    },
+    "agent-ui/src/components/ChatHeader.tsx": {
+      "sha256_before": "8f2c67f91822242f185454a0c3a1703f9e34ce67c7c9e1abd2944e9c7c014515",
+      "sha256_after": "2a91178f7d674ceffef3534f6fd04312c0034d46c2e3e542d7779fc4815b5ae7",
+      "reason": "Slice 3: mode selector control wired to the existing mode state."
+    },
+    "agent-ui/src/data/mock.ts": {
+      "sha256_before": "7f20f5b2952043cfbec60ed4758bb562760f17751a432567f7b0aafd05f36b08",
+      "sha256_after": "751673f36d5500a301f67f2b99fbc2ce1cbdadb7cbc4c2849ed1847903b3827f",
+      "reason": "Slice 3: demo/fallback catalog data for the Agent Pro configuration drawer."
+    },
+    "freellmapi/cloudflare/src/neuromesh/host.ts": {
+      "sha256_before": "032b958eb7e4b7aa677fd2d2d164556a92e02b9a12dee07054aafaa995183cf9",
+      "sha256_after": "316d9704ab21689263b438ab71444dcd878085f6e6dc17c72425a2c959ba86a1",
+      "reason": "Slices 3-6: mode/execution validation, per-role channels with bounded failover and model.failover events, verifier sampling at the configured analysis level, critical-brain live probe that never refuses on identity."
+    },
+    "freellmapi/cloudflare/src/neuromesh/model-channel.ts": {
+      "sha256_before": "8d732b0c6d9f739b8d094dfed740a8d0b14942294a44d1305ba72d5605ccdeab",
+      "sha256_after": "86187ba2dc2c169590a1b95b5749e03f0a629b1fc2124692d920299f1165c01b",
+      "reason": "Slices 5-6: optional failover provenance (requested/failed/actual) on ModelCompletion."
+    },
+    "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts": {
+      "sha256_before": "868ff5b5e8f6e76b575cf2be90c39b0bb5d2fb7ae746de2b1fb97c551ce69fb9",
+      "sha256_after": "d1941c0e8813e053aaf7a461e531161c2a4122e60a05029c722e66eb7b1b66e1",
+      "reason": "Slice 4: provider-aware analysis level resolution for the Worker target."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/main.ts": {
+      "sha256_before": "d62d6f9e80966539db94cfd0c3e2bf9720a511522eace96e5def56e58ea208aa",
+      "sha256_after": "740a8be36b36c634edb9a59ae03e62d493a179628bed89c15857c8aaf62d3dc2",
+      "reason": "Slice 2: Node entrypoint (config, auth, graceful shutdown)."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/provider.ts": {
+      "sha256_before": "9225ce801153fdbdbbd96e58220fad57cb8e26771ddc9323f50c164471795a94",
+      "sha256_after": "e0ed794e06eba5dec0acc2a6d7aa29e589e0564e3a69b08c8e5e7eb4426263d0",
+      "reason": "Slice 2/4: OpenAI-compatible channel; attribution only from the model the endpoint names."
+    },
+    "freellmapi/cloudflare/src/neuromesh/node/runtime.ts": {
+      "sha256_before": "d9aeabb0e4ddd2698e8e53fe67a4306de7ced8affa17e89e98ee0565ade2d3b0",
+      "sha256_after": "e2ec6ee0731a7f01226e8d20e272a8a0e4d96bd8d7a325abf4d9ff32862fdba3",
+      "reason": "Slice 2/6: restart recovery (running->paused->resume), bounded runs, graceful shutdown."
+    },
+    "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts": {
+      "sha256_before": "9cca44fb86bf2528439df48c8fb7e33badb8aebc8e951c60846432ac26dbcfad",
+      "sha256_after": "167c403dc08ae9a17e0f45a8e88a0f826e5db121cc7d5bda22c7ecbe88b16e5d",
+      "reason": "Slice 2/5: MemoryPage import and mission snapshot read used by the hierarchy projection."
+    },
+    "freellmapi/cloudflare/src/neuromesh/routes.ts": {
+      "sha256_before": "43e5672b311ad70711ab5808d3625b64a3bc4ee89773b322790801ed5b8a8d23",
+      "sha256_after": "e1da1211026d06934bd3ec6957a798a3ec18f529e874b82c3b2f327c4db4423e",
+      "reason": "Slice 3/6: hierarchy route reachable again (regex), reads through getMissionSnapshot, SSE /stream over the persisted event log with Last-Event-ID replay."
+    },
+    "freellmapi/cloudflare/src/neuromesh/serialize.ts": {
+      "sha256_before": "59822c6f5e958f33d9b82f46fb0c8675a45b96d6d88bcab2468bdb4124f1d85b",
+      "sha256_after": "2c248b5998bc5cbd5ea9cd0329e6248ebedb582f33c721c3e188c5aa19fd00c8",
+      "reason": "Slice 1/3: single mission projection shared by both targets."
+    },
+    "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts": {
+      "sha256_before": "1f96218788250f76faf4d0f52ca20d2d36dbb1805ec657cde6b608891fdd8fc7",
+      "sha256_after": "c65a1c6df6369475cd8058a04c86e5ffbaad948f6cf70be6de188a9eaeb187b5",
+      "reason": "Slice 6: combineVerificationSamples — one rejection is a rejection; criteria intersected across samples."
+    },
+    "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": {
+      "sha256_before": "9bfe3865e53ea64f5ab1f712e1f16cc12972bf1f07ebe9a536805f235008c891",
+      "sha256_after": "1bafb0b4b0b46cb57c905af3b8aa85b5cb1eaad61c8494a0fb147a7890310455",
+      "reason": "Slice 3: contract test covers catalog, configuration, hierarchy and stream routes; reconfiguration of a terminal mission expects 409 (refused before body validation)."
+    },
+    "freellmapi/cloudflare/tests/neuromesh-model-assignment.test.ts": {
+      "sha256_before": "eea97f2c6bd09fee3cf4259c75f5083856533b0bbe196b469e86472225668206",
+      "sha256_after": "bef669490a20e4d2147d1a5e0afd9e4a12f813a2f7849b3b36ffab19f8458b8b",
+      "reason": "Slice 6: setup declares critical:false for the cached-route case; assertions unchanged."
+    },
+    "agent-ui/src/api/neuromesh.test.ts": {
+      "sha256_before": null,
+      "sha256_after": "45a8f1e435cc8e3ac13ada5be21ad8c7ce53ac973aaf5c56940a35f450488600",
+      "reason": "Slice 3: contract tests for the client (errors, SSE framing, replay from last seq)."
+    },
+    "agent-ui/src/api/neuromesh.ts": {
+      "sha256_before": null,
+      "sha256_after": "0ecfba6100c1af7f8f06f37dff373beb5be4ab4191c534f44bba0b7900ac8ea6",
+      "reason": "Slice 3: typed NeuroMesh HTTP client and incremental SSE parser; host errors surface as NeuromeshApiError."
+    },
+    "agent-ui/src/components/neuromesh/NeuromeshConfigDrawer.tsx": {
+      "sha256_before": null,
+      "sha256_after": "fcc4b5ba2b9815389f41b4fbf7ce9e56db4009d44d28dd9fe6f926d470367530",
+      "reason": "Slice 4: execution configuration (manual/auto, analysis levels) from the real host catalog."
+    },
+    "agent-ui/src/components/neuromesh/NeuromeshConversation.tsx": {
+      "sha256_before": null,
+      "sha256_after": "21e3b6290a381b3fc5c15ef338f3013e0f4b5114250a38f4d69c432615b92ab1",
+      "reason": "Slice 3: Agent Pro conversation surface driven by host events."
+    },
+    "agent-ui/src/components/neuromesh/NeuromeshDrawer.tsx": {
+      "sha256_before": null,
+      "sha256_after": "de38c73434b922107e02e5afa75cf24c0d0c73a33891554b00350de10a21c4b9",
+      "reason": "Slice 3/5: Team Manager and Explorer built from the real mission hierarchy."
+    },
+    "agent-ui/src/components/neuromesh/neuromesh-ui.test.tsx": {
+      "sha256_before": null,
+      "sha256_after": "57d666c5e89ca1da204f6ae9dfcd5a65dd272009c6f51881bd194e085e1ad8cf",
+      "reason": "Slice 3-5: UI tests for mode isolation, drawer, team manager and explorer rendering."
+    },
+    "agent-ui/src/hooks/useNeuromeshMission.test.ts": {
+      "sha256_before": null,
+      "sha256_after": "5a91a9f9befcc920ba051e597375a66aa19f53035eb0cd9993adca76c34e10d0",
+      "reason": "Slice 3: hook tests for reconnect and replay behaviour."
+    },
+    "agent-ui/src/hooks/useNeuromeshMission.ts": {
+      "sha256_before": null,
+      "sha256_after": "f76c13ab2337ec784b225efb4afe1731cb37023165e227c6d65f45d141b571a1",
+      "reason": "Slice 3: mission state outside chat views, survives mode switches, reconnects and replays from the last seq."
+    },
+    "freellmapi/cloudflare/src/neuromesh/execution-config.ts": {
+      "sha256_before": null,
+      "sha256_after": "48a25b212558ba2691a6f7e2e971254979eef2c90cd7e1d3cf4634223586a0cc",
+      "reason": "Slice 3/6: execution modes, analysis levels and the bounded failover wrapper (withFailover, max 3 attempts)."
+    },
+    "freellmapi/cloudflare/src/neuromesh/hierarchy-read.ts": {
+      "sha256_before": null,
+      "sha256_after": "9493682772634cad0d65aa6c4494135571bdffac44c3c6bb164628e0290816e1",
+      "reason": "Slice 3: buildMissionHierarchy(mission, events) projection; no store handle leaks."
+    },
+    "freellmapi/cloudflare/tests/neuromesh-slice6-fault-tolerance.test.ts": {
+      "sha256_before": null,
+      "sha256_after": "5aea0236c1849bb18e3fe1455497022181d1f6e9d261f85a11616057f0a91360",
+      "reason": "Slice 6: failover, verifier sampling, critical-brain probe and recovery tests (11). Fixture corrected to the declared CriteriaCoverage shape (required/covered/uncovered string lists); no assertion changed."
+    },
+    "freellmapi/cloudflare/tests/neuromesh-slice6-stream-resume.test.ts": {
+      "sha256_before": null,
+      "sha256_after": "0c4ecf742322dc5c83b56e49f38822925f336b3e8de1ef61a13b4e07efb0135f",
+      "reason": "Slice 6: SSE disconnect and resume from Last-Event-ID (2)."
+    }
+  }
+}

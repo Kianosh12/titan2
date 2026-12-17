@@ -1,0 +1,14 @@
+{
+  "milestone": "M2.4",
+  "backend": "local D1 via wrangler dev",
+  "captured_at": "2026-12-13T03:41:28.950Z",
+  "mission_id": "msn_mesh1",
+  "replayed_after_restart": 4,
+  "duplicates_on_second_replay": 4,
+  "checkpoint_revision": 0,
+  "completed_units": [
+    "unit_core",
+    "unit_ops"
+  ],
+  "unfenced_write": "lease_lost"
+}

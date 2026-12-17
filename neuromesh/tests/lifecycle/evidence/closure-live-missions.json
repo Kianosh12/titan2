@@ -1,0 +1,1370 @@
+{
+  "captured_at": "2026-12-07T18:47:08.265Z",
+  "source": "local wrangler dev D1: neuromesh_missions, neuromesh_mission_checkpoints (result_json)",
+  "endpoint": "POST http://127.0.0.1:8787/v1/neuromesh/missions",
+  "note": "Attribution is copied from each persisted result_json model_attribution.invocations; no entry is inferred here. model_id null means the runtime did not observe a model id for that invocation.",
+  "missions": [
+    {
+      "mission_id": "msn_closure-brain-1796667932565",
+      "route": "freepi:deepseek-v4.1-flash",
+      "status": "failed",
+      "error": {
+        "code": "criteria_unassigned",
+        "message": "acceptance criteria have no owner: no producer owns \"Mission plan is an ordered task graph whose dependency edges are honoured at runtime\"; no producer owns \"Every produced artifact names the task that produced it and the model invocation\"; no producer owns \"Verification report states PASS, FAIL or OPEN per acceptance item with file evidence\""
+      },
+      "created_at": "2026-12-07T18:25:32.621Z",
+      "finished_at": "2026-12-07T18:25:45.371Z",
+      "checkpoints": [],
+      "plan": {
+        "teams": [],
+        "criterion_ownership": null
+      },
+      "attribution": {
+        "counts": {
+          "total": 1,
+          "attributed": 1,
+          "inferred": 0,
+          "unknown": 0
+        },
+        "invocations": [
+          {
+            "kind": "probe",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          }
+        ]
+      },
+      "artifacts": [],
+      "stages": null,
+      "verification": []
+    },
+    {
+      "mission_id": "msn_closure-brain-v2",
+      "route": "freepi:deepseek-v4.1-flash",
+      "status": "failed",
+      "error": {
+        "code": "provider_unavailable",
+        "message": "model calls failed: execution failed"
+      },
+      "created_at": "2026-12-07T18:26:16.995Z",
+      "finished_at": "2026-12-07T18:29:17.096Z",
+      "checkpoints": [
+        {
+          "seq": 1,
+          "stage": "planned",
+          "at": "2026-12-07T18:26:17.015Z"
+        },
+        {
+          "seq": 2,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:27:47.029Z"
+        },
+        {
+          "seq": 3,
+          "stage": "replanned",
+          "at": "2026-12-07T18:27:47.039Z"
+        },
+        {
+          "seq": 4,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:29:17.056Z"
+        },
+        {
+          "seq": 5,
+          "stage": "verified",
+          "at": "2026-12-07T18:29:17.069Z"
+        },
+        {
+          "seq": 6,
+          "stage": "completed",
+          "at": "2026-12-07T18:29:17.078Z"
+        }
+      ],
+      "plan": {
+        "teams": [
+          {
+            "team_id": "brn_team-architecture",
+            "nodes": []
+          }
+        ],
+        "criterion_ownership": [
+          {
+            "criterion": "Mission plan is an ordered task graph whose dependency edges are honoured at runtime",
+            "scope": "cross_task",
+            "owners": [
+              "task_architecture_1",
+              "task_architecture_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Every produced artifact names the task that produced it and the model invocation",
+            "scope": "task",
+            "owners": [
+              "task_architecture_1",
+              "task_architecture_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence",
+            "scope": "task",
+            "owners": [
+              "task_architecture_1",
+              "task_architecture_2"
+            ],
+            "source": "declared"
+          }
+        ]
+      },
+      "attribution": {
+        "counts": {
+          "total": 3,
+          "attributed": 0,
+          "inferred": 0,
+          "unknown": 3
+        },
+        "invocations": [
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          },
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          },
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "task_id": "task_architecture_1",
+          "model_id": null,
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 0
+        },
+        {
+          "task_id": "task_architecture_2",
+          "model_id": null,
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 0
+        },
+        {
+          "task_id": "task_architecture_3",
+          "model_id": null,
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 0
+        }
+      ],
+      "stages": null,
+      "verification": []
+    },
+    {
+      "mission_id": "msn_closure-specialist-v2",
+      "route": "freepi:glm-5.3-flash",
+      "status": "failed",
+      "error": {
+        "code": "verification_refused",
+        "message": "mandatory criteria were not met by their owners: Mission plan is an ordered task graph whose dependency edges are honoured at runtime"
+      },
+      "created_at": "2026-12-07T18:29:20.215Z",
+      "finished_at": "2026-12-07T18:32:41.845Z",
+      "checkpoints": [
+        {
+          "seq": 1,
+          "stage": "planned",
+          "at": "2026-12-07T18:29:52.376Z"
+        },
+        {
+          "seq": 2,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:31:48.891Z"
+        },
+        {
+          "seq": 3,
+          "stage": "replanned",
+          "at": "2026-12-07T18:31:48.897Z"
+        },
+        {
+          "seq": 4,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:31:48.904Z"
+        },
+        {
+          "seq": 5,
+          "stage": "verified",
+          "at": "2026-12-07T18:32:41.827Z"
+        },
+        {
+          "seq": 6,
+          "stage": "completed",
+          "at": "2026-12-07T18:32:41.833Z"
+        }
+      ],
+      "plan": {
+        "teams": [
+          {
+            "team_id": "brn_team-implementation",
+            "nodes": []
+          }
+        ],
+        "criterion_ownership": [
+          {
+            "criterion": "Mission plan is an ordered task graph whose dependency edges are honoured at runtime",
+            "scope": "cross_task",
+            "owners": [
+              "task_implementation_1",
+              "task_implementation_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Every produced artifact names the task that produced it and the model invocation",
+            "scope": "task",
+            "owners": [
+              "task_implementation_1",
+              "task_implementation_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence",
+            "scope": "task",
+            "owners": [
+              "task_implementation_1",
+              "task_implementation_2"
+            ],
+            "source": "declared"
+          }
+        ]
+      },
+      "attribution": {
+        "counts": {
+          "total": 6,
+          "attributed": 5,
+          "inferred": 0,
+          "unknown": 1
+        },
+        "invocations": [
+          {
+            "kind": "probe",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:glm-5.3-flash",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "task_id": "task_implementation_1",
+          "model_id": "particle",
+          "route": "freepi:glm-5.3-flash",
+          "chars": 131
+        },
+        {
+          "task_id": "task_implementation_2",
+          "model_id": "particle",
+          "route": "freepi:glm-5.3-flash",
+          "chars": 110
+        },
+        {
+          "task_id": "task_implementation_3",
+          "model_id": null,
+          "route": "freepi:glm-5.3-flash",
+          "chars": 0
+        }
+      ],
+      "stages": null,
+      "verification": [
+        {
+          "task_id": "task_implementation_1",
+          "evaluator_id": "agt_core-verifier-1",
+          "evaluator_group": "core_verification",
+          "route": "freepi:glm-5.3-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:31:48.908Z",
+          "outcome": "failure",
+          "reason": "The artifact is a single progress sentence that names no task or model invocation and contains no verification report with PASS/FAIL/OPEN per acceptance item or any file evidence.",
+          "criteria_met": [],
+          "latency_ms": 43224,
+          "criteria_coverage": {
+            "required": [
+              "Every produced artifact names the task that produced it and the model invocation",
+              "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence"
+            ],
+            "covered": [],
+            "uncovered": [
+              "Every produced artifact names the task that produced it and the model invocation",
+              "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence"
+            ]
+          }
+        },
+        {
+          "task_id": "task_implementation_2",
+          "evaluator_id": "agt_core-verifier-2",
+          "evaluator_group": "core_verification",
+          "route": "freepi:glm-5.3-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:32:32.138Z",
+          "outcome": "failure",
+          "reason": "The artifact is a two-sentence progress note that names no task or model invocation and provides no verification report with PASS/FAIL/OPEN per acceptance item or file evidence.",
+          "criteria_met": [],
+          "latency_ms": 9677,
+          "criteria_coverage": {
+            "required": [
+              "Every produced artifact names the task that produced it and the model invocation",
+              "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence"
+            ],
+            "covered": [],
+            "uncovered": [
+              "Every produced artifact names the task that produced it and the model invocation",
+              "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mission_id": "msn_closure-qa-v2",
+      "route": "freepi:particle",
+      "status": "failed",
+      "error": {
+        "code": "verification_refused",
+        "message": "mandatory criteria were not met by their owners: Mission plan is an ordered task graph whose dependency edges are honoured at runtime"
+      },
+      "created_at": "2026-12-07T18:32:45.755Z",
+      "finished_at": "2026-12-07T18:37:04.485Z",
+      "checkpoints": [
+        {
+          "seq": 1,
+          "stage": "planned",
+          "at": "2026-12-07T18:32:50.448Z"
+        },
+        {
+          "seq": 2,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:34:20.457Z"
+        },
+        {
+          "seq": 3,
+          "stage": "replanned",
+          "at": "2026-12-07T18:34:20.464Z"
+        },
+        {
+          "seq": 4,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:35:44.296Z"
+        },
+        {
+          "seq": 5,
+          "stage": "verified",
+          "at": "2026-12-07T18:37:04.451Z"
+        },
+        {
+          "seq": 6,
+          "stage": "completed",
+          "at": "2026-12-07T18:37:04.463Z"
+        }
+      ],
+      "plan": {
+        "teams": [
+          {
+            "team_id": "brn_team-qa",
+            "nodes": []
+          }
+        ],
+        "criterion_ownership": [
+          {
+            "criterion": "Mission plan is an ordered task graph whose dependency edges are honoured at runtime",
+            "scope": "cross_task",
+            "owners": [
+              "task_qa_1",
+              "task_qa_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Every produced artifact names the task that produced it and the model invocation",
+            "scope": "task",
+            "owners": [
+              "task_qa_1",
+              "task_qa_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence",
+            "scope": "task",
+            "owners": [
+              "task_qa_1",
+              "task_qa_2"
+            ],
+            "source": "declared"
+          }
+        ]
+      },
+      "attribution": {
+        "counts": {
+          "total": 5,
+          "attributed": 2,
+          "inferred": 0,
+          "unknown": 3
+        },
+        "invocations": [
+          {
+            "kind": "probe",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:particle",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:particle",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          },
+          {
+            "kind": "verifier",
+            "model_id": null,
+            "route": "freepi:particle",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "task_id": "task_qa_1",
+          "model_id": null,
+          "route": "freepi:particle",
+          "chars": 0
+        },
+        {
+          "task_id": "task_qa_2",
+          "model_id": "particle",
+          "route": "freepi:particle",
+          "chars": 133
+        },
+        {
+          "task_id": "task_qa_3",
+          "model_id": null,
+          "route": "freepi:particle",
+          "chars": 0
+        }
+      ],
+      "stages": null,
+      "verification": [
+        {
+          "task_id": "task_qa_2",
+          "evaluator_id": "agt_core-verifier-1",
+          "evaluator_group": "core_verification",
+          "route": "freepi:particle",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:35:44.301Z",
+          "outcome": "failure",
+          "reason": "verification call failed: FreePi bridge: free-pi CLI is busy (pane tail: \"  /tmp/freepi-workspace  67% context · 2,460 + 2,248 credits\")",
+          "criteria_met": [],
+          "latency_ms": 0,
+          "criteria_coverage": {
+            "required": [
+              "Every produced artifact names the task that produced it and the model invocation",
+              "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence"
+            ],
+            "covered": [],
+            "uncovered": [
+              "Every produced artifact names the task that produced it and the model invocation",
+              "Verification report states PASS, FAIL or OPEN per acceptance item with file evidence"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mission_id": "msn_phase71-qa2",
+      "route": "freepi:particle",
+      "status": "failed",
+      "error": {
+        "code": "verification_refused",
+        "message": "mandatory criteria were not met by their owners: Reconciles the two audits and names any remaining risk"
+      },
+      "created_at": "2026-12-07T18:38:15.397Z",
+      "finished_at": "2026-12-07T18:41:01.534Z",
+      "checkpoints": [
+        {
+          "seq": 1,
+          "stage": "planned",
+          "at": "2026-12-07T18:38:15.420Z"
+        },
+        {
+          "seq": 2,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:40:24.285Z"
+        },
+        {
+          "seq": 3,
+          "stage": "verified",
+          "at": "2026-12-07T18:41:01.514Z"
+        },
+        {
+          "seq": 4,
+          "stage": "completed",
+          "at": "2026-12-07T18:41:01.522Z"
+        }
+      ],
+      "plan": {
+        "teams": [
+          {
+            "team_id": "brn_team-qa",
+            "nodes": []
+          },
+          {
+            "team_id": "brn_team-verification",
+            "nodes": []
+          }
+        ],
+        "criterion_ownership": [
+          {
+            "criterion": "Returns a PASS, FAIL or OPEN verdict for each of the three corrections",
+            "scope": "task",
+            "owners": [
+              "task_qa_1",
+              "task_qa_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Reconciles the two audits and names any remaining risk",
+            "scope": "cross_task",
+            "owners": [
+              "task_qa_1",
+              "task_qa_2",
+              "task_verification_1"
+            ],
+            "source": "declared"
+          }
+        ]
+      },
+      "attribution": {
+        "counts": {
+          "total": 8,
+          "attributed": 8,
+          "inferred": 0,
+          "unknown": 0
+        },
+        "invocations": [
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:particle",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "task_id": "task_qa_1",
+          "model_id": "particle",
+          "route": "freepi:particle",
+          "chars": 1752
+        },
+        {
+          "task_id": "task_verification_1",
+          "model_id": "particle",
+          "route": "freepi:particle",
+          "chars": 1742
+        },
+        {
+          "task_id": "task_qa_2",
+          "model_id": "particle",
+          "route": "freepi:particle",
+          "chars": 146
+        },
+        {
+          "task_id": "task_verification_2",
+          "model_id": "particle",
+          "route": "freepi:particle",
+          "chars": 3643
+        }
+      ],
+      "stages": null,
+      "verification": [
+        {
+          "task_id": "task_qa_1",
+          "evaluator_id": "agt_core-verifier-1",
+          "evaluator_group": "core_verification",
+          "route": "freepi:particle",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:40:24.290Z",
+          "outcome": "success",
+          "reason": "The artifact returns an explicit verdict for each of the three corrections — (a) PASS, (b) PASS, (c) PASS — each with a stated reason, plus ordering risks and a test-sufficiency judgement.",
+          "criteria_met": [
+            "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+          ],
+          "latency_ms": 8166,
+          "criteria_coverage": {
+            "required": [
+              "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+            ],
+            "covered": [
+              "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+            ],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_qa_2",
+          "evaluator_id": "agt_core-verifier-2",
+          "evaluator_group": "core_verification",
+          "route": "freepi:particle",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:40:32.459Z",
+          "outcome": "failure",
+          "reason": "The artifact is a one-sentence statement of intent that returns no PASS, FAIL or OPEN verdict for any of the three corrections.",
+          "criteria_met": [],
+          "latency_ms": 9681,
+          "criteria_coverage": {
+            "required": [
+              "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+            ],
+            "covered": [],
+            "uncovered": [
+              "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+            ]
+          }
+        },
+        {
+          "task_id": "task_verification_1",
+          "evaluator_id": "agt_core-verifier-3",
+          "evaluator_group": "core_verification",
+          "route": "freepi:particle",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:40:42.143Z",
+          "outcome": "success",
+          "reason": "The artifact is complete against the task: it gives a PASS/FAIL/OPEN verdict with reason for each of (a), (b) and (c), names two concrete stage-ordering risks, states whether the three tests suffice, and backs the before/after figures with its own re-derived probe results and line references.",
+          "criteria_met": [
+            "Per-correction verdict with reason for (a), (b), (c)",
+            "Stage-ordering risks named",
+            "Sufficiency of the three tests stated",
+            "Before/after evidence re-derived rather than asserted"
+          ],
+          "latency_ms": 9689,
+          "criteria_coverage": {
+            "required": [],
+            "covered": [],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_verification_2",
+          "evaluator_id": "agt_core-verifier-4",
+          "evaluator_group": "core_verification",
+          "route": "freepi:particle",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:40:51.835Z",
+          "outcome": "success",
+          "reason": "The artifact returns an explicit verdict on every acceptance criterion (C1–C6, including C1 covering (a), (b) and (c)) and backs each with re-executed observations per correction rather than assertions.",
+          "criteria_met": [
+            "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+          ],
+          "latency_ms": 9672,
+          "criteria_coverage": {
+            "required": [
+              "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+            ],
+            "covered": [
+              "Returns a PASS, FAIL or OPEN verdict for each of the three corrections"
+            ],
+            "uncovered": []
+          }
+        }
+      ]
+    },
+    {
+      "mission_id": "msn_phase71-specialist2",
+      "route": "freepi:glm-5.3-flash",
+      "status": "failed",
+      "error": {
+        "code": "verification_refused",
+        "message": "mandatory criteria were not met by their owners: Cross-checks the changes against the stage contract and names any remaining omission"
+      },
+      "created_at": "2026-12-07T18:41:04.035Z",
+      "finished_at": "2026-12-07T18:44:40.116Z",
+      "checkpoints": [
+        {
+          "seq": 1,
+          "stage": "planned",
+          "at": "2026-12-07T18:41:04.051Z"
+        },
+        {
+          "seq": 2,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:42:34.059Z"
+        },
+        {
+          "seq": 3,
+          "stage": "replanned",
+          "at": "2026-12-07T18:42:34.064Z"
+        },
+        {
+          "seq": 4,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:44:12.915Z"
+        },
+        {
+          "seq": 5,
+          "stage": "verified",
+          "at": "2026-12-07T18:44:40.093Z"
+        },
+        {
+          "seq": 6,
+          "stage": "completed",
+          "at": "2026-12-07T18:44:40.101Z"
+        }
+      ],
+      "plan": {
+        "teams": [
+          {
+            "team_id": "brn_team-implementation",
+            "nodes": []
+          },
+          {
+            "team_id": "brn_team-review",
+            "nodes": []
+          }
+        ],
+        "criterion_ownership": [
+          {
+            "criterion": "States whether each change is the minimal correct fix for its contract clause",
+            "scope": "task",
+            "owners": [
+              "task_implementation_1",
+              "task_implementation_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Cross-checks the changes against the stage contract and names any remaining omission",
+            "scope": "cross_task",
+            "owners": [
+              "task_implementation_1",
+              "task_implementation_2",
+              "task_review_1"
+            ],
+            "source": "declared"
+          }
+        ]
+      },
+      "attribution": {
+        "counts": {
+          "total": 9,
+          "attributed": 8,
+          "inferred": 0,
+          "unknown": 1
+        },
+        "invocations": [
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": null,
+            "route": "freepi:glm-5.3-flash",
+            "channel": "unreached",
+            "status": "unknown",
+            "source": "none"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:glm-5.3-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "task_id": "task_implementation_1",
+          "model_id": "particle",
+          "route": "freepi:glm-5.3-flash",
+          "chars": 1531
+        },
+        {
+          "task_id": "task_review_1",
+          "model_id": null,
+          "route": "freepi:glm-5.3-flash",
+          "chars": 0
+        },
+        {
+          "task_id": "task_review_3",
+          "model_id": "particle",
+          "route": "freepi:glm-5.3-flash",
+          "chars": 138
+        },
+        {
+          "task_id": "task_implementation_2",
+          "model_id": "particle",
+          "route": "freepi:glm-5.3-flash",
+          "chars": 2017
+        },
+        {
+          "task_id": "task_review_2",
+          "model_id": "particle",
+          "route": "freepi:glm-5.3-flash",
+          "chars": 2139
+        }
+      ],
+      "stages": null,
+      "verification": [
+        {
+          "task_id": "task_implementation_1",
+          "evaluator_id": "agt_core-verifier-1",
+          "evaluator_group": "core_verification",
+          "route": "freepi:glm-5.3-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:44:12.919Z",
+          "outcome": "success",
+          "reason": "The artifact explicitly states, for each of (a), (b) and (c), that the change is the minimal correct fix and names the specific contract clause each restores.",
+          "criteria_met": [
+            "States whether each change is the minimal correct fix for its contract clause"
+          ],
+          "latency_ms": 8164,
+          "criteria_coverage": {
+            "required": [
+              "States whether each change is the minimal correct fix for its contract clause"
+            ],
+            "covered": [
+              "States whether each change is the minimal correct fix for its contract clause"
+            ],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_implementation_2",
+          "evaluator_id": "agt_core-verifier-2",
+          "evaluator_group": "core_verification",
+          "route": "freepi:glm-5.3-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:44:21.085Z",
+          "outcome": "success",
+          "reason": "The artifact is complete against the task: it judges minimality and names the restored contract clause for each of (a), (b) and (c), reports a nine-exit sweep with no path omitting a stage, and states whether the regression test pins behaviour or only the symptom, while correcting the stale observation.",
+          "criteria_met": [
+            "Minimality and restored contract clause stated for each of (a), (b), (c)",
+            "Any path still omitting a stage flagged",
+            "Regression-test pinning (behaviour vs symptom) stated",
+            "Within the 10-line limit"
+          ],
+          "latency_ms": 4661,
+          "criteria_coverage": {
+            "required": [],
+            "covered": [],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_review_2",
+          "evaluator_id": "agt_core-verifier-3",
+          "evaluator_group": "core_verification",
+          "route": "freepi:glm-5.3-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:44:25.748Z",
+          "outcome": "success",
+          "reason": "The artifact explicitly addresses the criterion in a per-criterion table, judging that both reviewed deliverables state each change's minimality and restored contract clause (C1 PASS), and it qualifies that judgement against the current tree with its own re-checked evidence.",
+          "criteria_met": [
+            "States whether each change is the minimal correct fix for its contract clause"
+          ],
+          "latency_ms": 4664,
+          "criteria_coverage": {
+            "required": [
+              "States whether each change is the minimal correct fix for its contract clause"
+            ],
+            "covered": [
+              "States whether each change is the minimal correct fix for its contract clause"
+            ],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_review_3",
+          "evaluator_id": "agt_core-verifier-4",
+          "evaluator_group": "core_verification",
+          "route": "freepi:glm-5.3-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:44:30.415Z",
+          "outcome": "failure",
+          "reason": "The artifact is a single progress sentence noting that the file changed; it states no minimality judgement or contract clause for any of the three changes.",
+          "criteria_met": [],
+          "latency_ms": 9671,
+          "criteria_coverage": {
+            "required": [
+              "States whether each change is the minimal correct fix for its contract clause"
+            ],
+            "covered": [],
+            "uncovered": [
+              "States whether each change is the minimal correct fix for its contract clause"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "mission_id": "msn_phase71-brain2",
+      "route": "freepi:deepseek-v4.1-flash",
+      "status": "completed",
+      "error": null,
+      "created_at": "2026-12-07T18:44:40.742Z",
+      "finished_at": "2026-12-07T18:46:23.443Z",
+      "checkpoints": [
+        {
+          "seq": 1,
+          "stage": "planned",
+          "at": "2026-12-07T18:44:40.755Z"
+        },
+        {
+          "seq": 2,
+          "stage": "pass1_finished",
+          "at": "2026-12-07T18:45:57.556Z"
+        },
+        {
+          "seq": 3,
+          "stage": "verified",
+          "at": "2026-12-07T18:46:23.424Z"
+        },
+        {
+          "seq": 4,
+          "stage": "completed",
+          "at": "2026-12-07T18:46:23.432Z"
+        }
+      ],
+      "plan": {
+        "teams": [
+          {
+            "team_id": "brn_team-architecture",
+            "nodes": []
+          },
+          {
+            "team_id": "brn_team-verification",
+            "nodes": []
+          }
+        ],
+        "criterion_ownership": [
+          {
+            "criterion": "States whether every premature exit now satisfies the stage contract",
+            "scope": "task",
+            "owners": [
+              "task_architecture_1",
+              "task_architecture_2"
+            ],
+            "source": "declared"
+          },
+          {
+            "criterion": "Reconciles the plan-level contract reading with the observed test evidence",
+            "scope": "cross_task",
+            "owners": [
+              "task_architecture_1",
+              "task_architecture_2",
+              "task_verification_1"
+            ],
+            "source": "declared"
+          }
+        ]
+      },
+      "attribution": {
+        "counts": {
+          "total": 9,
+          "attributed": 9,
+          "inferred": 0,
+          "unknown": 0
+        },
+        "invocations": [
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "producer",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          },
+          {
+            "kind": "verifier",
+            "model_id": "particle",
+            "route": "freepi:deepseek-v4.1-flash",
+            "channel": "cli-bridge",
+            "status": "attributed",
+            "source": "assistant_message"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "task_id": "task_architecture_1",
+          "model_id": "particle",
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 1996
+        },
+        {
+          "task_id": "task_verification_1",
+          "model_id": "particle",
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 1867
+        },
+        {
+          "task_id": "task_architecture_2",
+          "model_id": "particle",
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 1975
+        },
+        {
+          "task_id": "task_verification_2",
+          "model_id": "particle",
+          "route": "freepi:deepseek-v4.1-flash",
+          "chars": 2269
+        }
+      ],
+      "stages": null,
+      "verification": [
+        {
+          "task_id": "task_architecture_1",
+          "evaluator_id": "agt_core-verifier-1",
+          "evaluator_group": "core_verification",
+          "route": "freepi:deepseek-v4.1-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:45:57.561Z",
+          "outcome": "success",
+          "reason": "The artifact explicitly states that the result shape for every premature exit is satisfied, listing all nine exits as producing 15 records in LIFECYCLE_STAGES order with no omissions.",
+          "criteria_met": [
+            "States whether every premature exit now satisfies the stage contract"
+          ],
+          "latency_ms": 3171,
+          "criteria_coverage": {
+            "required": [
+              "States whether every premature exit now satisfies the stage contract"
+            ],
+            "covered": [
+              "States whether every premature exit now satisfies the stage contract"
+            ],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_architecture_2",
+          "evaluator_id": "agt_core-verifier-2",
+          "evaluator_group": "core_verification",
+          "route": "freepi:deepseek-v4.1-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:46:00.735Z",
+          "outcome": "success",
+          "reason": "The artifact explicitly states that the result shape is satisfied for every premature exit, citing test coverage and a nine-exit sweep returning 15 ordered records with no omissions.",
+          "criteria_met": [
+            "States whether every premature exit now satisfies the stage contract"
+          ],
+          "latency_ms": 1665,
+          "criteria_coverage": {
+            "required": [
+              "States whether every premature exit now satisfies the stage contract"
+            ],
+            "covered": [
+              "States whether every premature exit now satisfies the stage contract"
+            ],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_verification_1",
+          "evaluator_id": "agt_core-verifier-3",
+          "evaluator_group": "core_verification",
+          "route": "freepi:deepseek-v4.1-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:46:02.404Z",
+          "outcome": "success",
+          "reason": "The artifact is complete against the task: it answers the exit-shape question with test and sweep evidence, and gives one line each on committed-work retention, skipped-vs-omitted equivalence and the regression gate's first assertion, within the length limit.",
+          "criteria_met": [
+            "States whether every premature exit satisfies the stage contract",
+            "Answers whether cancellation must still record committed work",
+            "Answers whether a skipped stage is contract-equivalent to an omitted one",
+            "Names the regression gate's first assertion",
+            "Within the 10-line limit"
+          ],
+          "latency_ms": 8168,
+          "criteria_coverage": {
+            "required": [],
+            "covered": [],
+            "uncovered": []
+          }
+        },
+        {
+          "task_id": "task_verification_2",
+          "evaluator_id": "agt_core-verifier-4",
+          "evaluator_group": "core_verification",
+          "route": "freepi:deepseek-v4.1-flash",
+          "channel": "cli-bridge",
+          "verified_at": "2026-12-07T18:46:10.574Z",
+          "outcome": "success",
+          "reason": "The artifact states a PASS verdict on the exit-shape criterion for both reviewed deliverables, affirming that every premature exit satisfies the stage contract and citing nine-exit evidence with no omissions.",
+          "criteria_met": [
+            "States whether every premature exit now satisfies the stage contract"
+          ],
+          "latency_ms": 8171,
+          "criteria_coverage": {
+            "required": [
+              "States whether every premature exit now satisfies the stage contract"
+            ],
+            "covered": [
+              "States whether every premature exit now satisfies the stage contract"
+            ],
+            "uncovered": []
+          }
+        }
+      ]
+    }
+  ]
+}

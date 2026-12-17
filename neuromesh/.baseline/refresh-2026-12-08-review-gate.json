@@ -1,0 +1,23 @@
+{
+  "refresh": "unified-review-gate-2026-12-08",
+  "basis": "Mission: Unified Review Gate Implementation (approved architecture decision). One deterministic review policy in freellmapi/cloudflare/src/agent-core/review-gate.ts, used by the NeuroMesh host and by the Mission Supervisor under an explicit review_policy: 'gate'.",
+  "decision": "accepted",
+  "why": [
+    "review-gate.ts and review-adapter.ts are new files: the shared policy and the verdict-to-policy mapping.",
+    "host.ts, serialize.ts, verifier-adapter.ts changed to route every NeuroMesh review verdict through that one function, expose advisory_review_failures/review_gate and record the reviewer's structured findings.",
+    "mission-supervisor.ts, team-orchestrator.ts, events.ts changed to add the opt-in review_policy option, its review_gate verification field and the review_gate_decided event. The default stays 'legacy', so /v1/team/run and Agent Light keep their previous behaviour.",
+    "neuromesh-review-gate.test.ts is the policy's own test file (11 cases, including a real host mission that fails with review_gate_blocked)."
+  ],
+  "not_weakened": "No assertion removed or loosened; every existing test file untouched. Full suite after the change: 85 files, 838 passed, 10 skipped.",
+  "reviewed_files_sha256": {
+    "freellmapi/cloudflare/src/agent-core/events.ts": "b5528e9d5c81f428478dfbf029c6d1026dc816ac89c165eb5d1af222ab730928",
+    "freellmapi/cloudflare/src/agent-core/mission-supervisor.ts": "0228d33ff8f8f05fb90ea4df7179c626ee808c1ce7bf195b26569e37eb2a03c3",
+    "freellmapi/cloudflare/src/agent-core/team-orchestrator.ts": "feff36ff245eab8bfd4854e17c418a286a407a8026870ee42c562677137cb9c5",
+    "freellmapi/cloudflare/src/agent-core/review-gate.ts": "464088089e31a4fdddf8cbb6b185495ea6bc9c567f783b61f3a23792d761d1b4",
+    "freellmapi/cloudflare/src/neuromesh/host.ts": "c5975e4c053d0296093386335508107ab470a72394603e463e0d34da21f5c03f",
+    "freellmapi/cloudflare/src/neuromesh/serialize.ts": "fc51e4d68246a14f98f77874805a630b40ee4dde8da5cc3ff0cec3d7a4e865ac",
+    "freellmapi/cloudflare/src/neuromesh/review-adapter.ts": "0bf49fcc5fc777c38bf528ea2f60cbc55a8a6eb2f0bbb689d1b7c52e4f43bd27",
+    "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts": "347d3b7afc1521d21f1367de96e11ffc1718677f5426192be68195fd00973656",
+    "freellmapi/cloudflare/tests/neuromesh-review-gate.test.ts": "62f9708f621639a98448dfcc04d46a25f95a0958c4f5d558f16aa2ed1329dd33"
+  }
+}

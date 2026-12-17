@@ -1,0 +1,176 @@
+{
+  "url": "http://127.0.0.1:8123/index.html",
+  "checks": {
+    "httpStatus": 200,
+    "title": "ورود به حساب کاربری",
+    "bodyTextLength": 191,
+    "colours": {
+      "bodyBackground": "rgb(11, 15, 20)",
+      "cardBackground": "rgb(22, 28, 38)",
+      "labelText": "rgb(238, 242, 247)",
+      "submitText": "rgb(255, 255, 255)",
+      "submitBackground": "rgb(29, 78, 216)",
+      "bodyLuminance": 0.0046,
+      "labelContrast": 15.21,
+      "submitContrast": 6.7,
+      "cardDiffersFromBody": true
+    },
+    "dom": {
+      "inputCount": 2,
+      "passwordInputCount": 1,
+      "textInputCount": 1,
+      "passwordType": "password",
+      "passwordAutocomplete": "current-password",
+      "identifierAutocomplete": "username",
+      "identifierType": "text",
+      "submitButtonCount": 1,
+      "submitAccessibleName": "ورود",
+      "controlCount": 3,
+      "unlabelledControls": 0,
+      "labels": [
+        {
+          "tag": "input",
+          "id": "username",
+          "type": "text",
+          "labelText": "نام کاربری یا ایمیل"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "labelText": "گذرواژه"
+        },
+        {
+          "tag": "button",
+          "id": "submit-btn",
+          "type": "submit",
+          "labelText": "ورود"
+        }
+      ],
+      "htmlDir": "rtl",
+      "htmlLang": "fa",
+      "labelTextIsPersian": true,
+      "formPresent": true,
+      "formRequestNavigation": null
+    },
+    "focus": {
+      "perControl": [
+        {
+          "id": "username",
+          "activeElementId": "username",
+          "outlineBefore": "2px solid",
+          "outlineAfter": "3px solid",
+          "indicatorChanged": true
+        },
+        {
+          "id": "password",
+          "activeElementId": "password",
+          "outlineBefore": "2px solid",
+          "outlineAfter": "3px solid",
+          "indicatorChanged": true
+        },
+        {
+          "id": "submit-btn",
+          "activeElementId": "submit-btn",
+          "outlineBefore": "2px solid",
+          "outlineAfter": "3px solid",
+          "indicatorChanged": true
+        }
+      ],
+      "domOrderFromFirst": [
+        "username",
+        "password",
+        "submit-btn"
+      ]
+    },
+    "submit": {
+      "urlBefore": "http://127.0.0.1:8123/index.html",
+      "empty": {
+        "url": "http://127.0.0.1:8123/index.html",
+        "hidden": false,
+        "text": "نام کاربری و گذرواژه را وارد کنید.",
+        "visible": true
+      },
+      "filled": {
+        "url": "http://127.0.0.1:8123/index.html",
+        "hidden": false,
+        "text": "اطلاعات در فرم ثبت شد. این فرم نمایشی است و هیچ احراز هویتی انجام نشده است.",
+        "visible": true,
+        "passwordFieldType": "password"
+      },
+      "urlUnchanged": true,
+      "messagesDiffer": true
+    },
+    "viewport375": {
+      "viewportWidth": 375,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "noHorizontalOverflow": true,
+      "card": {
+        "width": 343,
+        "left": 16,
+        "right": 359
+      },
+      "username": {
+        "width": 305,
+        "height": 48
+      },
+      "password": {
+        "width": 305,
+        "height": 48
+      },
+      "submit": {
+        "width": 305,
+        "height": 48
+      }
+    },
+    "viewport1440": {
+      "viewportWidth": 1440,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "noHorizontalOverflow": true,
+      "card": {
+        "width": 420,
+        "left": 510,
+        "right": 930
+      },
+      "username": {
+        "width": 370,
+        "height": 48
+      },
+      "password": {
+        "width": 370,
+        "height": 48
+      },
+      "submit": {
+        "width": 370,
+        "height": 48
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "label": "375",
+      "path": "screenshots/login-375.png",
+      "bytes": 26587
+    },
+    {
+      "label": "1440",
+      "path": "screenshots/login-1440.png",
+      "bytes": 41812
+    }
+  ],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "verdicts": {
+    "AC1_fileHasFormAndFields": true,
+    "AC2_servedHttp200": true,
+    "AC3_darkAndContrast": true,
+    "AC4_fieldsAndTokens": true,
+    "AC5_labelsAndDirection": true,
+    "AC6_focusOrderAndIndicator": true,
+    "AC7_submitFeedback": true,
+    "AC8_responsive": true
+  },
+  "allPassed": true
+}

@@ -1,0 +1,38 @@
+{
+  "task": "t2-correction",
+  "objective": "Determine whether any alternative read-only route can legally return repository identity for Kianosh12/freellmapi",
+  "alternatives_tried": [
+    {
+      "route": "connect_discover filtered to the already-usable cli connection",
+      "call": "connect_discover {connection_id: conn_cffb356b-2ae1-4ea9-9132-9992154c5ef7}",
+      "real_result": {"connection_id":"conn_cffb356b-2ae1-4ea9-9132-9992154c5ef7","connector_id":"cli","status":"connected","usable":true,"capabilities":["cli.commands","cli.run"]},
+      "outcome": "connection reachable; allowlist not yet known"
+    },
+    {
+      "route": "cli.commands allowlist inspection on the usable cli connection",
+      "call": "connect_execute {connection_id: conn_cffb356b-2ae1-4ea9-9132-9992154c5ef7, capability: cli.commands}",
+      "real_result": {"ok":true,"connection_id":"conn_cffb356b-2ae1-4ea9-9132-9992154c5ef7","connector_id":"cli","capability":"cli.commands","access":"read","data":{"allowed_commands":["node"]}},
+      "outcome": "NO gh or git executable is allowlisted (only node). No read-only git/gh route exists on this connection, so cli.run cannot return repository metadata."
+    },
+    {
+      "route": "connect_methods for github with required capability repo.get",
+      "call": "connect_methods {service: github, required_capabilities: [repo.get]}",
+      "real_result_summary": {"recommended_method":"api_token","implemented":true,"runnable_now":true,"requires_user_action":true,"oauth2":{"implemented":false,"unavailable_reason":"oauth_not_implemented"}},
+      "outcome": "Only an api_token method is implemented and it requires a user-supplied token (user action). Creating it would need human credential entry and would duplicate an existing github connection, both forbidden by the mission."
+    },
+    {
+      "route": "existing declared github connections (all five)",
+      "real_result": "all status=error, usable=false, last_error: github GET /user: network error (failed to lookup address information: Temporary failure in name resolution)",
+      "outcome": "no declared github capability is reachable"
+    }
+  ],
+  "alternatives_rejected_without_execution": [
+    {"route":"connect_request / new api_token connection","reason":"requires end-user credential entry (human approval/action) and would duplicate an existing github connection; both forbidden by mission constraints"},
+    {"route":"ad-hoc node HTTP client via cli.run","reason":"node is allowlisted but using it to build a parallel GitHub HTTP client is not a declared connector capability, is outside the read-only connector path, and DNS resolution to the GitHub host is failing; not executed"},
+    {"route":"retry repo.get on conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3","reason":"explicitly forbidden by the mission and by the correction request; not retried"}
+  ],
+  "conclusion": "No alternative read-only route can legally return repository identity for Kianosh12/freellmapi in this run. The blocker is proven by the real results above, not inferred.",
+  "attempts_repo_get": 1,
+  "approval_prompt_raised": false,
+  "write_or_mutation_result": false
+}

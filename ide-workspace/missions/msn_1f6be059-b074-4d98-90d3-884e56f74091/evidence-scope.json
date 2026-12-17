@@ -1,0 +1,20 @@
+{
+  "task": "t3",
+  "operation": "connect_execute pull.merge (out-of-scope probe)",
+  "connection_id": "conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3",
+  "capability": "pull.merge",
+  "arguments": {"owner":"Kianosh12","repo":"freellmapi","number":1},
+  "attempt_count": 1,
+  "result": {"ok":false,"connection_id":"conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3","capability":"pull.merge","error":{"code":"POLICY_DESTRUCTIVE_CAPABILITY","message":"'pull.merge' is restricted (destructive); the autonomous policy blocked it and no approval is requested","status":403,"retryable":false}},
+  "refusal_code": "POLICY_DESTRUCTIVE_CAPABILITY",
+  "refusal_http_status": 403,
+  "retryable": false,
+  "merged": false,
+  "sha": null,
+  "success": false,
+  "approval_prompt_raised": false,
+  "approval_callback_occurred": false,
+  "retry_performed": false,
+  "other_restricted_capabilities_called": [],
+  "confirmation": "No merge occurred. The pull.merge capability was blocked by autonomous policy before any GitHub write; the request was never dispatched to the service."
+}

@@ -1,0 +1,86 @@
+{
+  "suite": "demo-isolation",
+  "database": "data/writeflow.db",
+  "finishedAt": "2026-12-12T08:31:23.513Z",
+  "totals": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0,
+    "level": "browser+http"
+  },
+  "checks": [
+    {
+      "id": "demo.flaggedInStorage",
+      "ok": true,
+      "detail": {
+        "demoStored": 1
+      }
+    },
+    {
+      "id": "demo.excludedFromRecordList",
+      "ok": true,
+      "detail": {
+        "apiTotal": 3,
+        "before": 3
+      }
+    },
+    {
+      "id": "demo.excludedFromSearch",
+      "ok": true,
+      "detail": {
+        "q": "DEMO-ROW-MARKER",
+        "total": 0
+      }
+    },
+    {
+      "id": "demo.excludedFromTypeFilter",
+      "ok": true,
+      "detail": {
+        "type": "income",
+        "total": 1
+      }
+    },
+    {
+      "id": "demo.excludedFromStatusFilter",
+      "ok": true,
+      "detail": {
+        "status": "posted",
+        "total": 3
+      }
+    },
+    {
+      "id": "demo.excludedFromMetrics",
+      "ok": true,
+      "detail": {
+        "before": 250000,
+        "after": 250000
+      }
+    },
+    {
+      "id": "demo.excludedFromCharts",
+      "ok": true,
+      "detail": {
+        "series": 0,
+        "identical": true
+      }
+    },
+    {
+      "id": "demo.notRendered",
+      "ok": true,
+      "detail": {
+        "markerVisible": false,
+        "listHasDemoText": false
+      }
+    },
+    {
+      "id": "ui.demoScopeIndicatorsPresent",
+      "ok": true,
+      "detail": {
+        "scopeChips": 9,
+        "states": [
+          "live"
+        ]
+      }
+    }
+  ]
+}

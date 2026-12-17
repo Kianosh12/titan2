@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage &amp; gap analysis — NeuroMesh Open-Source Agent Discovery</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body class="doc-page">
+<header class="doc-topbar">
+  <a class="back" href="./"><span aria-hidden="true">←</span> Open-Source Agent Discovery</a>
+  <span class="doc-count">NeuroMesh · 2026-12-06</span>
+</header>
+<main class="doc-shell">
+  <p class="doc-eyebrow">Document 05 of 09</p>
+  <h1 class="doc-title">Coverage &amp; gap analysis</h1>
+  <p class="doc-lede">The 115-row coverage matrix: assets per specialty against the 49-asset target.</p>
+  <article class="prose">
+<p>Coverage of every one of the <strong>115 specialties</strong> against the architecture target of 3 Core Agents + 10 Sub-Agents + 25 Skills + 10 Tools per specialty.</p>
+<p><code>core</code> = matched agent definitions scoring ≥24/35; <code>sub</code> = matched definitions scoring 15–23; <code>skill</code> = matched SKILL.md files; <code>tool</code> = matched tool entries. <code>gap%</code> is the shortfall against the 49-asset-per-specialty target.</p>
+<p><strong>Reading rule:</strong> a zero is a recorded finding, not a missing row. Nothing was padded to reach a quota.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Team</th>
+<th>Specialty</th>
+<th>core /3</th>
+<th>sub /10</th>
+<th>skills /25</th>
+<th>tools /10</th>
+<th>total /49</th>
+<th>cover%</th>
+<th>mentions</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Network Engineering</td>
+<td>Network Architecture &amp; Design</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>26</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network Engineering</td>
+<td>TCP/IP &amp; Network Protocols</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>47</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network Engineering</td>
+<td>Routing &amp; Switching</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>35</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Network Engineering</td>
+<td>Network Automation &amp; Programmability</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>2</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Network Engineering</td>
+<td>SDN &amp; NFV</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>0</td>
+<td>NOT FOUND</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Network Engineering</td>
+<td>Distributed Networking</td>
+<td>0</td>
+<td>6</td>
+<td>3</td>
+<td>0</td>
+<td>9</td>
+<td>18%</td>
+<td>56</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Network Engineering</td>
+<td>Network Monitoring &amp; Observability</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>26</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Network Engineering</td>
+<td>Network Security</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>51</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Operating Systems Engineering</td>
+<td>Linux Engineering</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>6</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Operating Systems Engineering</td>
+<td>Windows Engineering</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>11</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Operating Systems Engineering</td>
+<td>Kernel &amp; System Internals</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>14</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Operating Systems Engineering</td>
+<td>System Programming</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>6%</td>
+<td>18</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Operating Systems Engineering</td>
+<td>Process &amp; Memory Management</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>53</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Operating Systems Engineering</td>
+<td>Drivers &amp; Hardware Interfaces</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>50</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Operating Systems Engineering</td>
+<td>Filesystem Engineering</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2%</td>
+<td>14</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Operating Systems Engineering</td>
+<td>Shell &amp; Command-line Tooling</td>
+<td>2</td>
+<td>16</td>
+<td>3</td>
+<td>3</td>
+<td>24</td>
+<td>49%</td>
+<td>192</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Operating Systems Engineering</td>
+<td>System Administration &amp; Automation</td>
+<td>2</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>9</td>
+<td>18%</td>
+<td>67</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Operating Systems Engineering</td>
+<td>Virtualization</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>20</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>19</td>
+<td>AI Engineering</td>
+<td>RAG &amp; Knowledge Engineering</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>26</td>
+<td>38</td>
+<td>78%</td>
+<td>106</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>20</td>
+<td>AI Engineering</td>
+<td>Transformer &amp; Model Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2%</td>
+<td>15</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>21</td>
+<td>AI Engineering</td>
+<td>Fine-tuning &amp; Model Training</td>
+<td>0</td>
+<td>3</td>
+<td>6</td>
+<td>1</td>
+<td>10</td>
+<td>20%</td>
+<td>38</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>22</td>
+<td>AI Engineering</td>
+<td>Agentic AI &amp; Cognitive Systems</td>
+<td>2</td>
+<td>10</td>
+<td>3</td>
+<td>10</td>
+<td>25</td>
+<td>51%</td>
+<td>60</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>23</td>
+<td>AI Engineering</td>
+<td>AI Infrastructure &amp; Inference</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>10</td>
+<td>20%</td>
+<td>33</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>24</td>
+<td>AI Engineering</td>
+<td>AI Evaluation &amp; Alignment</td>
+<td>3</td>
+<td>7</td>
+<td>1</td>
+<td>9</td>
+<td>20</td>
+<td>41%</td>
+<td>186</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>25</td>
+<td>AI Engineering</td>
+<td>Computer Vision &amp; Multimodal AI</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>6%</td>
+<td>17</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>26</td>
+<td>AI Engineering</td>
+<td>AI Data Engineering</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>5</td>
+<td>10%</td>
+<td>44</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Backend Architecture &amp; System Design</td>
+<td>3</td>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>9</td>
+<td>18%</td>
+<td>45</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>API Engineering</td>
+<td>2</td>
+<td>13</td>
+<td>4</td>
+<td>6</td>
+<td>25</td>
+<td>51%</td>
+<td>148</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Microservices Architecture</td>
+<td>1</td>
+<td>21</td>
+<td>9</td>
+<td>0</td>
+<td>31</td>
+<td>63%</td>
+<td>116</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Distributed Systems &amp; Event-driven Architecture</td>
+<td>0</td>
+<td>11</td>
+<td>6</td>
+<td>0</td>
+<td>17</td>
+<td>35%</td>
+<td>137</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Database Engineering</td>
+<td>0</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+<td>18%</td>
+<td>96</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Database Optimization &amp; Query Engineering</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+<td>7</td>
+<td>14%</td>
+<td>86</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Cloud Backend &amp; Serverless</td>
+<td>1</td>
+<td>8</td>
+<td>1</td>
+<td>0</td>
+<td>10</td>
+<td>20%</td>
+<td>93</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Edge Computing</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>34</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Caching &amp; Concurrency</td>
+<td>2</td>
+<td>15</td>
+<td>6</td>
+<td>1</td>
+<td>24</td>
+<td>49%</td>
+<td>208</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Storage &amp; Data Persistence</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>52</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Message Brokers &amp; Streaming</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>118</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Backend &amp; Distributed Systems</td>
+<td>Backend Performance Engineering</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>221</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>Web Frontend Engineering</td>
+<td>13</td>
+<td>15</td>
+<td>6</td>
+<td>2</td>
+<td>36</td>
+<td>73%</td>
+<td>218</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>Mobile Application Engineering</td>
+<td>9</td>
+<td>9</td>
+<td>4</td>
+<td>2</td>
+<td>24</td>
+<td>49%</td>
+<td>76</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>UI/UX &amp; Interaction Engineering</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>8</td>
+<td>16%</td>
+<td>115</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>Design Systems &amp; Component Engineering</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>8</td>
+<td>16%</td>
+<td>51</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>Frontend Performance Engineering</td>
+<td>2</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>12%</td>
+<td>59</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>JavaScript &amp; Web Platform Engineering</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>12%</td>
+<td>96</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>3D &amp; Immersive Web Engineering</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+<td>16%</td>
+<td>26</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Frontend &amp; UI Engineering</td>
+<td>Frontend Quality &amp; Accessibility</td>
+<td>3</td>
+<td>9</td>
+<td>4</td>
+<td>0</td>
+<td>16</td>
+<td>33%</td>
+<td>115</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Software Security Engineering</td>
+<td>Application Security</td>
+<td>5</td>
+<td>13</td>
+<td>3</td>
+<td>0</td>
+<td>21</td>
+<td>43%</td>
+<td>193</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Software Security Engineering</td>
+<td>Secure Software Architecture</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>42</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Software Security Engineering</td>
+<td>Identity &amp; Access Management</td>
+<td>1</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+<td>10</td>
+<td>20%</td>
+<td>89</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Software Security Engineering</td>
+<td>Authentication &amp; Authorization</td>
+<td>4</td>
+<td>7</td>
+<td>2</td>
+<td>0</td>
+<td>13</td>
+<td>27%</td>
+<td>224</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Software Security Engineering</td>
+<td>Vulnerability Research</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>5</td>
+<td>10%</td>
+<td>33</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Software Security Engineering</td>
+<td>Secure Coding &amp; Code Review</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>7</td>
+<td>14%</td>
+<td>86</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Software Security Engineering</td>
+<td>Cloud &amp; Infrastructure Security</td>
+<td>1</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>11</td>
+<td>22%</td>
+<td>42</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Software Security Engineering</td>
+<td>Cryptography Engineering</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>94</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Software Security Engineering</td>
+<td>Security Testing</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>53</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Software Security Engineering</td>
+<td>Supply Chain Security</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+<td>8%</td>
+<td>65</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Deployment Engineering</td>
+<td>Cloudflare Workers &amp; Pages</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>6</td>
+<td>10</td>
+<td>20%</td>
+<td>74</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Deployment Engineering</td>
+<td>VPS Engineering</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2%</td>
+<td>4</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Deployment Engineering</td>
+<td>Linux &amp; Windows Server Deployment</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>0</td>
+<td>NOT FOUND</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Deployment Engineering</td>
+<td>Docker &amp; Container Engineering</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>15</td>
+<td>17</td>
+<td>35%</td>
+<td>105</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Deployment Engineering</td>
+<td>Kubernetes Engineering</td>
+<td>0</td>
+<td>7</td>
+<td>4</td>
+<td>1</td>
+<td>12</td>
+<td>24%</td>
+<td>169</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Deployment Engineering</td>
+<td>Serverless Deployment</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>13</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Deployment Engineering</td>
+<td>Hosting Platforms Engineering</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>14</td>
+<td>19</td>
+<td>39%</td>
+<td>101</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Deployment Engineering</td>
+<td>CI/CD &amp; Release Engineering</td>
+<td>4</td>
+<td>20</td>
+<td>10</td>
+<td>8</td>
+<td>42</td>
+<td>86%</td>
+<td>407</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Deployment Engineering</td>
+<td>Deployment Verification</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>19</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Deployment Engineering</td>
+<td>Rollback &amp; Recovery Engineering</td>
+<td>3</td>
+<td>19</td>
+<td>4</td>
+<td>0</td>
+<td>26</td>
+<td>53%</td>
+<td>292</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Test Engineering</td>
+<td>User Acceptance Testing (UAT)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>3</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Test Engineering</td>
+<td>Functional Testing</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>5</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Test Engineering</td>
+<td>UI &amp; UX Testing</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>20</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Test Engineering</td>
+<td>API Testing</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>39</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Test Engineering</td>
+<td>Integration Testing</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>4%</td>
+<td>53</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Test Engineering</td>
+<td>End-to-End Testing</td>
+<td>3</td>
+<td>10</td>
+<td>3</td>
+<td>12</td>
+<td>28</td>
+<td>57%</td>
+<td>112</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Test Engineering</td>
+<td>Unit &amp; Component Testing</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>7</td>
+<td>14%</td>
+<td>123</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Test Engineering</td>
+<td>Regression Testing</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>30</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Test Engineering</td>
+<td>Performance &amp; Load Testing</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>14%</td>
+<td>56</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>76</td>
+<td>Test Engineering</td>
+<td>Stress Testing</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>28</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Test Engineering</td>
+<td>Compatibility Testing</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>26</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Test Engineering</td>
+<td>Security Testing</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+<td>8%</td>
+<td>6</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Test Engineering</td>
+<td>Reliability &amp; Resilience Testing</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>48</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Test Engineering</td>
+<td>Accessibility Testing</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>23</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Test Engineering</td>
+<td>Automation &amp; Test Framework Engineering</td>
+<td>1</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>8</td>
+<td>16%</td>
+<td>30</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Test Engineering</td>
+<td>Test Data &amp; Scenario Engineering</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>4%</td>
+<td>59</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Test Engineering</td>
+<td>Exploratory Testing</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>4</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>84</td>
+<td>Test Engineering</td>
+<td>Acceptance &amp; Release Validation</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>24</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>85</td>
+<td>Software Quality Engineering</td>
+<td>Quality Standards</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>5</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>86</td>
+<td>Software Quality Engineering</td>
+<td>Code Quality Analysis</td>
+<td>9</td>
+<td>11</td>
+<td>3</td>
+<td>8</td>
+<td>31</td>
+<td>63%</td>
+<td>296</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Software Quality Engineering</td>
+<td>Static Analysis</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>9</td>
+<td>18%</td>
+<td>51</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Software Quality Engineering</td>
+<td>Technical Debt Assessment</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>32</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Software Quality Engineering</td>
+<td>Maintainability Assessment</td>
+<td>0</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>7</td>
+<td>14%</td>
+<td>103</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Software Quality Engineering</td>
+<td>Quality Metrics</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>6%</td>
+<td>72</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Software Quality Engineering</td>
+<td>Architecture Quality Review</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>23</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>92</td>
+<td>Software Quality Engineering</td>
+<td>Software Quality Governance</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>85</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>93</td>
+<td>Architecture Engineering</td>
+<td>Microservices Architecture</td>
+<td>1</td>
+<td>17</td>
+<td>4</td>
+<td>0</td>
+<td>22</td>
+<td>45%</td>
+<td>81</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>94</td>
+<td>Architecture Engineering</td>
+<td>Modular Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>27</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>95</td>
+<td>Architecture Engineering</td>
+<td>Monolithic &amp; Modular Monolith Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>29</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Architecture Engineering</td>
+<td>Distributed Systems Architecture</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>10%</td>
+<td>53</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>97</td>
+<td>Architecture Engineering</td>
+<td>Event-Driven Architecture</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>38</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Architecture Engineering</td>
+<td>Serverless Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>2</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Architecture Engineering</td>
+<td>Cloud-Native Architecture</td>
+<td>2</td>
+<td>17</td>
+<td>1</td>
+<td>0</td>
+<td>20</td>
+<td>41%</td>
+<td>76</td>
+<td>GOOD</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Architecture Engineering</td>
+<td>Edge Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>0</td>
+<td>NOT FOUND</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Architecture Engineering</td>
+<td>Microkernel &amp; Plugin Architecture</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>3</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Architecture Engineering</td>
+<td>Hexagonal Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>8</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Architecture Engineering</td>
+<td>Clean Architecture</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>22</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Architecture Engineering</td>
+<td>Layered Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>15</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Architecture Engineering</td>
+<td>Service-Oriented Architecture (SOA)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>1</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>106</td>
+<td>Architecture Engineering</td>
+<td>Data Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>23</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Architecture Engineering</td>
+<td>Database Architecture</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>6%</td>
+<td>30</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Architecture Engineering</td>
+<td>AI &amp; Cognitive Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>1</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Architecture Engineering</td>
+<td>Agentic &amp; Multi-Agent Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>6</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Architecture Engineering</td>
+<td>Network &amp; Infrastructure Architecture</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>7</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Architecture Engineering</td>
+<td>Security Architecture</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>24</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>112</td>
+<td>Architecture Engineering</td>
+<td>Enterprise Architecture</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+<td>4</td>
+<td>MENTION ONLY</td>
+</tr>
+<tr>
+<td>113</td>
+<td>Architecture Engineering</td>
+<td>High-Availability &amp; Resilient Architecture</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>22</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Architecture Engineering</td>
+<td>Scalable Systems Architecture</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2%</td>
+<td>52</td>
+<td>THIN</td>
+</tr>
+<tr>
+<td>115</td>
+<td>Architecture Engineering</td>
+<td>Real-Time Systems Architecture</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4%</td>
+<td>152</td>
+<td>THIN</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Specialties with at least one source: 96 / 115.</strong> Specialties with none: 19.</p>
+<h2 id="team-roll-up">Team roll-up</h2>
+<table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Specialties</th>
+<th>Covered</th>
+<th>Coverage %</th>
+<th>Core assets</th>
+<th>Sub assets</th>
+<th>Skills</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network Engineering</td>
+<td>8</td>
+<td>7</td>
+<td>88%</td>
+<td>1</td>
+<td>13</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>10</td>
+<td>8</td>
+<td>80%</td>
+<td>4</td>
+<td>29</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>8</td>
+<td>8</td>
+<td>100%</td>
+<td>7</td>
+<td>30</td>
+<td>21</td>
+<td>54</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>12</td>
+<td>10</td>
+<td>83%</td>
+<td>10</td>
+<td>88</td>
+<td>30</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>8</td>
+<td>8</td>
+<td>100%</td>
+<td>35</td>
+<td>49</td>
+<td>20</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>10</td>
+<td>10</td>
+<td>100%</td>
+<td>16</td>
+<td>44</td>
+<td>15</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>10</td>
+<td>8</td>
+<td>80%</td>
+<td>11</td>
+<td>53</td>
+<td>20</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>18</td>
+<td>14</td>
+<td>78%</td>
+<td>12</td>
+<td>29</td>
+<td>11</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>8</td>
+<td>7</td>
+<td>88%</td>
+<td>17</td>
+<td>25</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>23</td>
+<td>16</td>
+<td>70%</td>
+<td>10</td>
+<td>48</td>
+<td>12</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total mapped: core 123, sub 408, skills 148, tools 146 — 825 of the 5,520 target (14.9%).</strong></p>
+<h2 id="serious-shortfalls-zero-sources">Serious shortfalls (zero sources)</h2>
+<ul>
+<li><strong>Network Engineering → SDN &amp; NFV</strong></li>
+<li><strong>Operating Systems Engineering → Linux Engineering</strong></li>
+<li><strong>Operating Systems Engineering → Kernel &amp; System Internals</strong></li>
+<li><strong>Backend &amp; Distributed Systems → Storage &amp; Data Persistence</strong></li>
+<li><strong>Backend &amp; Distributed Systems → Message Brokers &amp; Streaming</strong></li>
+<li><strong>Deployment Engineering → Linux &amp; Windows Server Deployment</strong></li>
+<li><strong>Deployment Engineering → Serverless Deployment</strong></li>
+<li><strong>Test Engineering → User Acceptance Testing (UAT)</strong></li>
+<li><strong>Test Engineering → Stress Testing</strong></li>
+<li><strong>Test Engineering → Exploratory Testing</strong></li>
+<li><strong>Test Engineering → Acceptance &amp; Release Validation</strong></li>
+<li><strong>Software Quality Engineering → Quality Standards</strong></li>
+<li><strong>Architecture Engineering → Serverless Architecture</strong></li>
+<li><strong>Architecture Engineering → Edge Architecture</strong></li>
+<li><strong>Architecture Engineering → Layered Architecture</strong></li>
+<li><strong>Architecture Engineering → Service-Oriented Architecture (SOA)</strong></li>
+<li><strong>Architecture Engineering → AI &amp; Cognitive Architecture</strong></li>
+<li><strong>Architecture Engineering → Agentic &amp; Multi-Agent Architecture</strong></li>
+<li><strong>Architecture Engineering → Enterprise Architecture</strong></li>
+</ul>
+
+  </article>
+<nav class="doc-pager">
+<a class="pager-prev" href="04-skills-and-tools-catalog.html"><span>Previous</span>Skills &amp; tools catalog</a>
+<a class="pager-next" href="06-duplicates-and-overlap.html"><span>Next</span>Duplicates &amp; overlap</a>
+</nav>
+<footer class="doc-foot">NeuroMesh Software Engineering Unit · read-only research, evidence pinned to the commits in the source index.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NeuroMesh Slice 2 — Node/Ubuntu runtime</title>
+<style>
+  :root { --ink:#16181d; --muted:#5b6270; --line:#d8dce3; --accent:#1f4fd8; --ok:#0f7a45; --warn:#a2570a; --bad:#a01a1a; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 40px 48px; color:var(--ink); background:#fff;
+         font:15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width:980px; }
+  h1 { font-size:27px; line-height:1.2; margin:0 0 6px; letter-spacing:-0.01em; }
+  h2 { font-size:17px; margin:30px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:14px; margin:18px 0 6px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  p, li { margin:0 0 8px; }
+  ul { padding-left:20px; margin:0 0 10px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; }
+  .lede { color:var(--muted); margin-bottom:18px; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 14px; font-size:13px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); border-bottom:2px solid var(--line); }
+  td.num { font-variant-numeric: tabular-nums; white-space:nowrap; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid currentColor; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .box { border:1px solid var(--line); border-left:3px solid var(--accent); padding:12px 14px; margin:12px 0; background:#fafbff; }
+  pre { background:#f5f6f8; border:1px solid var(--line); padding:10px 12px; overflow:auto; font-size:12px; }
+  footer { margin-top:30px; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+  @media print {
+    body { padding:0; max-width:none; font-size:11pt; }
+    h2 { page-break-after:avoid; } table, pre, .box { page-break-inside:avoid; }
+    @page { size:A4; margin:16mm 15mm; }
+  }
+</style>
+</head>
+<body>
+
+<h1>NeuroMesh Slice 2 — Node/Ubuntu runtime</h1>
+<p class="lede">One mission host, two deployment targets. Implementation report and evidence, 7 December 2026.</p>
+
+<div class="box">
+  <strong>Outcome.</strong> The NeuroMesh mission host now runs outside Cloudflare: a Node process serves the
+  documented <span class="mono">/v1/neuromesh</span> surface over SQLite, streams the persisted event log over SSE,
+  recovers missions that a dead process left <span class="mono">running</span>, and shuts down without abandoning work.
+  The Cloudflare Worker keeps its routes, D1 behaviour, KV and BridgeHub; both targets call the same host functions and
+  emit the same mission JSON. Slices 3–6 (UI mode selection, Team Manager, Explorer, failover) are not started.
+</div>
+
+<h2>1. Design in one page</h2>
+<table>
+  <thead><tr><th>Worker seam</th><th>Node implementation</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td><span class="mono">D1Database</span></td><td>SQL port over better-sqlite3; the shipped D1 migrations are the schema</td><td class="mono">node/sqlite.ts</td></tr>
+    <tr><td>BridgeHub / provider pool</td><td>OpenAI-compatible HTTP channel; attribution only from the model the endpoint names</td><td class="mono">node/provider.ts</td></tr>
+    <tr><td><span class="mono">waitUntil</span></td><td>In-process run registry with bounded concurrency</td><td class="mono">node/runtime.ts</td></tr>
+    <tr><td>— (no Worker equivalent)</td><td>SSE over the persisted rows, startup recovery, graceful shutdown</td><td class="mono">node/stream.ts, runtime.ts</td></tr>
+  </tbody>
+</table>
+<p>There is no second mission engine, event bus or mission state. <span class="mono">serializeMission</span> moved into
+<span class="mono">serialize.ts</span> and <span class="mono">routes.ts</span> re-exports it, so the two targets cannot drift;
+<span class="mono">openapi.yaml</span> stays the single contract and the contract test fails on any divergence.</p>
+
+<h2>2. What was built</h2>
+<ul>
+  <li><strong>SQLite adapter</strong> — <span class="mono">SqlDatabasePort</span> over better-sqlite3, WAL, foreign keys, migrations applied idempotently on boot.</li>
+  <li><strong>Node runtime</strong> — recovery of orphaned missions, bounded concurrency, progress signals for tails, shutdown that pauses in-flight work.</li>
+  <li><strong>HTTP server</strong> — the documented routes plus the Node-only SSE route; SHA-256 <span class="mono">timingSafeEqual</span> bearer auth; refuses to start without a token.</li>
+  <li><strong>SSE</strong> — frames are stored rows (<span class="mono">id</span> = <span class="mono">seq</span>), <span class="mono">Last-Event-ID</span> replay is exact, the stream closes when the mission is terminal and the log drained, 503 past the stream cap.</li>
+  <li><strong>Recovery</strong> — a <span class="mono">running</span> row left by a dead process becomes <span class="mono">paused</span>, gets <span class="mono">mission.recovered</span> as the first event of the resumed log, and resumes from its checkpoint.</li>
+  <li><strong>Deployment</strong> — <span class="mono">scripts/neuromesh-node.sh</span>, a hardened systemd unit, and <span class="mono">docs/neuromesh-node-runtime.md</span>.</li>
+  <li><strong>Governance</strong> — reviewed ledger entry <span class="mono">slice1-2-node-runtime</span> covering the Slice 1 seams and Slice 2 files; the four immutable originals are untouched.</li>
+</ul>
+<p>Two defects were found and fixed while proving the runtime: recovery built its resume list from the pre-recovery status,
+so the missions it had just flipped to <span class="mono">paused</span> were skipped; and the launcher ran through
+<span class="mono">npx tsx</span>, whose child process received neither SIGTERM nor the graceful drain — it now runs
+<span class="mono">node --import tsx</span> directly.</p>
+
+<h2>3. Evidence</h2>
+<table>
+  <thead><tr><th>Check</th><th>Command</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Worker suite</td><td class="mono">npx vitest run (cloudflare)</td><td class="num ok">792 passed · 10 skipped · exit 0</td></tr>
+    <tr><td>Worker typecheck</td><td class="mono">npm run typecheck</td><td class="num ok">exit 0</td></tr>
+    <tr><td>NeuroMesh package suite</td><td class="mono">npx vitest run (neuromesh)</td><td class="num ok">752 tests · exit 0</td></tr>
+    <tr><td>Baseline + governance</td><td class="mono">baseline, baseline-governance</td><td class="num ok">8 passed</td></tr>
+    <tr><td>Node runtime journeys</td><td class="mono">npm run verify:node</td><td class="num ok">11/11 · three identical runs</td></tr>
+    <tr><td>Live process</td><td class="mono">main.ts + curl</td><td class="num ok">health 200 · unauth 401 · create 202 · SSE frames · SIGTERM drained, db closed</td></tr>
+    <tr><td>Whole-repo TypeScript</td><td class="mono">npx tsc --noEmit</td><td class="num bad">2 errors, both inside tests/</td></tr>
+    <tr><td>Repository root suite</td><td class="mono">npx vitest run (freellmapi)</td><td class="num bad">11 failed · 7047 passed</td></tr>
+  </tbody>
+</table>
+
+<h3>Critical journeys and what covers them</h3>
+<table>
+  <thead><tr><th>Journey</th><th>Covered by</th></tr></thead>
+  <tbody>
+    <tr><td>Create → run → result over HTTP, idempotent replay</td><td>verify:node lifecycle check; Worker contract test</td></tr>
+    <tr><td>Live SSE to the terminal event, replay by <span class="mono">Last-Event-ID</span></td><td>verify:node SSE checks (two)</td></tr>
+    <tr><td>Concurrent stream cap → 503</td><td>verify:node stream-cap check</td></tr>
+    <tr><td>Restart recovery of an orphaned mission</td><td>verify:node recovery check</td></tr>
+    <tr><td>Cancellation queued and mid-run; graceful shutdown</td><td>verify:node cancellation + shutdown checks</td></tr>
+    <tr><td>Authentication, fail-closed start, migration idempotence</td><td>verify:node auth + sqlite checks</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Open</h2>
+<ul>
+  <li><span class="tag warn">Blocked</span> The two type errors live in <span class="mono">tests/</span>, which is read-only in this run: the helper needs a default <span class="mono">ScriptedChannel</span>, and <span class="mono">js-yaml</span> should become <span class="mono">yaml</span>. A vitest port of the smoke suite is blocked by the same rule, so the journeys are proven by <span class="mono">npm run verify:node</span> instead.</li>
+  <li><span class="tag warn">Pre-existing</span> The repository root suite fails 11 tests in <span class="mono">server/</span> and <span class="mono">desktop/</span> (Cloudflare URL expectations, a missing <span class="mono">.github/workflows/desktop-release.yml</span>). Those packages do not import anything this change touched. The root run also collected 16 <span class="mono">node:test</span> <span class="mono">.mjs</span> files as empty vitest suites; a root <span class="mono">vitest.config.ts</span> now keeps vitest to vitest suites and ignores generated <span class="mono">execution-e2e-*</span> artefacts.</li>
+  <li><span class="tag bad">Not verified</span> Ubuntu ARM64 / phone execution. The runtime is TypeScript plus one native module (better-sqlite3); nothing was run on a phone or arm64 device.</li>
+  <li><span class="tag">Not started</span> Slices 3–6: Chat / Agent Light / Agent Pro selection, model-assignment and analysis-level UI, Manual/Auto execution, Team Manager, NeuroMesh Explorer, failover and resource governance.</li>
+</ul>
+
+<footer>Prepared from checks executed on 7 December 2026 against this working tree. Numbers are the runners' own output; anything not run is marked as such.</footer>
+
+</body>
+</html>

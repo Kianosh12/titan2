@@ -1,0 +1,49 @@
+{
+  "task": "t1",
+  "artifact": "signup-fa.html",
+  "artifactBytes": 8102,
+  "artifactLines": 245,
+  "artifactMd5": "ee7e119fd49d84011b6f4c80d0cbc154",
+  "verificationHarness": "scripts/verify-signup-fa.mjs",
+  "rawEvidence": "artifacts/signup-fa-verification.json",
+  "checksTotal": 30,
+  "checksPassed": 30,
+  "checksFailed": [],
+  "httpStatus": 200,
+  "consoleErrors": 0,
+  "dirAttr": "rtl",
+  "computedDirection": "rtl",
+  "lang": "fa",
+  "buttonBackground": "rgb(194, 65, 12)",
+  "buttonHsl": { "h": 17.5, "s": 88.3, "l": 40.4 },
+  "orangeSurfaces": [
+    { "element": "body", "color": "rgb(255, 247, 237)", "h": 33.3, "s": 100 },
+    { "element": ".brand-mark", "color": "rgb(194, 65, 12)", "h": 17.5, "s": 88.3 },
+    { "element": ".btn (submit)", "color": "rgb(194, 65, 12)", "h": 17.5, "s": 88.3 }
+  ],
+  "contrast": { "label": 13.27, "body": 14.88, "buttonText": 5.18 },
+  "labelCount": 3,
+  "inputCount": 3,
+  "associations": [
+    { "id": "full-name", "type": "text", "label": "نام و نام خانوادگی" },
+    { "id": "contact", "type": "text", "label": "ایمیل یا شماره موبایل" },
+    { "id": "password", "type": "password", "label": "رمز عبور" }
+  ],
+  "submitButton": { "text": "ثبت‌نام", "disabled": false, "accessibleName": "ثبت‌نام" },
+  "states": {
+    "emptySubmit": { "errorCount": 3, "errorIds": ["err-name", "err-contact", "err-password"], "successVisible": false, "urlUnchanged": true, "requests": 0 },
+    "invalidContact": { "errorCount": 1, "errorIds": ["err-contact"], "successVisible": false, "requests": 0 },
+    "validEmail": { "errorCount": 0, "successVisible": true, "urlUnchanged": true, "requests": 0 },
+    "validPhone": { "errorCount": 0, "successVisible": true, "requests": 0 }
+  },
+  "network": { "totalRequests": 1, "onlyDocument": true, "externalOrigins": 0, "failed": 0, "resourceEntries": [] },
+  "geometry": {
+    "375": { "scrollWidth": 375, "viewportWidth": 375, "horizontalOverflow": false, "stacked": true, "overlaps": [] },
+    "1280": { "scrollWidth": 1280, "viewportWidth": 1280, "horizontalOverflow": false, "stacked": true, "overlaps": [] }
+  },
+  "selfContained": { "styleTags": 1, "inlineScripts": 1, "externalAssetRefs": [] },
+  "notVerified": [
+    "browser_navigate / browser_eval were absent from this session's tool registry; measurements came from headless Chromium driven by scripts/verify-signup-fa.mjs",
+    "visual appearance of the screenshots was not inspected (look_at_image refused as unauthorized)"
+  ]
+}

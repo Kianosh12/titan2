@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود — فرم نمایشی</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 1rem;
+    font-family: system-ui, Tahoma, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    background: #f4f5f7;
+    color: #1c1f24;
+  }
+  main {
+    width: 100%;
+    max-width: 24rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #d8dbe0;
+    border-radius: 0.5rem;
+  }
+  h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+  .notice {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9375rem;
+    background: #fff6e5;
+    border-inline-start: 4px solid #b26a00;
+    border-radius: 0.35rem;
+  }
+  label { display: block; margin-block: 0.75rem 0.25rem; font-weight: 600; }
+  input {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #8d939c;
+    border-radius: 0.35rem;
+  }
+  input:focus-visible, button:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+  input[aria-invalid="true"] { border-color: #b3261e; background: #fff7f6; }
+  .error { margin: 0.25rem 0 0; color: #a4160f; font-size: 0.9375rem; }
+  button {
+    width: 100%;
+    margin-block-start: 1rem;
+    padding-block: 0.6rem;
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1f5fbf;
+    border: 0;
+    border-radius: 0.35rem;
+    cursor: pointer;
+  }
+  button:hover { background: #17509f; }
+  .status {
+    margin: 1rem 0 0;
+    padding: 0.6rem 0.75rem;
+    background: #eaf3ea;
+    border-inline-start: 4px solid #1e7a34;
+    border-radius: 0.35rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>ورود به حساب</h1>
+  <form id="login-form" novalidate>
+    <p class="notice" id="demo-notice">این فرم نمایشی است: ورود واقعی انجام نمی‌شود و هیچ داده‌ای ارسال یا ذخیره نمی‌گردد.</p>
+
+    <label for="identifier">نام کاربری</label>
+    <input id="identifier" name="identifier" type="text" autocomplete="username" aria-describedby="identifier-error">
+    <p class="error" id="identifier-error" hidden></p>
+
+    <label for="password">گذرواژه</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+    <p class="error" id="password-error" hidden></p>
+
+    <button id="submit" type="submit">ورود</button>
+    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+  </form>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("login-form");
+  var idEl = document.getElementById("identifier");
+  var pwEl = document.getElementById("password");
+  var idErr = document.getElementById("identifier-error");
+  var pwErr = document.getElementById("password-error");
+  var statusEl = document.getElementById("status");
+
+  var ALLOWED = /^[\u0600-\u06FF\u200ca-zA-Z0-9._-]+$/;
+
+  function setError(input, node, message) {
+    if (message) {
+      node.textContent = message;
+      node.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      node.textContent = "";
+      node.hidden = true;
+      input.setAttribute("aria-invalid", "false");
+    }
+  }
+
+  function identifierError(raw) {
+    var v = String(raw).trim();
+    if (v === "") { return "نام کاربری را وارد کنید."; }
+    if (v.length < 3) { return "نام کاربری باید حداقل ۳ کاراکتر باشد."; }
+    if (v.length > 32) { return "نام کاربری نباید بیشتر از ۳۲ کاراکتر باشد."; }
+    if (!ALLOWED.test(v)) { return "نام کاربری فقط می‌تواند شامل حروف فارسی یا لاتین، ارقام و نویسه‌های . _ - باشد."; }
+    return "";
+  }
+
+  function passwordError(raw) {
+    var v = String(raw);
+    if (v === "") { return "گذرواژه را وارد کنید."; }
+    if (v.length < 8) { return "گذرواژه باید حداقل ۸ کاراکتر باشد."; }
+    return "";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var idMsg = identifierError(idEl.value);
+    var pwMsg = passwordError(pwEl.value);
+
+    setError(idEl, idErr, idMsg);
+    setError(pwEl, pwErr, pwMsg);
+
+    if (idMsg || pwMsg) {
+      statusEl.textContent = "";
+      statusEl.hidden = true;
+      if (idMsg) { idEl.focus(); } else { pwEl.focus(); }
+      return;
+    }
+
+    statusEl.textContent = "اطلاعات واردشده معتبر است. این یک فرم نمایشی است؛ ورود واقعی انجام نشد و هیچ داده‌ای ارسال نگردید.";
+    statusEl.hidden = false;
+  });
+
+  idEl.addEventListener("input", function () {
+    if (!idErr.hidden) { setError(idEl, idErr, identifierError(idEl.value)); }
+  });
+
+  pwEl.addEventListener("input", function () {
+    if (!pwErr.hidden) { setError(pwEl, pwErr, passwordError(pwEl.value)); }
+  });
+}());
+</script>
+</body>
+</html>

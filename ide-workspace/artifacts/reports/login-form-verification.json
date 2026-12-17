@@ -1,0 +1,235 @@
+{
+  "target": "public/login.html",
+  "startedAt": "2026-12-13T09:20:30.800Z",
+  "checks": [
+    {
+      "id": "two_inputs",
+      "ok": true,
+      "detail": "input count = 2"
+    },
+    {
+      "id": "one_submit_button",
+      "ok": true,
+      "detail": "submit buttons = 1"
+    },
+    {
+      "id": "submit_label_is_vorud",
+      "ok": true,
+      "detail": "button text = \"ورود\""
+    },
+    {
+      "id": "identifier_type_email",
+      "ok": true,
+      "detail": "identifier type = email"
+    },
+    {
+      "id": "password_type_password",
+      "ok": true,
+      "detail": "password type = password"
+    },
+    {
+      "id": "labels_present_persian",
+      "ok": true,
+      "detail": "[{\"id\":\"identifier\",\"type\":\"email\",\"label\":\"شناسه کاربر (ایمیل)\"},{\"id\":\"password\",\"type\":\"password\",\"label\":\"رمز عبور\"}]"
+    },
+    {
+      "id": "html_dir_rtl",
+      "ok": true,
+      "detail": "html dir = rtl"
+    },
+    {
+      "id": "computed_direction_rtl",
+      "ok": true,
+      "detail": "computed direction = rtl"
+    },
+    {
+      "id": "no_external_references",
+      "ok": true,
+      "detail": "{\"absoluteUrls\":[],\"scriptSrc\":[],\"stylesheetLinks\":[],\"esImports\":[],\"nonLocalAttributeRefs\":[],\"externalFonts\":[]}"
+    },
+    {
+      "id": "inline_script_only",
+      "ok": true,
+      "detail": "inline <script> blocks = 1"
+    },
+    {
+      "id": "no_hscroll_320",
+      "ok": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "id": "fields_and_button_reachable_320",
+      "ok": true,
+      "detail": "{\"button\":{\"w\":262,\"h\":44,\"insideX\":true,\"insideY\":true},\"fieldsVisible\":true}"
+    },
+    {
+      "id": "no_hscroll_1440",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "id": "fields_and_button_reachable_1440",
+      "ok": true,
+      "detail": "{\"button\":{\"w\":342,\"h\":44,\"insideX\":true,\"insideY\":true},\"fieldsVisible\":true}"
+    },
+    {
+      "id": "empty_submit_two_errors",
+      "ok": true,
+      "detail": "{\"identifier\":\"شناسه کاربر را وارد کنید.\",\"password\":\"رمز عبور را وارد کنید.\",\"identifierInvalid\":\"true\",\"passwordInvalid\":\"true\",\"visibleErrors\":2}"
+    },
+    {
+      "id": "empty_errors_persian",
+      "ok": true,
+      "detail": "شناسه کاربر را وارد کنید. | رمز عبور را وارد کنید."
+    },
+    {
+      "id": "empty_submit_no_progress",
+      "ok": true,
+      "detail": "submit events = 1"
+    },
+    {
+      "id": "abc_rejected_as_email",
+      "ok": true,
+      "detail": "identifier error = \"قالب ایمیل درست نیست؛ نمونه: name@example.com\""
+    },
+    {
+      "id": "valid_email_accepted",
+      "ok": true,
+      "detail": "identifier error = \"\""
+    },
+    {
+      "id": "error_cleared_after_correction",
+      "ok": true,
+      "detail": "before=\"قالب ایمیل درست نیست؛ نمونه: name@example.com\" after=\"\""
+    },
+    {
+      "id": "short_password_rejected",
+      "ok": true,
+      "detail": "password error = \"رمز عبور باید حداقل ۶ کاراکتر باشد.\""
+    },
+    {
+      "id": "identifier_error_still_clear",
+      "ok": true,
+      "detail": "identifier error = \"\""
+    },
+    {
+      "id": "password_error_cleared_after_correction",
+      "ok": true,
+      "detail": "before=\"رمز عبور باید حداقل ۶ کاراکتر باشد.\" after=\"\" visibleErrors=0"
+    },
+    {
+      "id": "identifier_error_also_cleared",
+      "ok": true,
+      "detail": "identifier error = \"\" aria-invalid=false"
+    },
+    {
+      "id": "submitting_button_disabled_with_spinner",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"ariaBusy\":\"true\",\"label\":\"در حال ورود…\",\"spinnerDisplay\":\"block\",\"spinnerAnimation\":\"spin\",\"spinnerBox\":17,\"formState\":\"submitting\",\"passwordStillInDom\":true}"
+    },
+    {
+      "id": "button_restored_after_submit",
+      "ok": true,
+      "detail": "{\"disabled\":false,\"label\":\"ورود\",\"spinner\":\"none\"}"
+    },
+    {
+      "id": "local_success_message_shown",
+      "ok": true,
+      "detail": "tone=success text=\"ورود با موفقیت ثبت شد. این یک تأیید محلی است و درخواستی به سرور ارسال نشد.\""
+    },
+    {
+      "id": "password_purged_from_dom",
+      "ok": true,
+      "detail": "{\"value\":\"\",\"attr\":null,\"inDom\":false}"
+    },
+    {
+      "id": "url_unchanged_after_submit",
+      "ok": true,
+      "detail": "http://127.0.0.1:60783/login.html -> http://127.0.0.1:60783/login.html"
+    },
+    {
+      "id": "single_submit_dispatch_on_click",
+      "ok": true,
+      "detail": "submit events delta = 1"
+    },
+    {
+      "id": "zero_network_requests_on_submit",
+      "ok": true,
+      "detail": "requests during submit = 0 []"
+    },
+    {
+      "id": "enter_key_submits_once_without_reload",
+      "ok": true,
+      "detail": "{\"submits\":1,\"disabled\":true,\"formState\":\"submitting\",\"nav\":1,\"url\":\"http://127.0.0.1:60783/login.html\"}"
+    },
+    {
+      "id": "enter_submit_completes_locally",
+      "ok": true,
+      "detail": "{\"statusText\":\"ورود با موفقیت ثبت شد. این یک تأیید محلی است و درخواستی به سرور ارسال نشد.\",\"passwordValue\":\"\",\"disabled\":false}"
+    },
+    {
+      "id": "button_clickable_at_320",
+      "ok": true,
+      "detail": "{\"box\":{\"x\":29,\"y\":340.78125,\"w\":262,\"h\":44},\"visibleErrors\":2}"
+    },
+    {
+      "id": "no_console_errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "no_page_errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "url": "http://127.0.0.1:60783/login.html",
+  "inlineScripts": 1,
+  "overflow": [
+    {
+      "width": 320,
+      "docScroll": 320,
+      "docClient": 320,
+      "bodyScroll": 320,
+      "bodyClient": 320,
+      "widest": 308,
+      "buttonVisible": {
+        "w": 262,
+        "h": 44,
+        "insideX": true,
+        "insideY": true
+      },
+      "fieldsVisible": true
+    },
+    {
+      "width": 1440,
+      "docScroll": 1440,
+      "docClient": 1440,
+      "bodyScroll": 1440,
+      "bodyClient": 1440,
+      "widest": 912,
+      "buttonVisible": {
+        "w": 342,
+        "h": 44,
+        "insideX": true,
+        "insideY": true
+      },
+      "fieldsVisible": true
+    }
+  ],
+  "requestsAfterSubmit": [
+    {
+      "url": "http://127.0.0.1:60783/login.html",
+      "method": "GET",
+      "type": "document"
+    },
+    {
+      "url": "http://127.0.0.1:60783/login.html",
+      "method": "GET",
+      "type": "document"
+    }
+  ],
+  "passed": 36,
+  "failed": 0,
+  "ok": true
+}

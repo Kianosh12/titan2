@@ -1,0 +1,416 @@
+/* =========================================================================
+   Services watchdog panel — liquid-glass language shared with the workspace
+   and Connections Center. Every class is scoped with `svc-`.
+   ========================================================================= */
+
+.svc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  background: rgba(4, 6, 12, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.svc-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  direction: rtl;
+  color: var(--ws-text, #e9ecfb);
+  font-family: var(--ws-font, "Vazirmatn", ui-sans-serif, system-ui, sans-serif);
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(79, 107, 255, 0.16), transparent 60%),
+    radial-gradient(90% 50% at 10% 110%, rgba(123, 108, 255, 0.12), transparent 62%),
+    #080a13;
+  -webkit-font-smoothing: antialiased;
+}
+
+.svc-panel *,
+.svc-panel *::before,
+.svc-panel *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.svc-panel button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.svc-panel :focus-visible {
+  outline: 2px solid #4f8bff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.svc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  flex: none;
+}
+
+.svc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: #b7aaff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.svc-title h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ws-text, #e9ecfb);
+}
+
+.svc-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: auto;
+  border-radius: 10px;
+  color: #8d93b8;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.svc-icon-btn:hover {
+  color: #e9ecfb;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.svc-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.svc-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  font-size: 13px;
+  color: #8d93b8;
+}
+
+.svc-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #ffb3bf;
+  background: rgba(255, 107, 129, 0.12);
+  border: 1px solid rgba(255, 107, 129, 0.35);
+}
+
+.svc-error p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.svc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.svc-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.svc-btn--retry {
+  color: #e9ecfb;
+}
+
+.svc-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.svc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.svc-card--failed {
+  border-color: rgba(255, 107, 129, 0.35);
+}
+
+.svc-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.svc-card-head strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.svc-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #c3c9ee;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.svc-chip--ready {
+  color: #7ee2c0;
+  background: rgba(61, 220, 151, 0.12);
+  border-color: rgba(61, 220, 151, 0.3);
+}
+
+.svc-chip--restarting {
+  color: #ffc98a;
+  background: rgba(246, 182, 75, 0.14);
+  border-color: rgba(246, 182, 75, 0.34);
+}
+
+.svc-chip--failed {
+  color: #ffb3bf;
+  background: rgba(255, 107, 129, 0.14);
+  border-color: rgba(255, 107, 129, 0.4);
+}
+
+.svc-chip--unknown {
+  color: #a9afd1;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.svc-detail {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #8d93b8;
+  overflow-wrap: anywhere;
+}
+
+.svc-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.svc-meta > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.svc-meta > div:last-child {
+  border-bottom: 0;
+}
+
+.svc-meta dt {
+  flex: none;
+  font-size: 11.5px;
+  color: #8d93b8;
+}
+
+.svc-meta dd {
+  margin: 0;
+  font-size: 12px;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.svc-last-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #ffc98a;
+  background: rgba(246, 182, 75, 0.1);
+  border: 1px solid rgba(246, 182, 75, 0.28);
+}
+
+.svc-last-error svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.svc-last-error span {
+  overflow-wrap: anywhere;
+}
+
+.svc-log h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.svc-empty {
+  margin: 0;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #8d93b8;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.svc-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.svc-log-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-inline-start: 3px solid rgba(255, 255, 255, 0.18);
+}
+
+.svc-log-item--warn {
+  border-inline-start-color: rgba(246, 182, 75, 0.7);
+}
+
+.svc-log-item--error {
+  border-inline-start-color: rgba(255, 107, 129, 0.8);
+}
+
+.svc-log-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.svc-log-service {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b7aaff;
+  overflow-wrap: anywhere;
+}
+
+.svc-log-top time {
+  font-size: 11px;
+  color: #7d83a8;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-log-item p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #c7ccea;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .svc-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .svc-panel {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    max-height: min(86vh, 900px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .svc-head {
+    padding: 18px 22px 12px;
+  }
+
+  .svc-body {
+    padding: 4px 22px 26px;
+  }
+
+  .svc-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .svc-meta > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 0;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .svc-meta > div:first-child {
+    border-inline-start: 0;
+  }
+}

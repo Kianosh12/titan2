@@ -1,0 +1,1808 @@
+{
+  "governance_version": 2,
+  "recorded_at": "2026-12-10T00:00:00.000Z",
+  "purpose": "Three-tier baseline governance for D4. Immutable originals are compared to their constants, never to the snapshot. Reviewed changes are accepted only when listed here with their exact hash. Everything else that differs from the snapshot is unapproved drift and fails.",
+  "policy": {
+    "addedPending": "fail",
+    "unresolvedReview": "pending",
+    "requireRetirementEvidence": true,
+    "unresolvedReviewNote": "the owner ordered these three paths to stay parked (decision D). They keep their accurate state (MISSING_UNEXPLAINED) and are reported as pending, never as verified. Setting this to \"fail\" turns the gate red for them."
+  },
+  "immutable_originals": {
+    "agent-ui/src/hooks/useChatEngine.ts": "55db5486a5d2a1ee450e6becccea21de57313b0c6d46edf01a4b0e910c9cd8a3",
+    "agent-ui/src/api/orchestrator.ts": "6abb62909b89742d1cd487f5e4c8142c15d1a42ab2f0ae70b0467479bf47e8ad",
+    "freellmapi/cloudflare/src/agent-core/agent-registry.ts": "2b26b4056e1a06cbfad8df234da52d11324a33ba460d767e496e3ac5d78f5afd",
+    "freellmapi/cloudflare/src/bridge-hub.ts": "6b89be28cee2e67d7bf68eab30f6c7d3401688a648f9170f3b86383dbedd74de"
+  },
+  "immutable_history": [
+    {
+      "path": "freellmapi/cloudflare/src/bridge-hub.ts",
+      "constant": "3a9ecbe516f2f6e062daeecfb92346171d3433fba0fb4cd167676328731c5e6f",
+      "status": "superseded_bytes_unavailable",
+      "decided_at": "2026-12-10",
+      "decision": "A: the bytes behind 3a9ecbe5 are not available anywhere in this workspace; the value is not rebuilt or forged",
+      "replacement": "6b89be28cee2e67d7bf68eab30f6c7d3401688a648f9170f3b86383dbedd74de",
+      "reason": "decision A keeps the current content and re-pins the immutable constant to it"
+    }
+  ],
+  "snapshot": {
+    "path": ".baseline/workspace-baseline-2026-12-10.json",
+    "sha256": "e7154328aa810dc667128f6c6ed75cf0070c0e8b12e3642f6b0f070ff89d37a1",
+    "entries": 951,
+    "captured_at": "recorded-by-tools/record-baseline.mjs",
+    "reviewed_basis": ".baseline/workspace-baseline.json",
+    "history": [
+      {
+        "path": ".baseline/workspace-baseline.json",
+        "sha256": "b005fbe9d1a5bf0418f1840ad26b11a7d04728aebe3b90cb4dba92d09556fe5e",
+        "entries": 951,
+        "captured_at": "recorded-by-tools/record-baseline.mjs",
+        "status": "content_carried_over_byte_identical",
+        "note": "the original capture stays on disk untouched; this file only adds the corrected Git metadata block"
+      }
+    ],
+    "rule": "A refresh is a recorded event: the previous snapshot stays untouched, the new one is listed here with its hash, and every file it accepts is named in approvals or restorations. Re-recording to turn a red guard green is not a refresh."
+  },
+  "content_manifest": {
+    "path": ".baseline/content-manifest.json",
+    "tool": "neuromesh/tools/content-manifest.mjs",
+    "algorithm": "sha256 per file, paths sorted by UTF-8 bytes, aggregate sha256 over \"<path>\\0<sha256>\\n\"",
+    "note": "The manifest is the content authority. Git HEAD is informational only (see snapshot.git)."
+  },
+  "reviewed_changes": [
+    {
+      "id": "d4-phase-1-shared-dependency-validator",
+      "reviewed_at": "2026-12-07",
+      "summary": "D4 shared dependency graph validator: assertDependencyGraph wired into planner, runtime, replan and host plan boundaries, plus the planner-level graph test. Hashing a plan's graph at a boundary is the only behaviour added.",
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts": "d8cadf86ecc5bcf3eb7f5977d4897f4fab1124c35d4f58520baf32b8246cd76d",
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "e9027edf3b10e1a91afdc612724b929ad70531ce432277ee9ba8ccba051831f1",
+        "freellmapi/cloudflare/tests/neuromesh-dependency-graph.test.ts": "9324b9792ff01297c5eb08d64bb87d7f81f92b960c527751e322d38b02bdc63a",
+        "freellmapi/cloudflare/tests/neuromesh-artifact-propagation.test.ts": "e74a6ddf17c24149e8d37fb22a5cb0f331d5781c54334c82e47482df9fdc1b19"
+      }
+    },
+    {
+      "id": "d4-phase-2b-planner-metadata",
+      "reviewed_at": "2026-12-07",
+      "summary": "D4 Phase 2B: optional-dependency metadata now carries the acceptance criteria each producer owns (objective intent, artifact description, mandatory producer inputs), derived at the planner boundary from resolved criterion ownership. Selector, mandatory edges and execution semantics unchanged. Also included: the Phase 2 host test for optional edges and the D3 artifact-propagation locator fix (its sample prompt must contain a mandatory line).",
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts": "84674152144980e51f1f03754b4c88e83517de255860705d54e752dfe0d79e23",
+        "freellmapi/cloudflare/tests/neuromesh-artifact-propagation.test.ts": "f3ab96540fc7df87ef9cfc85167b21bd5b7c59974ca04040e4e3cc8f82484c88",
+        "freellmapi/cloudflare/tests/neuromesh-d4-optional-edges.test.ts": "e9276a6ae3474cce00245124c54eb3fed1ce00554306dc4ca3a6650138979d0f",
+        "freellmapi/cloudflare/tests/neuromesh-d4-planner-metadata.test.ts": "0ef34c362092e6f009234ff93af1c8917ea5bfeceac0c7a416b20f7ecfe5b1e8"
+      }
+    },
+    {
+      "id": "phase7.2-execution-identity-and-cancellation",
+      "reviewed_at": "2026-12-07",
+      "summary": "Phase 7.2 WP-01/WP-03/WP-04: role-scoped model assignment records, cancellation provenance for retained memory, fresh capability probe; persistence adapter pagination plus the two new suites.",
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "e9027edf3b10e1a91afdc612724b929ad70531ce432277ee9ba8ccba051831f1",
+        "freellmapi/cloudflare/src/neuromesh/capability-probe.ts": "5fc977d2bfd79271764142ded27106bfa84dc88806cb7db44b29874d6a3a3b63",
+        "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts": "b6904870ddd4249d52389c6d337ed27eff82d76b37c58e399fb9e59618a618dd",
+        "freellmapi/cloudflare/tests/neuromesh-model-assignment.test.ts": "16cb659db33d52ea3a8464a481782aad6700a0c543d8894039e7492e79a593c5",
+        "freellmapi/cloudflare/tests/neuromesh-probe-fresh.test.ts": "7f3d8859d4fd7154993735437277a98abdacd8f1bb967e394d08e739e119179c"
+      }
+    },
+    {
+      "id": "r12-model-identity-policy",
+      "reviewed_at": "2026-12-07",
+      "summary": "R12 revision: require_exact is the only model-identity refusal trigger, measurement_status kept separate from assignment_status, cached measurements never confirm identity, unavailable only after every permitted route failed.",
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "23f201dc45e023334d6e89d2356dae73ddcb8bb41a71e09164e8a007d6f93765",
+        "freellmapi/cloudflare/tests/neuromesh-model-assignment.test.ts": "eea97f2c6bd09fee3cf4259c75f5083856533b0bbe196b469e86472225668206"
+      }
+    },
+    {
+      "id": "r12-execution-continuity",
+      "reviewed_at": "2026-12-07",
+      "summary": "R12 end-to-end continuity suite added: unattributed brain still completes with verified criteria, critical role keeps monitoring/verification/recovery, exhausted producer routes are reported as unavailable. No source or existing test changed.",
+      "files": {
+        "freellmapi/cloudflare/tests/neuromesh-r12-execution-continuity.test.ts": "930baacf18fbad597d907804f797b6aa071a5184a688b431b979225f1b5b92cd"
+      }
+    },
+    {
+      "id": "slice1-2-node-runtime",
+      "reviewed_at": "2026-12-07",
+      "summary": "Slice 1 portability seams (implemented earlier in this programme and recorded here for the first time) and Slice 2 Node/Ubuntu runtime. No behaviour change on the Cloudflare target: the full Worker suite passes and the contract test passes; the Node runtime is verified by scripts/neuromesh-node-smoke.ts.",
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/capability-probe.ts": "2938d66a713da6390d72d59f7756a313643fef21da228f43357e134f1574d5a7",
+        "freellmapi/cloudflare/src/neuromesh/checkpoint.ts": "b739e17b45862d9cb7acea05895a512724cca85b7b82f23dbff40ce14f5ba280",
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "032b958eb7e4b7aa677fd2d2d164556a92e02b9a12dee07054aafaa995183cf9",
+        "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts": "868ff5b5e8f6e76b575cf2be90c39b0bb5d2fb7ae746de2b1fb97c551ce69fb9",
+        "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts": "9cca44fb86bf2528439df48c8fb7e33badb8aebc8e951c60846432ac26dbcfad",
+        "freellmapi/cloudflare/src/neuromesh/routes.ts": "43e5672b311ad70711ab5808d3625b64a3bc4ee89773b322790801ed5b8a8d23",
+        "freellmapi/cloudflare/src/providers/freepi-bridge.ts": "0ce97a555bca0ef50c8af3e5c93c2d6ff3c29d7feb305405b3cd112e6864a825",
+        "freellmapi/cloudflare/src/neuromesh/model-channel.ts": "8d732b0c6d9f739b8d094dfed740a8d0b14942294a44d1305ba72d5605ccdeab",
+        "freellmapi/cloudflare/src/neuromesh/ports.ts": "86f61a3845b09aa5d75c560e0cbdc7cd7eb9fd736a53f6e034dd8afa86f98607",
+        "freellmapi/cloudflare/src/neuromesh/serialize.ts": "59822c6f5e958f33d9b82f46fb0c8675a45b96d6d88bcab2468bdb4124f1d85b",
+        "freellmapi/cloudflare/src/neuromesh/node/main.ts": "d62d6f9e80966539db94cfd0c3e2bf9720a511522eace96e5def56e58ea208aa",
+        "freellmapi/cloudflare/src/neuromesh/node/provider.ts": "9225ce801153fdbdbbd96e58220fad57cb8e26771ddc9323f50c164471795a94",
+        "freellmapi/cloudflare/src/neuromesh/node/runtime.ts": "d9aeabb0e4ddd2698e8e53fe67a4306de7ced8affa17e89e98ee0565ade2d3b0",
+        "freellmapi/cloudflare/src/neuromesh/node/server.ts": "da334623b84531d870e0bbd528dfd1c64408c7bdedc5cf8c270303cc59401472",
+        "freellmapi/cloudflare/src/neuromesh/node/sqlite.ts": "4b7bf791732d172e7b5840af39e7e258eef8820d44bf096364b40a1e8a7aa70b",
+        "freellmapi/cloudflare/src/neuromesh/node/stream.ts": "0c8dc88a1094bf8cd957cace21c7ed14f4e96bd14ad52e97e0bb9e6c70438f9d",
+        "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": "2fd0d0cd515ed957e2f38c53e084e172e833e8193d1f48d455163b2279f2b4da",
+        "freellmapi/docs/neuromesh-node-runtime.md": "3c23711ce1b186e9358337e71c7e7dc2676b868a7fcabfdcf138b47b59b41e47"
+      }
+    },
+    {
+      "id": "validation-debt-test-helpers",
+      "reviewed_at": "2026-12-07",
+      "files": {
+        "freellmapi/cloudflare/tests/neuromesh-host.test.ts": "be6b54ce3e459bcd7c5f00fc3e1e71a901ab8e14b551db3d278c6131e3d501c7",
+        "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": "9bfe3865e53ea64f5ab1f712e1f16cc12972bf1f07ebe9a536805f235008c891"
+      }
+    },
+    {
+      "id": "slice3-6-ui-failover",
+      "reviewed_at": "2026-12-07",
+      "files": {
+        "agent-ui/src/App.css": "88baf849a79244801f0a821a8a38aba5b40068df2437df45c87b782c5fe5b5bd",
+        "agent-ui/src/App.tsx": "4e8e884c1d6a9707c9956a95528ba86a6ff318419932a6a93cb47c3c2e97ecbf",
+        "agent-ui/src/api/neuromesh.test.ts": "45a8f1e435cc8e3ac13ada5be21ad8c7ce53ac973aaf5c56940a35f450488600",
+        "agent-ui/src/api/neuromesh.ts": "0ecfba6100c1af7f8f06f37dff373beb5be4ab4191c534f44bba0b7900ac8ea6",
+        "agent-ui/src/components/ChatHeader.tsx": "2a91178f7d674ceffef3534f6fd04312c0034d46c2e3e542d7779fc4815b5ae7",
+        "agent-ui/src/components/neuromesh/NeuromeshConversation.tsx": "21e3b6290a381b3fc5c15ef338f3013e0f4b5114250a38f4d69c432615b92ab1",
+        "agent-ui/src/components/neuromesh/neuromesh-ui.test.tsx": "57d666c5e89ca1da204f6ae9dfcd5a65dd272009c6f51881bd194e085e1ad8cf",
+        "agent-ui/src/data/mock.ts": "751673f36d5500a301f67f2b99fbc2ce1cbdadb7cbc4c2849ed1847903b3827f",
+        "agent-ui/src/hooks/useNeuromeshMission.test.ts": "5a91a9f9befcc920ba051e597375a66aa19f53035eb0cd9993adca76c34e10d0",
+        "agent-ui/src/hooks/useNeuromeshMission.ts": "f76c13ab2337ec784b225efb4afe1731cb37023165e227c6d65f45d141b571a1",
+        "freellmapi/cloudflare/src/neuromesh/execution-config.ts": "48a25b212558ba2691a6f7e2e971254979eef2c90cd7e1d3cf4634223586a0cc",
+        "freellmapi/cloudflare/src/neuromesh/hierarchy-read.ts": "9493682772634cad0d65aa6c4494135571bdffac44c3c6bb164628e0290816e1",
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "316d9704ab21689263b438ab71444dcd878085f6e6dc17c72425a2c959ba86a1",
+        "freellmapi/cloudflare/src/neuromesh/model-channel.ts": "86187ba2dc2c169590a1b95b5749e03f0a629b1fc2124692d920299f1165c01b",
+        "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts": "d1941c0e8813e053aaf7a461e531161c2a4122e60a05029c722e66eb7b1b66e1",
+        "freellmapi/cloudflare/src/neuromesh/node/main.ts": "740a8be36b36c634edb9a59ae03e62d493a179628bed89c15857c8aaf62d3dc2",
+        "freellmapi/cloudflare/src/neuromesh/node/provider.ts": "e0ed794e06eba5dec0acc2a6d7aa29e589e0564e3a69b08c8e5e7eb4426263d0",
+        "freellmapi/cloudflare/src/neuromesh/node/runtime.ts": "e2ec6ee0731a7f01226e8d20e272a8a0e4d96bd8d7a325abf4d9ff32862fdba3",
+        "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts": "167c403dc08ae9a17e0f45a8e88a0f826e5db121cc7d5bda22c7ecbe88b16e5d",
+        "freellmapi/cloudflare/src/neuromesh/routes.ts": "e1da1211026d06934bd3ec6957a798a3ec18f529e874b82c3b2f327c4db4423e",
+        "freellmapi/cloudflare/src/neuromesh/serialize.ts": "2c248b5998bc5cbd5ea9cd0329e6248ebedb582f33c721c3e188c5aa19fd00c8",
+        "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts": "c65a1c6df6369475cd8058a04c86e5ffbaad948f6cf70be6de188a9eaeb187b5",
+        "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": "1bafb0b4b0b46cb57c905af3b8aa85b5cb1eaad61c8494a0fb147a7890310455",
+        "freellmapi/cloudflare/tests/neuromesh-model-assignment.test.ts": "bef669490a20e4d2147d1a5e0afd9e4a12f813a2f7849b3b36ffab19f8458b8b",
+        "freellmapi/cloudflare/tests/neuromesh-slice6-fault-tolerance.test.ts": "5aea0236c1849bb18e3fe1455497022181d1f6e9d261f85a11616057f0a91360",
+        "freellmapi/cloudflare/tests/neuromesh-slice6-stream-resume.test.ts": "0c4ecf742322dc5c83b56e49f38822925f336b3e8de1ef61a13b4e07efb0135f"
+      },
+      "superseded_by": "drawer-to-composer-menus"
+    },
+    {
+      "id": "artifact-integrity-and-sizing-gate",
+      "reviewed_at": "2026-12-08",
+      "summary": "Artifact delivery integrity: propagation records now carry the full-content SHA-256 and the stored artifact path (propagation_version 2), so a truncated prompt delivery is recoverable by reading the file; the artifact file writer no longer double-strips its 'missions' prefix, so the recorded storage_path is the file's real path. Sizing: the single-deliverable gate used by the resume path is the same one planMission applies (explicit user criteria keep full domain planning) and the docstring states the rule the code implements. Also accepts the reviewed-but-unrecorded drift of the 2026-12-07/08 sessions it names (UI composer menus and organization API, bridge-hub, slice6 stream resume, node sqlite port, freepi-bridge provider); none of those files changed in this review.",
+      "files": {
+        "agent-ui/src/App.css": "09d9e489f78b52b08c646f98d09243190e48b76d7e2c456967e684df4b2bf4ff",
+        "agent-ui/src/App.tsx": "6c4ab13545cfcb50d34f4fcba3f21c2c8b70861706a9f9042836ae690340741b",
+        "agent-ui/src/api/neuromesh.test.ts": "b33991c5bf525a8c29d82c5210af5cc1ba66888f5590ff5cd85d8f3fa1071c1e",
+        "agent-ui/src/api/neuromesh.ts": "e8f24ef2c7ece0b7566d37ac7521a0acf216cbe826a550dff286d83c3377623d",
+        "agent-ui/src/api/organization.test.tsx": "945f988308cfd58a5185ac2bf9886ee6b3f44ebc15cead3ba96a128a4e9e1bed",
+        "agent-ui/src/components/MessageInput.tsx": "cbb91b3f95a7b4defcdd7b031e786ca5618a40441a073f064e254f44e4928a26",
+        "agent-ui/src/components/neuromesh/ComposerModelMenu.tsx": "6f7f42e0fd55d916e2a64a5feb558eb3b021eee10cabed052bd88b6021fc7f1a",
+        "agent-ui/src/components/neuromesh/ComposerTeamSettingsMenu.tsx": "d59fdcc3fe30ca534c7c8bbd93de073649d578e1479aea5ea2066714be594d74",
+        "agent-ui/src/components/neuromesh/ComposerUnitsMenu.tsx": "af77476c7bc7d806601b4510faecf3579a6eb997b9c867fbdd2b34f6a0b34b4b",
+        "agent-ui/src/components/neuromesh/MissionExplorer.tsx": "702be92b3bf26a0d832ace3d9b21799da93e38842291573fa308f901d969a52c",
+        "agent-ui/src/components/neuromesh/NeuromeshConversation.tsx": "d487c99f3bd5fd0ee6463ef9d468f4eded16cb925993389e1cc50d2f5a917c45",
+        "agent-ui/src/components/neuromesh/composer-menus.test.tsx": "19303f296a9de48b033676cd555c76e0dc830a3ddb33486afcdb16a8c295b4b9",
+        "agent-ui/src/components/neuromesh/composerMenu.tsx": "e68c0ae4625f2cb822ad24ce56523100ff615b66f6ab6656068c5ebefb4fb77d",
+        "agent-ui/src/components/neuromesh/neuromesh-ui.test.tsx": "620941bc94989fa4f080535afca880c240b091fea0d84dccb594b16131070adb",
+        "agent-ui/src/connections/ToolsMenu.test.tsx": "a2bdb22b40e49abdefbfe891f19535e5f2a4e38ca5527524f32a00e4bdbc8067",
+        "agent-ui/src/data/mock.ts": "910534a000abd780922b522e01704125c7c200d2aa2d7581796e13f79021877b",
+        "agent-ui/src/hooks/useNeuromeshMission.test.ts": "484c7e86c6c6bf6844b7ba08459e5fa7d9d4933843d00572a6a0d858de18df27",
+        "agent-ui/src/hooks/useNeuromeshOrganization.ts": "421d7dd54cc97ad3a17980f2eb9bc4a39041d6f198a692cdb7ad7ddaaed3f714",
+        "freellmapi/bridge/bridge.mjs": "d6ec6c973fcc939e6d003706da9c163ac846e160416310202213df8d472c6280",
+        "freellmapi/cloudflare/src/bridge-hub.ts": "3a9ecbe516f2f6e062daeecfb92346171d3433fba0fb4cd167676328731c5e6f",
+        "freellmapi/cloudflare/src/neuromesh/acceptance.ts": "e8ae85e669e60e02094db77b37a512fcde45b7aa89f719f789ee1e3959b277ca",
+        "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts": "6059106c34b0c3fe3625183c59ac3a9a55be3eef2e2fab0f31e73ca7a98b88c2",
+        "freellmapi/cloudflare/src/neuromesh/agent-runner-adapter.ts": "49c2954ed3f4021d25d75051eea6f66155605094fea2bd9fdbfb189dd9b0c179",
+        "freellmapi/cloudflare/src/neuromesh/capability-probe.ts": "eb9f73ce8c180efb80fa95ff91b086220b2e84cec507739ecccff1c302d9f34e",
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "9d658114a776a323802748dfbfb929b17058d106f7fa911d5e204b8ca6975bc3",
+        "freellmapi/cloudflare/src/neuromesh/model-channel.ts": "897829ca5be9ae38fd18fc6c672ceb4d1a97c84b25f8434f8a84d542a86e24fb",
+        "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts": "f08226dcd6b792a8a3437b9ed77d5ea0cb8a6e8265aac72679b89a63bc2fd96e",
+        "freellmapi/cloudflare/src/neuromesh/node/sqlite.ts": "c9aa115c6c519c885d5d3a3946b340ffb2f6ebe99178515c1c4f2c061614d305",
+        "freellmapi/cloudflare/src/neuromesh/organization-settings.ts": "6d32bed9b9dd9eebee2336801a74ed0b4358e2f0c6fff828292c9802a55f5787",
+        "freellmapi/cloudflare/src/neuromesh/routes.ts": "25c17b22cf3c56f814ffb55b8f353bcc22088c45e842cb646a61f1934757ad77",
+        "freellmapi/cloudflare/src/neuromesh/upstream-artifacts.ts": "c884344ce40acccef9ddac3c7565f00fddb017a4d6ba5840f04a93782e4f8bcb",
+        "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts": "215419fdf833db7ae5aa4db7cc9a272a31725e05a3dfb78bb7a418ec50454935",
+        "freellmapi/cloudflare/src/providers/freepi-bridge.ts": "f5213c17af36a0374c20a4b422ea06c3d9fe3487e95905a7a71fa88a3d97051e",
+        "freellmapi/cloudflare/tests/neuromesh-artifact-propagation.test.ts": "c9d300f020281332aa1e791a1bcc0546d7059e6f2ae80a9c602946b5d69fa27d",
+        "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": "86e0d78b4a1dbe164bf9f3991a4e7203ffc8669840f501b96869051aeb03a969",
+        "freellmapi/cloudflare/tests/neuromesh-criterion-delivery.test.ts": "da07a47c8e709dc607eb9081702e849a632f6560f7998aab1925f894500dbc51",
+        "freellmapi/cloudflare/tests/neuromesh-criterion-ownership.test.ts": "33bd2c5baa6c2fed993dbcaf9463f25c053111355688a806ba5347cbf65f879b",
+        "freellmapi/cloudflare/tests/neuromesh-d4-optional-edges.test.ts": "50e5059674538a7b6e054c86fb7899e55747237e59eb49df5f1fd28e21679ce8",
+        "freellmapi/cloudflare/tests/neuromesh-host.test.ts": "ccd58016e69ab65ba51459c9eb821d13d072f054b9ab29b495dd0739b4c2e08c",
+        "freellmapi/cloudflare/tests/neuromesh-model-assignment.test.ts": "49d81c0d61618a06d52f77730931a52bfc4d2410e49015b151550e8d5f28d122",
+        "freellmapi/cloudflare/tests/neuromesh-model-attribution.test.ts": "fd16df6aa944fa9101836d3fd656700bb66f04cbdfd414d7afb5da68da6abe61",
+        "freellmapi/cloudflare/tests/neuromesh-organization.test.ts": "f4677d04dba59253ba52221c5a4805a910d5185fdefcffe728ea5f9dba53a3dd",
+        "freellmapi/cloudflare/tests/neuromesh-r12-execution-continuity.test.ts": "4a774c80db9d8936cf541386938a5afe7b8ed791afb8b57abc94c0d867c3904b",
+        "freellmapi/cloudflare/tests/neuromesh-slice6-fault-tolerance.test.ts": "e6a45feb1ba344f422c25247e94f63e4c3277439ee8732a9d2adc4d8146f66c1",
+        "freellmapi/cloudflare/tests/neuromesh-slice6-stream-resume.test.ts": "8ec7fdf1b14404d4d63a66895a3eb242003d0245d88fa2648da6043559be87a4",
+        "freellmapi/cloudflare/tests/phase9-migration-consistency.test.ts": "c65df6df4e9335d92fe44dd8ef27c3ee275b35b2e80ef70f076a5a8040d63b22"
+      }
+    },
+    {
+      "id": "bridge-hub-isolate-and-inflight",
+      "reviewed_at": "2026-12-08",
+      "summary": "Re-pins the immutable original to the reviewed file. The change adds per-request `isolate` (a specialist gets a fresh CLI conversation without touching chat's session) and makes cancel honest: `POST /cancel` rejects every forwarded request of the task, asks the bridge for its real inflight count (`query_inflight`), and returns -1 / released:false when the socket is gone instead of claiming an empty queue. Both sides implement it (bridge/bridge.mjs:947,1003; providers/freepi-bridge.ts:127) and tests/bridge-hub.test.ts:71 pins the -1 case. Constant moved from 81c8e786f3b5 to 3a9ecbe516f2.",
+      "files": {
+        "freellmapi/cloudflare/src/bridge-hub.ts": "3a9ecbe516f2f6e062daeecfb92346171d3433fba0fb4cd167676328731c5e6f"
+      },
+      "immutable_repins": {
+        "freellmapi/cloudflare/src/bridge-hub.ts": {
+          "was": "81c8e786f3b5b351aa4371aa555dbc0cc7f754131884e07051e535d5cb604d45",
+          "now": "3a9ecbe516f2f6e062daeecfb92346171d3433fba0fb4cd167676328731c5e6f"
+        }
+      }
+    },
+    {
+      "id": "drawer-to-composer-menus",
+      "reviewed_at": "2026-12-08",
+      "summary": "The two drawer components were replaced by NeuromeshConversation plus the composer menus (ComposerModelMenu, ComposerTeamSettingsMenu, ComposerUnitsMenu). Deletion is real: the folder is untracked, so git holds no copy, and no source file references either old name. Their reviewed hashes are kept here so the removal stays auditable.",
+      "files": {},
+      "deleted": {
+        "agent-ui/src/components/neuromesh/NeuromeshConfigDrawer.tsx": "fcc4b5ba2b9815389f41b4fbf7ce9e56db4009d44d28dd9fe6f926d470367530",
+        "agent-ui/src/components/neuromesh/NeuromeshDrawer.tsx": "de38c73434b922107e02e5afa75cf24c0d0c73a33891554b00350de10a21c4b9"
+      }
+    },
+    {
+      "id": "artifact-storage-checksum",
+      "reviewed_at": "2026-12-08",
+      "summary": "Extends the artifact-integrity change: the stored file is what a consumer verifies, so save() now returns its character count and SHA-256 and the artifact/event records carry storage_chars and storage_sha256 alongside storage_path; the delivered record also states the file checksum. Same change, later edits, re-reviewed at these hashes.",
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "25a418a99a56279ffc0fc3ebcfe6db2d5af36c9137095b6588f694b1eaffbffb",
+        "freellmapi/cloudflare/src/neuromesh/routes.ts": "251c0bf74a85ee3faf71e8bc556d653b2220779ab20099f9fe5490b36ae80cba",
+        "freellmapi/cloudflare/src/neuromesh/upstream-artifacts.ts": "059328c24235288248a3769534e35519ff50d659d66ffab3ac39b69080ab3dcb",
+        "freellmapi/cloudflare/src/neuromesh/agent-runner-adapter.ts": "4104eb80dfbcc6036e0d8516e6713903dd4f50523111f8ac399624fa3794d8a5",
+        "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts": "6059106c34b0c3fe3625183c59ac3a9a55be3eef2e2fab0f31e73ca7a98b88c2",
+        "freellmapi/cloudflare/tests/neuromesh-artifact-propagation.test.ts": "c9d300f020281332aa1e791a1bcc0546d7059e6f2ae80a9c602946b5d69fa27d"
+      }
+    },
+    {
+      "id": "unified-review-gate-2026-12-08",
+      "reviewed_at": "2026-12-08",
+      "files": {
+        "freellmapi/cloudflare/src/agent-core/events.ts": "b5528e9d5c81f428478dfbf029c6d1026dc816ac89c165eb5d1af222ab730928",
+        "freellmapi/cloudflare/src/agent-core/mission-supervisor.ts": "0228d33ff8f8f05fb90ea4df7179c626ee808c1ce7bf195b26569e37eb2a03c3",
+        "freellmapi/cloudflare/src/agent-core/team-orchestrator.ts": "feff36ff245eab8bfd4854e17c418a286a407a8026870ee42c562677137cb9c5",
+        "freellmapi/cloudflare/src/agent-core/review-gate.ts": "464088089e31a4fdddf8cbb6b185495ea6bc9c567f783b61f3a23792d761d1b4",
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "c5975e4c053d0296093386335508107ab470a72394603e463e0d34da21f5c03f",
+        "freellmapi/cloudflare/src/neuromesh/serialize.ts": "fc51e4d68246a14f98f77874805a630b40ee4dde8da5cc3ff0cec3d7a4e865ac",
+        "freellmapi/cloudflare/src/neuromesh/review-adapter.ts": "0bf49fcc5fc777c38bf528ea2f60cbc55a8a6eb2f0bbb689d1b7c52e4f43bd27",
+        "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts": "347d3b7afc1521d21f1367de96e11ffc1718677f5426192be68195fd00973656",
+        "freellmapi/cloudflare/tests/neuromesh-review-gate.test.ts": "62f9708f621639a98448dfcc04d46a25f95a0958c4f5d558f16aa2ed1329dd33"
+      }
+    },
+    {
+      "id": "review-gate-invalid-answers-2026-12-08",
+      "reviewed_at": "2026-12-08T02:45:00Z",
+      "files": {
+        "freellmapi/cloudflare/src/agent-core/review-gate.ts": "5464dedc7f76da81d414ca312386e7d2683b5c69fb592620405d43d01922e424",
+        "freellmapi/cloudflare/src/neuromesh/acceptance.ts": "0dc2abdb3b24ddafc1711e5f8379fc3ada07ef5279b9abe2a153bce52e8533f6",
+        "freellmapi/cloudflare/src/neuromesh/host.ts": "7d85c9e8439624b1ca67e777c234b737b97b8165e79a411233a536aa0a8eccaa",
+        "freellmapi/cloudflare/src/neuromesh/review-adapter.ts": "09499a375277fba177c5a456a2a058a1f80871c94407524eb482985778ee201a",
+        "freellmapi/cloudflare/tests/neuromesh-review-gate.test.ts": "fcff1f14422edea00823e19ef8a64807ba91d2c2762b78329b1a7b30f9a1ed47"
+      }
+    }
+  ],
+  "retractions": [
+    {
+      "target": "bridge-hub-isolate-and-inflight",
+      "claim": "bridge-hub adds per-request \"isolate\" support",
+      "outcome": "withdrawn_unproven",
+      "decided_at": "2026-12-10",
+      "decision": "A: withdraw the isolate claim from the attestation; keep the current content and model forwarding",
+      "evidence": [
+        "grep -n 'isolate' freellmapi/cloudflare/src/bridge-hub.ts: 0 hits",
+        "grep -rn 'isolate' across freellmapi/cloudflare/src and freellmapi/cloudflare/tests: only unrelated prose (personas.ts prompt text)",
+        "the wire protocol documented at the top of bridge-hub.ts lists no isolate frame or field"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "bridge-hub-inflight",
+      "doc": "neuromesh/docs/bridge-hub-inflight-contract.md",
+      "verified_by": "neuromesh/tests/bridge-hub-contract.test.ts",
+      "note": "the real inflight/cancellation contract, documented separately from the withdrawn isolate claim"
+    }
+  ],
+  "restorations": [
+    {
+      "path": "freellmapi/docs/en/deployment/03-storm-watchdog.md",
+      "sha256": "aed66c94f297056c2e8edace1eb27fc7aef086b37c9f885547e69414f61ca537",
+      "restored_at": "2026-12-10",
+      "decision": "C: restore after a byte-for-byte hash match against the backup copy",
+      "source": "backup copy /tmp/titan-main (identical bytes in /tmp/tmsnap)",
+      "verification": "sha256 equals the previous snapshot hash; related code confirmed present and the doc content checked against it",
+      "stale_sections": []
+    },
+    {
+      "path": "freellmapi/docs/phase-g25-mission-sse-notes.md",
+      "sha256": "59fb0ae64acd6ac364f0b264cba659fbe9a8a343fa9e3e7cf59db01b18898014",
+      "restored_at": "2026-12-10",
+      "decision": "C: restore after a byte-for-byte hash match against the backup copy",
+      "source": "backup copy /tmp/titan-main (identical bytes in /tmp/tmsnap)",
+      "verification": "sha256 equals the previous snapshot hash; related code confirmed present and the doc content checked against it",
+      "stale_sections": [
+        "the \"Cutover\" section says nothing mounts useMissionWorkspace yet (G3); agent-ui/src/components/mission/MissionWorkspacePanel.tsx mounts it now",
+        "the \"Rollback for this phase\" section still describes the G2 rollback; kept unchanged so the note keeps its original meaning"
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "bridge-hub-repin",
+      "title": "bridge-hub content and model forwarding (decision A)",
+      "basis": "user decision A, 2026-12-09: keep the current bridge-hub content (6b89be28) and keep model forwarding",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "freellmapi/cloudflare/src/bridge-hub.ts": "6b89be28cee2e67d7bf68eab30f6c7d3401688a648f9170f3b86383dbedd74de",
+        "freellmapi/cloudflare/tests/bridge-hub.test.ts": "6bb55a1bcdc24e8af874e6844929bff711b742609ce86d73cf48b59e68cf21da"
+      },
+      "from": {
+        "freellmapi/cloudflare/src/bridge-hub.ts": "3a9ecbe516f2f6e062daeecfb92346171d3433fba0fb4cd167676328731c5e6f",
+        "freellmapi/cloudflare/tests/bridge-hub.test.ts": "e24d4a536f3a93cdc9c9295f85759b502d9fd7fabd86efa9ad121f4dbf4b6e4a"
+      }
+    },
+    {
+      "id": "stage4-persistent-learning",
+      "title": "Stage 4 persistent learning (new modules and their contract tests)",
+      "basis": "user Stage 4 authorization (NeuroMesh Stage 4 - Implementation Authorization, 2026-12-10)",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "Stage 4 files created under the cited mandate, each at the hash named here: the validated-only brain read interface, the Worker-to-Library reward/plasticity boundary, and the deterministic Stage 4 lifecycle suite. The same mandate re-pinned four files still owned by their Stage 1 groups: learning-bridge.ts f8131ec86062803a0e08f9f43cb5773848e1b10fcf965843ce0e55584ddeef94 -> 8b91eaf3fe234682ea5dd431eb22e721ecf27f93b4c84d34d08944580397a303 and runner.ts 05be9415846c3423ba1e1579ee732047d3fd55965bc7aee2e484e56e184b7982 -> 4add1778226b842bd6acea4d25ac17ab1498f77dd20f6613705f97c4073efd1b in stage1-cognitive-runtime; neuromesh-learning-bridge.test.ts fd2a31ff80ed7e62665d11ca9c2c846f3cce0948523726a1e933e8469ec0a28a -> 0255d16ef7def25ef55e2fe47d031ec9342c54058188156e5fe9c75b5b57fa13 and phase9-migration-consistency.test.ts 952b1f64ed43cc0dd9b0d0a8a278ef8bf9b60d9e4e7a94bb5d80c0d96d1180cd -> 1f70f6bb31e18680339a18275160c926d19193356c88be26e6047c5bb7718271 in stage1-cognitive-tests. The suite itself was re-pinned within this same mandate after its engine import moved from the untyped better-sqlite3 to the typed node:sqlite that tests/fixtures/d1-sqlite.ts already uses: fa9acaa8a821356daf05203679cf576a476eb02a3b9482575cbd30314037a392 -> dee13ce4115d4150f6354874b2eea802c9a458c7e8de19c6750eb29453acffc2. The superseded hashes are kept here because the schema has no supersedes field.",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites (neuromesh-stage4-learning, neuromesh-learning-bridge, phase9-migration-consistency, provenance-independence) were re-run on this tree"
+      ],
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/brain-memory.ts": "c9b747552652a7fc7a4226d4f8089215b1a2f60c819a9ccab332be539bc1232c",
+        "freellmapi/cloudflare/src/neuromesh/learning-lifecycle.ts": "247494b24def7c8f0330df5d55764c806ee5b18be07fd89896549f8517108ca6",
+        "freellmapi/cloudflare/tests/neuromesh-stage4-learning.test.ts": "dee13ce4115d4150f6354874b2eea802c9a458c7e8de19c6750eb29453acffc2"
+      },
+      "from": {
+        "freellmapi/cloudflare/src/neuromesh/brain-memory.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/learning-lifecycle.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-stage4-learning.test.ts": null
+      }
+    },
+    {
+      "id": "stage1-cognitive-runtime",
+      "title": "Stage 1 cognitive runtime integration",
+      "basis": "user Stage 1 mandate (NeuroMesh Five-Level Roadmap \u2014 Stage 1; \"Continue Stage 1 only\"), 2026-12-09",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below Stage 3 (NeuroMesh \u2014 Stage 3: Adaptive Execution, authorized 2026-12-10): the two mission-host files were re-pinned at the adaptive-execution revision. Previous hashes, kept here because the schema has no supersedes field: catalog.ts efe11c1f21d111c98280cdc25e37ad570ba6949cf37d8f9d6a9bacea2cb48fd4 (now carries SPECIALIST_TEAM and routeDomainForSpecialist), runner.ts 8934e87966a8c7f0e03180a5659a2a871739c65821cb9183a67670221fc7d3fb (now passes modelForProfile instead of the dropped modelForDomain and supplies the adaptive configuration). Stage 3 close-out (2026-12-10): events.ts, team-orchestrator.ts and worker.ts changed again after the first re-pin (the adaptive event kinds, the stale-result/revision loop and its two defect fixes, and the Worker forwarding the mission's adaptive configuration). Stage 3 ownership review (2026-12-10): those three files changed for Stage 3 reasons and are now owned, at their current hashes, by the stage3-adaptive-execution group alone; this group keeps its Stage 1 approval of them as an audit record in transferred_files, naming the hashes Stage 1 approved, so every path has exactly one accountable approval and no approval was deleted.",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "freellmapi/cloudflare/src/agent-core/freepi-caller.ts": "953030439cbe14b26c998982d475447f96a876808f303c43a03ba6f4c4868cbb",
+        "freellmapi/cloudflare/src/agent-core/mission-supervisor.ts": "6202edf9138ac94e4dacf43e00c68dfea012998776e89784db3209a7862fe3c6",
+        "freellmapi/cloudflare/src/agent-core/planner.ts": "304b682714e7f81525a420df49309c06938453c136ba870bc9cd84d1abe2ba37",
+        "freellmapi/cloudflare/src/chat.ts": "ab49050dad56450763218b7a47b11ebdcdd0c9cde42488ce45b4351f99a6e19f",
+        "freellmapi/cloudflare/src/neuromesh/api.ts": "1c1d20340dc062c626da2b955932c6046228389e0b651eb72f41a46f94a07cc5",
+        "freellmapi/cloudflare/src/neuromesh/catalog.ts": "97fa329e6d782851c0f8869b98f142632865a15b5c3ff4d553f32264ce3b049d",
+        "freellmapi/cloudflare/src/neuromesh/cognitive/brains.ts": "d72b19692a2170d1836d635090dd57a16f4cc01c534c29e209616eb923b0a3b1",
+        "freellmapi/cloudflare/src/neuromesh/cognitive/engines.ts": "e046153dcc7602532cb8b389e7f806f6013a4f9bbed76c6823ec3fd9514c915a",
+        "freellmapi/cloudflare/src/neuromesh/cognitive/mission-cognition.ts": "bef89594612726166d9bb092d1b4f77867f2eef0a986a0a4a74e0f6230f2bcf5",
+        "freellmapi/cloudflare/src/neuromesh/engine-events.ts": "cae0d5a90f36b665e7c26540e0a9fc9866c31b92e61a0d3fd5addca3e108d21d",
+        "freellmapi/cloudflare/src/neuromesh/learning-bridge.ts": "8b91eaf3fe234682ea5dd431eb22e721ecf27f93b4c84d34d08944580397a303",
+        "freellmapi/cloudflare/src/neuromesh/organization.ts": "77e073c31e48792af04c915f95382f66d7cc74914f4e18dbaf7208cf515e3aed",
+        "freellmapi/cloudflare/src/neuromesh/runner.ts": "4add1778226b842bd6acea4d25ac17ab1498f77dd20f6613705f97c4073efd1b",
+        "freellmapi/cloudflare/src/neuromesh/store.ts": "31ba462ce34f5f5c57c5c4df6b0647c3de6cf0a578cc49b6aed2d0ae770c09af"
+      },
+      "from": {
+        "freellmapi/cloudflare/src/agent-core/freepi-caller.ts": "d9d65fa6cbbfbf9b5a69fb1c26c0bb83355f8b1e8e3d791afacfc08f3fa0fb74",
+        "freellmapi/cloudflare/src/agent-core/mission-supervisor.ts": "0228d33ff8f8f05fb90ea4df7179c626ee808c1ce7bf195b26569e37eb2a03c3",
+        "freellmapi/cloudflare/src/agent-core/planner.ts": "3910807f27051ffe6508f43ae9719eb34c52ff87cd8dad2b4dc2e93596f36f9b",
+        "freellmapi/cloudflare/src/chat.ts": "8616bec3e5f377c87c259492f6bd19172bd2eb8daba695e16cd40785f4a48227",
+        "freellmapi/cloudflare/src/neuromesh/api.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/catalog.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/cognitive/brains.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/cognitive/engines.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/cognitive/mission-cognition.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/engine-events.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/learning-bridge.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/organization.ts": "8ce8add5fc36b82b534219d7c71b164c4cde2136395e50bde45402c682bfab89",
+        "freellmapi/cloudflare/src/neuromesh/runner.ts": null,
+        "freellmapi/cloudflare/src/neuromesh/store.ts": null
+      }
+    },
+    {
+      "id": "stage1-cognitive-tests",
+      "title": "Stage 1 cognitive acceptance tests",
+      "basis": "user Stage 1 mandate (NeuroMesh Five-Level Roadmap \u2014 Stage 1; \"Continue Stage 1 only\"), 2026-12-09",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "freellmapi/cloudflare/tests/freepi-model-forward.test.ts": "318acfcdd5a84d1ab2e9c34cc805c16ff18d09d957e808d237576a54ab0d2cb2",
+        "freellmapi/cloudflare/tests/native-tools.test.ts": "fcf9969cd6588663c19aad51f511ec1f674488296bcbbfc5b51b69727500c3f7",
+        "freellmapi/cloudflare/tests/neuromesh-catalog-freepi.test.ts": "cb404582ab73587499fa6ace5d721aa9ca5de88b75c5cc1bb308b690dfc7c520",
+        "freellmapi/cloudflare/tests/neuromesh-cli-readiness.test.ts": "722d21e47ae106636ba91aa37283fa7bbe02e66dd530f8958429effa5664422e",
+        "freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts": "04998f87149d9040b59f449286e5c88b96cd64030f4ec7def85bd3c59c34e86d",
+        "freellmapi/cloudflare/tests/neuromesh-cognitive-organization.test.ts": "ca90a0f2492a1e7690802877b981466c3a0ea342b0ca8a68d6d0f2b7654da1dc",
+        "freellmapi/cloudflare/tests/neuromesh-learning-bridge.test.ts": "0255d16ef7def25ef55e2fe47d031ec9342c54058188156e5fe9c75b5b57fa13",
+        "freellmapi/cloudflare/tests/neuromesh-mission-stream.test.ts": "3ac115a5e235e84f114c14ad366ee070f7246792459418b1d26a76be5df49544",
+        "freellmapi/cloudflare/tests/neuromesh-model-routing.test.ts": "efbef33f8ba1809162b05b8bcbf1ac603341453f59223081ce06525422e0813a",
+        "freellmapi/cloudflare/tests/neuromesh-organization-default-route.test.ts": "23d57a226497ff727510df9199738033e887e219cef859a283eed639ce521708",
+        "freellmapi/cloudflare/tests/neuromesh-seam-events.test.ts": "f7d74efd280cf316ba05d68eccad13a2c9667060ddcbc46be7908c800c2a327c",
+        "freellmapi/cloudflare/tests/phase9-migration-consistency.test.ts": "1f70f6bb31e18680339a18275160c926d19193356c88be26e6047c5bb7718271"
+      },
+      "from": {
+        "freellmapi/cloudflare/tests/freepi-model-forward.test.ts": null,
+        "freellmapi/cloudflare/tests/native-tools.test.ts": "6edaadf7d1eb7223a534765062638495b180f5087ed63a3ad45587d87b0d1c14",
+        "freellmapi/cloudflare/tests/neuromesh-catalog-freepi.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-cli-readiness.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-cognitive-organization.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-learning-bridge.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-mission-stream.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-model-routing.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-organization-default-route.test.ts": null,
+        "freellmapi/cloudflare/tests/neuromesh-seam-events.test.ts": null,
+        "freellmapi/cloudflare/tests/phase9-migration-consistency.test.ts": "c65df6df4e9335d92fe44dd8ef27c3ee275b35b2e80ef70f076a5a8040d63b22"
+      }
+    },
+    {
+      "id": "stage1-ui-mission-visibility",
+      "title": "live mission visibility in the UI (Stage 1 surface)",
+      "basis": "user Stage 1 mandate, 2026-12-09",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "agent-ui/src/components/neuromesh/AgentActivityDock.tsx": "2ff2c437ed897ee496b5041b93d05b3693392e184cd26737571c0aba17762629",
+        "agent-ui/src/components/neuromesh/AgentActivitySheet.tsx": "ec7644ffc0baa7603caff563195031fc1f4c261869c7f46ac5f12cc2e4cef670",
+        "agent-ui/src/components/neuromesh/ArtifactViewer.tsx": "6d8986c5ba58c4321a90a59b6a2e5cbbc954943134557ded8575cf287d4eb15d",
+        "agent-ui/src/components/neuromesh/NeuromeshConversation.tsx": "4e27d476227d67f926612de48228e64ab4de8bd7687c9b47759b6286fd7804ba",
+        "agent-ui/src/components/neuromesh/TaskDetailsPanel.tsx": "ff45f7b800c9a5c1bfc5f311094ed1dd8d9971df5d1a5f34a85aae51d6eb6b9d",
+        "agent-ui/src/components/neuromesh/agent-live-ui.test.tsx": "11c96c06e034f5864214949baa6b321b9f3244982e669f14eec8f19da8e1887f",
+        "agent-ui/src/components/neuromesh/neuromesh-ui.test.tsx": "5376742ff561b363fb7361422425fe9c8d6306117d29b46746d86e8a74cd4a2c",
+        "agent-ui/src/hooks/useNeuromeshMission.test.ts": "2400c991e8753b5f20ef6ff36a576760c39770805826d85cbdc5aab55882f6c3",
+        "agent-ui/src/hooks/useNeuromeshMission.ts": "03dd2832bb112b1fb724f1c6eb7f72efaed8cb4a0e175d65fcdb364ec6b3beb4",
+        "agent-ui/src/hooks/useNowTick.ts": "efcfdb86a9e207d2737824bb5dffe970abe3da3208e309f737f9f43b03045193",
+        "agent-ui/src/lib/highlight.ts": "79ebeaf2cf9df52969e249eae1df564a86a9045dd3602b53859840c972a6289f",
+        "agent-ui/src/lib/missionTimeline.test.ts": "9d2d0c2e253bf2f1d2fc3d1f88d5350431b8415eb459997ea3c995f9209784e2",
+        "agent-ui/src/lib/missionTimeline.ts": "0175348ea0cee7544c4f66be2d22b59f29d03371002d7efcd621f04d1c3b8d10"
+      },
+      "from": {
+        "agent-ui/src/components/neuromesh/AgentActivityDock.tsx": null,
+        "agent-ui/src/components/neuromesh/AgentActivitySheet.tsx": null,
+        "agent-ui/src/components/neuromesh/ArtifactViewer.tsx": null,
+        "agent-ui/src/components/neuromesh/NeuromeshConversation.tsx": "d487c99f3bd5fd0ee6463ef9d468f4eded16cb925993389e1cc50d2f5a917c45",
+        "agent-ui/src/components/neuromesh/TaskDetailsPanel.tsx": null,
+        "agent-ui/src/components/neuromesh/agent-live-ui.test.tsx": null,
+        "agent-ui/src/components/neuromesh/neuromesh-ui.test.tsx": "620941bc94989fa4f080535afca880c240b091fea0d84dccb594b16131070adb",
+        "agent-ui/src/hooks/useNeuromeshMission.test.ts": "484c7e86c6c6bf6844b7ba08459e5fa7d9d4933843d00572a6a0d858de18df27",
+        "agent-ui/src/hooks/useNeuromeshMission.ts": "f76c13ab2337ec784b225efb4afe1731cb37023165e227c6d65f45d141b571a1",
+        "agent-ui/src/hooks/useNowTick.ts": null,
+        "agent-ui/src/lib/highlight.ts": null,
+        "agent-ui/src/lib/missionTimeline.test.ts": null,
+        "agent-ui/src/lib/missionTimeline.ts": null
+      }
+    },
+    {
+      "id": "freepi-routing-and-composer-menus",
+      "title": "FreePi default routing and composer model/team menus",
+      "basis": "user-approved model-menu work in this chat, 2026-12-09 (menu must offer only runnable FreePi routes)",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "agent-ui/index.html": "5f2020f84be95e55e5eeebdc76727d8be9b621aeb8ba5c498f0889247ea3d929",
+        "agent-ui/src/App.css": "a35f4d48b538352897e9590bd7a264640d0816d1779b7f80cd308ae238ec1bda",
+        "agent-ui/src/App.tsx": "c27a961ab15607fd37d46a683181e753cb424f4a8bf200bd1235c5168d00e58a",
+        "agent-ui/src/api/contract.test.ts": "0c568d6e9d28d3262506c8c176131233faccbf9c91fdfc5dceeefc168789b00a",
+        "agent-ui/src/api/models.test.tsx": "0069923a1eb794b62238586afacf84d294770d70ea2ca0ecb51c105437c1c524",
+        "agent-ui/src/api/models.ts": "f213bf6df17de14879f98d6d92984fedf4274b06421a9d8ac088a8709797bf1c",
+        "agent-ui/src/api/neuromesh.ts": "c4a283606acfbd623a292aa5a190be3843c8d4c8b6b69528abdf6d451ac8af2b",
+        "agent-ui/src/components/MessageInput.test.tsx": "4e29c1c1d9a9272bbfb89f42ff45eb05bfec0306b38c36a2bfff93f9173eb349",
+        "agent-ui/src/components/MessageInput.tsx": "babaa521bd2a84a0eb8c217a1aa35fa2634eae8cafe9059de4221b5d76ad1860",
+        "agent-ui/src/components/Sidebar.test.tsx": "715178fe8a4f0a429723a2f008b0a6c48e95891c7839047502c1d0b9d48e6e47",
+        "agent-ui/src/components/Sidebar.tsx": "60a303fed7ef0754058a8a8a1b86a7de2c655121179bb9787d5860891b7f5f20",
+        "agent-ui/src/components/StartScreen.tsx": "6aee177ca2ddc79fbb277ceaa395e023707455cc69eba1389056ebf681c4b05e",
+        "agent-ui/src/components/neuromesh/ComposerModelMenu.tsx": "217cf473e27df6d06d506f53a4028d8ddd4272e28077bbad9771b3436eddb1ae",
+        "agent-ui/src/components/neuromesh/ComposerTeamSettingsMenu.tsx": "8d28a8c5a128927e69da9892408db0ed8371dc5bc9e5b0783725407d120d3e0f",
+        "agent-ui/src/components/neuromesh/composer-menus.test.tsx": "53dd80e8bfeea288cd7f3cf77da3afa5cabaafa69e52ef5377fd1f24dfcfaf7f",
+        "agent-ui/src/connections/ToolsMenu.test.tsx": "1dc128d1140d0176fc3131703e8e57174badae5b6d064acc4849207f7ef8d095",
+        "agent-ui/src/hooks/useNeuromeshOrganization.ts": "353003e4b641b25b8b1f86fbacc2ee17dc7b8ad013dd4de1afbc23cb75593ec0",
+        "freellmapi/cloudflare/src/providers/freepi-bridge.ts": "125003d2b94a743851176156502f04bc87a91a48506d77dca23e684aef7273e7",
+        "freellmapi/cloudflare/src/providers/freepi.ts": "0659e031ec79c7d477f17fe6e74b4a571b7bb305bc10f7732b74321a1afd1a21"
+      },
+      "from": {
+        "agent-ui/index.html": "ab73b1be2dec1ff3ea51bbb47a0a62c74cbb1f50e8a59c55fa72bb0c60c9c73b",
+        "agent-ui/src/App.css": "09d9e489f78b52b08c646f98d09243190e48b76d7e2c456967e684df4b2bf4ff",
+        "agent-ui/src/App.tsx": "6c4ab13545cfcb50d34f4fcba3f21c2c8b70861706a9f9042836ae690340741b",
+        "agent-ui/src/api/contract.test.ts": "f31309df88fdfee6c72027bd8900f47465907b1b2e25cac1689ec0edb01c1e1c",
+        "agent-ui/src/api/models.test.tsx": null,
+        "agent-ui/src/api/models.ts": null,
+        "agent-ui/src/api/neuromesh.ts": "e8f24ef2c7ece0b7566d37ac7521a0acf216cbe826a550dff286d83c3377623d",
+        "agent-ui/src/components/MessageInput.test.tsx": null,
+        "agent-ui/src/components/MessageInput.tsx": "cbb91b3f95a7b4defcdd7b031e786ca5618a40441a073f064e254f44e4928a26",
+        "agent-ui/src/components/Sidebar.test.tsx": null,
+        "agent-ui/src/components/Sidebar.tsx": "4121ebe9da12b7f2b9e6604f14d21ee70c84fc036683c215c9dae81ef280b9f3",
+        "agent-ui/src/components/StartScreen.tsx": "c6d7cb3a86bb6160236af2983414d57e55c65c63d9bf839a8baf4ffcde669da6",
+        "agent-ui/src/components/neuromesh/ComposerModelMenu.tsx": "6f7f42e0fd55d916e2a64a5feb558eb3b021eee10cabed052bd88b6021fc7f1a",
+        "agent-ui/src/components/neuromesh/ComposerTeamSettingsMenu.tsx": "d59fdcc3fe30ca534c7c8bbd93de073649d578e1479aea5ea2066714be594d74",
+        "agent-ui/src/components/neuromesh/composer-menus.test.tsx": "19303f296a9de48b033676cd555c76e0dc830a3ddb33486afcdb16a8c295b4b9",
+        "agent-ui/src/connections/ToolsMenu.test.tsx": "a2bdb22b40e49abdefbfe891f19535e5f2a4e38ca5527524f32a00e4bdbc8067",
+        "agent-ui/src/hooks/useNeuromeshOrganization.ts": "421d7dd54cc97ad3a17980f2eb9bc4a39041d6f198a692cdb7ad7ddaaed3f714",
+        "freellmapi/cloudflare/src/providers/freepi-bridge.ts": "f5213c17af36a0374c20a4b422ea06c3d9fe3487e95905a7a71fa88a3d97051e",
+        "freellmapi/cloudflare/src/providers/freepi.ts": "f8ce5e0a0ca6cba667d600667f72144415b2f4115c9c8c65f123e18757eaae2c"
+      }
+    },
+    {
+      "id": "bridge-recovery-and-runtime-ops",
+      "title": "bridge recovery and runtime ops (cli_probe, session self-heal)",
+      "basis": "user-approved FreePi recovery work in this chat, 2026-12-09",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "freellmapi/bridge/bridge.mjs": "86df35a1df7703ce1456f2d2a1004effea4f142f9a43d76bfe8b1dbb15cf3221",
+        "freellmapi/bridge/runtime-ops.mjs": "586fecc518bba47de734dc2411f82de4d80e8b172e5145b9417a1b2551540093",
+        "freellmapi/bridge/tests/media-ops.test.mjs": "d745e86c2e92335379385916d0a03b078e6bf763b33faf399bc5ea0483a8ade1",
+        "freellmapi/bridge/tests/model-switch.test.mjs": "427997efba620262df954351d72197e9b70827027cb222b2ecfc4d2cf66cdbef",
+        "freellmapi/bridge/tests/session-gone.test.mjs": "362c2dc234311dbee1856fb112629c625a36b8bacede44aebd84319f6678d222"
+      },
+      "from": {
+        "freellmapi/bridge/bridge.mjs": "d6ec6c973fcc939e6d003706da9c163ac846e160416310202213df8d472c6280",
+        "freellmapi/bridge/runtime-ops.mjs": "c7c4d5df84232cd36e32113efc04bf5f434156a44b4273d55cad316f70d16e8e",
+        "freellmapi/bridge/tests/media-ops.test.mjs": "bf53dfd579e535f05e9e93a284c1225c2e8d33368bc32841cfdb25f40fdd5035",
+        "freellmapi/bridge/tests/model-switch.test.mjs": null,
+        "freellmapi/bridge/tests/session-gone.test.mjs": "95827af8624f3c8bcd7f1d5c6acc9a48a2364cc9b832eb070add8e3a83a6af4f"
+      }
+    },
+    {
+      "id": "cli-and-client-auth-gate",
+      "title": "CLI command surface and client auth-gate views",
+      "basis": "user decision B (auth-gate.tsx is the live login surface) plus the 2026-12-09 client work",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "covered suites were re-run on this tree (see the mission report)"
+      ],
+      "files": {
+        "freellmapi/cli/src/index.ts": "87c2081a810a9041b03c4bf3b17186303a068cd4f655176cfbcdc28c60448895",
+        "freellmapi/client/src/components/auth-gate.tsx": "07255fc73c47a9762b48255c2671c84329c2a4ff2e87372f148aa3877336ba5c",
+        "freellmapi/client/src/index.css": "7aa048820eeef2714a16bf0c93a39c0973dd703b173b697f6c26a89452c84239"
+      },
+      "from": {
+        "freellmapi/cli/src/index.ts": "5b0334b21ee3198dcaaa191b4cbfc52ffa177b073a626fdfde98e9873810f03b",
+        "freellmapi/client/src/components/auth-gate.tsx": "ec9553ef0e2b82e7a888695d8627183ac1e547550f14355a90419c41dd60dc3e",
+        "freellmapi/client/src/index.css": "21be8a66acd4e9f0e87bb099b8e705c548a65c4aea7652741e3a2bb547e40374"
+      }
+    },
+    {
+      "id": "stage2-collaboration-mesh",
+      "title": "Stage 2 neural collaboration mesh",
+      "basis": "user Stage 2 mandate (NeuroMesh \u2014 Stage 2: Neural Collaboration Mesh, authorized implementation mission), 2026-12-10; compiler-gate closure under the Stage 2 final acceptance gate mission, 2026-12-10, which ordered errors introduced by Stage 2 to be fixed and the test typecheck rerun",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "change performed under the cited mandate and covered by the test evidence below",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "freellmapi/cloudflare/tests/neuromesh-mesh.test.ts: 14/14 pass on this tree",
+        "covered worker suite re-run on this tree (see the mission report)",
+        "npm run typecheck:tests: 74 known errors unchanged (pinned baseline), exit 0, on this tree"
+      ],
+      "files": {
+        "freellmapi/cloudflare/src/neuromesh/mesh-host.ts": "4275f8ec14dcd05fbe42b0e61a729099f754a892973fb6b99aa8fbf1398c4c69",
+        "freellmapi/cloudflare/src/neuromesh/mesh-collaboration.ts": "058965ca795f0b26b9469c8705b606b2ed0a2623e57102498543d6f31f62f1cc",
+        "freellmapi/cloudflare/tests/fixtures/d1-sqlite.ts": "5c2fedfdefd27ded39538a9dde38bd9411ec38d6ce141cf29fcd4b6d5aef8100",
+        "freellmapi/cloudflare/tests/neuromesh-mesh.test.ts": "7d37b4d4a6ae173afc8e8470b4b9c9dd36b7b0ef5abd06f69d7f02b4e0935af2"
+      },
+      "from": {}
+    },
+    {
+      "id": "stage2-mesh-verification-tests",
+      "title": "Stage 2 mesh idempotency, routing and crash-recovery tests",
+      "basis": "user Stage 2 mandate (NeuroMesh \u2014 Stage 2: Neural Collaboration Mesh, authorized implementation mission), 2026-12-10; test-hardening closure under the Stage 2 final test hardening mission, 2026-12-10, which ordered both robustness observations fixed (explicit 15 s timeout on the manifest determinism test, and a crash test that observes a direct child process exit instead of inferring the kill)",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "tests added under the cited mandate to verify defect closures A\u2013E; hashes pinned at the revision the suites pass on. Hardening revision: consumer A is now a standalone module (freellmapi/cloudflare/tests/fixtures/mesh-crash-child.ts, no test framework) so the process the parent spawns is the process that dies; the old vitest-run fixture is gone. The schema has no supersedes field, so the replaced hashes are recorded here: neuromesh-mesh-crash.test.ts was cb79f238ee125d09805fd93a125e2d9a562a23ee54bf20f8ea81e3c079f1faf0 and the removed fixture mesh-crash-child.test.ts was 4affe181e33482c98b9cba9eb7389c07e013f7a164f6416fd02b93b245687fbf",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "freellmapi/cloudflare/tests/neuromesh-mesh-route.test.ts: 6/6 pass on this tree",
+        "freellmapi/cloudflare/tests/neuromesh-mesh-idempotency.test.ts: 9/9 pass on this tree",
+        "freellmapi/cloudflare/tests/neuromesh-mesh-crash.test.ts: 1/1 pass on this tree (real SIGKILL, marker proof, exactly-once effect)",
+        "hardening revision: the crash assertion is proven non-vacuous \u2014 with the child's SIGKILL disabled the test fails on {code: 1, signal: null} vs {code: null, signal: 'SIGKILL'}",
+        "covered mesh suites re-run together on this tree: 30/30 pass (mesh 14, idempotency 9, route 6, crash 1), exit 0"
+      ],
+      "files": {
+        "freellmapi/cloudflare/tests/fixtures/mesh-crash-child.ts": "9072e58a03d6eeef4f388005822eeb41aab99b6067c1ddab2b47a9f6a4c70c88",
+        "freellmapi/cloudflare/tests/neuromesh-mesh-crash.test.ts": "605426d6d06e5fc6e0ba88e3d101e49d8a97e169b17883765a4b66bb4ae501bb",
+        "freellmapi/cloudflare/tests/neuromesh-mesh-idempotency.test.ts": "f7b106758de48febe8fa8af173f47840ac7b8447c4c86de804bee6db24e8c5f0",
+        "freellmapi/cloudflare/tests/neuromesh-mesh-route.test.ts": "de490e592b5082911c902fc3451dca7cc92d292b67dae1bf3dd485ba7025dff2"
+      },
+      "from": {}
+    },
+    {
+      "id": "stage3-adaptive-execution",
+      "title": "Stage 3 adaptive execution: execution graph, revision controller, adaptive routing and route-propagation fix",
+      "basis": "user Stage 3 mandate (NeuroMesh \u2014 Stage 3: Adaptive Execution, authorized implementation mission), 2026-12-10: build the adaptive execution core, integrate it into the real NeuroMesh mission path, fix the verified model-route propagation defect, apply graph/task versioning, stale-result rejection, evidence-linked revisions, bounded replanning and provider-agnostic adaptive routing, preserving Stage 1/2 behaviour. No deploy, push, commit, migration or production D1 write was authorized.",
+      "approver": "user",
+      "date": "2026-12-10",
+      "reason": "Stage 3 changes the agent-core execution path: TaskResult/PlannedTask gain attribution and version fields (contracts.ts), five adaptive event kinds (events.ts), the execution loop gains version matching, a revision pass and adaptive routing (team-orchestrator.ts), the Worker forwards the mission host's adaptive configuration (worker.ts), and adaptive-execution.ts binds the NeuroMesh execution library to one real run. New tests cover stale-result rejection, reassignment through the registry, dependent re-queueing, completed-evidence preservation and route propagation through the real runner. Stage 3 operational validation (2026-12-10, criterion B): the test-only live FreePi transport and its live criterion-B mission test were added to this group, and two covered test files were re-pinned after a test-only change. Previous hashes, kept here because the schema has no supersedes field: adaptive-fixtures.ts 861c25cffc5512fad0f50ee3f7630ece02b7272a3305989fdab28916169d69e0 (planFor now accepts a task objective and acceptance criteria so a live model can answer it; behaviour of the existing callers is unchanged), neuromesh-fault-harness.test.ts 74c0a750c195faadbc9e351f01633b8892b1a9c1e228279d15c8374a53648e22 (one added isolation test: the live transport is absent from src/ and from an esbuild bundle of src/worker.ts). Those two new files were re-pinned in the same session after test-only changes (record the reviewer's reply text; a shorter per-run token, and the final verdict read from the run's own review outcome): live-freepi-transport.ts f429c3a3799c1b6eeaf8589adb05f50c9abd77865a7d2a02d2367ad6e4b73876, neuromesh-adaptive-live-freepi.test.ts 88c617d924b90a72ab1aca8c7c96a935bfba2e654e66990b6f48b28b999adeec. Persistence follow-up (2026-12-10, user mandate \"Stage 3 \u2014 Attempt Persistence Integrity Follow-up\"): mission_attempts identity is now the task's durable history instead of a per-execution counter \u2014 MissionStore.nextAttemptNo reads MAX(attempt_no)+1 for (mission, plan_version, task) and beginAttempt surfaces a MissionAttemptConflictError instead of INSERT OR IGNORE dropping a row; the orchestrator serializes those writes per task and preserves the numbering across a re-queue after a graph revision (the successful post-revision attempt is now its own row, attempt 4 in the live criterion-B mission). No schema change: the existing primary key (mission_id, plan_version, task_id, attempt_no) is unchanged and no migration was added or run. The in-memory D1 fixture moved to tests/helpers/d1-memory.ts, which implements the binding (prepare/bind/first/run/all/batch/exec) instead of casting an object literal, so the double assertion in adaptive-fixtures.ts is gone. New files under this approval: mission-store.ts, tests/helpers/d1-memory.ts, tests/neuromesh-attempt-persistence.test.ts. Previous hashes, kept here because the schema has no supersedes field: team-orchestrator.ts 5fe700f2ae3db510370c94bd64552d526f7363ebcbabd7f01597ab942a3519b4; adaptive-fixtures.ts 446f51efe007677c8a1c77378197ccf801d5d6ff2268edb29d96c9024543f8be; neuromesh-adaptive-live-freepi.test.ts 3b0842e970bf06af8526694874e51881c1b0a50757dca50a4462d533b81d9172; neuromesh-fault-harness.test.ts 23d4566fdc72b87cb8af1fc2561e94ddbe5c222cdd74eb5f8c85841a17c345e4.",
+      "evidence": [
+        "this approval names the exact post-change SHA-256 of every file it covers",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-execution.test.ts: 6/6 pass on this tree (adapter + real orchestrator loop; one graph revision applied, task re-run at task_version 2; deterministic stale-generation concurrency: generation B settles first, generation A then resolves and is rejected without downgrading the completion or adding a second revision)",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-route.test.ts: 2/2 pass on this tree (modelForProfile resolves the canonical team route; modelForDomain is absent from the seam; a revision record reaches the mission event log as plan.revised)",
+        "freellmapi/cloudflare/tests/neuromesh-fault-harness.test.ts: 10/10 pass on this tree (test-only fault injection seam; no production route, schema, config or import path reaches it)",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-live-freepi.test.ts: 1/1 pass on this tree against the live CLI bridge on the dev Worker (:8787): the test-only harness short-circuits specialist turns 1-3 with a transient provider_error, the task settles failed on real attempt rows, the adaptive controller applies one revision (graph_version 2, task_version 2) and the AgentRegistry reassigns t1 to connector_engineer, the recovery turn is a real freepi:particle invocation (the CLI reported model particle; only one task turn ever reached the provider), the reviewer ran as its own real CLI turn and approved, and the completed deliverable carries the run's random token; the production caller and planner are unchanged and the transport is tests/-only",
+        "freellmapi/cloudflare/tests/neuromesh-fault-harness.test.ts: 11/11 pass on this tree after adding the isolation check that the live transport is absent from src/ and from an esbuild bundle of src/worker.ts (no tests/ input in the bundle graph)",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-revision-live.test.ts: 1/1 pass on this tree (real mission row + real planner + real orchestrator: injected transient provider failure on the first turn, revision applied, recovery attempt completes, review approves)",
+        "neuromesh/tests/execution-revisions.test.ts: 11/11 pass; neuromesh/tests/execution-routing.test.ts: 7/7 pass",
+        "freellmapi/cloudflare: npx vitest run -> 82 files passed, 1 skipped; 787 passed, 10 skipped; exit 0",
+        "freellmapi/cloudflare: npm run typecheck -> exit 0",
+        "neuromesh: npx tsc --noEmit -p tsconfig.json -> exit 0",
+        "neuromesh: node tools/content-manifest.mjs verify -> ok (rebuilt for the new files under this mandate)",
+        "freellmapi/cloudflare/tests/neuromesh-attempt-persistence.test.ts: 5/5 pass on this tree (store: a reused attempt number owned by another agent throws MissionAttemptConflictError and leaves the failed row untouched, duplicate delivery stays idempotent, nextAttemptNo continues the durable history; orchestrator: a re-queued task after one graph revision records attempts 1-3 failed and attempt 4 completed, the mission is not degraded, task status and attempt count agree)",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-live-freepi.test.ts: 1/1 pass on this tree against the live CLI bridge on the dev Worker (:8787) \u2014 the run now also asserts the successful post-revision attempt is its own durable row (attempt_no 4, connector_engineer, completed) alongside the three failed rows (1, 2, 3)",
+        "freellmapi/cloudflare/tests/neuromesh-fault-harness.test.ts: 11/11 pass; the compile-time negative check was verified to bite (adding a `fault` member to TeamRunOptions made npm run typecheck:tests fail on the unused directive; the member was then reverted), and the source scan now also covers src/agent-core/team-orchestrator.ts where TeamRunOptions is declared",
+        "freellmapi/cloudflare: npm run typecheck -> exit 0; npm run typecheck:tests -> gate passed, 74 known errors unchanged"
+      ],
+      "files": {
+        "freellmapi/cloudflare/src/agent-core/adaptive-execution.ts": "d5b5b1a6bef23453b85f9c155633de74c8aa3426284b8ddc1a64a232fc216bec",
+        "freellmapi/cloudflare/src/agent-core/contracts.ts": "028458afa29c5e33fbfc90c7ba204ba00eed98f2113f20175d986a540c10af4f",
+        "freellmapi/cloudflare/src/agent-core/events.ts": "db9139fedf7ae41e67c144df0a21a39241ee3eff1d08107b8ef86f036b1bdcf7",
+        "freellmapi/cloudflare/src/agent-core/mission-store.ts": "ceb17fa552210e6c93867d8393daf4f2db56bba8b4b0de7f9a8f916c03c0d0f7",
+        "freellmapi/cloudflare/src/agent-core/team-orchestrator.ts": "4df47c06e31b275ed9d037811235890f0f728f4ff0e9591b7177e09740505d9c",
+        "freellmapi/cloudflare/src/worker.ts": "dc5bcd4fca8cd7e6ffd6a6273c024b65493f5560f06ff55cbb6df6dd37237f9d",
+        "freellmapi/cloudflare/tests/helpers/adaptive-fixtures.ts": "24788022946f5eba82e0c4e6fcda6f624535f402da1287f0f9263df37b0a1168",
+        "freellmapi/cloudflare/tests/helpers/d1-memory.ts": "27d4b7ab10c5aedfff0fe262fee8b0495b4ca20fd1ee4b02f3cd9ec70e489f57",
+        "freellmapi/cloudflare/tests/helpers/fault-injection-harness.ts": "19e4c69ddce9f93225165e898e821034f7c8bdcfbff55cf85946f0ca7663bd35",
+        "freellmapi/cloudflare/tests/helpers/live-freepi-transport.ts": "764ffb542e83a29f0f0edd8cbad0d7f5d12cc5776b06cc852d4d505e433a1223",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-execution.test.ts": "acfece6e486d5f0bfbb3111414d2afe0bc39b851e295033c50ad20448cd8182e",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-live-freepi.test.ts": "998105ed34511f237fdb1116248931d8e60333c9f9712419fe6b673f6eaaa196",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-revision-live.test.ts": "74d29fe4c7f1450cb84e898d37b86449a4ae0ef0f6bf85a642f50520be6ba630",
+        "freellmapi/cloudflare/tests/neuromesh-adaptive-route.test.ts": "0169840ca5e355079f34ec1495d7aef48bceb17077dc67758e6378cad7a2d8ab",
+        "freellmapi/cloudflare/tests/neuromesh-attempt-persistence.test.ts": "aebb7cb929f668e0b12ad8005532bf6227a9e2ba0505f0096663bbd5bf10c436",
+        "freellmapi/cloudflare/tests/neuromesh-fault-harness.test.ts": "669d12d5bda57e7b815d4f15c1327eb3c5d413fa7c96948b05bbc9f2cc4fb724"
+      }
+    }
+  ],
+  "ownership_transfers": [
+    {
+      "path": "freellmapi/cloudflare/src/agent-core/events.ts",
+      "stage1_approved_sha256": "cef13294524eb75156ba5a81ac5554757f21211bc9cb221b8a9ae458fae395fa",
+      "from_group": "stage1-cognitive-runtime",
+      "owner_group": "stage3-adaptive-execution",
+      "category": "ownership_transfer",
+      "reason": "Stage 3 added the adaptive event kinds to this file, so its current bytes are a Stage 3 change. Current-hash accountability moves to stage3-adaptive-execution; the Stage 1 approval of the earlier bytes stays on record here instead of being re-pinned into a group that no longer made the change.",
+      "approver": "user",
+      "decision": "Stage 3 operational closure: one accountable approval per current hash, Stage 1 approval records kept as history (2026-12-10)",
+      "date": "2026-12-10",
+      "evidence": [
+        "the path is absent from stage1-cognitive-runtime.files and present in stage3-adaptive-execution.files",
+        "stage1_approved_sha256 is the hash stage1-cognitive-runtime pinned for this path when Stage 1 closed",
+        "no record was deleted: retirements, reviewed_changes, retractions, restorations and the other approvals are unchanged"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/agent-core/team-orchestrator.ts",
+      "stage1_approved_sha256": "eef4127af181013221adb6e84f9b293b759b7201e24cd068952146225278bcf8",
+      "from_group": "stage1-cognitive-runtime",
+      "owner_group": "stage3-adaptive-execution",
+      "category": "ownership_transfer",
+      "reason": "Stage 3 added version matching, the revision pass and adaptive routing to this file, so its current bytes are a Stage 3 change. Current-hash accountability moves to stage3-adaptive-execution; the Stage 1 approval of the earlier bytes stays on record here.",
+      "approver": "user",
+      "decision": "Stage 3 operational closure: one accountable approval per current hash, Stage 1 approval records kept as history (2026-12-10)",
+      "date": "2026-12-10",
+      "evidence": [
+        "the path is absent from stage1-cognitive-runtime.files and present in stage3-adaptive-execution.files",
+        "stage1_approved_sha256 is the hash stage1-cognitive-runtime pinned for this path when Stage 1 closed",
+        "no record was deleted: retirements, reviewed_changes, retractions, restorations and the other approvals are unchanged"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/worker.ts",
+      "stage1_approved_sha256": "1b9d6868d2202f9261473586a1b9c9e07bb54105e7947b01155e80bccd7ba67c",
+      "from_group": "stage1-cognitive-runtime",
+      "owner_group": "stage3-adaptive-execution",
+      "category": "ownership_transfer",
+      "reason": "Stage 3 made the Worker forward the mission host's adaptive configuration, so its current bytes are a Stage 3 change. Current-hash accountability moves to stage3-adaptive-execution; the Stage 1 approval of the earlier bytes stays on record here.",
+      "approver": "user",
+      "decision": "Stage 3 operational closure: one accountable approval per current hash, Stage 1 approval records kept as history (2026-12-10)",
+      "date": "2026-12-10",
+      "evidence": [
+        "the path is absent from stage1-cognitive-runtime.files and present in stage3-adaptive-execution.files",
+        "stage1_approved_sha256 is the hash stage1-cognitive-runtime pinned for this path when Stage 1 closed",
+        "no record was deleted: retirements, reviewed_changes, retractions, restorations and the other approvals are unchanged"
+      ]
+    }
+  ],
+  "retirements": [
+    {
+      "path": "freellmapi/client/public/calculator.html",
+      "original_sha256": "23109ae9e8ccb33ed55702709859c8d9d7b6558ed3a1d9cdfbfa9bec5904534f",
+      "bytes": 11399,
+      "category": "login_superseded",
+      "reason": "legacy standalone login page, superseded by the auth-gate login surface",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/public/login-form.html",
+      "original_sha256": "e85e33d3e6e88c4777c86841b4c61e80c9e1069d738b6eefd604036202d7a5f6",
+      "bytes": 14179,
+      "category": "login_superseded",
+      "reason": "legacy standalone login page, superseded by the auth-gate login surface",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/public/login-glass.html",
+      "original_sha256": "a1a59d801f294c06842da8ab2d1798deefd67e45c8d9b9a5a9789b46797c02cd",
+      "bytes": 17353,
+      "category": "login_superseded",
+      "reason": "legacy standalone login page, superseded by the auth-gate login surface",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/public/login-otp.html",
+      "original_sha256": "0268d528414dafe79af7d3ef3ca11840a408299b06df531727a565ae8b487071",
+      "bytes": 22062,
+      "category": "login_superseded",
+      "reason": "legacy standalone login page, superseded by the auth-gate login surface",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/public/login.html",
+      "original_sha256": "8f7b370bad119c1bb83696104e35715ed6a43a02e38ff7393a04972ffd805ec5",
+      "bytes": 14027,
+      "category": "login_superseded",
+      "reason": "legacy standalone login page, superseded by the auth-gate login surface",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/public/simple-form.html",
+      "original_sha256": "2936ce69f33331cdc683eb7e8f1d2cc157c13cf6d726390a856d2e176a2945df",
+      "bytes": 7164,
+      "category": "login_superseded",
+      "reason": "legacy standalone login page, superseded by the auth-gate login surface",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/src/components/login-form.test.tsx",
+      "original_sha256": "6360ac6f35c8fa078571744ae166dd6cb31c2e6e75bd3b2fc54aa3226454ed07",
+      "bytes": 5404,
+      "category": "login_superseded",
+      "reason": "legacy login-form component, superseded by freellmapi/client/src/components/auth-gate.tsx",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/client/src/components/login-form.tsx",
+      "original_sha256": "b4c979d0b985e496b89b702f49cd798fef36c250156554439309fe913c3a0a9f",
+      "bytes": 7131,
+      "category": "login_superseded",
+      "reason": "legacy login-form component, superseded by freellmapi/client/src/components/auth-gate.tsx",
+      "successor": "freellmapi/client/src/components/auth-gate.tsx",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "B (2026-12-09): record as retired_as_superseded, do not restore, no physical deletion",
+      "date": "2026-12-10",
+      "evidence": [
+        "freellmapi/client/src/App.tsx imports AuthGate from ./components/auth-gate",
+        "no source file imports login-form or references the six pages (grep across freellmapi/client/src)",
+        "no external/manual use is claimed: absence of an in-code reference is not evidence of no use"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/acceptance.ts",
+      "original_sha256": "0dc2abdb3b24ddafc1711e5f8379fc3ada07ef5279b9abe2a153bce52e8533f6",
+      "bytes": 13375,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/cognitive/engines.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/cognitive/engines.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts",
+      "original_sha256": "6059106c34b0c3fe3625183c59ac3a9a55be3eef2e2fab0f31e73ca7a98b88c2",
+      "bytes": 31882,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/agent-core/planner.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/agent-core/planner.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/agent-runner-adapter.ts",
+      "original_sha256": "4104eb80dfbcc6036e0d8516e6713903dd4f50523111f8ac399624fa3794d8a5",
+      "bytes": 10091,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/capability-probe.ts",
+      "original_sha256": "eb9f73ce8c180efb80fa95ff91b086220b2e84cec507739ecccff1c302d9f34e",
+      "bytes": 13037,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/checkpoint.ts",
+      "original_sha256": "b739e17b45862d9cb7acea05895a512724cca85b7b82f23dbff40ce14f5ba280",
+      "bytes": 10738,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/collective.ts",
+      "original_sha256": "df4bac72048036610e7c87a63f5e93b3b54eb869998506953848b03cd1a62606",
+      "bytes": 4419,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/cognitive/brains.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/cognitive/brains.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/execution-config.ts",
+      "original_sha256": "48a25b212558ba2691a6f7e2e971254979eef2c90cd7e1d3cf4634223586a0cc",
+      "bytes": 19448,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/runner.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/runner.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/failure-classification.ts",
+      "original_sha256": "e8ff7a934d6162b78e3afba2ece26e0f5cdec930a7e5ce2f26e51916275e52e2",
+      "bytes": 1883,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/hierarchy-read.ts",
+      "original_sha256": "9493682772634cad0d65aa6c4494135571bdffac44c3c6bb164628e0290816e1",
+      "bytes": 7368,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/organization.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/organization.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/host.ts",
+      "original_sha256": "7d85c9e8439624b1ca67e777c234b737b97b8165e79a411233a536aa0a8eccaa",
+      "bytes": 112645,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/runner.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/runner.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/index.ts",
+      "original_sha256": "db14871715f02a039181864fb2071bb1795f1f814c1bde82aaed98fcd9f8fd21",
+      "bytes": 1332,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/api.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/api.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/model-channel.ts",
+      "original_sha256": "897829ca5be9ae38fd18fc6c672ceb4d1a97c84b25f8434f8a84d542a86e24fb",
+      "bytes": 3293,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/providers/freepi.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/providers/freepi.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts",
+      "original_sha256": "f08226dcd6b792a8a3437b9ed77d5ea0cb8a6e8265aac72679b89a63bc2fd96e",
+      "bytes": 5052,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/providers/freepi.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/providers/freepi.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/node/main.ts",
+      "original_sha256": "740a8be36b36c634edb9a59ae03e62d493a179628bed89c15857c8aaf62d3dc2",
+      "bytes": 4913,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/node/provider.ts",
+      "original_sha256": "e0ed794e06eba5dec0acc2a6d7aa29e589e0564e3a69b08c8e5e7eb4426263d0",
+      "bytes": 5248,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/node/runtime.ts",
+      "original_sha256": "e2ec6ee0731a7f01226e8d20e272a8a0e4d96bd8d7a325abf4d9ff32862fdba3",
+      "bytes": 10671,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/node/server.ts",
+      "original_sha256": "da334623b84531d870e0bbd528dfd1c64408c7bdedc5cf8c270303cc59401472",
+      "bytes": 12021,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/node/sqlite.ts",
+      "original_sha256": "c9aa115c6c519c885d5d3a3946b340ffb2f6ebe99178515c1c4f2c061614d305",
+      "bytes": 4205,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/node/stream.ts",
+      "original_sha256": "0c8dc88a1094bf8cd957cace21c7ed14f4e96bd14ad52e97e0bb9e6c70438f9d",
+      "bytes": 4707,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/organization-settings.ts",
+      "original_sha256": "6d32bed9b9dd9eebee2336801a74ed0b4358e2f0c6fff828292c9802a55f5787",
+      "bytes": 16081,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/organization.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/organization.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts",
+      "original_sha256": "167c403dc08ae9a17e0f45a8e88a0f826e5db121cc7d5bda22c7ecbe88b16e5d",
+      "bytes": 17453,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/store.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/store.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/ports.ts",
+      "original_sha256": "86f61a3845b09aa5d75c560e0cbdc7cd7eb9fd736a53f6e034dd8afa86f98607",
+      "bytes": 2048,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/review-adapter.ts",
+      "original_sha256": "09499a375277fba177c5a456a2a058a1f80871c94407524eb482985778ee201a",
+      "bytes": 5922,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/agent-core/team-orchestrator.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/agent-core/team-orchestrator.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/routes.ts",
+      "original_sha256": "251c0bf74a85ee3faf71e8bc556d653b2220779ab20099f9fe5490b36ae80cba",
+      "bytes": 14538,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/api.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/api.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/serialize.ts",
+      "original_sha256": "fc51e4d68246a14f98f77874805a630b40ee4dde8da5cc3ff0cec3d7a4e865ac",
+      "bytes": 2939,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/store.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/store.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/synthesis-adapter.ts",
+      "original_sha256": "2a838da8e42a79e68e2d41edb2c8532412661460feadb2ef9eea6cbbcc316d23",
+      "bytes": 5298,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/telemetry.ts",
+      "original_sha256": "0c22f51503746ccab2d622918c678b9dcc073e5f200eae7da7c86fa869a5a7ce",
+      "bytes": 8605,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/engine-events.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/engine-events.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/types.ts",
+      "original_sha256": "c3cca729b3346605b3bed1ceebd8b06f8a8791b0ad74de3105242d0761d99b4b",
+      "bytes": 3253,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/api.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/api.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/upstream-artifacts.ts",
+      "original_sha256": "059328c24235288248a3769534e35519ff50d659d66ffab3ac39b69080ab3dcb",
+      "bytes": 17111,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts",
+      "original_sha256": "347d3b7afc1521d21f1367de96e11ffc1718677f5426192be68195fd00973656",
+      "bytes": 8617,
+      "category": "prevgen_module",
+      "reason": "pre-Stage-1 runtime module removed when the Stage 1 cognitive runtime landed",
+      "successor": "freellmapi/cloudflare/src/neuromesh/cognitive/engines.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/src/neuromesh/cognitive/engines.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-acceptance.test.ts",
+      "original_sha256": "cdb16c5286ab311bbb218375b2b77bd98b80c343cf8fde3eff86b9b694a748e7",
+      "bytes": 1948,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-artifact-propagation.test.ts",
+      "original_sha256": "c9d300f020281332aa1e791a1bcc0546d7059e6f2ae80a9c602946b5d69fa27d",
+      "bytes": 29683,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-collective.test.ts",
+      "original_sha256": "452647bbb240f885722ede358fc6b6304804b1c136cccd469c0c1c24c932cf59",
+      "bytes": 6490,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-cognitive-organization.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-cognitive-organization.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-contract.test.ts",
+      "original_sha256": "86e0d78b4a1dbe164bf9f3991a4e7203ffc8669840f501b96869051aeb03a969",
+      "bytes": 12444,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-seam-events.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-seam-events.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-criterion-delivery.test.ts",
+      "original_sha256": "da07a47c8e709dc607eb9081702e849a632f6560f7998aab1925f894500dbc51",
+      "bytes": 12578,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-criterion-ownership.test.ts",
+      "original_sha256": "33bd2c5baa6c2fed993dbcaf9463f25c053111355688a806ba5347cbf65f879b",
+      "bytes": 21151,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-d4-optional-edges.test.ts",
+      "original_sha256": "50e5059674538a7b6e054c86fb7899e55747237e59eb49df5f1fd28e21679ce8",
+      "bytes": 13968,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-d4-planner-metadata.test.ts",
+      "original_sha256": "0ef34c362092e6f009234ff93af1c8917ea5bfeceac0c7a416b20f7ecfe5b1e8",
+      "bytes": 14135,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-dependency-graph.test.ts",
+      "original_sha256": "9324b9792ff01297c5eb08d64bb87d7f81f92b960c527751e322d38b02bdc63a",
+      "bytes": 4640,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-host.test.ts",
+      "original_sha256": "ccd58016e69ab65ba51459c9eb821d13d072f054b9ab29b495dd0739b4c2e08c",
+      "bytes": 39129,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-model-assignment.test.ts",
+      "original_sha256": "49d81c0d61618a06d52f77730931a52bfc4d2410e49015b151550e8d5f28d122",
+      "bytes": 18003,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-model-routing.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-model-routing.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-model-attribution.test.ts",
+      "original_sha256": "fd16df6aa944fa9101836d3fd656700bb66f04cbdfd414d7afb5da68da6abe61",
+      "bytes": 19593,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-model-routing.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-model-routing.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-organization.test.ts",
+      "original_sha256": "f4677d04dba59253ba52221c5a4805a910d5185fdefcffe728ea5f9dba53a3dd",
+      "bytes": 19283,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-cognitive-organization.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-cognitive-organization.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-probe-fresh.test.ts",
+      "original_sha256": "7f3d8859d4fd7154993735437277a98abdacd8f1bb967e394d08e739e119179c",
+      "bytes": 3385,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-r12-execution-continuity.test.ts",
+      "original_sha256": "4a774c80db9d8936cf541386938a5afe7b8ed791afb8b57abc94c0d867c3904b",
+      "bytes": 18955,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-review-gate.test.ts",
+      "original_sha256": "fcff1f14422edea00823e19ef8a64807ba91d2c2762b78329b1a7b30f9a1ed47",
+      "bytes": 26322,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-slice6-fault-tolerance.test.ts",
+      "original_sha256": "e6a45feb1ba344f422c25247e94f63e4c3277439ee8732a9d2adc4d8146f66c1",
+      "bytes": 13478,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-slice6-stream-resume.test.ts",
+      "original_sha256": "8ec7fdf1b14404d4d63a66895a3eb242003d0245d88fa2648da6043559be87a4",
+      "bytes": 6147,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": null,
+      "successor_note": "part of the pre-Stage-1 NeuMesh node runtime that the Stage 1 cognitive runtime replaced; its responsibilities now live in neuromesh/api.ts + neuromesh/runner.ts",
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "no single successor module: responsibilities moved into api.ts + runner.ts"
+      ]
+    },
+    {
+      "path": "freellmapi/cloudflare/tests/neuromesh-synthesis.test.ts",
+      "original_sha256": "5bd282789d7185c0c09e57892f425e0eed12848798dd933788fae652754a5150",
+      "bytes": 10032,
+      "category": "prevgen_test",
+      "reason": "tested the pre-Stage-1 runtime; the Stage 1 cognitive suites replaced it",
+      "successor": "freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts",
+      "successor_note": null,
+      "approver": "user",
+      "decision": "Stage 1 mandate (replace the pre-Stage-1 runtime with the cognitive runtime), 2026-12-09",
+      "date": "2026-12-10",
+      "evidence": [
+        "path absent from the working tree",
+        "npx tsc --noEmit -p freellmapi/cloudflare/tsconfig.json reports 0 TS2307: nothing imports the removed module",
+        "successor freellmapi/cloudflare/tests/neuromesh-cognitive-cycle.test.ts exists and is covered by the Stage 1 suites"
+      ]
+    },
+    {
+      "path": "freellmapi/docs/neuromesh-node-runtime.md",
+      "original_sha256": "3c23711ce1b186e9358337e71c7e7dc2676b868a7fcabfdcf138b47b59b41e47",
+      "bytes": 6452,
+      "category": "doc_superseded",
+      "reason": "documented the pre-Stage-1 Node runtime (neuromesh/node/*) that was removed with the previous Worker generation",
+      "successor": null,
+      "successor_note": "the live runtime is freellmapi/cloudflare/src/neuromesh/runner.ts; restoring this doc would document code that does not exist",
+      "approver": "user",
+      "decision": "G (2026-12-09): every missing path gets a disposition and evidence; this one is superseded, not a restore candidate",
+      "date": "2026-12-10",
+      "evidence": [
+        "every module it documents (freellmapi/cloudflare/src/neuromesh/node/*.ts) is itself absent and retired here",
+        "no live importer: tsc reports 0 TS2307 for the whole package"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "path": "freellmapi/cloudflare/src/agent-core/review-gate.ts",
+      "label": "UNRESOLVED_REVIEW",
+      "reason": "two contradictory review records exist for this path (464088\u2026 and 5464de\u2026), then it disappeared with the previous Worker generation; neither record names a deletion, so no retirement can be justified",
+      "evidence_searched": [
+        "grep review-gate/reviewGate across freellmapi/cloudflare/src, tests, bridge: 0 live references",
+        "governance.reviewed_changes: unified-review-gate-2026-12-08 and review-gate-invalid-answers-2026-12-08 both list it at different hashes",
+        "no review record contains a deletion entry for it"
+      ],
+      "needed_to_close": "an approval that names the merge into team-orchestrator and the deletion, or the reviewed bytes restored for a hash match",
+      "recorded_at": "2026-12-10",
+      "approver": "user (decision D: keep parked, do not delete or rebuild)"
+    },
+    {
+      "path": "freellmapi/cloudflare/src/providers/model-attribution.ts",
+      "label": "UNRESOLVED_REVIEW",
+      "reason": "no review record mentions the file at all; it vanished with the previous Worker generation and no verifiable successor maps to it",
+      "evidence_searched": [
+        "grep model-attribution/modelAttribution across freellmapi: only server migrations unrelated to this module",
+        "no reviewed_changes entry lists it",
+        "no source imports it (0 TS2307)"
+      ],
+      "needed_to_close": "either the reviewed bytes for a hash match, or an approval naming model routing in providers/freepi.ts as its successor",
+      "recorded_at": "2026-12-10",
+      "approver": "user (decision D: keep parked, do not delete or rebuild)"
+    },
+    {
+      "path": "freellmapi/bridge/tests/model-attribution.test.mjs",
+      "label": "UNRESOLVED_REVIEW",
+      "reason": "test for the module above; went missing in the same change but no review record names the removal, and the module it tests is itself unresolved",
+      "evidence_searched": [
+        "no review record lists the file",
+        "the bridge test runner has no entry for it (bridge/tests/*.test.mjs scan)"
+      ],
+      "needed_to_close": "resolved together with providers/model-attribution.ts",
+      "recorded_at": "2026-12-10",
+      "approver": "user (decision D: keep parked, do not delete or rebuild)"
+    }
+  ],
+  "generated_evidence_policy": "These files are tracked by project intent but produced by a test run. Each run rewrites them, changing one timestamp line and nothing else (verified by diff). They are never hand-edited, never hash-pinned and never part of the protected baseline; a modified mtime on them means a suite ran, not that source changed.",
+  "generated_evidence": [
+    {
+      "path": "neuromesh/tests/d1-learning/evidence/learning-d1.json",
+      "generator": "neuromesh/tests/learning-d1.test.ts",
+      "classification": "generated_test_output",
+      "volatile_fields": [
+        "captured_at"
+      ],
+      "note": "Written at the end of a live local-D1 run. Only the timestamp changes between runs; the table counts are observed SELECT counts. The assertions block is a literal true/false summary of the surrounding expects, not an independent observation."
+    },
+    {
+      "path": "neuromesh/tests/d1-mesh/evidence/mesh-d1-last-run.json",
+      "generator": "neuromesh/tests/mesh-d1.test.ts",
+      "classification": "generated_test_output",
+      "volatile_fields": [
+        "captured_at"
+      ],
+      "note": "Written at the end of a live local-D1 run. Only the timestamp changes between runs; replay counts and checkpoint revision come from the live adapter."
+    },
+    {
+      "path": "neuromesh/tests/d1/evidence/durable-d1-last-run.json",
+      "generator": "neuromesh/tests/durable-d1.test.ts",
+      "classification": "generated_test_output",
+      "volatile_fields": [
+        "generated_at"
+      ],
+      "note": "Written at the end of a live local-D1 run. Only the timestamp changes between runs: the test injects a fixed logical clock, so checkpoint digests are reproducible."
+    },
+    {
+      "path": "neuromesh/tests/d1-memory/evidence/memory-d1.json",
+      "generator": "neuromesh/tests/memory-d1.test.ts",
+      "classification": "generated_test_output",
+      "volatile_fields": [
+        "captured_at"
+      ],
+      "note": "Written at the end of a live local-D1 run (memory-d1.test.ts:398-402). Only the timestamp changes between runs; row counts are observed SELECT counts. Added at Stage 1 closure: it was generated on every suite run but missing from this classification, so the content manifest was hashing it."
+    }
+  ]
+}

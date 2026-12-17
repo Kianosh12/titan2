@@ -1,0 +1,66 @@
+/* ==========================================================================
+   tokens.css — the single source of the orange palette for both auth pages.
+   Every colour used by the login and register surfaces comes from here; the
+   two pages link this one file and no other stylesheet declares a brand colour.
+
+   Role split that keeps the theme on-brand AND WCAG AA:
+     surface-*      neutral warm greys / white (never orange)
+     text/muted     near-black on white
+     accent         the orange, used only for the primary button fill, the
+                    focus ring and small accent marks - never for body text
+     accent-strong  a darkened orange for any place orange must sit on a light
+                    surface as text or as a 3:1 non-text boundary
+   Measured ratios are recorded in UI-NOTES.md.
+   ========================================================================== */
+
+:root {
+  /* ---- orange ramp (accent roles only) ---- */
+  --orange-50:  #FFF4EC;
+  --orange-100: #FFE3D1;
+  --orange-500: #C2410C;   /* primary fill: 5.18:1 with #FFFFFF label */
+  --orange-600: #9A3412;   /* focus ring / accent text: 7.31:1 on white */
+  --orange-700: #7A2E0E;   /* hover/darkened accent */
+
+  /* ---- neutral surfaces (never orange) ---- */
+  --color-surface-page: #F5F5F2;
+  --color-surface-card: #FFFFFF;
+  --color-surface-sunken: #EFEFEA;
+
+  /* ---- text ---- */
+  --color-text: #1B1B18;         /* 17.26:1 on card */
+  --color-text-muted: #57574F;   /*  7.29:1 on card */
+  --color-text-inverse: #FFFFFF;
+
+  /* ---- lines and focus ---- */
+  --color-border: #57574F;       /*  7.29:1 on card, well past the 3:1 rule */
+  --color-border-subtle: #D8D8D1;
+  --color-focus: #9A3412;        /*  7.31:1 on card */
+  --color-focus-halo: #FFE3D1;
+
+  /* ---- semantic (independent of the accent hue) ---- */
+  --color-danger: #9B1C13;       /* 8.17:1 on card, 7.15:1 on its own tint */
+  --color-danger-tint: #FDECEA;
+  --color-success: #1E5B32;
+
+  /* ---- accent roles ---- */
+  --color-accent: var(--orange-500);
+  --color-accent-strong: var(--orange-600);
+  --color-accent-hover: var(--orange-700);
+  --color-accent-tint: var(--orange-50);
+  --color-accent-contrast: #FFFFFF;
+
+  /* ---- shape, rhythm, type ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --shadow-card: 0 1px 2px rgba(27, 27, 24, 0.06), 0 8px 24px rgba(27, 27, 24, 0.06);
+  --focus-ring-width: 3px;
+  --font-stack: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", monospace;
+}

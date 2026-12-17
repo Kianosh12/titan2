@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به حساب کاربری</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Vazirmatn", "Iranian Sans", sans-serif;
+    background: #eef1f6;
+    color: #16202c;
+  }
+  .page { width: 100%; display: flex; justify-content: center; }
+  .card {
+    width: 100%;
+    max-width: 24rem;
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(16, 32, 48, 0.12);
+  }
+  h1 { font-size: 1.375rem; line-height: 1.6; margin: 0 0 0.25rem; text-align: center; }
+  .subtitle { margin: 0 0 1.25rem; font-size: 0.875rem; line-height: 1.8; color: #47576a; text-align: center; }
+  .field { margin-bottom: 1rem; }
+  label { display: block; font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.375rem; }
+  input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+    font-family: inherit;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid #b3bccb;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #16202c;
+  }
+  #email { direction: ltr; text-align: left; }
+  input:focus, input:focus-visible { outline: 3px solid #1a56c4; outline-offset: 2px; border-color: #1a56c4; }
+  input[aria-invalid="true"] { border-color: #b3261e; border-width: 2px; }
+  button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1a56c4;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    cursor: pointer;
+  }
+  button:hover { background: #1747a4; }
+  button:focus, button:focus-visible { outline: 3px solid #0d2c66; outline-offset: 2px; }
+  .error { margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.8; color: #b3261e; font-weight: 600; }
+  .error:empty { display: none; }
+  .success {
+    margin: 1rem 0 0;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.5rem;
+    background: #e7f4ea;
+    border: 1px solid #2e7d32;
+    color: #1b5e20;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+  .success[hidden] { display: none; }
+  .note {
+    margin: 1.25rem 0 0;
+    padding-top: 0.875rem;
+    border-top: 1px solid #dbe1ea;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: #47576a;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="card" id="login-card" aria-labelledby="form-title">
+    <h1 id="form-title">ورود به حساب کاربری</h1>
+    <p class="subtitle">برای ادامه، ایمیل و رمز عبور خود را وارد کنید.</p>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">ایمیل</label>
+        <input id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email"
+               aria-required="true" aria-describedby="email-error" spellcheck="false" placeholder="name@example.com">
+        <p class="error" id="email-error" role="alert" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="field">
+        <label for="password">رمز عبور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               aria-required="true" aria-describedby="password-error" placeholder="رمز عبور خود را وارد کنید">
+        <p class="error" id="password-error" role="alert" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <button type="submit" id="submit-button">ورود</button>
+    </form>
+    <p class="success" id="login-success" role="status" aria-live="polite" hidden></p>
+    <p class="note" id="scope-note">این صفحه فقط قالب ایمیل و طول رمز عبور را در مرورگر بررسی می‌کند و هیچ کاربری را احراز هویت نمی‌کند. اعتبارسنجی سمت کاربر یک کنترل امنیتی نیست و اطلاعات شما به هیچ سروری فرستاده نمی‌شود.</p>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('login-form');
+  var emailInput = document.getElementById('email');
+  var passwordInput = document.getElementById('password');
+  var emailError = document.getElementById('email-error');
+  var passwordError = document.getElementById('password-error');
+  var successNode = document.getElementById('login-success');
+
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var MIN_PASSWORD_LENGTH = 6;
+
+  var MESSAGES = {
+    emailEmpty: 'ایمیل را وارد کنید.',
+    emailInvalid: 'قالب ایمیل درست نیست. نمونهٔ درست: name@example.com',
+    passwordEmpty: 'رمز عبور را وارد کنید.',
+    passwordShort: 'رمز عبور باید دست‌کم ۶ نویسه باشد.',
+    success: 'ورود با موفقیت ثبت شد. این یک تأیید محلی است و اطلاعاتی به سرور فرستاده نشد.'
+  };
+
+  function applyState(input, node, text) {
+    node.textContent = text;
+    if (text) {
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function hideSuccess() {
+    successNode.textContent = '';
+    successNode.hidden = true;
+  }
+
+  function validateEmail() {
+    var value = emailInput.value.trim();
+    if (value === '') {
+      applyState(emailInput, emailError, MESSAGES.emailEmpty);
+      return false;
+    }
+    if (!EMAIL_PATTERN.test(value)) {
+      applyState(emailInput, emailError, MESSAGES.emailInvalid);
+      return false;
+    }
+    applyState(emailInput, emailError, '');
+    return true;
+  }
+
+  function validatePassword() {
+    var value = passwordInput.value;
+    if (value === '') {
+      applyState(passwordInput, passwordError, MESSAGES.passwordEmpty);
+      return false;
+    }
+    if (value.length < MIN_PASSWORD_LENGTH) {
+      applyState(passwordInput, passwordError, MESSAGES.passwordShort);
+      return false;
+    }
+    applyState(passwordInput, passwordError, '');
+    return true;
+  }
+
+  emailInput.addEventListener('input', function () {
+    if (emailInput.getAttribute('aria-invalid') === 'true') {
+      validateEmail();
+    }
+  });
+
+  passwordInput.addEventListener('input', function () {
+    if (passwordInput.getAttribute('aria-invalid') === 'true') {
+      validatePassword();
+    }
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    hideSuccess();
+    var emailOk = validateEmail();
+    var passwordOk = validatePassword();
+    if (!emailOk) {
+      emailInput.focus();
+      return;
+    }
+    if (!passwordOk) {
+      passwordInput.focus();
+      return;
+    }
+    successNode.textContent = MESSAGES.success;
+    successNode.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

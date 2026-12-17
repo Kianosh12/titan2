@@ -1,0 +1,10 @@
+.dev.vars
+.wrangler/
+.nora-ui-auth.json
+
+# Added by ML AI Code: build output and caches
+node_modules/
+
+# Added by ML AI Code: build output and caches
+*.tsbuildinfo
+__pycache__

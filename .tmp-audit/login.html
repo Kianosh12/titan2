@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #1b2430;
+    --muted: #5c6b7a;
+    --brand: #2b5cd9;
+    --danger: #b3261e;
+    --line: #d7deea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Vazirmatn", "IRANSans", Tahoma, "Segoe UI", sans-serif;
+    line-height: 1.7;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 30px rgba(27, 36, 48, 0.08);
+  }
+  h1 { margin: 0 0 4px; font-size: 1.35rem; }
+  .hint { margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; }
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+  }
+  input:focus-visible { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(43, 92, 217, 0.18); }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  .error { min-height: 1.35em; margin: 6px 0 0; color: var(--danger); font-size: 0.85rem; }
+  button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 16px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--brand);
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  button:hover { background: #2449ad; }
+  button:focus-visible { outline: 3px solid rgba(43, 92, 217, 0.35); outline-offset: 2px; }
+  .welcome { display: none; }
+  .welcome.is-visible { display: block; }
+  .welcome h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--brand); }
+  .welcome p { margin: 0; color: var(--muted); }
+  .form-hidden { display: none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>ورود به حساب</h1>
+  <p class="hint">برای ادامه، نام و رمز عبور خود را وارد کنید.</p>
+
+  <form id="login-form" novalidate>
+    <div class="field">
+      <label for="name">نام</label>
+      <input id="name" name="name" type="text" autocomplete="username" aria-describedby="name-error" aria-invalid="false">
+      <p class="error" id="name-error" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="password">رمز عبور</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error" aria-invalid="false">
+      <p class="error" id="password-error" role="status" aria-live="polite"></p>
+    </div>
+
+    <button type="submit" id="submit-btn">ورود</button>
+  </form>
+
+  <section class="welcome" id="welcome" aria-live="polite">
+    <h2 id="welcome-title">خوش آمدید!</h2>
+    <p id="welcome-text"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('login-form');
+  var nameInput = document.getElementById('name');
+  var passwordInput = document.getElementById('password');
+  var nameError = document.getElementById('name-error');
+  var passwordError = document.getElementById('password-error');
+  var welcome = document.getElementById('welcome');
+  var welcomeText = document.getElementById('welcome-text');
+
+  var NAME_MIN = 3;
+  var PASS_MIN = 6;
+
+  function setError(input, node, message) {
+    node.textContent = message;
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  function validateName() {
+    var value = nameInput.value.trim();
+    if (value === '') {
+      setError(nameInput, nameError, 'نام را وارد کنید.');
+      return false;
+    }
+    if (value.length < NAME_MIN) {
+      setError(nameInput, nameError, 'نام باید حداقل ۳ نویسه باشد.');
+      return false;
+    }
+    setError(nameInput, nameError, '');
+    return true;
+  }
+
+  function validatePassword() {
+    var value = passwordInput.value;
+    if (value === '') {
+      setError(passwordInput, passwordError, 'رمز عبور را وارد کنید.');
+      return false;
+    }
+    if (value.length < PASS_MIN) {
+      setError(passwordInput, passwordError, 'رمز عبور باید حداقل ۶ نویسه باشد.');
+      return false;
+    }
+    setError(passwordInput, passwordError, '');
+    return true;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var nameOk = validateName();
+    var passOk = validatePassword();
+
+    if (!nameOk || !passOk) {
+      welcome.classList.remove('is-visible');
+      form.classList.remove('form-hidden');
+      if (!nameOk) { nameInput.focus(); } else { passwordInput.focus(); }
+      return;
+    }
+
+    var displayName = nameInput.value.trim();
+    welcomeText.textContent = displayName + ' عزیز، خوش آمدید! ورود شما با موفقیت انجام شد.';
+    welcome.classList.add('is-visible');
+    form.classList.add('form-hidden');
+    welcome.setAttribute('tabindex', '-1');
+    welcome.focus();
+  });
+
+  nameInput.addEventListener('blur', validateName);
+  passwordInput.addEventListener('blur', validatePassword);
+})();
+</script>
+</body>
+</html>

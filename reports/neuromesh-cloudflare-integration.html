@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroMesh — Architecture Completion and Cloudflare Worker Integration</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  :root { --ink:#16181d; --muted:#5a6473; --rule:#c9d4e3; --accent:#2b5ea7; --wash:#eef3fa; --code:#f2f4f8; --ok:#1f6b45; --bad:#8f2d2d; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); max-width:82ch; margin:2rem auto 4rem;
+         line-height:1.55; padding:0 1.1rem; font-size:16px; overflow-wrap:anywhere; }
+  h1 { font-size:1.55rem; line-height:1.25; border-bottom:3px solid var(--accent); padding-bottom:.45rem; margin-bottom:1.2rem; }
+  h2 { font-size:1.12rem; color:var(--accent); margin:2rem 0 .6rem; border-top:1px solid var(--rule); padding-top:.7rem; }
+  h3 { font-size:1rem; margin:1.4rem 0 .4rem; }
+  p, ul, ol, table { margin:.55rem 0; }
+  ul, ol { padding-left:1.25rem; }
+  li { margin:.22rem 0; }
+  table { border-collapse:collapse; width:100%; font-family:system-ui, -apple-system, 'Segoe UI', sans-serif;
+          font-size:.79rem; line-height:1.4; table-layout:fixed; }
+  th, td { border:1px solid var(--rule); padding:.4rem .5rem; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--wash); font-weight:600; }
+  tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--code);
+         padding:.08rem .28rem; border-radius:3px; font-size:.84em; }
+  pre { background:var(--code); border:1px solid var(--rule); border-radius:4px; padding:.7rem .8rem;
+        overflow-x:auto; font-size:.78rem; line-height:1.45; break-inside:avoid; }
+  pre code { background:none; padding:0; font-size:1em; }
+  blockquote { margin:.7rem 0; padding:.35rem .8rem; border-left:3px solid var(--accent); color:var(--muted); }
+  strong { color:#0d1220; }
+  h2, h3 { break-after:avoid; page-break-after:avoid; }
+  .ok { color:var(--ok); font-weight:600; }
+  .bad { color:var(--bad); font-weight:600; }
+  @media print { body { margin:0; max-width:none; font-size:10.5pt; } table { font-size:8.4pt; } a { color:inherit; text-decoration:none; } }
+</style>
+</head>
+<body>
+
+<h1>NeuroMesh — Architecture Completion and Cloudflare Worker Integration</h1>
+
+<p><strong>Status:</strong> accepted, with recorded limitations. <strong>Date:</strong> 2026-12-06.
+<strong>Scope:</strong> integration surface only — <code>freellmapi/cloudflare/src/neuromesh/</code> (new), one delegation call in <code>worker.ts</code>, migration <code>0008_neuromesh.sql</code>, and the isolation fixes inside <code>neuromesh/</code>.
+No deploy, no push, no remote database write. The four protected files are byte-identical to their pre-mission hashes.</p>
+
+<h2>1. Executive summary</h2>
+
+<p>NeuroMesh now runs as a separate mission engine inside the existing Cloudflare Worker. The Worker keeps its own dispatch, orchestration and Agent Lite path; a single delegated call in <code>worker.ts</code> hands <code>/v1/neuromesh/*</code> to a self-contained module that owns its routes, its persistence and its model access.</p>
+
+<p>One live mission executed end to end through the dev Worker and a real FreePI CLI round trip: mission created → plan stored → producer call → evidence committed → independent verifier call → verified result document, status <code>completed</code>. The isolation defects that made the NeuroMesh suite red are fixed and the suite is green again.</p>
+
+<h2>2. Change surface</h2>
+
+<table>
+<thead><tr><th style="width:44%">Path</th><th style="width:12%">Change</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>freellmapi/cloudflare/src/neuromesh/host.ts</code></td><td>new, 698 lines</td><td>Mission host: idempotent creation, state machine, plan, two-pass execution, verification gate, failure persistence.</td></tr>
+<tr><td><code>…/neuromesh/persistence-adapter.ts</code></td><td>new, 389</td><td>D1 repository for missions, stages, events, memory, model profiles.</td></tr>
+<tr><td><code>…/neuromesh/capability-probe.ts</code></td><td>new, 338</td><td>Maps a mission's domain needs onto declared team capabilities; refuses undeclared capability claims.</td></tr>
+<tr><td><code>…/neuromesh/organization.ts</code></td><td>new, 240</td><td>Builds the team/agent organization from real NeuroMesh contracts (central brain, team nodes, agent nodes, delegation grants).</td></tr>
+<tr><td><code>…/neuromesh/agent-runner-adapter.ts</code></td><td>new, 194</td><td>Producer call over the Worker's model channel; memoized by task id; mechanical artifact observation.</td></tr>
+<tr><td><code>…/neuromesh/routes.ts</code></td><td>new, 180</td><td>HTTP surface; returns <code>null</code> for foreign paths.</td></tr>
+<tr><td><code>…/neuromesh/model-provider-adapter.ts</code></td><td>new, 130</td><td>Route policy: <code>freepi:particle</code> zero-cost default, 402 for unapproved paid routes.</td></tr>
+<tr><td><code>…/neuromesh/types.ts</code>, <code>index.ts</code></td><td>new, 159</td><td>Persisted shapes and the single export surface the Worker imports.</td></tr>
+<tr><td><code>…/neuromesh/verifier-adapter.ts</code></td><td>new, 101</td><td>Independent verifier call that never runs on the producer's identity.</td></tr>
+<tr><td><code>freellmapi/cloudflare/d1/migrations/0008_neuromesh.sql</code></td><td>new, 83</td><td>Six additive <code>IF NOT EXISTS</code> tables, unique idempotency index, CHECK-constrained status values.</td></tr>
+<tr><td><code>freellmapi/cloudflare/src/worker.ts</code></td><td>4-line delegation</td><td>Existing dispatch untouched; foreign requests fall through unchanged.</td></tr>
+<tr><td><code>neuromesh/src/engineering-org/evaluation/sha256.ts</code></td><td>new</td><td>Dependency-free SHA-256 replacing <code>node:crypto</code> in the fingerprint path.</td></tr>
+<tr><td><code>neuromesh/src/engineering-org/evaluation/{driver,runner}.ts</code></td><td>modified</td><td>Filesystem access moves behind an injected <code>DriverFs</code> port; the Node implementation lives in tests.</td></tr>
+</tbody>
+</table>
+
+<h2>3. Real defects found and fixed</h2>
+
+<p>Every item below was found by running code, not by reading it.</p>
+
+<table>
+<thead><tr><th style="width:30%">Symptom</th><th style="width:34%">Root cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Isolation test rejected <code>node:crypto</code> and <code>node:fs</code> in <code>src/</code></td><td>Fingerprinting and the offline driver imported Node builtins directly.</td><td><code>sha256.ts</code> (verified byte-for-byte equal to Node's SHA-256, including a fingerprint recorded in a real eval result) and injected <code>DriverFs</code>.</td></tr>
+<tr><td><code>capability_missing</code>: “agt_analysis-1 does not declare cap_analysis.Produce the …”</td><td>The plan wrote the whole prose objective into <code>PlannedTask.action</code>, which the hierarchy validates as a declared capability action.</td><td><code>action</code> is now a declared capability action (<code>analyze</code>/<code>review</code>); the human-readable instruction comes from <code>taskInstruction()</code> and feeds the prompt and the verifier, so no instruction is lost.</td></tr>
+<tr><td>A dead model route was reported as <code>verification_refused</code></td><td>The runner recorded the provider failure only as prose in <code>failure_reason</code>; the terminal branch always wrote the generic refusal code.</td><td><code>AgentArtifact.error_code</code> plus <code>providerFailureCode()</code>: when no first-pass task succeeded and every artifact carries the same model-call code, that code is persisted with the mission.</td></tr>
+<tr><td>Persisted mission failure had an event but no stage</td><td>Only the thrown-error path appended <code>mission_failed</code>; the normal terminal branch finished silently.</td><td>Terminal branch now appends the matching event and stage, so the timeline shows how the mission ended.</td></tr>
+<tr><td>Type check failed in the host test</td><td>Test channel read <code>request.user</code>; the contract field is <code>prompt</code>.</td><td>Test aligned with the contract.</td></tr>
+<tr><td>Migration-consistency test failed</td><td>An enumerated migration list predated <code>0008</code>.</td><td><code>0008_neuromesh.sql</code> added to the list; the additive-SQL checks still pass.</td></tr>
+<tr><td>Workspace baseline test failed</td><td>The protected-file snapshot predated this mission's approved additions.</td><td>Baseline re-recorded after confirming the drift is exactly the mission change set and re-verifying the four protected files.</td></tr>
+</tbody>
+</table>
+
+<h2>4. Runtime design</h2>
+
+<h3>4.1 Request flow</h3>
+
+<pre><code>POST /v1/neuromesh/missions        (inference key)
+  → validateCreateRequest         objective, domains, route, budget
+  → createMission                 idempotent (Idempotency-Key unique index), row + mission_created
+  → 202 + Location                execution continues in ctx.waitUntil
+  → runMission
+      pass 1  HierarchicalRuntime executes the plan; artifacts observed mechanically
+      commit  evidence written to the store (never re-derived from the model)
+      verify  independent verifier over the committed evidence (separate model call)
+      pass 2  the same runtime runs again over the same store with a memoized runner
+      settle  status completed / failed, result document, event + stage</code></pre>
+
+<h3>4.2 HTTP surface</h3>
+
+<table>
+<thead><tr><th style="width:38%">Route</th><th>Behaviour</th></tr></thead>
+<tbody>
+<tr><td><code>GET /v1/neuromesh</code></td><td>Descriptor: routes, default route, limits.</td></tr>
+<tr><td><code>POST /v1/neuromesh/missions</code></td><td>202 on create, 200 on idempotent replay with the same key.</td></tr>
+<tr><td><code>GET /v1/neuromesh/missions/:id</code></td><td>Snapshot: mission row, stages, events.</td></tr>
+<tr><td><code>GET /v1/neuromesh/missions/:id/result</code></td><td>Result document: route evidence, per-task status, verification, artifact summaries.</td></tr>
+<tr><td><code>POST /v1/neuromesh/missions/:id/control</code></td><td><code>pause</code>, <code>cancel</code>, <code>resume</code>; always checked before a model call.</td></tr>
+</tbody>
+</table>
+
+<p>All routes require the existing inference key; without it the Worker answers 401 before any NeuroMesh code runs.</p>
+
+<h3>4.3 Persistence</h3>
+
+<p>Six additive tables: <code>neuromesh_missions</code>, <code>neuromesh_mission_stages</code>, <code>neuromesh_mission_events</code>, <code>neuromesh_memory</code>, <code>neuromesh_memory_tombstones</code>, <code>neuromesh_model_profiles</code>. Status values are CHECK-constrained to the real state machine (<code>MISSION_TRANSITIONS</code>), so an illegal transition fails at the database as well as in the host.</p>
+
+<h2>5. Verification evidence</h2>
+
+<table>
+<thead><tr><th style="width:46%">Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>cd neuromesh &amp;&amp; npx vitest run</code></td><td><span class="ok">629 passed, 2 skipped</span> (63 files)</td></tr>
+<tr><td><code>cd freellmapi/cloudflare &amp;&amp; npx tsc --noEmit -p tsconfig.json</code></td><td><span class="ok">exit 0</span></td></tr>
+<tr><td><code>cd freellmapi/cloudflare &amp;&amp; npx vitest run</code></td><td><span class="ok">684 passed, 10 skipped</span> (67 files)</td></tr>
+<tr><td><code>npx vitest run tests/neuromesh-host.test.ts</code></td><td><span class="ok">13/13</span> — host behaviour, route policy, failure persistence</td></tr>
+<tr><td><code>npx esbuild src/worker.ts --bundle --platform=neutral --conditions=worker,browser</code></td><td><span class="ok">1.2 MB bundle, no static <code>node:</code> import</span> (two string literals inside conditional dynamic resolution only)</td></tr>
+<tr><td><code>npx wrangler d1 migrations apply freellmapi --local</code></td><td><span class="ok">0008 applied</span>; 0001–0007 already present</td></tr>
+<tr><td>Live mission <code>mission_181316bd-8256-42a6-9e24-146bddaf9653</code></td><td><span class="ok">completed</span>; stages <code>mission_created → pass1_started → task:task_analysis_1(success) → pass1_finished → verification_finished → pass2_started → pass2_finished → mission_completed</code></td></tr>
+<tr><td>Bridge log for the same mission</td><td>producer: <code>execute a33c4021… (906 chars) → done … in 35237ms (8833 chars)</code>; verifier: <code>execute 28624259… (9543 chars) → done … in 8157ms (517 chars)</code> — two real CLI round trips, zero cost</td></tr>
+<tr><td>Result document</td><td><code>route_evidence: [{route: freepi:particle, channel: cli-bridge, calls: 1}]</code>; <code>summary: {tasks:1, succeeded:1, verifications:1, verification_failures:0}</code></td></tr>
+</tbody>
+</table>
+
+<h3>5.1 Protected files</h3>
+
+<p>Verified by <code>sha256sum</code> after all edits; all four match the pre-mission audit values exactly:</p>
+
+<pre><code>55db5486a5d2a1ee450e6becccea21de57313b0c6d46edf01a4b0e910c9cd8a3  agent-ui/src/hooks/useChatEngine.ts
+6abb62909b89742d1cd487f5e4c8142c15d1a42ab2f0ae70b0467479bf47e8ad  agent-ui/src/api/orchestrator.ts
+2b26b4056e1a06cbfad8df234da52d11324a33ba460d767e496e3ac5d78f5afd  freellmapi/cloudflare/src/agent-core/agent-registry.ts
+81c8e786f3b5b351aa4371aa555dbc0cc7f754131884e07051e535d5cb604d45  freellmapi/cloudflare/src/bridge-hub.ts</code></pre>
+
+<h3>5.2 What the live mission proved, and what it did not</h3>
+
+<p>The producer's reply was a substantive analysis; the independently observed artifact parsed to <code>observed: success</code> against a self-claim of <code>partial</code>, so the mechanical observation is not simply echoing the model's own verdict. Phase-1 evaluation recorded <code>rejected: self_approval</code> by design — a task cannot approve its own product — which is exactly why verification runs as a second pass on committed evidence rather than on the producer's word.</p>
+
+<p>It did not prove multi-team collaboration, paid-route execution, or checkpoint restore: those paths are unit-tested and remain unexercised end to end.</p>
+
+<h2>6. Recorded limitations</h2>
+
+<ul>
+<li><strong>No checkpoint restore.</strong> Missions can emit checkpoints, but there is no <code>resume(checkpoint)</code>; a resumed mission re-runs the plan with memoized artifacts rather than restoring interpreter state.</li>
+<li><strong>Pause is not an abort.</strong> A pause stops new launches and gates the next model call; an in-flight CLI turn still completes.</li>
+<li><strong>Single host-authored plan.</strong> One task per team unless <code>tasks_per_team</code> is set, with two fixed actions (<code>analyze</code>, <code>review</code>). This is host configuration over the organization, not model decomposition.</li>
+<li><strong>Route policy is zero-cost by default.</strong> <code>freepi:particle</code> is the only approved route without explicit configuration; a named paid route returns 402 until allowed.</li>
+<li><strong>Local only.</strong> D1 was migrated locally; nothing was deployed, pushed, or written to a remote database.</li>
+</ul>
+
+<h2>7. Where to look</h2>
+
+<pre><code>freellmapi/cloudflare/src/neuromesh/host.ts          mission lifecycle and two-pass execution
+freellmapi/cloudflare/src/neuromesh/routes.ts        HTTP surface (null for foreign paths)
+freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts  the only D1 repository
+freellmapi/cloudflare/d1/migrations/0008_neuromesh.sql     additive schema
+freellmapi/cloudflare/tests/neuromesh-host.test.ts  host acceptance (13 tests)
+neuromesh/src/engineering-org/evaluation/sha256.ts  portable fingerprinting
+neuromesh/.baseline/workspace-baseline.json         protected-file snapshot (stamped)</code></pre>
+
+</body>
+</html>

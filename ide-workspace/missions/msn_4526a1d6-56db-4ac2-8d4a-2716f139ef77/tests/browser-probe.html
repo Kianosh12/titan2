@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>probe</title>
+<style>#frame{border:0}body{margin:0}</style>
+</head>
+<body>
+<iframe id="frame" src="../index.html" style="width:1280px;height:800px"></iframe>
+<pre id="out">PENDING</pre>
+<script>
+const out = document.getElementById('out');
+const frame = document.getElementById('frame');
+const results = {errors: []};
+// Probe lives in tests/, the deliverable at the project root.
+const APP = '../index.html';
+
+function visibleErrors(doc) {
+  return Array.from(doc.querySelectorAll('.error'))
+    .filter(el => el.textContent.trim() !== '')
+    .map(el => el.textContent.trim());
+}
+function statusText(doc) {
+  const s = doc.getElementById('form-status');
+  return s ? s.textContent.trim() : null;
+}
+function inViewport(doc, win, el) {
+  const r = el.getBoundingClientRect();
+  return {left: r.left, top: r.top, right: r.right, bottom: r.bottom, ok: r.left >= -0.5 && r.top >= -0.5 && r.right <= win.innerWidth + 0.5 && r.bottom <= win.innerHeight + 0.5, visible: r.width > 0 && r.height > 0};
+}
+
+function mount(w, h) {
+  return new Promise((resolve) => {
+    frame.style.width = w + 'px';
+    frame.style.height = h + 'px';
+    frame.onload = () => resolve({win: frame.contentWindow, doc: frame.contentDocument});
+    frame.src = APP + '?probe=' + w + 'x' + h + '-' + Date.now();
+  });
+}
+
+async function run() {
+  // 1. plain HTTP fetch
+  const res = await fetch(APP + '?probe=fetch', {cache: 'no-store'});
+  const body = await res.text();
+  results.httpStatus = res.status;
+  results.bodyLength = body.length;
+  results.pageUrl = new URL(APP, location.href).href;
+  results.httpSchemeOk = results.pageUrl.startsWith('http://');
+
+  const {win, doc} = await mount(1280, 800);
+  win.addEventListener('error', (e) => results.errors.push(String(e.message)));
+
+  results.expand = {
+    formCount: doc.querySelectorAll('form').length,
+    emailInputs: doc.querySelectorAll('input[type="email"]').length,
+    passwordInputs: doc.querySelectorAll('input[type="password"]').length,
+    identifierCount: doc.querySelectorAll('#identifier').length,
+    passwordCount: doc.querySelectorAll('#password').length,
+    passwordType: doc.getElementById('password').type,
+    idLabel: (doc.querySelector('label[for="identifier"]') || {}).textContent,
+    pwLabel: (doc.querySelector('label[for="password"]') || {}).textContent,
+    idLabelledByFor: doc.getElementById('identifier').labels ? doc.getElementById('identifier').labels.length : 0,
+    pwLabelledByFor: doc.getElementById('password').labels ? doc.getElementById('password').labels.length : 0,
+    submitType: doc.getElementById('submit-button').type,
+    submitText: doc.getElementById('submit-button').textContent.trim(),
+    submitInForm: !!doc.querySelector('form #submit-button'),
+    submitBox: inViewport(doc, win, doc.getElementById('submit-button')),
+    dir: doc.documentElement.getAttribute('dir'),
+    lang: doc.documentElement.getAttribute('lang'),
+    scriptSrcs: Array.from(doc.querySelectorAll('script[src]')).map(s => s.getAttribute('src')),
+    linkHrefs: Array.from(doc.querySelectorAll('link[rel="stylesheet"]')).map(l => l.getAttribute('href'))
+  };
+
+  // 2. empty submit
+  const form = doc.getElementById('login-form');
+  results.initialState = form.getAttribute('data-state');
+  doc.getElementById('submit-button').click();
+  results.empty = {
+    errorCount: visibleErrors(doc).length,
+    errorTexts: visibleErrors(doc),
+    status: statusText(doc),
+    state: form.getAttribute('data-state'),
+    submitCount: form.getAttribute('data-submit-count')
+  };
+
+  // 3. bad email
+  const idEl = doc.getElementById('identifier');
+  const pwEl = doc.getElementById('password');
+  idEl.value = 'not-an-email';
+  pwEl.value = 'secret123';
+  doc.getElementById('submit-button').click();
+  results.badEmail = {
+    errorCount: visibleErrors(doc).length,
+    errorTexts: visibleErrors(doc),
+    identifierError: doc.getElementById('identifier-error').textContent.trim(),
+    status: statusText(doc),
+    state: form.getAttribute('data-state')
+  };
+
+  // 4. valid submit
+  const urlBefore = win.location.href;
+  win.__marker = 'still-same-document';
+  idEl.value = 'user@example.com';
+  pwEl.value = 'secret123';
+  doc.getElementById('submit-button').click();
+  results.valid = {
+    errorCount: visibleErrors(doc).length,
+    status: statusText(doc),
+    statusKind: doc.getElementById('form-status').getAttribute('data-kind'),
+    state: form.getAttribute('data-state'),
+    submitCount: form.getAttribute('data-submit-count'),
+    sameDocument: win.__marker === 'still-same-document',
+    urlUnchanged: win.location.href === urlBefore
+  };
+
+  // 5. external origins
+  const entries = win.performance.getEntriesByType('resource').map(e => e.name);
+  results.resources = entries;
+  results.externalResourceCount = entries.filter((n) => {
+    try { return new URL(n).origin !== win.location.origin; } catch (e) { return true; }
+  }).length;
+
+  // 6. responsive viewports
+  results.viewports = {};
+  for (const [w, h] of [[360, 640], [1280, 800]]) {
+    const m = await mount(w, h);
+    const d = m.doc, v = m.win;
+    results.viewports[w + 'x' + h] = {
+      innerWidth: v.innerWidth,
+      innerHeight: v.innerHeight,
+      scrollWidth: d.documentElement.scrollWidth,
+      clientWidth: d.documentElement.clientWidth,
+      overflow: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+      identifier: inViewport(d, v, d.getElementById('identifier')),
+      password: inViewport(d, v, d.getElementById('password')),
+      submit: inViewport(d, v, d.getElementById('submit-button'))
+    };
+  }
+
+  results.checks = {
+    http200: results.httpStatus === 200 && results.bodyLength > 0 && results.httpSchemeOk,
+    oneForm: results.expand.formCount === 1,
+    fieldsOk: results.expand.emailInputs === 1 && results.expand.passwordInputs === 1 && results.expand.passwordType === 'password',
+    labelsOk: results.expand.idLabelledByFor === 1 && results.expand.pwLabelledByFor === 1,
+    submitOk: results.expand.submitInForm && results.expand.submitText.length > 0 && results.expand.submitBox.visible && results.expand.submitBox.ok,
+    emptyErrors: results.empty.errorCount >= 2 && (results.empty.status || '') === '' && results.empty.state === 'invalid' && results.empty.submitCount === '1',
+    badEmailError: results.badEmail.identifierError.length > 0 && (results.badEmail.status || '') === '',
+    validSuccess: results.valid.errorCount === 0 && (results.valid.status || '').length > 0 && results.valid.state === 'submitted' && results.valid.sameDocument && results.valid.urlUnchanged,
+    noExternal: results.externalResourceCount === 0,
+    rtlPersian: results.expand.dir === 'rtl' && results.expand.lang === 'fa' && /[\u0600-\u06FF]/.test(results.expand.idLabel) && /[\u0600-\u06FF]/.test(results.expand.submitText),
+    noConsoleErrors: results.errors.length === 0
+  };
+  for (const [k, v] of Object.entries(results.viewports)) {
+    results.checks['viewport' + k] = v.overflow <= 1 && v.identifier.ok && v.password.ok && v.submit.ok;
+  }
+  results.allPassed = Object.values(results.checks).every(Boolean);
+  out.textContent = 'PROBE_JSON_START' + JSON.stringify(results) + 'PROBE_JSON_END';
+}
+
+run().catch((e) => {
+  out.textContent = 'PROBE_JSON_START' + JSON.stringify({fatal: String(e && e.stack || e)}) + 'PROBE_JSON_END';
+});
+</script>
+</body>
+</html>

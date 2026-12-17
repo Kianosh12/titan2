@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>داشبورد مالی — حساب‌یار</title>
+    <meta name="description" content="داشبورد مالی فارسی: نمای کلی، نمودارها، تراکنش‌ها، حساب‌ها، فاکتورها و گزارش‌ها" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <link rel="icon" href="data:," />
+    <style>
+      /* Guarded copy of the typography declaration: if styles/tokens.css fails to load,
+         html still resolves to the Persian-capable fallback chain instead of the UA serif. */
+      html { font-family: var(--font-family-base, "Persian UI", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif); }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+    <div class="app-shell">
+      <aside class="app-rail" aria-label="ناوبری اصلی">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">ح</span>
+          <span class="brand__text">
+            <span class="brand__title">حساب‌یار</span>
+            <span class="brand__subtitle">داشبورد مالی</span>
+          </span>
+        </div>
+
+        <nav aria-label="بخش‌های داشبورد">
+          <ul class="nav" id="nav-list">
+            <li><a class="nav__link" href="#overview" aria-current="true">نمای کلی</a></li>
+            <li><a class="nav__link" href="#charts">نمودارها</a></li>
+            <li><a class="nav__link" href="#transactions">تراکنش‌ها</a></li>
+            <li><a class="nav__link" href="#accounts">حساب‌ها</a></li>
+            <li><a class="nav__link" href="#invoices">فاکتورها</a></li>
+            <li><a class="nav__link" href="#reports">گزارش‌ها</a></li>
+          </ul>
+        </nav>
+
+        <div class="rail-foot">
+          <span class="chip chip--currency" id="currency-chip" data-scope="pending" role="status">
+            <span class="chip__dot" aria-hidden="true"></span>
+            <span id="currency-text">واحد پول: در حال دریافت…</span>
+          </span>
+        </div>
+      </aside>
+
+      <main class="app-main" id="main">
+        <header class="topbar">
+          <div class="topbar__heading">
+            <h1 class="topbar__title">نمای مالی کسب‌وکار</h1>
+            <p class="topbar__meta" id="page-meta">همه اعداد از پاسخ زندهٔ سرور خوانده می‌شوند.</p>
+          </div>
+          <div class="topbar__controls">
+            <span class="chip" id="scope-chip" data-scope="pending" role="status" aria-live="polite">
+              <span class="chip__dot" aria-hidden="true"></span>
+              <span id="scope-text">وضعیت اتصال: در حال بررسی…</span>
+            </span>
+            <button class="button button--ghost button--small" type="button" id="refresh-all">
+              به‌روزرسانی همه
+            </button>
+          </div>
+        </header>
+
+        <form class="range-form" id="range-form" aria-label="بازهٔ زمانی گزارش‌ها">
+          <div class="field">
+            <label class="field__label" for="range-from">از تاریخ</label>
+            <input class="field__input" type="date" id="range-from" name="from" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="range-to">تا تاریخ</label>
+            <input class="field__input" type="date" id="range-to" name="to" />
+          </div>
+          <button class="button" type="submit">اعمال بازه</button>
+          <button class="button button--ghost" type="button" id="range-clear">بازهٔ کامل</button>
+        </form>
+
+        <section class="section" id="overview" aria-labelledby="overview-title">
+          <div class="section__head">
+            <h2 class="section__title" id="overview-title">نمای کلی</h2>
+            <span class="chip" id="overview-scope" data-scope="pending">
+              <span class="chip__dot" aria-hidden="true"></span><span>در حال بارگذاری</span>
+            </span>
+          </div>
+          <div id="overview-body" aria-live="polite"></div>
+        </section>
+
+        <section class="section" id="charts" aria-labelledby="charts-title">
+          <div class="section__head">
+            <h2 class="section__title" id="charts-title">نمودارها</h2>
+            <span class="chip" id="charts-scope" data-scope="pending">
+              <span class="chip__dot" aria-hidden="true"></span><span>در حال بارگذاری</span>
+            </span>
+          </div>
+          <div id="charts-body" aria-live="polite"></div>
+        </section>
+
+        <section class="section" id="transactions" aria-labelledby="transactions-title">
+          <div class="section__head">
+            <h2 class="section__title" id="transactions-title">تراکنش‌های اخیر</h2>
+            <span class="chip" id="transactions-scope" data-scope="pending">
+              <span class="chip__dot" aria-hidden="true"></span><span>در حال بارگذاری</span>
+            </span>
+          </div>
+          <div id="transactions-body" aria-live="polite"></div>
+        </section>
+
+        <section class="section" id="accounts" aria-labelledby="accounts-title">
+          <div class="section__head">
+            <h2 class="section__title" id="accounts-title">حساب‌ها</h2>
+            <span class="chip" id="accounts-scope" data-scope="pending">
+              <span class="chip__dot" aria-hidden="true"></span><span>در حال بارگذاری</span>
+            </span>
+          </div>
+          <div id="accounts-body" aria-live="polite"></div>
+        </section>
+
+        <section class="section" id="invoices" aria-labelledby="invoices-title">
+          <div class="section__head">
+            <h2 class="section__title" id="invoices-title">فاکتورها</h2>
+            <span class="chip" id="invoices-scope" data-scope="pending">
+              <span class="chip__dot" aria-hidden="true"></span><span>در حال بارگذاری</span>
+            </span>
+          </div>
+          <div id="invoices-body" aria-live="polite"></div>
+        </section>
+
+        <section class="section" id="reports" aria-labelledby="reports-title">
+          <div class="section__head">
+            <h2 class="section__title" id="reports-title">گزارش‌ها</h2>
+            <span class="chip" id="reports-scope" data-scope="pending">
+              <span class="chip__dot" aria-hidden="true"></span><span>در حال بارگذاری</span>
+            </span>
+          </div>
+          <div id="reports-body" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <noscript>
+      <p class="state state--error">این داشبورد برای نمایش داده‌های زنده به جاوااسکریپت نیاز دارد.</p>
+    </noscript>
+
+    <script type="module" src="./app/main.js"></script>
+  <script type="module">import { initWriteWorkflows } from "/app/write.js"; initWriteWorkflows();</script>
+</body>
+</html>

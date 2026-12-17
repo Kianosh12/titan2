@@ -1,0 +1,171 @@
+:root {
+  /* tokens */
+  --bg: #191b1b;
+  --bg-deep: #141515;
+  --surface: #202323;
+  --surface-2: #272a2a;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #e9edec;
+  --heading: #f4f7f6;
+  --muted: #9aa5a2;
+  --accent: #3fe0c5;
+  --accent-soft: rgba(63, 224, 197, 0.14);
+  --running: #a78bfa;
+  --running-soft: rgba(167, 139, 250, 0.14);
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --blue: #2563eb;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --shadow-1: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 12px 48px rgba(0, 0, 0, 0.5);
+
+  --bubble-assistant: #212627;
+  --bubble-user: #343a3a;
+  --bubble-user-text: #eef2f1;
+
+  --font: "Vazirmatn", system-ui, sans-serif;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+}
+
+/* The light surface of the three chat paths: a near-white page, white floating
+   controls, a grey assistant bubble and a black user bubble. Tokens live on the
+   root element so the page background behind `.app` turns light as well. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f2f3;
+  --bg-deep: #e9e9eb;
+  --surface: #ffffff;
+  --surface-2: #f1f1f2;
+  --border: rgba(0, 0, 0, 0.08);
+  --text: #16181a;
+  --heading: #0d0e0f;
+  --muted: #585a5f;
+  --accent: #0d7d6c;
+  --accent-soft: rgba(13, 125, 108, 0.1);
+  --running: #6d4fc4;
+  --running-soft: rgba(109, 79, 196, 0.12);
+  --danger: #c2372c;
+  --warning: #a16207;
+  --blue: #1d4ed8;
+  --shadow-1: 0 6px 22px rgba(15, 18, 20, 0.08);
+  --shadow-2: 0 18px 48px rgba(15, 18, 20, 0.14);
+  --bubble-assistant: #ececee;
+  --bubble-user: #111214;
+  --bubble-user-text: #ffffff;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  /* The shell owns its scroll (`.chat-body`); the page itself must never move,
+     or a stray scrollIntoView drags the whole composer with it. */
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+textarea:focus,
+textarea:focus-visible,
+input:focus,
+input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--muted);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* IconsRoom bot icons: the authored keyframes ignore reduced-motion, so hold them still. */
+@media (prefers-reduced-motion: reduce) {
+  .bot3d,
+  .bot3d * {
+    animation: none !important;
+  }
+}

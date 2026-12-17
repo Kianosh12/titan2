@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-inline: 1rem;
+    padding-block: 2rem;
+    font-family: system-ui, Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    background: #f4f5f7;
+    color: #1c1f24;
+    text-align: start;
+  }
+  main {
+    max-inline-size: 22rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    padding-block: 1.5rem;
+    background: #fff;
+    border: 1px solid #d8dbe0;
+    border-radius: 0.5rem;
+  }
+  h1 { font-size: 1.25rem; margin-block: 0 1rem; }
+  label { display: block; margin-block: 0.75rem 0.25rem; font-weight: 600; }
+  input {
+    inline-size: 100%;
+    padding-block: 0.5rem;
+    padding-inline: 0.6rem;
+    font: inherit;
+    border: 1px solid #8d939c;
+    border-radius: 0.35rem;
+  }
+  input:focus-visible, button:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+  input[aria-invalid="true"] { border-color: #b3261e; }
+  .error { margin-block: 0.25rem 0; color: #b3261e; font-size: 0.875rem; min-block-size: 0; }
+  button {
+    inline-size: 100%;
+    margin-block-start: 1rem;
+    padding-block: 0.6rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: #1f5fbf;
+    border: 0;
+    border-radius: 0.35rem;
+    cursor: pointer;
+  }
+  button:disabled { background: #8d939c; cursor: default; }
+  .status { margin-block: 1rem 0; padding: 0.6rem; background: #eef2f8; border-inline-start: 4px solid #1f5fbf; }
+  .live { margin-block: 1rem 0; font-size: 0.875rem; color: #3c4149; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ورود</h1>
+  <form id="login-form" novalidate>
+    <label for="identifier">نام کاربری یا ایمیل</label>
+    <input id="identifier" name="identifier" type="text" autocomplete="username" aria-describedby="identifier-error">
+    <p class="error" id="identifier-error"></p>
+
+    <label for="password">گذرواژه</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+    <p class="error" id="password-error"></p>
+
+    <button id="submit" type="submit">ورود</button>
+    <p class="status" id="status" role="status" hidden></p>
+    <p class="live" id="live" aria-live="polite" aria-atomic="true"></p>
+  </form>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('login-form');
+  var idEl = document.getElementById('identifier');
+  var pwEl = document.getElementById('password');
+  var idErr = document.getElementById('identifier-error');
+  var pwErr = document.getElementById('password-error');
+  var btn = document.getElementById('submit');
+  var status = document.getElementById('status');
+  var live = document.getElementById('live');
+
+  function setError(input, node, message) {
+    node.textContent = message;
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var valid = true;
+
+    if (idEl.value.trim() === '') {
+      setError(idEl, idErr, 'نام کاربری یا ایمیل را وارد کنید.');
+      valid = false;
+    } else if (idEl.value.indexOf('@') > -1 && idEl.value.indexOf('@') === idEl.value.length - 1) {
+      setError(idEl, idErr, 'ایمیل وارد شده کامل نیست.');
+      valid = false;
+    } else {
+      setError(idEl, idErr, '');
+    }
+
+    if (pwEl.value === '') {
+      setError(pwEl, pwErr, 'گذرواژه را وارد کنید.');
+      valid = false;
+    } else {
+      setError(pwEl, pwErr, '');
+    }
+
+    if (!valid) {
+      status.hidden = true;
+      status.textContent = '';
+      live.textContent = 'فرم کامل نیست؛ خطاها زیر هر فیلد نمایش داده شد.';
+      return;
+    }
+
+    btn.disabled = true;
+    status.hidden = true;
+    status.textContent = '';
+    live.textContent = 'در حال پردازش محلی فرم.';
+
+    window.setTimeout(function () {
+      status.textContent = 'هیچ سروری در این ارسال درگیر نشد. این صفحه فقط نمایشی است و ورود واقعی انجام نشده است.';
+      status.hidden = false;
+      btn.disabled = false;
+      live.textContent = status.textContent;
+    }, 600);
+  });
+}());
+</script>
+</body>
+</html>

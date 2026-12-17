@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>verification harness (not a deliverable)</title>
+<style>
+  body { margin: 0; padding: 16px; background: #dfe4ee; display: flex; gap: 16px; font-family: sans-serif; }
+  figure { margin: 0; }
+  figcaption { font: 12px/1.6 monospace; color: #1b2430; padding: 4px 2px; }
+  iframe { width: 440px; height: 560px; border: 1px solid #94a3b8; background: #fff; }
+</style>
+</head>
+<body>
+<figure>
+  <figcaption>state: password typed (masking check)</figcaption>
+  <iframe id="frame-typed" src="/login.html"></iframe>
+</figure>
+<figure>
+  <figcaption>state: valid submit (Persian welcome)</figcaption>
+  <iframe id="frame-success" src="/login.html"></iframe>
+</figure>
+<script>
+window.addEventListener('load', function () {
+  var typed = document.getElementById('frame-typed').contentDocument;
+  typed.getElementById('name').value = 'مریم';
+  typed.getElementById('password').value = 'secret123';
+  typed.getElementById('password').dispatchEvent(new Event('blur'));
+
+  var success = document.getElementById('frame-success').contentDocument;
+  success.getElementById('name').value = 'مریم';
+  success.getElementById('password').value = 'secret123';
+  success.getElementById('login-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+});
+</script>
+</body>
+</html>

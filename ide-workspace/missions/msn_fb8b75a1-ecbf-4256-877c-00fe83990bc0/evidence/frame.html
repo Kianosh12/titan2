@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>evidence viewport frame</title>
+<style>html,body{margin:0;padding:0;background:#ffffff}iframe{display:block;border:0}</style>
+</head>
+<body>
+<iframe id="f" src="/login.html"></iframe>
+<script>
+var W = Number(new URLSearchParams(location.search).get('w')) || 375;
+var f = document.getElementById('f');
+f.style.width = W + 'px';
+f.style.height = (location.search.indexOf('tall') > -1 ? 1200 : 800) + 'px';
+window.__m = null;
+f.addEventListener('load', function () {
+  var d = f.contentDocument, w = f.contentWindow;
+  if (!d.getElementById('loginForm')) { return; }
+  d.getElementById('email').value = 'a@';
+  d.getElementById('password').value = 'abc';
+  d.getElementById('loginForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  var e = d.getElementById('email'), p = d.getElementById('password'),
+      b = d.querySelector('button[type=submit]'), card = d.querySelector('.card');
+  var cr = card.getBoundingClientRect();
+  window.__m = {
+    frameWidth: W,
+    iframeInnerWidth: w.innerWidth,
+    docScrollW: d.documentElement.scrollWidth,
+    docClientW: d.documentElement.clientWidth,
+    overflowPx: d.documentElement.scrollWidth - d.documentElement.clientWidth,
+    noOverflow: d.documentElement.scrollWidth <= d.documentElement.clientWidth,
+    dir: d.documentElement.dir,
+    lang: d.documentElement.lang,
+    inputFont: w.getComputedStyle(e).fontSize,
+    inputH: Math.round(e.getBoundingClientRect().height),
+    passH: Math.round(p.getBoundingClientRect().height),
+    btnH: Math.round(b.getBoundingClientRect().height),
+    cardLeft: Math.round(cr.left),
+    cardRight: Math.round(cr.right),
+    cardWidth: Math.round(cr.width),
+    errorText: d.getElementById('passwordError').textContent,
+    errorAlign: w.getComputedStyle(d.getElementById('passwordError')).textAlign,
+    labelAlign: w.getComputedStyle(d.querySelector('label[for=email]')).textAlign
+  };
+});
+window.__wait = function () {
+  return new Promise(function (resolve) {
+    var t0 = Date.now();
+    (function tick() {
+      if (window.__m) { resolve(window.__m); return; }
+      if (Date.now() - t0 > 10000) { resolve({ error: 'timeout waiting for frame measurement' }); return; }
+      setTimeout(tick, 50);
+    })();
+  });
+};
+</script>
+</body>
+</html>

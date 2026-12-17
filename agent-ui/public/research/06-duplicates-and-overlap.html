@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicates &amp; overlap — NeuroMesh Open-Source Agent Discovery</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body class="doc-page">
+<header class="doc-topbar">
+  <a class="back" href="./"><span aria-hidden="true">←</span> Open-Source Agent Discovery</a>
+  <span class="doc-count">NeuroMesh · 2026-12-06</span>
+</header>
+<main class="doc-shell">
+  <p class="doc-eyebrow">Document 06 of 09</p>
+  <h1 class="doc-title">Duplicates &amp; overlap</h1>
+  <p class="doc-lede">The autohandai mirror and 6-30% word-level overlap between same-domain agents.</p>
+  <article class="prose">
+<p>Of <strong>1119</strong> read definitions there are <strong>891</strong> unique normalised names: <strong>228 rows are name-duplicates</strong> across repositories.</p>
+<h2 id="61-mirror-repository-autohandaiawesome-sub-agents-vs-voltagentawesome-codex-subagents">6.1 Mirror repository: <code>autohandai/awesome-sub-agents</code> vs <code>VoltAgent/awesome-codex-subagents</code></h2>
+<ul>
+<li>172 of 176 VoltAgent sub-agents appear in autohandai under the same slug.</li>
+<li>170 of those 172 have a <strong>byte-identical description</strong>; the only systematic difference is the model field.</li>
+<li>4 VoltAgent agents are absent from autohandai (<code>anti-ui-slop-reviewer</code>, <code>azure-databricks-platform-architect</code>, <code>ponder-reviewer</code>, <code>resume-refiner</code>).</li>
+<li><strong>Decision: count as one source.</strong> autohandai contributes 0 unique capability and is recorded as a mirror, not as separate coverage.</li>
+</ul>
+<h2 id="62-same-name-different-repositories">6.2 Same-name, different repositories</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Repos</th>
+<th>Best score</th>
+<th>Score spread</th>
+<th>Description overlap (Jaccard)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI Designer</td>
+<td>VoltAgent, autohandai, msitarzewski, wshobson</td>
+<td>21</td>
+<td>5</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>ai-engineer</td>
+<td>VoltAgent, autohandai, msitarzewski, wshobson</td>
+<td>22</td>
+<td>7</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>data-engineer</td>
+<td>VoltAgent, autohandai, msitarzewski, wshobson</td>
+<td>21</td>
+<td>7</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>prompt-engineer</td>
+<td>VoltAgent, autohandai, msitarzewski, wshobson</td>
+<td>25</td>
+<td>8</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>Incident Responder</td>
+<td>VoltAgent, autohandai, msitarzewski, wshobson</td>
+<td>24</td>
+<td>9</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>UX Researcher</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>25</td>
+<td>10</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>Code Reviewer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>20</td>
+<td>3</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>Database Optimizer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>21</td>
+<td>4</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>Frontend Developer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>25</td>
+<td>8</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>Network Engineer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>25</td>
+<td>9</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>Platform Engineer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>24</td>
+<td>7</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>Technical Writer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>20</td>
+<td>3</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>SEO Specialist</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>23</td>
+<td>8</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>Product Manager</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>24</td>
+<td>10</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>Sales Engineer</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>20</td>
+<td>5</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>Compliance Auditor</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>22</td>
+<td>5</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>Penetration Tester</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>22</td>
+<td>6</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Customer Success Manager</td>
+<td>VoltAgent, autohandai, msitarzewski</td>
+<td>22</td>
+<td>7</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>blockchain-developer</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>17</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>business-analyst</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>20</td>
+<td>4</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>content-marketer</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>18</td>
+<td>4</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>search-specialist</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>17</td>
+<td>2</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>sql-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>21</td>
+<td>6</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>legal-advisor</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>18</td>
+<td>4</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>javascript-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>typescript-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>16</td>
+<td>2</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>data-scientist</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>19</td>
+<td>5</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>ml-engineer</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>21</td>
+<td>7</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>mlops-engineer</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>18</td>
+<td>4</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>flutter-expert</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>22</td>
+<td>5</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>payment-integration</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>18</td>
+<td>2</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>python-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>17</td>
+<td>3</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>quant-analyst</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>risk-manager</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>16</td>
+<td>2</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>cpp-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>golang-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>21</td>
+<td>5</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>php-pro</td>
+<td>VoltAgent, autohandai, wshobson</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>api-designer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>backend-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>code-mapper</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>design-bridge</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>electron-pro</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>fullstack-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>graphql-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>microservices-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>mobile-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>ui-fixer</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>websocket-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>angular-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>csharp-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>django-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>dotnet-core-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>dotnet-framework-4.8-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>elixir-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>erlang-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>expo-react-native-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>20</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>fastapi-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>java-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>kotlin-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>laravel-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>nextjs-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>node-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>powershell-5.1-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>powershell-7-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>rails-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>react-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>rust-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>spring-boot-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>swift-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>symfony-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>vue-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>azure-infra-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>cloud-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>database-administrator</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>deployment-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>devops-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>devops-incident-responder</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>docker-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>kubernetes-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>20</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>security-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>sre-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>terraform-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>terragrunt-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>windows-infra-admin</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>accessibility-tester</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>ad-security-reviewer</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>ai-writing-auditor</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>architect-reviewer</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>browser-debugger</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>chaos-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>debugger</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>error-detective</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>gdpr-ccpa-compliance</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>performance-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>powershell-security-hardening</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>qa-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>reviewer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>security-auditor</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>test-automator</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>ui-ux-tester</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>data-analyst</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>llm-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>machine-learning-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>nlp-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>postgres-pro</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>reinforcement-learning-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>build-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>cli-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>dependency-manager</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>documentation-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>dx-optimizer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>git-workflow-manager</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>legacy-modernizer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>mcp-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>powershell-module-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>powershell-ui-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>readme-generator</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>refactoring-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>20</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>slack-expert</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>tooling-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>visual-asset-generator</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>api-documenter</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>embedded-systems</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>fintech-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>game-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>healthcare-admin</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>hipaa-compliance</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>iot-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>m365-admin</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>mobile-app-developer</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>assumption-mapping</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>backlog-grooming</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>content-quality-editor</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>growth-loops</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>license-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>project-manager</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>scrum-master</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>wordpress-master</td>
+<td>VoltAgent, autohandai</td>
+<td>19</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>agent-installer</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>1</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>agent-organizer</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>codebase-orchestrator</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>context-manager</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>error-coordinator</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>it-ops-orchestrator</td>
+<td>VoltAgent, autohandai</td>
+<td>20</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>knowledge-synthesizer</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>multi-agent-coordinator</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>performance-monitor</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>task-distributor</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>workflow-orchestrator</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>2</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>ab-test-analysis</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>cohort-analysis</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>competitive-analyst</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>data-researcher</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>docs-researcher</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>first-principles-thinking</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>market-researcher</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>project-idea-validator</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>research-analyst</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>scientific-literature-researcher</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>trend-analyst</td>
+<td>VoltAgent, autohandai</td>
+<td>14</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>ai-governance-auditor</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>model-risk-manager</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>policy-guardrail-designer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>responsible-ai-reviewer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>backstage-specialist</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>golden-path-designer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>idp-architect</td>
+<td>VoltAgent, autohandai</td>
+<td>18</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>platform-product-manager</td>
+<td>VoltAgent, autohandai</td>
+<td>17</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>ai-observability-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>eval-engineer</td>
+<td>VoltAgent, autohandai</td>
+<td>16</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>hallucination-investigator</td>
+<td>VoltAgent, autohandai</td>
+<td>20</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>prompt-regression-tester</td>
+<td>VoltAgent, autohandai</td>
+<td>15</td>
+<td>0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the overlap column:</strong> identical names do <em>not</em> mean identical agents. Across the 172 name collisions the description vocabulary overlaps by only <strong>6–30 %</strong> (median ≈ 0.13). They are independently written agents that converged on the same role title — so the choice between them must be made on depth and portability score, not on the name.</p>
+<h2 id="63-overlapping-capability-clusters">6.3 Overlapping capability clusters</h2>
+<p>A cluster is a set of differently-named assets that serve one specialty with substantially the same method. Within each cluster the recommended pick is the highest-scoring ADOPT/ADAPT candidate; the rest are kept only if they add a distinct workflow.</p>
+<table>
+<thead>
+<tr>
+<th>Specialty</th>
+<th>Assets in cluster</th>
+<th>Recommended pick</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network Architecture &amp; Design</td>
+<td>3</td>
+<td>Network Engineer (msitarzewski)</td>
+<td>score 25/35, 13795 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Routing &amp; Switching</td>
+<td>3</td>
+<td>Network Engineer (msitarzewski)</td>
+<td>score 25/35, 13795 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Distributed Networking</td>
+<td>9</td>
+<td>cloud-infrastructure-kubernetes-architect (wshobson)</td>
+<td>score 23/35, 9354 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Shell &amp; Command-line Tooling</td>
+<td>21</td>
+<td>Developer Advocate (msitarzewski)</td>
+<td>score 25/35, 14708 chars, ADAPT</td>
+</tr>
+<tr>
+<td>System Administration &amp; Automation</td>
+<td>10</td>
+<td>IT Service Manager (msitarzewski)</td>
+<td>score 26/35, 26532 chars, ADAPT</td>
+</tr>
+<tr>
+<td>RAG &amp; Knowledge Engineering</td>
+<td>12</td>
+<td>RAG Pipeline Engineer (msitarzewski)</td>
+<td>score 28/35, 18894 chars, ADOPT</td>
+</tr>
+<tr>
+<td>Fine-tuning &amp; Model Training</td>
+<td>10</td>
+<td>llm-finetuning-eval-engineer (wshobson)</td>
+<td>score 23/35, 9766 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Agentic AI &amp; Cognitive Systems</td>
+<td>19</td>
+<td>Agentic Identity &amp; Trust Architect (msitarzewski)</td>
+<td>score 25/35, 18594 chars, ADAPT</td>
+</tr>
+<tr>
+<td>AI Infrastructure &amp; Inference</td>
+<td>6</td>
+<td>ml-engineer (wshobson)</td>
+<td>score 21/35, 8905 chars, ADAPT</td>
+</tr>
+<tr>
+<td>AI Evaluation &amp; Alignment</td>
+<td>12</td>
+<td>Project Shepherd (msitarzewski)</td>
+<td>score 25/35, 9779 chars, ADAPT</td>
+</tr>
+<tr>
+<td>AI Data Engineering</td>
+<td>3</td>
+<td>dataset-curation (wshobson)</td>
+<td>score 21/35, 7917 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Backend Architecture &amp; System Design</td>
+<td>8</td>
+<td>prompt-engineer (wshobson)</td>
+<td>score 25/35, 11006 chars, ADAPT</td>
+</tr>
+<tr>
+<td>API Engineering</td>
+<td>19</td>
+<td>Payments &amp; Billing Engineer (msitarzewski)</td>
+<td>score 24/35, 14860 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Microservices Architecture</td>
+<td>31</td>
+<td>Backend Architect (msitarzewski)</td>
+<td>score 24/35, 10936 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Distributed Systems &amp; Event-driven Architecture</td>
+<td>17</td>
+<td>api-scaffolding-backend-architect (wshobson)</td>
+<td>score 23/35, 18352 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Database Engineering</td>
+<td>10</td>
+<td>database-design-database-architect (wshobson)</td>
+<td>score 23/35, 16779 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Database Optimization &amp; Query Engineering</td>
+<td>7</td>
+<td>Database Optimizer (msitarzewski)</td>
+<td>score 21/35, 6881 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Cloud Backend &amp; Serverless</td>
+<td>10</td>
+<td>FinOps Engineer (msitarzewski)</td>
+<td>score 25/35, 13167 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Caching &amp; Concurrency</td>
+<td>23</td>
+<td>Drupal Performance Engineer (msitarzewski)</td>
+<td>score 24/35, 22861 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Backend Performance Engineering</td>
+<td>6</td>
+<td>Database Reliability Engineer (msitarzewski)</td>
+<td>score 24/35, 16178 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Web Frontend Engineering</td>
+<td>39</td>
+<td>Internationalization Engineer (msitarzewski)</td>
+<td>score 26/35, 13961 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Mobile Application Engineering</td>
+<td>23</td>
+<td>Mobile App Builder (msitarzewski)</td>
+<td>score 26/35, 17019 chars, ADAPT</td>
+</tr>
+<tr>
+<td>UI/UX &amp; Interaction Engineering</td>
+<td>9</td>
+<td>UX Researcher (msitarzewski)</td>
+<td>score 25/35, 12982 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Design Systems &amp; Component Engineering</td>
+<td>10</td>
+<td>UI Finish-Gate Reviewer (msitarzewski)</td>
+<td>score 24/35, 8936 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Frontend Performance Engineering</td>
+<td>6</td>
+<td>Drupal Performance Engineer (msitarzewski)</td>
+<td>score 24/35, 22861 chars, ADAPT</td>
+</tr>
+<tr>
+<td>JavaScript &amp; Web Platform Engineering</td>
+<td>5</td>
+<td>javascript-testing-patterns (wshobson)</td>
+<td>score 22/35, 14629 chars, ADAPT</td>
+</tr>
+<tr>
+<td>3D &amp; Immersive Web Engineering</td>
+<td>7</td>
+<td>Godot Shader Developer (msitarzewski)</td>
+<td>score 24/35, 13390 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Frontend Quality &amp; Accessibility</td>
+<td>17</td>
+<td>Accessibility Auditor (msitarzewski)</td>
+<td>score 28/35, 16125 chars, ADOPT</td>
+</tr>
+<tr>
+<td>Application Security</td>
+<td>23</td>
+<td>Application Security Engineer (msitarzewski)</td>
+<td>score 26/35, 28579 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Identity &amp; Access Management</td>
+<td>9</td>
+<td>Identity &amp; Access Engineer (msitarzewski)</td>
+<td>score 25/35, 15975 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Authentication &amp; Authorization</td>
+<td>13</td>
+<td>Senior SecOps Engineer (msitarzewski)</td>
+<td>score 25/35, 31670 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Vulnerability Research</td>
+<td>5</td>
+<td>Blockchain Security Auditor (msitarzewski)</td>
+<td>score 25/35, 22186 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Secure Coding &amp; Code Review</td>
+<td>9</td>
+<td>Application Security Engineer (msitarzewski)</td>
+<td>score 26/35, 28579 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Cloud &amp; Infrastructure Security</td>
+<td>11</td>
+<td>FedRAMP &amp; RMF Compliance Engineer (msitarzewski)</td>
+<td>score 24/35, 31751 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Security Testing</td>
+<td>4</td>
+<td>Security Architect (msitarzewski)</td>
+<td>score 26/35, 18179 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Supply Chain Security</td>
+<td>6</td>
+<td>Supply Chain Strategist (msitarzewski)</td>
+<td>score 23/35, 32660 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Cloudflare Workers &amp; Pages</td>
+<td>4</td>
+<td>Persona Walkthrough Specialist (msitarzewski)</td>
+<td>score 23/35, 16589 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Kubernetes Engineering</td>
+<td>11</td>
+<td>k8s-security-policies (wshobson)</td>
+<td>score 23/35, 7192 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Hosting Platforms Engineering</td>
+<td>5</td>
+<td>API Platform Engineer (msitarzewski)</td>
+<td>score 24/35, 14416 chars, ADAPT</td>
+</tr>
+<tr>
+<td>CI/CD &amp; Release Engineering</td>
+<td>36</td>
+<td>Mobile Release Engineer (msitarzewski)</td>
+<td>score 26/35, 13596 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Rollback &amp; Recovery Engineering</td>
+<td>27</td>
+<td>Incident Response Commander (msitarzewski)</td>
+<td>score 27/35, 21029 chars, ADOPT</td>
+</tr>
+<tr>
+<td>API Testing</td>
+<td>3</td>
+<td>API Tester (msitarzewski)</td>
+<td>score 25/35, 14971 chars, ADAPT</td>
+</tr>
+<tr>
+<td>End-to-End Testing</td>
+<td>20</td>
+<td>Test Automation Engineer (msitarzewski)</td>
+<td>score 26/35, 12630 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Unit &amp; Component Testing</td>
+<td>7</td>
+<td>pr-enhance (wshobson)</td>
+<td>score 22/35, 20002 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Performance &amp; Load Testing</td>
+<td>7</td>
+<td>API Tester (msitarzewski)</td>
+<td>score 25/35, 14971 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Security Testing</td>
+<td>5</td>
+<td>Application Security Engineer (msitarzewski)</td>
+<td>score 26/35, 28579 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Accessibility Testing</td>
+<td>3</td>
+<td>Section 508 Accessibility Specialist (msitarzewski)</td>
+<td>score 27/35, 25928 chars, ADOPT</td>
+</tr>
+<tr>
+<td>Automation &amp; Test Framework Engineering</td>
+<td>8</td>
+<td>Test Automation Engineer (msitarzewski)</td>
+<td>score 26/35, 12630 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Code Quality Analysis</td>
+<td>28</td>
+<td>Application Security Engineer (msitarzewski)</td>
+<td>score 26/35, 28579 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Static Analysis</td>
+<td>10</td>
+<td>tdd-workflows-code-reviewer (wshobson)</td>
+<td>score 24/35, 8429 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Technical Debt Assessment</td>
+<td>4</td>
+<td>tech-debt (wshobson)</td>
+<td>score 22/35, 9856 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Maintainability Assessment</td>
+<td>8</td>
+<td>refactor-clean (wshobson)</td>
+<td>score 23/35, 23212 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Architecture Quality Review</td>
+<td>4</td>
+<td>design-review (wshobson)</td>
+<td>score 21/35, 7019 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Software Quality Governance</td>
+<td>4</td>
+<td>Retail Customer Returns (msitarzewski)</td>
+<td>score 24/35, 25973 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Microservices Architecture</td>
+<td>22</td>
+<td>Backend Architect (msitarzewski)</td>
+<td>score 24/35, 10936 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Monolithic &amp; Modular Monolith Architecture</td>
+<td>3</td>
+<td>python-design-patterns (wshobson)</td>
+<td>score 19/35, 4721 chars, COMPOSE</td>
+</tr>
+<tr>
+<td>Distributed Systems Architecture</td>
+<td>5</td>
+<td>Model QA Specialist (msitarzewski)</td>
+<td>score 25/35, 23386 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Event-Driven Architecture</td>
+<td>3</td>
+<td>event-sourcing-architect (wshobson)</td>
+<td>score 20/35, 1861 chars, COMPOSE</td>
+</tr>
+<tr>
+<td>Cloud-Native Architecture</td>
+<td>20</td>
+<td>Security Architect (msitarzewski)</td>
+<td>score 26/35, 18179 chars, ADAPT</td>
+</tr>
+<tr>
+<td>Clean Architecture</td>
+<td>3</td>
+<td>comprehensive-review-architect-review (wshobson)</td>
+<td>score 20/35, 7781 chars, COMPOSE</td>
+</tr>
+<tr>
+<td>Database Architecture</td>
+<td>3</td>
+<td>Backend Architect (msitarzewski)</td>
+<td>score 24/35, 10936 chars, ADAPT</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+<nav class="doc-pager">
+<a class="pager-prev" href="05-coverage-and-gap-analysis.html"><span>Previous</span>Coverage &amp; gap analysis</a>
+<a class="pager-next" href="07-recommendations.html"><span>Next</span>Recommendations</a>
+</nav>
+<footer class="doc-foot">NeuroMesh Software Engineering Unit · read-only research, evidence pinned to the commits in the source index.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroMesh Phase 2 — M1: Contract Gap Analysis and Cloudflare Runtime Architecture</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  :root { --ink:#16181d; --muted:#5a6473; --rule:#c9d4e3; --accent:#2b5ea7; --wash:#eef3fa; --code:#f2f4f8; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); max-width:78ch; margin:2rem auto 4rem;
+         line-height:1.55; padding:0 1.1rem; font-size:16px; overflow-wrap:anywhere; }
+  h1 { font-size:1.55rem; line-height:1.25; border-bottom:3px solid var(--accent); padding-bottom:.45rem; margin-bottom:1.2rem; }
+  h2 { font-size:1.12rem; color:var(--accent); margin:2rem 0 .6rem; padding-top:.2rem; border-top:1px solid var(--rule); padding-top:.7rem; }
+  h3 { font-size:1rem; margin:1.4rem 0 .4rem; }
+  p, ul, ol, table { margin:.55rem 0; }
+  ul, ol { padding-left:1.25rem; }
+  li { margin:.22rem 0; }
+  table { border-collapse:collapse; width:100%; font-family:system-ui, -apple-system, 'Segoe UI', sans-serif;
+          font-size:.79rem; line-height:1.4; table-layout:fixed; }
+  th, td { border:1px solid var(--rule); padding:.4rem .5rem; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--wash); font-weight:600; }
+  tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--code);
+         padding:.08rem .28rem; border-radius:3px; font-size:.84em; }
+  pre { background:var(--code); border:1px solid var(--rule); border-radius:4px; padding:.7rem .8rem;
+        overflow-x:auto; font-size:.78rem; line-height:1.45; break-inside:avoid; }
+  pre code { background:none; padding:0; font-size:1em; }
+  blockquote { margin:.7rem 0; padding:.35rem .8rem; border-left:3px solid var(--accent); color:var(--muted); }
+  strong { color:#0d1220; }
+  h2, h3 { break-after:avoid; page-break-after:avoid; }
+  @media print { body { margin:0; max-width:none; font-size:10.5pt; } table { font-size:8.4pt; } a { color:inherit; text-decoration:none; } }
+</style>
+</head>
+<body>
+<h1 id="neuromesh-phase-2--m1-contract-gap-analysis-and-cloudflare-runtime-architecture">NeuroMesh Phase 2 — M1: Contract Gap Analysis and Cloudflare Runtime Architecture</h1>
+<p><strong>Status:</strong> M1 deliverable, revised after acceptance review (revision 2). <strong>Scope:</strong> <code>neuromesh/</code> only. No Phase 1 source file edited, no dependency added, no deploy, no commit, M2–M8 not started. <strong>Supersedes:</strong> the revision-1 analysis delivered in chat on 2026-12-05.</p>
+<h2 id="0-what-this-revision-changes-and-how-it-was-verified">0. What this revision changes, and how it was verified</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Correction</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D1 optimistic concurrency rewritten: the checkpoint insert is now fenced by a per-invocation commit token, and the concurrent stale-writer anomaly in the revision-1 design is demonstrated</td>
+<td>§5</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>node:sqlite</code> is explicitly classified as a <strong>SQLite logic</strong> harness, never as D1-faithful; D1 compatibility needs a separate, separately gated test layer</td>
+<td>§6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Backward-compatibility risks of adding the <code>local</code> brain type are enumerated against the actual Phase 1 validators and consumers</td>
+<td>§7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The 6 ms CPU figure is classified as a <strong>provisional design target</strong>, not a measurement</td>
+<td>§8</td>
+</tr>
+</tbody>
+</table>
+<p>Verification statement for this turn: every code claim below was read from the tree at the cited <code>path:line</code>. The only command executed was a read-only probe of the local SQLite build used for §6 (<code>node:sqlite</code> on Node v24.22.1 reports <code>sqlite_version() = 3.53.4</code>, and <code>StatementSync.run()</code> returns <code>{ changes, lastInsertRowid }</code>). No NeuroMesh test, build or benchmark was run for this revision. Nothing in §8 is measured.</p>
+<p>Cloudflare figures are from the official documentation fetched on 2026-12-05; URLs in §11.</p>
+<h2 id="1-current-architecture-mapping">1. Current architecture mapping</h2>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Location</th>
+<th>Today</th>
+<th>Constrains Phase 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistence boundary</td>
+<td><code>src/persistence/interfaces.ts:9-53</code></td>
+<td>All <strong>synchronous</strong>: <code>save(): void</code>, <code>load(): T | undefined</code>, <code>list(): T[]</code></td>
+<td>D1 is async (§4)</td>
+</tr>
+<tr>
+<td>In-memory adapters</td>
+<td><code>src/persistence/memory.ts</code>, <code>src/persistence/memory-store.ts:14-27</code></td>
+<td><code>structuredClone</code> per op; <code>max_records</code> default 1024 (<code>:21</code>), cap throws (<code>:27</code>)</td>
+<td>clone cost is real CPU (§8)</td>
+</tr>
+<tr>
+<td>Mission vocabulary</td>
+<td><code>src/contracts/mission.ts:17-28</code>, <code>:61-67</code></td>
+<td>9 states; <code>MissionRecord</code> is <code>{mission_id, state, attempts, transitions, resumed_from?}</code> — <strong>no revision, no commit token</strong></td>
+<td>the CAS key must live in storage (§5)</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td><code>src/lifecycle/machine.ts:15-24</code></td>
+<td>explicit transition table, illegal edge throws</td>
+<td>resume must follow edges only</td>
+</tr>
+<tr>
+<td>Brains / authority</td>
+<td><code>src/contracts/brain.ts:22</code> (<code>BRAIN_TYPES = ['central','team']</code>), <code>:9</code> (rights), <code>:25</code> (autonomy), <code>:28</code> (arbitration), <code>:66</code>, <code>:185-232</code></td>
+<td>exactly-one-central check <code>:187-190</code>; hierarchy walk only follows <code>current.type === 'team'</code> (<code>:196</code>)</td>
+<td><code>local</code> type + non-team walk (§7)</td>
+</tr>
+<tr>
+<td>Org graph</td>
+<td><code>src/organization/graph.ts:259-261</code> (<code>validate()</code> calls <code>validateBrainHierarchy</code>), <code>:285</code> (a team must be governed by a <code>type === 'team'</code> brain), <code>:203-212</code> (<code>owningBrain</code>)</td>
+<td>team-governance is type-checked, brain-type set is fixed</td>
+<td>new type reaches two more consumers</td>
+</tr>
+<tr>
+<td>Registries</td>
+<td><code>src/registries/registry.ts:39-52</code></td>
+<td><code>register()</code> <strong>validates first</strong> (<code>:40</code>) and only then checks major-version compatibility (<code>:45</code>)</td>
+<td>validation order defeats version gating (§7.2)</td>
+</tr>
+<tr>
+<td>Versioning</td>
+<td><code>src/version.ts</code> (<code>CONTRACT_VERSION = '1.0.0'</code>, <code>isCompatibleContract</code> = same major)</td>
+<td>same-major is loadable, nothing is silently migrated</td>
+<td>an additive enum value is invisible to the gate (§7.2)</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td><code>src/prompt/layers.ts:6-42</code>, <code>src/prompt/render.ts:143</code></td>
+<td>10 layers, fixed trust, FNV-1a fingerprint</td>
+<td>pure CPU inside the invocation</td>
+</tr>
+<tr>
+<td>Events</td>
+<td><code>src/observability/bus.ts:26-40</code></td>
+<td>bounded, process-local pub/sub</td>
+<td>needs a durable home (§7.5)</td>
+</tr>
+</tbody>
+</table>
+<p>Structurally favourable, unchanged from revision 1: <code>src/</code> imports no <code>node:</code> or <code>cloudflare:</code> module and <code>package.json</code> has <code>dependencies: {}</code> (so §6's SQL harness adds no runtime dependency).</p>
+<h2 id="2-contract-gap-analysis">2. Contract-gap analysis</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Gap</th>
+<th>Evidence</th>
+<th>Sev</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>sync-only persistence</td>
+<td><code>interfaces.ts:10-13,17-19,23-26,39-40</code></td>
+<td>B</td>
+<td>additive <code>Async*</code> (§4)</td>
+</tr>
+<tr>
+<td>G2</td>
+<td><code>list(): T[]</code> unbounded</td>
+<td><code>interfaces.ts:13,19,26</code></td>
+<td>B</td>
+<td>keyset <code>listPage</code></td>
+</tr>
+<tr>
+<td>G3</td>
+<td>no revision anywhere; <code>save()</code> is last-write-wins</td>
+<td><code>mission.ts:61-67</code></td>
+<td>B</td>
+<td>revision <strong>and commit token</strong> in the D1 row (§5)</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>no <code>local</code> brain type</td>
+<td><code>brain.ts:22</code></td>
+<td>B</td>
+<td>append <code>'local'</code> — now with the compatibility analysis of §7</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>hierarchy walk only follows <code>team</code></td>
+<td><code>brain.ts:196</code></td>
+<td>H</td>
+<td>new validator in Phase 2 + shadow check (§7.3)</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>no authority vocabulary</td>
+<td><code>brain.ts:9-29</code></td>
+<td>B</td>
+<td>5 categories → existing fields (§5.6)</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>events have no durable home</td>
+<td><code>bus.ts:26-40</code></td>
+<td>H</td>
+<td><code>decisions</code> / <code>mission_transitions</code> in the commit batch</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>no checkpoint / work-unit / budget contract</td>
+<td>nothing under <code>src/</code></td>
+<td>B</td>
+<td><code>src/execution/*</code> (§9)</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>no schema version</td>
+<td>AD-8 defers durability</td>
+<td>H</td>
+<td><code>schema_meta</code> + refuse to resume on mismatch</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>no D1 provider</td>
+<td>AD-8</td>
+<td>B</td>
+<td>M2 adapter; AD-8 is superseded for Phase 2, additively</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>no CPU measured anywhere</td>
+<td>repo-wide</td>
+<td>H</td>
+<td>§8: provisional target now, measurement in M2</td>
+</tr>
+<tr>
+<td><strong>G13</strong></td>
+<td><strong>an additive enum value is unversionable under the current gate</strong></td>
+<td><code>src/version.ts</code> (<code>isCompatibleContract</code>), <code>src/registries/registry.ts:39-47</code></td>
+<td><strong>H</strong></td>
+<td><strong>§7.2 mitigation A</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-requirements-and-assumptions-recorded-not-inferred">3. Requirements and assumptions (recorded, not inferred)</h2>
+<p>Functional: a durable mission store for a bounded-stage cognitive runtime that may be executed by many short Worker invocations over one mission.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU per invocation</td>
+<td>10 ms hard on Workers Free; 5 min Paid</td>
+<td>[Workers limits]</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>128 MB</td>
+<td>[Workers limits]</td>
+</tr>
+<tr>
+<td>Subrequests</td>
+<td>50 per invocation</td>
+<td>[Workers limits]</td>
+</tr>
+<tr>
+<td>D1 queries</td>
+<td>50 per invocation (Free)</td>
+<td>[D1 limits]</td>
+</tr>
+<tr>
+<td>D1 storage / rows</td>
+<td>5 GB, 10 DBs, 5M rows read/day, 100k rows written/day</td>
+<td>[D1 pricing]</td>
+</tr>
+<tr>
+<td>KV writes</td>
+<td>1,000/day, 1 write/s per key, eventual</td>
+<td>[KV limits]</td>
+</tr>
+<tr>
+<td>Row / statement size</td>
+<td>2 MB row, 100 KB statement, 100 bound params</td>
+<td>[D1 limits]</td>
+</tr>
+<tr>
+<td>Consistent read of own write</td>
+<td>yes (single primary; read replication not enabled)</td>
+<td>[D1 limits]</td>
+</tr>
+</tbody>
+</table>
+<p>Assumptions: one mission is executed by at most a handful of concurrent invocations; no Durable Objects (not authorised, and a lock primitive would be the wrong tool for a 10 ms budget anyway); mission checkpoints target ≤ 64 KB serialised, hard refuse &gt; 1 MB.</p>
+<h2 id="4-additive-async-persistence-interfaces">4. Additive async persistence interfaces</h2>
+<p>New <code>src/persistence/async-interfaces.ts</code>; the synchronous surface is untouched and stays the authoring path.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">interface</span> Page<span class="op">&lt;</span>T<span class="op">&gt;</span> { items<span class="op">:</span> T[]<span class="op">;</span> cursor<span class="op">?:</span> <span class="dt">string</span><span class="op">;</span> has_more<span class="op">:</span> <span class="dt">boolean</span> }</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">export type</span> WriteOutcome<span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="op">=</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { ok<span class="op">:</span> <span class="kw">true</span><span class="op">;</span> revision<span class="op">:</span> <span class="dt">number</span><span class="op">;</span> value<span class="op">:</span> T }</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { ok<span class="op">:</span> <span class="kw">false</span><span class="op">;</span> reason<span class="op">:</span> <span class="st">&#39;conflict&#39;</span><span class="op">;</span> current_revision<span class="op">:</span> <span class="dt">number</span> }</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { ok<span class="op">:</span> <span class="kw">false</span><span class="op">;</span> reason<span class="op">:</span> <span class="st">&#39;version_mismatch&#39;</span><span class="op">;</span> expected<span class="op">:</span> <span class="dt">string</span><span class="op">;</span> found<span class="op">:</span> <span class="dt">string</span> }</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { ok<span class="op">:</span> <span class="kw">false</span><span class="op">;</span> reason<span class="op">:</span> <span class="st">&#39;replay_ok&#39;</span><span class="op">;</span> revision<span class="op">:</span> <span class="dt">number</span> }        <span class="co">// batch already committed</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { ok<span class="op">:</span> <span class="kw">false</span><span class="op">;</span> reason<span class="op">:</span> <span class="st">&#39;invariant_violation&#39;</span><span class="op">;</span> detail<span class="op">:</span> <span class="dt">string</span> } <span class="co">// never retried blindly</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">interface</span> AsyncMissionRepository {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">create</span>(r<span class="op">:</span> MissionRecord)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>WriteOutcome<span class="op">&lt;</span>MissionRecord<span class="op">&gt;&gt;;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">load</span>(mission_id<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>MissionRecord <span class="op">|</span> <span class="dt">undefined</span><span class="op">&gt;;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">commit</span>(c<span class="op">:</span> MissionCommit)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>WriteOutcome<span class="op">&lt;</span>MissionRecord<span class="op">&gt;&gt;;</span> <span class="co">// §5.3</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">listPage</span>(p<span class="op">?:</span> { limit<span class="op">?:</span> <span class="dt">number</span><span class="op">;</span> cursor<span class="op">?:</span> <span class="dt">string</span> })<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>Page<span class="op">&lt;</span>MissionRecord<span class="op">&gt;&gt;;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>replay_ok</code> and <code>invariant_violation</code> are new since revision 1: the commit protocol in §5 needs them in order to distinguish "my batch already landed" from "another writer landed first" and from "the platform half-applied my batch" (which must be impossible, and therefore must be loud if observed).</p>
+<h2 id="5-correction-1--d1-optimistic-concurrency-done-properly">5. Correction 1 — D1 optimistic concurrency, done properly</h2>
+<h3 id="51-the-defect-in-the-revision-1-design">5.1 The defect in the revision-1 design</h3>
+<p>Revision 1 committed the mission bump and the checkpoint in one <code>batch()</code> and gated the insert with <code>WHERE EXISTS (SELECT 1 FROM missions WHERE mission_id = ?m AND revision = ?expected + 1)</code>.</p>
+<p>That predicate proves only that <strong>the mission row's revision is now <code>expected + 1</code></strong> — a fact <em>any</em> winning writer produces. It does not prove that the row's new state, and therefore the checkpoint about to be inserted, came from <em>this</em> invocation. Two consequences follow immediately:</p>
+<ul>
+<li>the checkpoint insert is not conditional on the insert's own writer; it is conditional on shared state that a different writer set;</li>
+<li>every non-unique write in the batch (<code>mission_transitions</code>, <code>decisions</code>, <code>mission_state</code> advancement) lands unconditionally for a stale writer, because those tables have no uniqueness guard at all.</li>
+</ul>
+<h3 id="52-concurrent-stale-writer-trace-against-cycle-1-of-the-design">5.2 Concurrent stale-writer trace (against cycle 1 of the design)</h3>
+<p>Initial row: <code>missions(mission_id = 'mis_x', revision = 5, next_unit_index = 3)</code>. Invocations <strong>A</strong> and <strong>B</strong> both read it (revision 5) before either commits. A runs unit 3 and commits; B runs unit 3 (its own attempt at the same stage) and commits later.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>A</th>
+<th>B</th>
+<th><code>missions</code> after</th>
+<th><code>checkpoints</code> after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t0</td>
+<td>load → rev 5</td>
+<td>load → rev 5</td>
+<td>rev 5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>t1</td>
+<td>batch: <code>UPDATE … WHERE revision = 5</code> → 1 row; <code>INSERT … SELECT … WHERE EXISTS(revision = 6)</code> → 1 row</td>
+<td>—</td>
+<td>rev 6, next 4</td>
+<td><code>(unit 3, rev 6)</code></td>
+</tr>
+<tr>
+<td>t2</td>
+<td>—</td>
+<td>batch: <code>UPDATE … WHERE revision = 5</code> → <strong>0 rows</strong>; <code>INSERT … SELECT … WHERE EXISTS(revision = 6)</code> → <strong>predicate true</strong></td>
+<td>rev 6, next 4</td>
+<td>insert attempt on <code>(unit 3, rev 6)</code></td>
+</tr>
+<tr>
+<td>t3</td>
+<td>—</td>
+<td><code>mission_transitions</code> row, <code>decisions</code> row, <code>memory_records</code> row all <strong>inserted</strong></td>
+<td>rev 6</td>
+<td>duplicate collapsed only by <code>UNIQUE(mission_id, unit_index)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three readings of that trace:</p>
+<ol type="1">
+<li><strong>The only thing that stops B's checkpoint is <code>UNIQUE(mission_id, unit_index)</code></strong> — a constraint of a different table, not the concurrency condition. Remove or change that constraint (e.g. a later schema allows a re-run of the same unit after a retry with a different <code>attempt_no</code>) and B's stale checkpoint is inserted, stamped <code>revision = 6</code>, i.e. attributed to A's commit.</li>
+<li><strong>B's outcome depends on what another writer did, not on whether B won.</strong> If the mission had been at revision 7 by t2, B's insert would return 0 rows and the adapter would report <code>conflict</code>; at revision 6 it reports <code>conflict</code> for the wrong reason (unique collision), and in either case B cannot tell "I lost" from "I already committed" (the two cases are indistinguishable with <code>meta.changes = (0,0)</code>).</li>
+<li><strong>D1's single-writer serialisation does not help.</strong> It guarantees an order of batches; it does not make an order-dependent predicate safe. The stale writer's statements still execute after the winner and still evaluate shared state as true.</li>
+</ol>
+<p><code>(1,0)</code> in the truth table below is the residual case that revision 1 could not even name: mission advanced, checkpoint not written. On a platform whose batch is claimed atomic, that state should be unreachable — and must therefore be detected rather than guessed at.</p>
+<h3 id="53-chosen-design-per-invocation-commit-token-fencing-same-batch">5.3 Chosen design: per-invocation commit token (fencing), same batch</h3>
+<p>The fence is data written <strong>by this invocation's own first statement</strong> and read back by its second statement inside the same transaction. No reliance on connection identity or on any per-connection function.</p>
+<p>Schema:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> missions (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  mission_id      TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  revision        <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  commit_token    TEXT    <span class="kw">NOT</span> <span class="kw">NULL</span>,          <span class="co">-- token of the batch that produced `revision`</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  state           TEXT    <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  next_unit_index <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  plan_version    <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  updated_at      TEXT    <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> checkpoints (</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  idempotency_key TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,          <span class="co">-- deterministic: hash(mission, unit, plan_version, expected_revision)</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  commit_token    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>,      <span class="co">-- one token commits at most one checkpoint</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  mission_id      TEXT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> missions(mission_id),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  unit_index      <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  revision        <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,          <span class="co">-- the mission revision this checkpoint produced</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  schema_version  TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  contract_version TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  plan_version    <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  payload_json    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  payload_sha256  TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNIQUE</span> (mission_id, unit_index)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>The commit, one logical transaction, two statements in one <code>batch()</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- S1: the compare-and-swap. Writes the fence.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> missions</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>   <span class="kw">SET</span> revision        <span class="op">=</span> revision <span class="op">+</span> <span class="dv">1</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>       commit_token    <span class="op">=</span> <span class="ch">:token</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       state           <span class="op">=</span> <span class="ch">:state</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>       next_unit_index <span class="op">=</span> <span class="ch">:next</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>       plan_version    <span class="op">=</span> <span class="ch">:plan</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>       updated_at      <span class="op">=</span> <span class="ch">:now</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a> <span class="kw">WHERE</span> mission_id <span class="op">=</span> <span class="ch">:m</span> <span class="kw">AND</span> revision <span class="op">=</span> <span class="ch">:expected</span>;</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">-- S2: provably conditional on S1 of *this* invocation, in *this* transaction.</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> checkpoints</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>       (idempotency_key, commit_token, mission_id, unit_index, revision,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        schema_version, contract_version, plan_version, payload_json, payload_sha256)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="ch">:key</span>, <span class="ch">:token</span>, <span class="ch">:m</span>, <span class="ch">:unit</span>, <span class="ch">:expected</span> <span class="op">+</span> <span class="dv">1</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>       <span class="ch">:sv</span>, <span class="ch">:cv</span>, <span class="ch">:plan</span>, <span class="ch">:payload</span>, <span class="ch">:sha</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a> <span class="kw">WHERE</span> <span class="kw">EXISTS</span> (</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>   <span class="kw">SELECT</span> <span class="dv">1</span> <span class="kw">FROM</span> missions</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> mission_id <span class="op">=</span> <span class="ch">:m</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>      <span class="kw">AND</span> revision    <span class="op">=</span> <span class="ch">:expected</span> <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      <span class="kw">AND</span> commit_token <span class="op">=</span> <span class="ch">:token</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a> )</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="kw">ON</span> CONFLICT DO <span class="kw">NOTHING</span>;</span></code></pre></div>
+<p><code>:token</code> is a UUID v4 minted inside the invocation (<code>crypto.randomUUID()</code>), never reused across invocations and never accepted from the caller. <code>:key</code> is deterministic from <code>(mission, unit, plan_version, expected)</code> so an intra-invocation retry of the same batch is idempotent.</p>
+<p>Why this is a proof and not a heuristic:</p>
+<ul>
+<li><strong>L1</strong> — <code>commit_token</code> is written by exactly one statement in the schema (S1) and is unique per invocation (primary-key-adjacent <code>UNIQUE</code> on <code>checkpoints.commit_token</code>, and nothing else assigns it).</li>
+<li><strong>L2</strong> — S2 inserts only when the <code>missions</code> row it reads carries <em>this</em> token at <code>expected + 1</code>.</li>
+<li><strong>L3</strong> — <code>batch()</code> is a single SQLite transaction ([D1 batch]: all statements commit together), so no third writer can interleave between S1 and S2.</li>
+<li>Therefore a checkpoint row exists <strong>iff this invocation's S1 matched</strong>, not iff some invocation advanced the mission. A stale writer's S1 writes nothing, leaves its own token unwritten, and S2's <code>EXISTS</code> is false because the winning row carries the winner's token.</li>
+</ul>
+<p>Ordering note worth stating in the code: the fenced <code>INSERT … SELECT … WHERE … ON CONFLICT</code> form requires the <code>WHERE</code> clause to disambiguate SQLite's upsert parsing; ours has one. This is a documented SQLite parsing rule and <strong>must be confirmed against D1 at M2</strong> (§6, layer L3).</p>
+<p>Recorded as <strong>AD-10</strong> in <code>research/architecture-decisions.md</code>.</p>
+<h3 id="54-post-commit-classification-the-adapters-truth-table">5.4 Post-commit classification (the adapter's truth table)</h3>
+<p><code>batch()</code> returns per-statement results only after the transaction commits, so the adapter cannot branch inside; it classifies afterwards and never retries blindly.</p>
+<table>
+<thead>
+<tr>
+<th>S1 <code>changes</code></th>
+<th>S2 <code>changes</code></th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>this invocation committed</td>
+<td><code>{ ok: true, revision: expected + 1 }</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>lost the race, or a retry of a batch that already landed</td>
+<td>one read: if <code>missions.commit_token = :token</code> <strong>and</strong> a checkpoint with <code>:key</code> exists → <code>replay_ok</code>; else <code>conflict(current_revision)</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>mission advanced without its checkpoint — should be impossible under an atomic batch</td>
+<td><code>invariant_violation</code>; do not retry; surface for reconciliation</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>a token was reused for a second checkpoint in one batch</td>
+<td><code>invariant_violation</code>; the token-uniqueness rule was violated by our own code</td>
+</tr>
+</tbody>
+</table>
+<p>The extra read in row 2 costs one of the 50 Free-tier queries and happens only on the losing path. The contract enforced by rows 3–4: <strong>one commit, one checkpoint per invocation</strong>. That contract is what makes the fence total; a batch that writes two checkpoints is rejected at design time, not detected at runtime.</p>
+<h3 id="55-alternatives-considered">5.5 Alternatives considered</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Mechanism</th>
+<th>Why rejected / chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Fenced token in the same batch (chosen)</strong></td>
+<td>S1 writes <code>:token</code>, S2 requires it</td>
+<td>provable from atomicity + uniqueness; works with any SQLite ≥ 3.24; no reliance on connection state; testable as pure SQL</td>
+</tr>
+<tr>
+<td>B. <code>WHERE changes() = 1</code> on S2</td>
+<td>connection-local function observing S1</td>
+<td>correct only if D1 executes a batch on one connection — undocumented for D1, unprovable locally (§6), and it fails silently (inserts 0 rows) if D1 ever changes that. Keep as a <em>debug assertion</em>, never as the guard.</td>
+</tr>
+<tr>
+<td>C. <code>UNIQUE(mission_id, unit_index)</code> only (revision 1)</td>
+<td>implicit</td>
+<td>the anomaly of §5.2; protects one table with a constraint of another</td>
+</tr>
+<tr>
+<td>D. Lease / lock row with expiry</td>
+<td><code>UPDATE … SET locked_by WHERE locked_until &lt; now</code></td>
+<td>no Durable Objects ⇒ no renewable lock; a lease that cannot be renewed inside 10 ms CPU is a false guarantee, and a crashed holder blocks the mission until expiry</td>
+</tr>
+<tr>
+<td>E. Two round trips: bump, then insert if revision matches</td>
+<td>sequential <code>run()</code> calls</td>
+<td>the gap between them is exactly the window the fence exists to close</td>
+</tr>
+</tbody>
+</table>
+<p>Migration/rollback for §5: the schema is new (no data to migrate). Rollback is "stop using the tables"; no Phase 1 file is touched, <code>MissionRecord</code> (<code>mission.ts:61-67</code>) is unchanged and <code>revision</code>/<code>commit_token</code> live only in the D1 row, not in the Phase 1 contract. A later decision to expose the revision in <code>MissionRecord</code> would be a Phase 1 contract change and is explicitly out of scope for M2.</p>
+<h3 id="56-authority-mapping-no-parallel-system">5.6 Authority mapping (no parallel system)</h3>
+<p>The five authority categories map onto the existing <code>DECISION_RIGHTS</code> (<code>brain.ts:9</code>), <code>AUTONOMY_LEVELS</code> (<code>:25</code>) and <code>ARBITRATION_MODES</code> (<code>:28</code>). No second vocabulary is introduced.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Expressed as</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global governance</td>
+<td><code>policy.set</code>, <code>agent.define</code>, <code>skill.register</code>, <code>resource.allocate</code>, <code>conflict.resolve</code></td>
+<td>central brain only; <code>autonomy.level = 'supervised'</code> turns each into <code>requires_approval</code></td>
+</tr>
+<tr>
+<td>Domain decision</td>
+<td><code>mission.plan</code>, <code>mission.assign</code> + <code>scope.domains</code></td>
+<td>right held <strong>and</strong> domain in scope <strong>and</strong> every ancestor holds it</td>
+</tr>
+<tr>
+<td>Advisory</td>
+<td>empty <code>decision_rights</code> + <code>delegation.grants[]</code> with <code>requires_approval: true</code></td>
+<td>may write a <code>decisions</code> row with <code>authority: 'advisory'</code>; never mutates mission state alone</td>
+</tr>
+<tr>
+<td>Review</td>
+<td><code>mission.approve</code> without <code>mission.plan</code></td>
+<td>can gate <code>running → completed</code>, cannot create or assign</td>
+</tr>
+<tr>
+<td>Escalation</td>
+<td><code>arbitration: 'escalate'</code> + <code>escalation_rules[]</code></td>
+<td>resolver returns <code>escalate</code> naming <code>parent_brain_id</code>; chain ends at central's <code>central_decides</code></td>
+</tr>
+</tbody>
+</table>
+<p>One consequence, unchanged from revision 1: <code>conflict.resolve</code> on a non-central brain becomes illegal (stricter than Phase 1, whose fixtures give team brains only <code>mission.plan</code>).</p>
+<h2 id="6-correction-2--what-nodesqlite-can-and-cannot-prove">6. Correction 2 — what <code>node:sqlite</code> can and cannot prove</h2>
+<p><code>node:sqlite</code> is a <strong>SQLite logic harness</strong>, not a D1 emulator. It shares the SQL dialect dialect, not the deployment. Measured on this machine: Node v24.22.1, <code>sqlite_version() = 3.53.4</code>, <code>run()</code> → <code>{ changes, lastInsertRowid }</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Runs</th>
+<th>Proves</th>
+<th>Does <strong>not</strong> prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L0</strong> contract/unit</td>
+<td>pure TS (<code>vitest</code>)</td>
+<td>validation logic, codecs</td>
+<td>anything about SQL</td>
+</tr>
+<tr>
+<td><strong>L1</strong> SQL logic</td>
+<td><code>node:sqlite</code> in-process, e.g. <code>tests/sql/*.sqlite.test.ts</code></td>
+<td>statement semantics of <em>that</em> SQLite build: predicate evaluation, unique/<code>ON CONFLICT</code>, <code>changes()</code>, the §5 truth table, the §5.2 anomaly reproducing as a red test before the fix</td>
+<td>D1's engine version; D1 binding rules (booleans, <code>undefined</code>, <code>ArrayBuffer</code>); <code>D1Result.meta</code> shape; statements D1 rejects (<code>BEGIN</code>/<code>COMMIT</code>/<code>PRAGMA</code>); batch connection identity; row/statement/query limits; FK enforcement defaults</td>
+</tr>
+<tr>
+<td><strong>L2</strong> local D1</td>
+<td><code>wrangler dev</code> local D1 binding (workerd)</td>
+<td>the D1 <strong>API surface</strong>: binding shapes, <code>meta.changes</code>, batch result array order</td>
+<td>production D1: real engine version, real limits, real replication behaviour</td>
+</tr>
+<tr>
+<td><strong>L3</strong> remote D1</td>
+<td><code>wrangler dev --remote</code> or a deployed Worker against a real D1 database</td>
+<td>actual D1 behaviour, and the only layer that can record <code>SELECT sqlite_version()</code> from the service</td>
+<td>nothing about cost; requires deploy credentials and explicit authorization</td>
+</tr>
+</tbody>
+</table>
+<p>Rules this imposes on M2:</p>
+<ol type="1">
+<li>Never call an L1 test a D1 test. File naming carries the claim: <code>*.sqlite.test.ts</code> (L1) versus <code>*.d1.test.ts</code> (L2/L3). A comment block at the top of each names the layer.</li>
+<li>The §5 concurrency test is written once as a statement-level scenario and run at <strong>both</strong> L1 and L3. L1 proves the SQL is right; L3 proves D1 runs that SQL the way we think. Until L3 runs, the D1 column of every claim in this document is "unverified on the service".</li>
+<li>L3 is gated: it needs a real D1 database and a deploy, which M1 authorization does not include. M2 must record it as a required gate, with the exact commands, before M2 can be signed off.</li>
+<li>Differences to settle explicitly at L3 rather than assume: SQLite version, <code>ON CONFLICT DO NOTHING</code> after <code>INSERT … SELECT … WHERE</code>, FK enforcement, boolean binding, and whether a batch is one connection.</li>
+<li><code>node:sqlite</code> timings never appear in a CPU budget. A 10 ms budget measured on a 4-CPU VM with a local file database says nothing about workerd (§8).</li>
+</ol>
+<h2 id="7-correction-3--backward-compatibility-of-the-local-brain-type">7. Correction 3 — backward compatibility of the <code>local</code> brain type</h2>
+<p>Adding <code>'local'</code> to <code>BRAIN_TYPES</code> (<code>brain.ts:22</code>) is additive in source and <strong>not</strong> additive in behaviour. Four distinct failure directions, each grounded:</p>
+<h3 id="71-hard-rejection-by-older-validators-fail-closed-correct-but-a-rollback-hazard">7.1 Hard rejection by older validators (fail-closed, correct, but a rollback hazard)</h3>
+<p><code>validateBrainContract</code> calls <code>expectEnum(…, BRAIN_TYPES)</code> (<code>brain.ts:109</code>); <code>expectEnum</code> pushes an issue for any value outside the list (<code>validation.ts:29-38</code>) and <code>finish</code> throws <code>ValidationError</code> (<code>validation.ts:81-83</code>). An older build therefore <strong>rejects</strong> a document with <code>type: 'local'</code>.</p>
+<p>Consequence: any <code>local</code> brain already persisted by Phase 2 becomes unreadable if the deployment is rolled back to a Phase 1 build, or if a mixed-version pair of Workers shares one D1 database. Rollback is not "revert the constant" — it requires quarantining those rows first. M2 must ship the query:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> brain_id, version <span class="kw">FROM</span> brains <span class="kw">WHERE</span> definition_json <span class="kw">LIKE</span> <span class="st">&#39;%&quot;type&quot;:&quot;local&quot;%&#39;</span>;</span></code></pre></div>
+<h3 id="72-the-version-gate-cannot-protect-an-additive-enum-value">7.2 The version gate cannot protect an additive enum value</h3>
+<p><code>isCompatibleContract</code> accepts any same-major version (<code>version.ts</code>, "only same-major contracts are loadable"), and <code>Registry.register</code> runs <strong>validation before</strong> the compatibility check (<code>src/registries/registry.ts:40</code> then <code>:45</code>). So a <code>1.x</code> document containing <code>'local'</code> is rejected as a <em>validation</em> error, never as an <em>incompatibility</em> error: the diagnosis points at the enum, not at the version, and no version number in the document can warn an older reader. This is G13 in §2.</p>
+<h3 id="73-silent-under-governance-in-the-hierarchy-validator-the-dangerous-direction">7.3 Silent under-governance in the hierarchy validator (the dangerous direction)</h3>
+<p><code>validateBrainHierarchy</code> walks upward only while <code>current.type === 'team'</code> (<code>brain.ts:196</code>); the per-brain parent rule is likewise guarded by <code>brain.type === 'team'</code> (<code>brain.ts:141</code>). A <code>local</code> brain therefore:</p>
+<ul>
+<li>is <strong>not</strong> checked for having a parent (the "team must be governed" rule does not fire);</li>
+<li>is <strong>not</strong> checked for rights or scope exceeding its parent, because the walk never enters it;</li>
+<li>is <strong>not</strong> cycle-checked.</li>
+</ul>
+<p>If Phase 2 accepts <code>local</code> documents (its own validator) and then calls the <em>unchanged</em> <code>validateBrainHierarchy</code> (e.g. via <code>OrgGraph.validate</code>, <code>graph.ts:259-261</code>), an over-scoped local brain passes silently. Fail-open governance is worse than the hard rejection of §7.1 — it is the reason §7.4 exists.</p>
+<h3 id="74-consumers-that-branch-on-type">7.4 Consumers that branch on type</h3>
+<ul>
+<li><code>brain.ts:138,141</code> — parent rules keyed on <code>central</code>/<code>team</code>; <code>local</code> falls through both.</li>
+<li><code>graph.ts:285</code> — "a team must be governed by a team brain"; a <code>local</code> brain cannot govern a team. Any consumer that assumes <em>non-central ⇒ team</em> changes behaviour.</li>
+<li><code>graph.ts:203-212</code> (<code>owningBrain</code>) — resolves agents through <code>team.brain_id</code> and <code>unit.brain_id</code>; a local brain is reachable only via <code>unit.brain_id</code>.</li>
+<li>TypeScript: <code>BrainType</code> widens, but <code>src/</code> contains no <code>assertNever</code>/exhaustive switch, so an older compiled consumer does not throw on an unknown type — it takes the fall-through branch. Compile-time safety does not cover the unknown case here.</li>
+<li><code>tests/fixtures.ts:23,54</code> and <code>tests/brain-governance.test.ts</code> encode the two-type world; they stay valid (they never emit <code>local</code>) and must not be edited.</li>
+</ul>
+<h3 id="75-mitigation-ranked">7.5 Mitigation, ranked</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Change</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Append <code>'local'</code> + explicit capability marker + Phase 2 shadow validator (chosen)</strong></td>
+<td><code>BRAIN_TYPES</code> gains <code>'local'</code>; documents that may contain it carry <code>extensions.capabilities: ['local_brain']</code>; Phase 2 adds <code>validateAuthorityHierarchy</code> that walks <strong>all</strong> non-central parents and then calls the Phase 1 validator for the central/team layer</td>
+<td>additive, no Phase 1 edit, one deployment target; the rollback path is §7.1's quarantine query plus a startup refuse</td>
+</tr>
+<tr>
+<td>B. Represent local as <code>type: 'team'</code> with <code>delegation.max_depth = 0</code></td>
+<td>no vocabulary change</td>
+<td>rejected: conflates governance rank with delegation depth and silently grants <code>mission.plan</code>/<code>mission.assign</code> to what is meant to be an execution-scoped brain</td>
+</tr>
+<tr>
+<td>C. Replace <code>type</code> with a <code>governance_rank</code> + <code>scope</code> object</td>
+<td>contract break</td>
+<td>rejected for M2: a Phase 1 contract change, needs its own authorization</td>
+</tr>
+<tr>
+<td>D. Bump <code>contract_version</code> to <code>2.0.0</code> for any document containing <code>local</code></td>
+<td>version break</td>
+<td>rejected as the <em>primary</em> mechanism: the gate runs after validation (§7.2), so it changes the error class, not the outcome; keep it as an optional belt</td>
+</tr>
+</tbody>
+</table>
+<p>M2 obligations this creates: (a) a Phase 2 shadow validator that rejects a brain type its own vocabulary does not know; (b) a test asserting an older validator rejects <code>'local'</code> with <code>must be one of</code> (§7.1); (c) a test asserting the new walker catches an over-scoped local brain that the Phase 1 walker ignores (§7.3); (d) the quarantine query shipped in the datastore module, not just in docs.</p>
+<p>Recorded as <strong>AD-11</strong> in <code>research/architecture-decisions.md</code>.</p>
+<h3 id="76-what-the-local-type-is-allowed-to-be">7.6 What the <code>local</code> type is allowed to be</h3>
+<p>Every constraint below is a <strong>Phase 2 rule enforced by the new walker (§7.5 A)</strong>, not by Phase 1 — which is exactly the gap §7.3 describes.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th><code>central</code></th>
+<th><code>team</code></th>
+<th><code>local</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>parent</td>
+<td><code>null</code> (<code>brain.ts:138-140</code>)</td>
+<td>required (<code>:141-143</code>)</td>
+<td>required, <code>team</code> or <code>central</code> (Phase 2 only)</td>
+</tr>
+<tr>
+<td><code>policy.set</code> / <code>agent.define</code> / <code>skill.register</code></td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>mission.plan</code> / <code>mission.assign</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>only in scope <strong>and</strong> only if every ancestor holds it</td>
+</tr>
+<tr>
+<td><code>mission.approve</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>delegation depth</td>
+<td>≥ 0</td>
+<td>≥ 0</td>
+<td>0–1</td>
+</tr>
+<tr>
+<td>may govern a team</td>
+<td>yes</td>
+<td>yes</td>
+<td>no (<code>graph.ts:285</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-correction-4--the-cpu-budget-classified">8. Correction 4 — the CPU budget, classified</h2>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Class</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 ms CPU per invocation (Free)</td>
+<td>documented hard limit</td>
+<td>[Workers limits]</td>
+</tr>
+<tr>
+<td>128 MB, 50 subrequests, 50 D1 queries</td>
+<td>documented</td>
+<td>[Workers limits], [D1 limits]</td>
+</tr>
+<tr>
+<td><strong>6 ms per invocation</strong></td>
+<td><strong>provisional design target — not measured, not derived from any run of this code</strong></td>
+<td>our own headroom choice: 10 ms limit − ~4 ms reserved for runtime, binding and response overhead. It is an input to M2's design, and it becomes a <em>result</em> only when a deployed invocation's CPU time is read from Cloudflare's metrics.</td>
+</tr>
+<tr>
+<td>"a stage group fits in 6 ms"</td>
+<td>unverified hypothesis</td>
+<td>to be tested in M2 by <code>wrangler tail</code> + CPU metrics (L3, needs deploy approval); <code>performance.now()</code> deltas measure wall time, not billable CPU, and cannot prove this</td>
+</tr>
+</tbody>
+</table>
+<p>Rules: no M2 document may cite 6 ms as evidence; it is labelled <code>provisional target</code> everywhere, including code comments and test names. Local <code>node:sqlite</code> or <code>vitest</code> timings are never compared against it (§6, rule 5). The design must remain correct if the real budget turns out to be 3 ms (more invocations, same protocol) or 15 ms (fewer), which is why the work-unit boundary is expressed in stages, not milliseconds.</p>
+<h2 id="9-d1-persistence-design-tables-and-protocol">9. D1 persistence design (tables and protocol)</h2>
+<p>Why D1 only: D1 Free is 5M rows read + 100k rows written/day, 5 GB, 10 databases ([D1 pricing]); KV Free allows 1,000 writes/day overall and 1 write/s per key with eventual consistency ([KV limits]) and cannot hold mission state. Durable Objects are excluded by authorization.</p>
+<p>Tables (<code>src/persistence/d1/schema/0001_init.sql</code>): <code>schema_meta</code> (schema_version, contract_version, <code>sqlite_version</code> recorded at L3), <code>missions</code> and <code>checkpoints</code> exactly as in §5.3, plus <code>mission_transitions</code> (<code>mission_id, seq, from, to, at, reason, commit_token</code>), <code>decisions</code> (<code>authority, right, actor, outcome, idempotency_key UNIQUE, commit_token</code>), <code>evidence_refs</code> (hash/URI only, never bodies), <code>memory_records</code>.</p>
+<p>Protocol rules:</p>
+<ol type="1">
+<li>One logical commit = one <code>batch()</code>; D1 rejects transaction-control statements inside a batch, so there is no nested transaction and no second chance to branch.</li>
+<li>Every write in a batch carries the same <code>commit_token</code>; every table that can be written by a losing writer is either token-fenced or unique-keyed, and the fence (§5.3) is the only <em>condition</em> used for correctness.</li>
+<li>Conditions live in SQL, never in application branching between round trips.</li>
+<li>Retries are absorbed by <code>idempotency_key</code> + <code>ON CONFLICT DO NOTHING</code>, and the outcome is classified by the §5.4 truth table before any retry decision.</li>
+<li>2 MB row and 100 KB statement caps bound the payload: checkpoint target ≤ 64 KB, hard refuse &gt; 1 MB with <code>invariant_violation</code>, never truncate.</li>
+<li><code>crypto.subtle</code> SHA-256 for <code>payload_sha256</code> — integrity; Phase 1's FNV-1a remains a change-detection fingerprint (AD-5) and is not reused for this.</li>
+</ol>
+<h2 id="10-delivery-plan-for-m2-reversible-increments">10. Delivery plan for M2 (reversible increments)</h2>
+<p>Each step is independently revertible and ends with a green check; the riskiest assumption is proven first.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Work</th>
+<th>Exit check</th>
+<th>Reversible by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M2.0 (riskiest assumption, spike)</strong></td>
+<td>Prove the §5 fence against a <em>real</em> D1: create a scratch database, run S1/S2, reproduce the §5.2 anomaly with the revision-only predicate, then show the token predicate returns 0 rows for the loser</td>
+<td>L3 transcript: two racing batches, <code>meta.changes</code> per statement, <code>SELECT sqlite_version()</code>; recorded in <code>docs/</code></td>
+<td>drop the scratch database; no code merged</td>
+</tr>
+<tr>
+<td>M2.1</td>
+<td><code>src/execution/*</code> contracts (work unit, stage group, checkpoint, budget) + <code>async-interfaces.ts</code></td>
+<td>L0 tests; <code>tsc --noEmit</code> clean</td>
+<td>delete the new directory; <code>src/</code> untouched</td>
+</tr>
+<tr>
+<td>M2.2</td>
+<td>Memory-backed async provider (no I/O) proving the protocol's classification table</td>
+<td>L0: §5.4 truth table as table-driven tests</td>
+<td>revert the file</td>
+</tr>
+<tr>
+<td>M2.3</td>
+<td>D1 adapter + schema + migration</td>
+<td>L1 (<code>node:sqlite</code>) suite: §5.3 SQL, §5.2 anomaly red→green, §7.1 rejection test</td>
+<td>drop the tables</td>
+</tr>
+<tr>
+<td>M2.4</td>
+<td>L3 confirmation of M2.3 on a real D1</td>
+<td>same suite against remote; recorded transcript</td>
+<td>drop the database</td>
+</tr>
+<tr>
+<td>M2.5</td>
+<td>Authority walker + shadow validator (§7.5), no Phase 1 edit</td>
+<td>L0: §7.3 over-scoped local brain rejected; Phase 1 tests unchanged and green</td>
+<td>delete the new module</td>
+</tr>
+<tr>
+<td>M2.6</td>
+<td>CPU measurement (provisional target → measurement, §8)</td>
+<td>deployed CPU metrics recorded; §8 table updated</td>
+<td>none needed; documentation only</td>
+</tr>
+</tbody>
+</table>
+<p>Riskiest assumption, stated plainly: <strong>that a D1 <code>batch()</code> gives us the atomic, condition-evaluated-in-transaction behaviour §5.3 assumes.</strong> M2.0 proves or kills it before any adapter code exists. If it fails, the fallback is a single-statement commit written as one <code>INSERT … SELECT</code> plus a <code>RETURNING</code>-based classification — same fence, one statement — and that is a design change requiring a new decision record, not a silent substitution.</p>
+<h2 id="11-sources">11. Sources</h2>
+<ul>
+<li>Workers limits — <a href="https://developers.cloudflare.com/workers/platform/limits/">https://developers.cloudflare.com/workers/platform/limits/</a></li>
+<li>Workers pricing — <a href="https://developers.cloudflare.com/workers/platform/pricing/">https://developers.cloudflare.com/workers/platform/pricing/</a></li>
+<li>D1 limits — <a href="https://developers.cloudflare.com/d1/platform/limits/">https://developers.cloudflare.com/d1/platform/limits/</a></li>
+<li>D1 pricing — <a href="https://developers.cloudflare.com/d1/platform/pricing/">https://developers.cloudflare.com/d1/platform/pricing/</a></li>
+<li>D1 batch / transactions — <a href="https://developers.cloudflare.com/d1/worker-api/d1-database/#batch">https://developers.cloudflare.com/d1/worker-api/d1-database/#batch</a></li>
+<li>KV limits — <a href="https://developers.cloudflare.com/kv/platform/limits/">https://developers.cloudflare.com/kv/platform/limits/</a></li>
+</ul>
+<p>All fetched 2026-12-05. Anything about D1's runtime behaviour beyond these pages is marked unverified in §6 and gated behind M2.0.</p>
+<h2 id="12-open-items-for-the-m2-authorization-not-started">12. Open items for the M2 authorization (not started)</h2>
+<ol type="1">
+<li>Authorization for <strong>M2.0 only</strong>: one scratch D1 database, no deploy of NeuroMesh code, no commit.</li>
+<li>Confirmation that L3 tests may run against that database (<code>wrangler dev --remote</code>), since they touch a real Cloudflare account.</li>
+<li>A decision on whether the <code>local</code>-brain capability marker (§7.5 A) goes into <code>extensions</code> (AD-8-compatible, no contract change) or waits for a Phase 1 contract revision. Recommendation: <code>extensions</code>.</li>
+</ol>
+
+</body>
+</html>

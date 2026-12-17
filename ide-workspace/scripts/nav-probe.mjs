@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+import chromium from '@sparticuz/chromium';
+const url = process.env.TARGET_URL || 'http://127.0.0.1:8099/signup-fa.html';
+const browser = await puppeteer.launch({args: chromium.args, executablePath: await chromium.executablePath(), headless: true});
+const page = await browser.newPage();
+const failed = []; const consoleErrors = [];
+page.on('requestfailed', r => failed.push({url: r.url(), err: r.failure()?.errorText}));
+page.on('console', m => { if (m.type()==='error') consoleErrors.push(m.text()); });
+const resp = await page.goto(url, {waitUntil: 'networkidle0'});
+const visibleText = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g,' ').trim();
+console.log(JSON.stringify({url, status: resp.status(), title: await page.title(), visibleText, consoleErrors, failedRequests: failed}, null, 1));
+await browser.close();

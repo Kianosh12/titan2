@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master research report — NeuroMesh Open-Source Agent Discovery</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body class="doc-page">
+<header class="doc-topbar">
+  <a class="back" href="./"><span aria-hidden="true">←</span> Open-Source Agent Discovery</a>
+  <span class="doc-count">NeuroMesh · 2026-12-06</span>
+</header>
+<main class="doc-shell">
+  <p class="doc-eyebrow">Document 01 of 09</p>
+  <h1 class="doc-title">Master research report</h1>
+  <p class="doc-lede">Method, repositories, headline numbers, coverage by team and the findings that matter.</p>
+  <article class="prose">
+<p><strong>Mission:</strong> discover, inspect, classify and assess open-source agents, sub-agents, skills and tools against the official NeuroMesh Software Engineering Unit (<strong>10 teams / 115 specialties</strong>). <strong>Mode:</strong> read-only research. Nothing was installed, imported, copied, committed, pushed or deployed. No file outside this directory was modified. <strong>Date of evidence:</strong> 2026-12-06. All repository reads are pinned to the commits listed in §3.</p>
+<hr />
+<h2 id="1-executive-summary">1. Executive summary</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositories examined</td>
+<td><strong>14</strong> (5 fully cloned and read, 9 enumerated at file-tree level)</td>
+</tr>
+<tr>
+<td>Definitions actually read</td>
+<td><strong>1,519</strong> records (831 agent definitions, 103 commands, 185 SKILL.md, 400 tool catalogue entries)</td>
+</tr>
+<tr>
+<td>Unique assets after de-duplication</td>
+<td><strong>891</strong></td>
+</tr>
+<tr>
+<td>Assets mapped to a NeuroMesh specialty</td>
+<td><strong>657</strong> (58.7 % of the 1,119 non-tool definitions)</td>
+</tr>
+<tr>
+<td>Evaluation buckets</td>
+<td>ADOPT <strong>4</strong> · ADAPT <strong>305</strong> · COMPOSE <strong>679</strong> · REFERENCE <strong>131</strong></td>
+</tr>
+<tr>
+<td>Specialties with at least one source</td>
+<td><strong>96 / 115</strong></td>
+</tr>
+<tr>
+<td>Specialties with no dedicated source</td>
+<td><strong>19</strong> (16 term-mention only, 3 genuinely absent)</td>
+</tr>
+<tr>
+<td>Coverage against the 5,520-asset target</td>
+<td><strong>825 assets (14.9 %)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The headline finding is not a shortage of text — it is a shortage of <em>dedicated</em> coverage.</strong> The corpus is enormous and mostly high quality, but it is organised around role archetypes ("backend architect", "security auditor"), not around the 115 specialties. Frontend, Security, AI and Backend are well served. Network engineering, OS internals, Deployment verification, and roughly a third of Architecture Engineering have <strong>no dedicated agent at all</strong> — only passing mentions inside broader agents.</p>
+<p><strong>Second finding:</strong> mapping cannot be trusted blindly. A 20-item judged sample of the automated mapping measured <strong>70 % exact / 85 % acceptable</strong> precision. That is good enough to direct research, not good enough to import without a human review gate.</p>
+<hr />
+<h2 id="2-method">2. Method</h2>
+<h3 id="21-evidence-tiers">2.1 Evidence tiers</h3>
+<ul>
+<li><strong>Tier A — read in full.</strong> <code>msitarzewski/agency-agents</code>, <code>wshobson/agents</code>, <code>VoltAgent/awesome-codex-subagents</code>, <code>autohandai/awesome-sub-agents</code>, <code>yeaight7/awesome-ai-devtools</code>. Cloned at depth 1; every definition file parsed (frontmatter, description, body).</li>
+<li><strong>Tier B — metadata only.</strong> 9 further skill/agent repositories enumerated through the GitHub tree API: file counts, <code>SKILL.md</code> counts and slugs. <strong>Bodies were not read</strong> — the bulk clone approval did not come through in this run. Tier B counts appear in <code>03</code> and <code>04</code> but are <em>not</em> folded into any score or coverage number.</li>
+</ul>
+<h3 id="22-counting-rule">2.2 Counting rule</h3>
+<p>README claims were ignored. Counts come from walking the actual trees: a file counts as an agent only if it has an agent definition (frontmatter <code>name:</code>/<code>description:</code> for markdown, <code>name =</code>/<code>description =</code> for TOML). <code>README</code>, <code>CONTRIBUTING</code>, <code>LICENSE</code>, <code>SECURITY</code>, <code>CHANGELOG</code> and <code>AGENTS.md</code> were excluded. <code>wshobson/agents</code> publishes 861 paths under <code>skills/</code> but only <strong>185</strong> of them are real <code>SKILL.md</code> entry points — the rest are reference files <em>inside</em> skills. That distinction matters and is why the skill count is 185, not 861.</p>
+<h3 id="23-matching">2.3 Matching</h3>
+<p>Each definition's name, description and first 4,000 characters of body were matched against a per-specialty lexicon (10 teams × 115 specialties, ~10 terms each, listed in <code>09-research-evidence.json</code> → <code>method</code>), with word-boundary regex:</p>
+<ul>
+<li>name hit ×3, description hit ×2, body hit ×1</li>
+<li><strong>primary specialty</strong> requires a name hit on a non-ambiguous term, or ≥1.0 weighted description evidence</li>
+<li>homonyms that appear in business text (<code>operator</code>, <code>pipeline</code>, <code>recovery</code>, <code>pci</code>, <code>real-time</code>, <code>streaming</code>, <code>cluster</code>, <code>capacity</code>, …) count <strong>half</strong> and need corroboration</li>
+</ul>
+<p>This rule was tuned in three measured iterations (§2.5). Loosening it re-introduced false positives such as <code>payment-integration → Drivers &amp; Hardware Interfaces</code> (PCI-DSS read as the PCI bus).</p>
+<h3 id="24-suitability-rubric-05-per-criterion-35-total">2.4 Suitability rubric (0–5 per criterion, 35 total)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Criterion</th>
+<th>How it was measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Specialty fit</td>
+<td>Weighted match strength, capped</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Technical depth</td>
+<td>Body length + section count</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Independence</td>
+<td>Presence of an explicit mission/responsibility scope</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Executability</td>
+<td>Declared tools, declared model, numbered workflow, code blocks</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Output quality</td>
+<td>Deliverables / output format / success criteria / handoff language</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Portability</td>
+<td>Penalty for <code>.claude/</code>, <code>subagent_type</code>, Task-tool or plugin-manifest coupling</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Source maintenance</td>
+<td>Stars, recency, licence</td>
+</tr>
+</tbody>
+</table>
+<p>Buckets: <strong>ADOPT</strong> ≥27 with F≥4 and D≥3 · <strong>ADAPT</strong> ≥21 · <strong>COMPOSE</strong> ≥15 · <strong>REFERENCE</strong> ≥9 · <strong>REJECT</strong> &lt;9. Copyleft or non-standard licences force REFERENCE regardless of score.</p>
+<h3 id="25-measured-mapping-precision">2.5 Measured mapping precision</h3>
+<p>Judged sample, n = 20, fixed seed:</p>
+<ul>
+<li>exact specialty match: <strong>14/20 = 70 %</strong></li>
+<li>acceptable (right domain, arguable sub-specialty): <strong>17/20 = 85 %</strong></li>
+<li>wrong: <strong>3/20 = 15 %</strong> (<code>prompt-engineer → Backend Architecture</code>, <code>minecraft-bukkit-pro → Event-Driven Architecture</code>, <code>LLM Post-Training Engineer → CI/CD</code>)</li>
+</ul>
+<p>This is the relevance number for this report and it is the number that should gate any future import: <strong>treat every mapping in <code>02</code> as a proposal requiring review.</strong></p>
+<hr />
+<h2 id="3-repositories-examined">3. Repositories examined</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Licence</th>
+<th>Commit</th>
+<th>Files</th>
+<th>Read</th>
+<th>What it actually contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>msitarzewski/agency-agents</td>
+<td>MIT</td>
+<td><code>dca2ec4</code></td>
+<td>435</td>
+<td>full</td>
+<td>284 agent definitions across engineering, security, design, specialised, marketing, GIS, game-dev</td>
+</tr>
+<tr>
+<td>wshobson/agents</td>
+<td>MIT</td>
+<td><code>e66c24f</code></td>
+<td>2,084</td>
+<td>full</td>
+<td>199 agents + 103 slash commands + 185 skills, packaged as 91 Claude Code plugins</td>
+</tr>
+<tr>
+<td>VoltAgent/awesome-codex-subagents</td>
+<td>MIT</td>
+<td><code>9abe327</code></td>
+<td>206</td>
+<td>full</td>
+<td>176 TOML sub-agent definitions in 8 categories</td>
+</tr>
+<tr>
+<td>autohandai/awesome-sub-agents</td>
+<td>MIT</td>
+<td><code>6be0d1d</code></td>
+<td>209</td>
+<td>full</td>
+<td><strong>mirror</strong> of the above (172 agents, 170 identical descriptions)</td>
+</tr>
+<tr>
+<td>yeaight7/awesome-ai-devtools</td>
+<td>MIT</td>
+<td><code>b49ec80</code></td>
+<td>65</td>
+<td>full</td>
+<td>400 tool entries in <code>data/tools.yml</code> with per-entry licence</td>
+</tr>
+<tr>
+<td>mattpocock/skills</td>
+<td>MIT</td>
+<td>—</td>
+<td>221</td>
+<td>tree</td>
+<td>40 SKILL.md</td>
+</tr>
+<tr>
+<td>obra/superpowers</td>
+<td>MIT</td>
+<td>—</td>
+<td>236</td>
+<td>tree</td>
+<td>15 SKILL.md</td>
+</tr>
+<tr>
+<td>addyosmani/agent-skills</td>
+<td>MIT</td>
+<td>—</td>
+<td>441</td>
+<td>tree</td>
+<td>26 SKILL.md</td>
+</tr>
+<tr>
+<td>anthropics/skills</td>
+<td>see repo</td>
+<td>—</td>
+<td>—</td>
+<td>tree</td>
+<td>20 SKILL.md + 3 agents</td>
+</tr>
+<tr>
+<td>lst97/claude-code-sub-agents</td>
+<td>see repo</td>
+<td>—</td>
+<td>40</td>
+<td>tree</td>
+<td>37 agent definitions, 0 skills</td>
+</tr>
+<tr>
+<td>hashicorp/agent-skills</td>
+<td>MPL-2.0</td>
+<td>—</td>
+<td>—</td>
+<td>tree</td>
+<td>20 vendor skills (file-level copyleft)</td>
+</tr>
+<tr>
+<td>cloudflare/security-audit-skill</td>
+<td>see repo</td>
+<td>—</td>
+<td>—</td>
+<td>tree</td>
+<td>single-purpose security skill</td>
+</tr>
+<tr>
+<td>affaan-m/ECC</td>
+<td>see repo</td>
+<td>—</td>
+<td>6,756</td>
+<td>tree</td>
+<td>1,089 SKILL.md + 311 agents — largest library found</td>
+</tr>
+<tr>
+<td>davepoon/buildwithclaude</td>
+<td>see repo</td>
+<td>—</td>
+<td>3,898</td>
+<td>tree</td>
+<td>471 skills + 343 agents</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-what-was-actually-found">4. What was actually found</h2>
+<ul>
+<li><strong>831 agent definitions</strong>, median body length ~2,300 characters. These are role prompts with mission, rules and workflow — not one-line stubs.</li>
+<li><strong>103 commands</strong> (slash-entry workflows) and <strong>185 real skills</strong>.</li>
+<li><strong>400 tool entries</strong>, each with an explicit licence field (124 of them <code>not specified</code> — treat as all-rights-reserved).</li>
+<li><strong>891 unique names.</strong> 228 rows are duplicates across repositories; the largest single source of duplication is the autohandai mirror.</li>
+<li>Only <strong>~3 % of definitions hard-depend</strong> on a specific runtime (<code>.claude/</code>, <code>subagent_type</code>, Task API). The corpus is portable <strong>text</strong>, so adaptation cost is editorial, not architectural.</li>
+</ul>
+<p>Bucket distribution over the 1,119 non-tool definitions:</p>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>Count</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADOPT CANDIDATE</td>
+<td>4</td>
+<td>0.4 %</td>
+</tr>
+<tr>
+<td>ADAPT CANDIDATE</td>
+<td>305</td>
+<td>27.3 %</td>
+</tr>
+<tr>
+<td>COMPOSE CANDIDATE</td>
+<td>679</td>
+<td>60.7 %</td>
+</tr>
+<tr>
+<td>REFERENCE ONLY</td>
+<td>131</td>
+<td>11.7 %</td>
+</tr>
+<tr>
+<td>REJECT</td>
+<td>0</td>
+<td>0 %</td>
+</tr>
+</tbody>
+</table>
+<p>No definition scored below 9 — the ecosystem's floor is high; the constraint is fit, not quality.</p>
+<hr />
+<h2 id="5-coverage-by-team">5. Coverage by team</h2>
+<table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Specialties</th>
+<th>Covered</th>
+<th>Core assets</th>
+<th>Sub assets</th>
+<th>Skills</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network Engineering</td>
+<td>8</td>
+<td>7 (88 %)</td>
+<td>1</td>
+<td>13</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Operating Systems Engineering</td>
+<td>10</td>
+<td>8 (80 %)</td>
+<td>4</td>
+<td>29</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>AI Engineering</td>
+<td>8</td>
+<td>8 (100 %)</td>
+<td>7</td>
+<td>30</td>
+<td>21</td>
+<td>54</td>
+</tr>
+<tr>
+<td>Backend &amp; Distributed Systems</td>
+<td>12</td>
+<td>10 (83 %)</td>
+<td>10</td>
+<td>88</td>
+<td>30</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Frontend &amp; UI Engineering</td>
+<td>8</td>
+<td>8 (100 %)</td>
+<td>35</td>
+<td>49</td>
+<td>20</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Software Security Engineering</td>
+<td>10</td>
+<td>10 (100 %)</td>
+<td>16</td>
+<td>44</td>
+<td>15</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Deployment Engineering</td>
+<td>10</td>
+<td>8 (80 %)</td>
+<td>11</td>
+<td>53</td>
+<td>20</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Test Engineering</td>
+<td>18</td>
+<td>14 (78 %)</td>
+<td>12</td>
+<td>29</td>
+<td>11</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Software Quality Engineering</td>
+<td>8</td>
+<td>7 (88 %)</td>
+<td>17</td>
+<td>25</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Architecture Engineering</td>
+<td>23</td>
+<td>16 (70 %)</td>
+<td>10</td>
+<td>48</td>
+<td>12</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Status split across the 115: <strong>GOOD 16 · PARTIAL 31 · THIN 49 · MENTION ONLY 16 · NOT FOUND 3</strong>.</p>
+<p>Specialties with <strong>no dedicated source</strong> (full list in <code>05</code>): SDN &amp; NFV, Linux Engineering, Kernel &amp; System Internals, Storage &amp; Data Persistence, Message Brokers &amp; Streaming, Linux &amp; Windows Server Deployment, Serverless Deployment, UAT, Stress Testing, Exploratory Testing, Acceptance &amp; Release Validation, Quality Standards, Serverless Architecture, Edge Architecture, Layered Architecture, SOA, AI &amp; Cognitive Architecture, Agentic &amp; Multi-Agent Architecture, Enterprise Architecture.</p>
+<p>Several of these are mentioned hundreds of times inside other agents (Message Brokers &amp; Streaming: 118 documents) — knowledge exists, <strong>dedicated specialists do not</strong>. That distinction is recorded per specialty in <code>05</code>.</p>
+<hr />
+<h2 id="6-arithmetic-control-of-the-mission-brief">6. Arithmetic control of the mission brief</h2>
+<p>The brief's final checklist was recomputed from the structure itself:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Brief</th>
+<th>Recomputed</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teams</td>
+<td>10</td>
+<td>10</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Specialties</td>
+<td>115</td>
+<td>115 (8+10+8+12+8+10+10+18+8+23)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Core agents</td>
+<td>345</td>
+<td>3 × 115 = 345</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sub-agents</td>
+<td>1,150</td>
+<td>10 × 115 = 1,150</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Total agents</td>
+<td>1,495</td>
+<td>345 + 1,150 = 1,495</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Skills</td>
+<td>2,875</td>
+<td>25 × 115 = 2,875</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>1,150</td>
+<td>10 × 115 = 1,150</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Total assets</strong></td>
+<td><strong>5,220</strong></td>
+<td><strong>1,495 + 2,875 + 1,150 = 5,520</strong></td>
+<td>❌ <strong>brief is 300 low</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The brief's total of 5,220 is an arithmetic error; the correct target is <strong>5,520</strong>. Every coverage percentage in this report uses 5,520. The structural counts (10 / 115 / 345 / 1,150 / 1,495 / 2,875 / 1,150) are all confirmed and the 115-record requirement is satisfied — <code>05</code> contains exactly 115 numbered rows, and <code>09</code> contains exactly 115 specialty objects.</p>
+<hr />
+<h2 id="7-ecosystem-quality">7. Ecosystem quality</h2>
+<p><strong>What is genuinely good</strong></p>
+<ul>
+<li>Definitions are long, structured and opinionated: mission, constraints, workflow, deliverables. Median ~2,300 characters.</li>
+<li>Licence hygiene is decent: 1,253 of 1,519 records are MIT; only 31 carry copyleft or non-standard terms.</li>
+<li>Naming is stable enough to re-index: names are unique slugs, which makes idempotent re-discovery possible.</li>
+</ul>
+<p><strong>What is weak</strong></p>
+<ul>
+<li><strong>Duplication is structural.</strong> autohandai is a mirror of VoltAgent; 172 names collide across repositories. Any naive inventory double-counts by ~20 %.</li>
+<li><strong>Role archetypes beat specialisation.</strong> There are dozens of "backend-architect"-shaped agents and almost nothing for kernel, storage or network automation.</li>
+<li><strong>Business-role noise.</strong> agency-agents ships marketing, sales, finance, GIS and game-dev agents in the same namespace; ~46 % of its 284 definitions are outside the Software Engineering Unit and must be filtered out.</li>
+<li><strong>Quotas are far from met everywhere.</strong> Best team reaches 100 % of specialties but only ~20-30 % of the <em>asset</em> target; the architecture target of 49 assets/specialty is not reachable from open source at any team.</li>
+</ul>
+<hr />
+<h2 id="8-best-sources-to-continue-from">8. Best sources to continue from</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Source</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>wshobson/agents</code></td>
+<td>Only corpus that pairs agents <strong>with</strong> commands <strong>and</strong> real skills; plugin grouping maps cleanly onto teams</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>msitarzewski/agency-agents</code></td>
+<td>Deepest single-agent prompts; strongest architecture/design/security content</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>yeaight7/awesome-ai-devtools</code></td>
+<td>The only structured tool catalogue with per-entry licences</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>affaan-m/ECC</code></td>
+<td>1,089 skills — largest skill pool, unread here (Tier B)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>VoltAgent/awesome-codex-subagents</code></td>
+<td>Clean TOML, minimal framework coupling, easy to adapt</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>autohandai/awesome-sub-agents</code></td>
+<td><strong>Skip</strong> — mirror, adds nothing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-limits-of-this-research-stated-not-hidden">9. Limits of this research (stated, not hidden)</h2>
+<ol type="1">
+<li><strong>Tier B repositories were not read.</strong> 9 repositories were counted at tree level only; their 1,700+ skill files could materially change the coverage of AI Engineering and Quality Engineering.</li>
+<li><strong>No execution was performed.</strong> Nothing was run, so "executability" (criterion D) means <em>declared</em> tooling, not verified behaviour.</li>
+<li><strong>Mapping is heuristic, not human-verified end to end.</strong> Precision measured at 70 % exact / 85 % acceptable on 20 items; 657 mappings were not individually read.</li>
+<li><strong>Licence verification stops at the repository level</strong> for Tier B; those entries are marked "see repository".</li>
+<li><strong>Sub-agent vs agent distinction is approximate.</strong> VoltAgent's TOML files are sub-agents by construction; agency/wshobson markdown could serve either role, and the report classifies by capability, not by packaging.</li>
+</ol>
+<hr />
+<h2 id="10-mission-checklist">10. Mission checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />10 teams covered</label></li>
+<li><label><input type="checkbox" checked="" />115 specialties, each with an independent record (<code>02</code>, <code>05</code>, <code>09</code>)</label></li>
+<li><label><input type="checkbox" checked="" />Specialties without results recorded explicitly (NOT FOUND / MENTION ONLY)</label></li>
+<li><label><input type="checkbox" checked="" />Counts computed from real data, not README claims</label></li>
+<li><label><input type="checkbox" checked="" />Duplicates de-duplicated and documented (<code>06</code>)</label></li>
+<li><label><input type="checkbox" checked="" />Every proposed agent has repository, path and commit (<code>03</code>)</label></li>
+<li><label><input type="checkbox" checked="" />Scores and buckets backed by a stated rubric and a measured precision figure</label></li>
+<li><label><input type="checkbox" checked="" />No code, dependency or file outside <code>neuromesh/research/open-source-agent-discovery/</code> changed</label></li>
+</ul>
+<p><strong>Deliverable status: research complete; import blocked by design.</strong> No source here has been evaluated against NeuroMesh contracts, and no licence clearance has been granted.</p>
+
+  </article>
+<nav class="doc-pager">
+<span></span>
+<a class="pager-next" href="02-team-agent-catalog.html"><span>Next</span>Team &amp; agent catalog</a>
+</nav>
+<footer class="doc-foot">NeuroMesh Software Engineering Unit · read-only research, evidence pinned to the commits in the source index.</footer>
+</main>
+</body>
+</html>

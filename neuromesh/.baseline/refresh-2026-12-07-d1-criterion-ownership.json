@@ -1,0 +1,3644 @@
+{
+  "captured_at": "2026-12-07 master-completion-001 phases A+D validation, review nodes and scenario matrix",
+  "workspace_root": ".",
+  "git": {
+    "workspace": "b3d7f9e4c7e783f6d2194aff082e7c6207de05b9",
+    "freellmapi": "e984c83295c81512404979130b80577d40d8ee34"
+  },
+  "protected_paths": [
+    "agent-ui/src",
+    "agent-ui/package.json",
+    "agent-ui/index.html",
+    "freellmapi/cloudflare/src",
+    "freellmapi/cloudflare/tests",
+    "freellmapi/bridge",
+    "freellmapi/cli",
+    "freellmapi/client",
+    "freellmapi/desktop",
+    "freellmapi/docs",
+    "freellmapi/package.json",
+    "package.json",
+    "vite.config.ts",
+    "PLAN.md",
+    "README.md"
+  ],
+  "file_count": 904,
+  "files": {
+    "agent-ui/src/App.css": {
+      "sha256": "ea3cf513cb09c14f84cf1d44811c85918c182c3b39f6f8d994e8e7ae6514118e",
+      "bytes": 36515
+    },
+    "agent-ui/src/App.tsx": {
+      "sha256": "785f8b5e8e4effd81be13fb112bf3ec6f93d8d95a78ad5531ea62214709c19c4",
+      "bytes": 4907
+    },
+    "agent-ui/src/api/chat.ts": {
+      "sha256": "cff54568b5b04b3c32d1f4450b0a7fd115c73d48117533d3aca43c19c2a8884e",
+      "bytes": 1653
+    },
+    "agent-ui/src/api/connections.ts": {
+      "sha256": "110c93aba373a7122e62392ffcdaafb04168e5c269619c8870de38f466d68d46",
+      "bytes": 16066
+    },
+    "agent-ui/src/api/contract.test.ts": {
+      "sha256": "f31309df88fdfee6c72027bd8900f47465907b1b2e25cac1689ec0edb01c1e1c",
+      "bytes": 3504
+    },
+    "agent-ui/src/api/copy-text.ts": {
+      "sha256": "c28b655497c7c186924e1929d007736218a520e5f8d6dfefecfdc7c0d7e305dd",
+      "bytes": 777
+    },
+    "agent-ui/src/api/file-outputs.test.ts": {
+      "sha256": "969fd21cb2b5958b2d3c263396dc902b6924284eaac92737c82accd94f5f8263",
+      "bytes": 16203
+    },
+    "agent-ui/src/api/file-outputs.ts": {
+      "sha256": "4a1c6968a818ea5d09cc33c4691397f378934bbb971c9ddc757658f3abde9e9f",
+      "bytes": 13877
+    },
+    "agent-ui/src/api/missions.ts": {
+      "sha256": "a2244c8c1ec33afa1e8619dd4dc73de4e5f15908558ad0759e5da1f00ede2c12",
+      "bytes": 9387
+    },
+    "agent-ui/src/api/orchestrator.test.ts": {
+      "sha256": "109b7fe164ff2aa43116ba269f30d85b63bc004c7e833c79ec37611e6d9fff97",
+      "bytes": 1717
+    },
+    "agent-ui/src/api/orchestrator.ts": {
+      "sha256": "6abb62909b89742d1cd487f5e4c8142c15d1a42ab2f0ae70b0467479bf47e8ad",
+      "bytes": 10861
+    },
+    "agent-ui/src/api/runtime.ts": {
+      "sha256": "e808a9a8525ec33a949ee8a50538c5f3546358817011dd810ba6813b661f36a9",
+      "bytes": 5048
+    },
+    "agent-ui/src/api/watchdog.ts": {
+      "sha256": "1b28a91464419192ab2756d86ae26edd85df7730a2a96327b9be91db0e9ffc9d",
+      "bytes": 2614
+    },
+    "agent-ui/src/api/workspace.ts": {
+      "sha256": "7371055d4583abe126b3eed43440a86c5efb483e0db273adf8f5207077ca8fb3",
+      "bytes": 6082
+    },
+    "agent-ui/src/assets/hero.png": {
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+      "bytes": 13057
+    },
+    "agent-ui/src/assets/vite.svg": {
+      "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+      "bytes": 8709
+    },
+    "agent-ui/src/components/AssistantOrb.tsx": {
+      "sha256": "8cb951fd5383aec4fa5eaf6545819960548ff2009c43f65999f66e23331cb986",
+      "bytes": 1224
+    },
+    "agent-ui/src/components/AttachmentImage.tsx": {
+      "sha256": "3d33f0ea6b79976f63f4a9b83f5313ee5625fae7cca41dc00d86024fd22b3c46",
+      "bytes": 2904
+    },
+    "agent-ui/src/components/ChatHeader.tsx": {
+      "sha256": "8f2c67f91822242f185454a0c3a1703f9e34ce67c7c9e1abd2944e9c7c014515",
+      "bytes": 1925
+    },
+    "agent-ui/src/components/ChatMessages.tsx": {
+      "sha256": "2c5e8c377b1b4d1444f63499e3e1c2b895a6c1e81d7ba55f5128d26db59adf76",
+      "bytes": 5098
+    },
+    "agent-ui/src/components/MessageInput.tsx": {
+      "sha256": "9352aba6921e449689fb7f781209d9653cc22e27b0d4c8ea583ff8e58a295749",
+      "bytes": 4938
+    },
+    "agent-ui/src/components/ModelMenu.tsx": {
+      "sha256": "c90613e573b93d123c0bc0367cde94dcdb80444d447e9861845b2dd8cc8c6c36",
+      "bytes": 3264
+    },
+    "agent-ui/src/components/SettingsPanel.tsx": {
+      "sha256": "149e2f602a783c3ba5940a60e90b6aaa88611568b3e40a154a2304a3e75df0d6",
+      "bytes": 1766
+    },
+    "agent-ui/src/components/Sidebar.tsx": {
+      "sha256": "4121ebe9da12b7f2b9e6604f14d21ee70c84fc036683c215c9dae81ef280b9f3",
+      "bytes": 3696
+    },
+    "agent-ui/src/components/StartScreen.tsx": {
+      "sha256": "c6d7cb3a86bb6160236af2983414d57e55c65c63d9bf839a8baf4ffcde669da6",
+      "bytes": 355
+    },
+    "agent-ui/src/components/ToolMenu.tsx": {
+      "sha256": "b22f5df45542845fb18ff131b7d4704a7bc86511b1c5d64936f126efe5b4abf1",
+      "bytes": 1489
+    },
+    "agent-ui/src/components/WorkflowPanel.tsx": {
+      "sha256": "31cb5b30fea579584df97e5812c8d5ce373787fb73ba19a2379f0aadf8de2761",
+      "bytes": 3966
+    },
+    "agent-ui/src/components/WorkspacePanel.test.tsx": {
+      "sha256": "733067aca3d247666a2f58fd8b2fc55135557840c5c1bd5233bdf2625a68c802",
+      "bytes": 3098
+    },
+    "agent-ui/src/components/WorkspacePanel.tsx": {
+      "sha256": "2ec1f07937b778c526d67bef47026e7481e2ba2553fd47d4437e13e15fd141ec",
+      "bytes": 4154
+    },
+    "agent-ui/src/components/mission/MarkdownText.tsx": {
+      "sha256": "2da153690cc8df99e328d891152f451798c4031d7edd105d0cfda522beaeb60c",
+      "bytes": 2585
+    },
+    "agent-ui/src/components/mission/MissionWorkspacePanel.tsx": {
+      "sha256": "f6b6f376f4ecb2a7ab7a495f0de78e0fdd8da85e36c879053bc5b4db240e2f35",
+      "bytes": 23296
+    },
+    "agent-ui/src/components/mission/TaskGraph.tsx": {
+      "sha256": "6869b106ad298b4ccd89e12ea16635112d7ff940379a625e7dc19f55dbbfab96",
+      "bytes": 4165
+    },
+    "agent-ui/src/components/mission/mission-view.ts": {
+      "sha256": "38b3ac64826c94ed535537babacd77defef440477314294b86e8f2e6fdab4218",
+      "bytes": 16728
+    },
+    "agent-ui/src/components/mission/phase-g3-mission-ui.test.tsx": {
+      "sha256": "a2880c9564d63ad9d8f2e4ce8ece52eb1a68743286429195d31f5b1d2efd4b0b",
+      "bytes": 12042
+    },
+    "agent-ui/src/components/mission/phase-g3-mission-view.test.ts": {
+      "sha256": "7e3d323eba396b220d8258094b322e63d70870dd786dff1ccea22b2bf2ec69c1",
+      "bytes": 15444
+    },
+    "agent-ui/src/components/mission/phase-g4-evidence-artifact.test.tsx": {
+      "sha256": "7ad7d856bbb924dff2b2918fda1978bd349bb5cc5d39dcd402bc8f667bc0d9e4",
+      "bytes": 3507
+    },
+    "agent-ui/src/components/mission/reveal.ts": {
+      "sha256": "847916a43b0715d6a41f373ae23f1b802edd778fa388130f6c9faca002fb16d5",
+      "bytes": 614
+    },
+    "agent-ui/src/connections/ConnectSheet.tsx": {
+      "sha256": "1d00e0810b9f444bdaa88d3f793fbd1c4d8cc7bc8fe30b132e9c21eb305ae9f2",
+      "bytes": 13926
+    },
+    "agent-ui/src/connections/ConnectionRequestCard.test.tsx": {
+      "sha256": "8911397f20b9077fa452ff182f1dc327f9040314b589c7650c2f4866dc5f6448",
+      "bytes": 9948
+    },
+    "agent-ui/src/connections/ConnectionRequestCard.tsx": {
+      "sha256": "1f976d093965cb9695bcb23b70975161f0c96f19018694a959b4a934cef89194",
+      "bytes": 17150
+    },
+    "agent-ui/src/connections/ConnectionsApp.test.tsx": {
+      "sha256": "290cea5f59e7f4c2f6cecebd6814a4634cf7a3d71508e1fcc439c024ac9e297d",
+      "bytes": 11909
+    },
+    "agent-ui/src/connections/ConnectionsApp.tsx": {
+      "sha256": "cac7986bd76aa42c32055fdd107871ec07b6f9759964f4aa6b07045fb5d09b86",
+      "bytes": 42846
+    },
+    "agent-ui/src/connections/ToolsMenu.test.tsx": {
+      "sha256": "01f363400918752493afbce17034bfdad682249db4a5f2510727ec4600d921b9",
+      "bytes": 16586
+    },
+    "agent-ui/src/connections/ToolsMenu.tsx": {
+      "sha256": "fe320a43f781f2a4adecd130fdd3042d01968287179087a325442200a49b3f99",
+      "bytes": 14769
+    },
+    "agent-ui/src/connections/connections.css": {
+      "sha256": "25d936b0b249f7babe5973d16ab9dd690229e24a750d7629dd08658008f9ac78",
+      "bytes": 16907
+    },
+    "agent-ui/src/connections/connector-icon.tsx": {
+      "sha256": "b561531f8cbed958fda49e72cc1e214936cd720879f2ed6e6ce36633094cb4b9",
+      "bytes": 1034
+    },
+    "agent-ui/src/connections/tools-menu.css": {
+      "sha256": "b98a0fb06b105ef3cd127e1a72fad575f3991559f0bcd440fd7ba568461bb36f",
+      "bytes": 12782
+    },
+    "agent-ui/src/data/conversation-store.ts": {
+      "sha256": "6a3c141ad92cc9b20f98e7987c12a38e9a7ecbbb206bdc6ab013cd3352ab3345",
+      "bytes": 1301
+    },
+    "agent-ui/src/data/mock.ts": {
+      "sha256": "7f20f5b2952043cfbec60ed4758bb562760f17751a432567f7b0aafd05f36b08",
+      "bytes": 8478
+    },
+    "agent-ui/src/hooks/deferred-abort.test.ts": {
+      "sha256": "032cb5d58dde46f8da9891c4f8d8ea1b4ce89e0e4865a77ec1ea7559b46b675e",
+      "bytes": 1402
+    },
+    "agent-ui/src/hooks/deferred-abort.ts": {
+      "sha256": "aa901fc2ebf0d1096db5cf025b7d83ef732bead8115cdf1dc0bda07f617efa08",
+      "bytes": 1103
+    },
+    "agent-ui/src/hooks/mission-stream.ts": {
+      "sha256": "fbf9749c3d89e32a8ea9e15ab2d980ef243351a621c95b92fca500374336727c",
+      "bytes": 3395
+    },
+    "agent-ui/src/hooks/mission-workspace.test.ts": {
+      "sha256": "2dd9df1add5c508b36e64883c3d07d0a9aa0fe270faa5ca0ccdede804b6b9c7b",
+      "bytes": 14592
+    },
+    "agent-ui/src/hooks/mission-workspace.ts": {
+      "sha256": "906a0d12ae475876868fcd055d6dc6e475bb1574f5a8677943d059d764565503",
+      "bytes": 17363
+    },
+    "agent-ui/src/hooks/phase-g25-mission-sse.test.tsx": {
+      "sha256": "c62346caca1064ad4dc9133b6723508c9227d5d5ae1e8735ae1ea56f301c736e",
+      "bytes": 14739
+    },
+    "agent-ui/src/hooks/phase-g4-abort-lifecycle.test.tsx": {
+      "sha256": "1ac77c9bad5d646fb417b40835ffdcfaca26dfeff428fd16bcc49c97260ddd51",
+      "bytes": 4100
+    },
+    "agent-ui/src/hooks/useChatEngine.test.tsx": {
+      "sha256": "a0822393e0d5f8ce7e68a99c61bbf8e0ac094af58e0838efce7e2d7d05fb95a0",
+      "bytes": 20552
+    },
+    "agent-ui/src/hooks/useChatEngine.ts": {
+      "sha256": "55db5486a5d2a1ee450e6becccea21de57313b0c6d46edf01a4b0e910c9cd8a3",
+      "bytes": 45906
+    },
+    "agent-ui/src/hooks/useMissionWorkspace.test.tsx": {
+      "sha256": "c94d0c3b37bb40b264ce6238521d2432a6141608d58062e2410a65138cee97b8",
+      "bytes": 6584
+    },
+    "agent-ui/src/hooks/useMissionWorkspace.ts": {
+      "sha256": "7636bf34c3cc0ca0ee4f662d367ee335a8af362eeb8af77ed573cba390ece305",
+      "bytes": 10146
+    },
+    "agent-ui/src/index.css": {
+      "sha256": "604d1889bf1ce95f01e461a85e6f253025bad7f7fdb9b15ffe70bc69c08b4ced",
+      "bytes": 2126
+    },
+    "agent-ui/src/main.tsx": {
+      "sha256": "0da60d76297546ee779ac3ff8a5e502ba317e9c2f1d5c0088f21e7a21aea3b65",
+      "bytes": 401
+    },
+    "agent-ui/src/runtime/RuntimePanel.test.tsx": {
+      "sha256": "92b6e5e00ef2f72d191748191504d1120531b5d3e6bfa1eb9574a9c838cb5795",
+      "bytes": 5936
+    },
+    "agent-ui/src/runtime/RuntimePanel.tsx": {
+      "sha256": "f89765a54efc57372525d86682be73d9d86ed664ae3bad8d7f0c653e571f850c",
+      "bytes": 20599
+    },
+    "agent-ui/src/runtime/runtime.css": {
+      "sha256": "fc9e8b093da0e8316f5bd97047c6183db0414d72f41fe692382337422708b52f",
+      "bytes": 13729
+    },
+    "agent-ui/src/services/ServicesPanel.test.tsx": {
+      "sha256": "cb067e586018313eea7a0fac3275f9f47c89a6cb469f97e186b906a99504a3c6",
+      "bytes": 4414
+    },
+    "agent-ui/src/services/ServicesPanel.tsx": {
+      "sha256": "89ca43b3ed2b2ef937c7d0fcfb1bf4b2e6d11e368753fc9cc455b7619162ff9a",
+      "bytes": 7812
+    },
+    "agent-ui/src/services/services.css": {
+      "sha256": "136e6be6dcd2760174a9456c6e98df4ce6b707c097a3f13d2aac8402b023161c",
+      "bytes": 7828
+    },
+    "agent-ui/src/workspace/CodeEditor.tsx": {
+      "sha256": "55e016d9eeced47d58bb9abf8ac7bcef12f4130737b792c2c761fc9f7b954439",
+      "bytes": 9787
+    },
+    "agent-ui/src/workspace/FileTree.tsx": {
+      "sha256": "38cb1ef10ff524259ac1ad2e63b99188246960f30fa537c81d563015f44142ea",
+      "bytes": 6979
+    },
+    "agent-ui/src/workspace/PreviewPanel.tsx": {
+      "sha256": "e3ab07ec6651935e7dd645ed594971e8046c20c1423f2667921629a539037f0c",
+      "bytes": 13018
+    },
+    "agent-ui/src/workspace/WorkspaceApp.tsx": {
+      "sha256": "b37f2e4f004dba0e48d867b92c07c6d193cdfc6b0ba6c13571cf3dd5d05cd508",
+      "bytes": 20869
+    },
+    "agent-ui/src/workspace/file-tree-names.test.tsx": {
+      "sha256": "72bb0bf881b88234783e1a23a0b32dc932e0e3f5ca625508fc160da2a65f5165",
+      "bytes": 1851
+    },
+    "agent-ui/src/workspace/preview-hydration.test.tsx": {
+      "sha256": "1e4d8e042275d4f5af46ee217e402f10fab2b605e297119a7432dc83b82780d6",
+      "bytes": 6133
+    },
+    "agent-ui/src/workspace/screens.tsx": {
+      "sha256": "ae03b6effee7b0dc529d65f1e236cf5b0b1b14dd5faa9b4733201e23ff67024b",
+      "bytes": 21466
+    },
+    "agent-ui/src/workspace/syntax.ts": {
+      "sha256": "07ff70f810f7586fcc9e1003001fd579faa1e6b94ace1c6ddec3b03e419e5853",
+      "bytes": 7117
+    },
+    "agent-ui/src/workspace/ui.tsx": {
+      "sha256": "8565a312cc747c4b60136ed45a60a39a204a2952d73286d7c0ea54aecb8bfba7",
+      "bytes": 1889
+    },
+    "agent-ui/src/workspace/useWorkspaceController.ts": {
+      "sha256": "917d6a64fea8687758dfa8f1316ee6b1f7e7c2ae07fee7a15a08c992f6397fc6",
+      "bytes": 17423
+    },
+    "agent-ui/src/workspace/workspace.css": {
+      "sha256": "3d3acd84a7f6ca350ab16026c2a7fab368822ab334672830f2797ebdf7969220",
+      "bytes": 41492
+    },
+    "agent-ui/package.json": {
+      "sha256": "7a2357b8044c29f5448115e246631a74d161e295f56aa670f73fb318a736c693",
+      "bytes": 747
+    },
+    "agent-ui/index.html": {
+      "sha256": "ab73b1be2dec1ff3ea51bbb47a0a62c74cbb1f50e8a59c55fa72bb0c60c9c73b",
+      "bytes": 409
+    },
+    "freellmapi/cloudflare/src/agent-core/agent-registry.ts": {
+      "sha256": "2b26b4056e1a06cbfad8df234da52d11324a33ba460d767e496e3ac5d78f5afd",
+      "bytes": 7177
+    },
+    "freellmapi/cloudflare/src/agent-core/contracts.ts": {
+      "sha256": "d87403bf076c04e77352e56d742f69276194477ca8514eabcd978ae5938cb699",
+      "bytes": 16160
+    },
+    "freellmapi/cloudflare/src/agent-core/events.ts": {
+      "sha256": "cef13294524eb75156ba5a81ac5554757f21211bc9cb221b8a9ae458fae395fa",
+      "bytes": 4088
+    },
+    "freellmapi/cloudflare/src/agent-core/freepi-caller.ts": {
+      "sha256": "d9d65fa6cbbfbf9b5a69fb1c26c0bb83355f8b1e8e3d791afacfc08f3fa0fb74",
+      "bytes": 18900
+    },
+    "freellmapi/cloudflare/src/agent-core/index.ts": {
+      "sha256": "7fccbe5af963a35de6e97b80df0fd7a6d3ab57e260e62b5d7b1a1c12eb31cb53",
+      "bytes": 767
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-analysis.ts": {
+      "sha256": "7ea0013c6f5adbfca42ba8162b36196f272292b6c8fb58c0fb92a1c645bb6fb4",
+      "bytes": 6135
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-contracts.ts": {
+      "sha256": "61ff9450beea279507c0c6583d62cfe2984c195ced7615fd8e019d54a19929dc",
+      "bytes": 18098
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-engine.ts": {
+      "sha256": "ca4d0528dcb76f0f8a6c412f4ebac8460aa48a3803dedd531883d05e7012a813",
+      "bytes": 4881
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-model.ts": {
+      "sha256": "5b84e8861a409abf8a987ce31f35ddc570384cbb5e646921e6ef6b634092009d",
+      "bytes": 4269
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-specification.ts": {
+      "sha256": "9e3e221f8a812cfd9a5250f2ef546e9534217a8bde3dc7efbe039fdf6bd62ffa",
+      "bytes": 7220
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-store.ts": {
+      "sha256": "7454b3e0049607b1fdbdf95360fa36a6fae53a2e2dfea191991c239aa2f0daeb",
+      "bytes": 41080
+    },
+    "freellmapi/cloudflare/src/agent-core/mission-supervisor.ts": {
+      "sha256": "6202edf9138ac94e4dacf43e00c68dfea012998776e89784db3209a7862fe3c6",
+      "bytes": 58362
+    },
+    "freellmapi/cloudflare/src/agent-core/native-tools.ts": {
+      "sha256": "263591a3741a6a5237904d9ededd3c5ee3dc0add2c08b1e1b485f98d86f14208",
+      "bytes": 9009
+    },
+    "freellmapi/cloudflare/src/agent-core/personas.ts": {
+      "sha256": "c472267fecd7011de41ab89d8506fb73845cb4ae491bcb7726d6e13b1fb2815d",
+      "bytes": 41181
+    },
+    "freellmapi/cloudflare/src/agent-core/plan-validation.ts": {
+      "sha256": "7b961c4653e83a7ef5f717d589c742fe65158fd966f427f051b7a29b8c49d696",
+      "bytes": 18951
+    },
+    "freellmapi/cloudflare/src/agent-core/planner.ts": {
+      "sha256": "3910807f27051ffe6508f43ae9719eb34c52ff87cd8dad2b4dc2e93596f36f9b",
+      "bytes": 16884
+    },
+    "freellmapi/cloudflare/src/agent-core/prompt-engine.ts": {
+      "sha256": "833e23e36697e86c6bea3ad9f0040ebfe69df25b9d4c01348b8331953e56717d",
+      "bytes": 8251
+    },
+    "freellmapi/cloudflare/src/agent-core/prompt-registry.ts": {
+      "sha256": "cd53310d227a2e7c9fbbc67d3a8e13bef29670d4df315e6c24f39110f0a89624",
+      "bytes": 5033
+    },
+    "freellmapi/cloudflare/src/agent-core/shared-memory.ts": {
+      "sha256": "1f63a4def415bf834a1476c05a7fc13c5f8d4bacd401d83f340ac34963fb28aa",
+      "bytes": 5386
+    },
+    "freellmapi/cloudflare/src/agent-core/team-orchestrator.ts": {
+      "sha256": "04646831ee061f370181f48ee1094d1474cd4ecfab2e9a859925a0b65a4b687a",
+      "bytes": 115941
+    },
+    "freellmapi/cloudflare/src/agent-core/tool-preflight.ts": {
+      "sha256": "87c8f91b8d7316b5d8b9b10d1c52192a6f47b74f8b09d17cb1b8eb414532a89b",
+      "bytes": 5543
+    },
+    "freellmapi/cloudflare/src/agent-socket.ts": {
+      "sha256": "7c336d5c928fe4e8d31b907571715f832220d94572bbf5dac9b20bac4eb40034",
+      "bytes": 19187
+    },
+    "freellmapi/cloudflare/src/agents/orchestrator.ts": {
+      "sha256": "479542abae3178214aaf83dfeabd5abe5bacc775985e1a418628bd48b5260799",
+      "bytes": 8826
+    },
+    "freellmapi/cloudflare/src/api-tuning.ts": {
+      "sha256": "662d1f3470250b5f4f163f76b0c3452b460eeffceb73f002668ded40bf83b99b",
+      "bytes": 5781
+    },
+    "freellmapi/cloudflare/src/attachment.ts": {
+      "sha256": "f1644396369ee620b70b5a556c42f45de253ab91d2962c8b4a688de4a490ed3d",
+      "bytes": 12069
+    },
+    "freellmapi/cloudflare/src/bridge-hub.ts": {
+      "sha256": "81c8e786f3b5b351aa4371aa555dbc0cc7f754131884e07051e535d5cb604d45",
+      "bytes": 28328
+    },
+    "freellmapi/cloudflare/src/chat.ts": {
+      "sha256": "8616bec3e5f377c87c259492f6bd19172bd2eb8daba695e16cd40785f4a48227",
+      "bytes": 15945
+    },
+    "freellmapi/cloudflare/src/connect/adapters.ts": {
+      "sha256": "96e932bbba42560f6c4f7142d847322459e4c3d15af769dfd3cb9c9378193f37",
+      "bytes": 10962
+    },
+    "freellmapi/cloudflare/src/connect/api.ts": {
+      "sha256": "cf425903c23c5fd8d24d90eafd4010c7ffeb6ca4222dbdea5985a790f826927c",
+      "bytes": 30336
+    },
+    "freellmapi/cloudflare/src/connect/audit.ts": {
+      "sha256": "59a5fcaf0621140e4b0a5a8668aa4cac798bb35b1000458e775c3ea8e430a6cb",
+      "bytes": 1988
+    },
+    "freellmapi/cloudflare/src/connect/capabilities.ts": {
+      "sha256": "06ccc1879f0a4b9e45a8a4a72ad74bfb4d446dd53fd3b53ec6a7c898812c20a7",
+      "bytes": 9083
+    },
+    "freellmapi/cloudflare/src/connect/connection-manager.ts": {
+      "sha256": "7193898d14bcc03408eae1b1bd280ed9f87bc875b2406c5ea681797db104eae1",
+      "bytes": 34681
+    },
+    "freellmapi/cloudflare/src/connect/connectors/adobe-firefly.ts": {
+      "sha256": "fb08a5a8ad562c074f4c070fbb48ca04c2da849df100ece7ab9d9511667e52d4",
+      "bytes": 10082
+    },
+    "freellmapi/cloudflare/src/connect/connectors/browser-login.ts": {
+      "sha256": "59ffbe95dab24323c675171d80251b2f51279c2d8644d1fe046ae84f810d7e2e",
+      "bytes": 7643
+    },
+    "freellmapi/cloudflare/src/connect/connectors/cli.ts": {
+      "sha256": "e6a59868ea6dbaf29ebbd26c09f06446b20d37a36835601eb09c4f129a6c19d0",
+      "bytes": 8947
+    },
+    "freellmapi/cloudflare/src/connect/connectors/cloudflare.ts": {
+      "sha256": "c8f3a020a19b4ae2afc3248b6a9d9cb755292a902d3e2f2c2ca0a1b8c62f1fa5",
+      "bytes": 26692
+    },
+    "freellmapi/cloudflare/src/connect/connectors/failure.ts": {
+      "sha256": "6dc3c22fc3f22ab878044cab2a1ead612da2b2ac0dec8235fd2529852e4dcc84",
+      "bytes": 841
+    },
+    "freellmapi/cloudflare/src/connect/connectors/generic-http.ts": {
+      "sha256": "78bbe873d7b207a11ff2c7fdd62889a23fc8acda37c1ea482a8654bf3e4a5757",
+      "bytes": 23140
+    },
+    "freellmapi/cloudflare/src/connect/connectors/github.ts": {
+      "sha256": "6a7a3e66fd6592dc058fdd8750adf64fa0a4f68a1535a3b6ca8f62331c3c2d98",
+      "bytes": 36236
+    },
+    "freellmapi/cloudflare/src/connect/connectors/http.ts": {
+      "sha256": "1957330a70e97d93101f4961983c5d5cd20f4adda33cad20ead509639f0b1b2d",
+      "bytes": 15418
+    },
+    "freellmapi/cloudflare/src/connect/connectors/index.ts": {
+      "sha256": "7ef833b296ce7784ae412a3ddeb304778e1bcfc1b062cad279521d5fac4eab44",
+      "bytes": 6259
+    },
+    "freellmapi/cloudflare/src/connect/connectors/mcp.ts": {
+      "sha256": "b387b14673f7e42c7128cf099cc45308f22da2c17d8a9cbf86d8fd171eeca4da",
+      "bytes": 12860
+    },
+    "freellmapi/cloudflare/src/connect/connectors/openconnector.ts": {
+      "sha256": "a12691131c22c40387c95677dd5574f5d9b471a9858c065306972c1df55128e5",
+      "bytes": 12507
+    },
+    "freellmapi/cloudflare/src/connect/connectors/render.ts": {
+      "sha256": "20593ee75370fe765d08ee1d9d0e00898099345edfd6ef5c50301f70b228606b",
+      "bytes": 9987
+    },
+    "freellmapi/cloudflare/src/connect/connectors/ssh-sftp.ts": {
+      "sha256": "592862b768f449235933713892573177c6f61feac69c03715977b984e2a18755",
+      "bytes": 17220
+    },
+    "freellmapi/cloudflare/src/connect/connectors/telebothost.ts": {
+      "sha256": "44221f3579d01aa50b8e4495eef35d7a5105b9abdf52bcf8ae340e7e7850c6a0",
+      "bytes": 10061
+    },
+    "freellmapi/cloudflare/src/connect/connectors/telegram-bot.ts": {
+      "sha256": "65b2c88a28677f1f11a3596b41f5ad439f2a0fced9ae0e6fa020e349842acda1",
+      "bytes": 8685
+    },
+    "freellmapi/cloudflare/src/connect/connectors/telegram-mtproto.ts": {
+      "sha256": "ffc9e68805d0801bfacfb73cadaec9271052c8e09d837f1902f053172841e095",
+      "bytes": 7675
+    },
+    "freellmapi/cloudflare/src/connect/connectors/vercel.ts": {
+      "sha256": "5a4b2fec99d9b60da8761044dafa8de8dec6f24164f6c7ef871d142ec0018fce",
+      "bytes": 10893
+    },
+    "freellmapi/cloudflare/src/connect/contracts.ts": {
+      "sha256": "b7e9dfcb9bb388778bd822cf5ce4c5864fe4425dc2760160c73f09c9ae756a1a",
+      "bytes": 7774
+    },
+    "freellmapi/cloudflare/src/connect/discovery.ts": {
+      "sha256": "d60c63481180f4b24d8b01aa761325fb00c53407bf007d0fdd30450db5784290",
+      "bytes": 21682
+    },
+    "freellmapi/cloudflare/src/connect/executor.ts": {
+      "sha256": "edcb2062719382370e9e31f8b96405507dfa6fcc6381267b5d87dfa8684334d0",
+      "bytes": 23789
+    },
+    "freellmapi/cloudflare/src/connect/gateway.ts": {
+      "sha256": "dac99621f0eb42a52c976ec3798f8a4a2f06854cbdeaa3392ba234ff3f06cd70",
+      "bytes": 5093
+    },
+    "freellmapi/cloudflare/src/connect/index.ts": {
+      "sha256": "bf00c5440021f8f0220865d0f6cf60c5b695e79602d916c996156fe8341a0c70",
+      "bytes": 2696
+    },
+    "freellmapi/cloudflare/src/connect/intelligence.ts": {
+      "sha256": "e3660adb0c57c93269bef8693b5ab3f5c4edce202c2190a5c89bdb7e3f739473",
+      "bytes": 14250
+    },
+    "freellmapi/cloudflare/src/connect/intent.ts": {
+      "sha256": "e8e80583c3e0ad0ae56c3c0d102febecdf17a8d79449325bda959413c5b1849f",
+      "bytes": 10054
+    },
+    "freellmapi/cloudflare/src/connect/lifecycle.ts": {
+      "sha256": "140d5fbd1def58a17b5f2f6bed95b32e3526cf0678090431b14dde14c0d00fec",
+      "bytes": 8811
+    },
+    "freellmapi/cloudflare/src/connect/methods.ts": {
+      "sha256": "d36aa213af8f0817d4426bc2f3692d2d75c250a0e1c21425b3213b84ed9bc999",
+      "bytes": 14645
+    },
+    "freellmapi/cloudflare/src/connect/permissions.ts": {
+      "sha256": "c91c434deaca57247734af31da49fefc75784ce911aeffaaf31cb2a0ccf83686",
+      "bytes": 3558
+    },
+    "freellmapi/cloudflare/src/connect/recovery.ts": {
+      "sha256": "5f5a81361a317428352ef9ac2bea79376618f5325f09cd2bcb1d8b75040ff341",
+      "bytes": 10949
+    },
+    "freellmapi/cloudflare/src/connect/registry.ts": {
+      "sha256": "08b720a367daf0cd865eb1977ce43bba62a65d35a4123e2693fd5930e5d87bf7",
+      "bytes": 5715
+    },
+    "freellmapi/cloudflare/src/connect/requests.ts": {
+      "sha256": "748a592a01c22ee48ee3cd59032188d238c9176a8207e0e641218d6dfa155d6c",
+      "bytes": 13214
+    },
+    "freellmapi/cloudflare/src/connect/schema.ts": {
+      "sha256": "e86440d8a01e2ceffbd074dafb0776a34eaaa1aa8906ba32279a27579e157e41",
+      "bytes": 3124
+    },
+    "freellmapi/cloudflare/src/connect/ssh/protocol.ts": {
+      "sha256": "87af1a640312cdaa045789fd6f058036549529efd8f638e3f550350e1b20405d",
+      "bytes": 41573
+    },
+    "freellmapi/cloudflare/src/connect/ssh/sftp.ts": {
+      "sha256": "05638027ec8be3217a891d105d1b81c5761d30ff4183e7e4943f91ff33615d40",
+      "bytes": 12546
+    },
+    "freellmapi/cloudflare/src/connect/store.ts": {
+      "sha256": "0c43998048fa8fb9a0716b481204c473cf890307fb880a0d187809042a22d55e",
+      "bytes": 26273
+    },
+    "freellmapi/cloudflare/src/connect/tool-runtime.ts": {
+      "sha256": "731e6bfa2f55d3e49f6002e1fcc3a9ebf5e46925a1addd267c05ed3fa73b3f4e",
+      "bytes": 15600
+    },
+    "freellmapi/cloudflare/src/connect/vault.ts": {
+      "sha256": "783710a6ca9140def0b14030215a80da6d83b482c5d5760afda4fe9c64dd4b57",
+      "bytes": 6306
+    },
+    "freellmapi/cloudflare/src/connect/verification.ts": {
+      "sha256": "9a6936cccf111b84d737c5c981cd5966053a9d366103b5a523093c41f45ee187",
+      "bytes": 6552
+    },
+    "freellmapi/cloudflare/src/crypto.ts": {
+      "sha256": "d8b84146b39bd29f3b6c14e3b2c942f05dc0657cb3ebdfb6fc8455947f437e99",
+      "bytes": 2657
+    },
+    "freellmapi/cloudflare/src/mission-read.ts": {
+      "sha256": "dab2fd591621d92ddf27adac57a88f270fb0a8641859397568ef5fb9a7fa4432",
+      "bytes": 13176
+    },
+    "freellmapi/cloudflare/src/model-client.ts": {
+      "sha256": "97d4fab6e676c8130a1f82fb6d7b61137bd2ea8dd45f987d2c8956f25f0e4037",
+      "bytes": 9360
+    },
+    "freellmapi/cloudflare/src/neuromesh/acceptance.ts": {
+      "sha256": "05e28241fde388d29e48645c85a3daa2f1e410022b6a165c20b8d4459580fe10",
+      "bytes": 3369
+    },
+    "freellmapi/cloudflare/src/neuromesh/adaptive-plan.ts": {
+      "sha256": "77a35dfcb6298c6319a7c3b48a3f752cbfbd111ee255972140f2277c3da7e7ad",
+      "bytes": 19068
+    },
+    "freellmapi/cloudflare/src/neuromesh/agent-runner-adapter.ts": {
+      "sha256": "92a7f8a56b33e7ef3311b18513a83e4cbc78a26233327d7f850b52313c504a79",
+      "bytes": 8105
+    },
+    "freellmapi/cloudflare/src/neuromesh/capability-probe.ts": {
+      "sha256": "8517d89ae6192dc2ececc1c622597377900b2617e2d7468bddd5174528b59cf3",
+      "bytes": 12018
+    },
+    "freellmapi/cloudflare/src/neuromesh/checkpoint.ts": {
+      "sha256": "812bd19218853f550a637ce39eb89af126a32efe1ddbc784a07d00f97435016a",
+      "bytes": 9429
+    },
+    "freellmapi/cloudflare/src/neuromesh/collective.ts": {
+      "sha256": "df4bac72048036610e7c87a63f5e93b3b54eb869998506953848b03cd1a62606",
+      "bytes": 4419
+    },
+    "freellmapi/cloudflare/src/neuromesh/failure-classification.ts": {
+      "sha256": "e8ff7a934d6162b78e3afba2ece26e0f5cdec930a7e5ce2f26e51916275e52e2",
+      "bytes": 1883
+    },
+    "freellmapi/cloudflare/src/neuromesh/host.ts": {
+      "sha256": "b5b47e85c3610d6ac9859758bf92699560fd6ff6309370c307902837f78632c6",
+      "bytes": 59118
+    },
+    "freellmapi/cloudflare/src/neuromesh/index.ts": {
+      "sha256": "db14871715f02a039181864fb2071bb1795f1f814c1bde82aaed98fcd9f8fd21",
+      "bytes": 1332
+    },
+    "freellmapi/cloudflare/src/neuromesh/model-provider-adapter.ts": {
+      "sha256": "ecc14ed94726963f539997d5d7fbdbe9c2be50b25eb5f4933afd2db8ebf1ea95",
+      "bytes": 4790
+    },
+    "freellmapi/cloudflare/src/neuromesh/organization.ts": {
+      "sha256": "8ce8add5fc36b82b534219d7c71b164c4cde2136395e50bde45402c682bfab89",
+      "bytes": 9837
+    },
+    "freellmapi/cloudflare/src/neuromesh/persistence-adapter.ts": {
+      "sha256": "d086e2ecbb5b7bf735081257774853998aea04e9cc4510f7345c27327b342e98",
+      "bytes": 15041
+    },
+    "freellmapi/cloudflare/src/neuromesh/routes.ts": {
+      "sha256": "9a70755fbf3578b9f242e4d2aaf05fcb0a36667292d65e516ec315d7a42cb99f",
+      "bytes": 7881
+    },
+    "freellmapi/cloudflare/src/neuromesh/synthesis-adapter.ts": {
+      "sha256": "2a838da8e42a79e68e2d41edb2c8532412661460feadb2ef9eea6cbbcc316d23",
+      "bytes": 5298
+    },
+    "freellmapi/cloudflare/src/neuromesh/telemetry.ts": {
+      "sha256": "4f7b52100fa256725db35e40d96ad77bd6ee5fa90cb6b3bdc3958cfffce0283d",
+      "bytes": 5307
+    },
+    "freellmapi/cloudflare/src/neuromesh/types.ts": {
+      "sha256": "eaaa6579c96a1dacf88ab68c35e02279d44e5758c6be32ef866b4ca803066baf",
+      "bytes": 3228
+    },
+    "freellmapi/cloudflare/src/neuromesh/verifier-adapter.ts": {
+      "sha256": "1f96218788250f76faf4d0f52ca20d2d36dbb1805ec657cde6b608891fdd8fc7",
+      "bytes": 3783
+    },
+    "freellmapi/cloudflare/src/orchestrator.ts": {
+      "sha256": "7c4c71da9e058407d4cd5ec2635cbb73cf89dd7a17cd4f36cfc2886125ec3dd4",
+      "bytes": 14395
+    },
+    "freellmapi/cloudflare/src/preview-proxy.ts": {
+      "sha256": "224c7cf151508b88136255d164391ae871edfa534e96a5da3630ba39f4eb81ec",
+      "bytes": 11064
+    },
+    "freellmapi/cloudflare/src/providers/adapter.ts": {
+      "sha256": "0112a2c3639a536c6aa61c718d04cadd7fbed76950e15f83b9daa81e2f75d04f",
+      "bytes": 6248
+    },
+    "freellmapi/cloudflare/src/providers/freepi-bridge.ts": {
+      "sha256": "812d65aca00216fb0258c0857b1233deacba85e90c94a17117b5600827f4db46",
+      "bytes": 7081
+    },
+    "freellmapi/cloudflare/src/providers/freepi.ts": {
+      "sha256": "f8ce5e0a0ca6cba667d600667f72144415b2f4115c9c8c65f123e18757eaae2c",
+      "bytes": 2427
+    },
+    "freellmapi/cloudflare/src/providers.ts": {
+      "sha256": "51e76fcfec6b1c37ce90d435af5435703f3bd60e5e4d244dd21a210aaa4da806",
+      "bytes": 4669
+    },
+    "freellmapi/cloudflare/src/resources/manager.ts": {
+      "sha256": "83209cefa8f180d380085b350099b51265d3d642b3147778aee498fa88bc064b",
+      "bytes": 8680
+    },
+    "freellmapi/cloudflare/src/runtime-api.ts": {
+      "sha256": "14c367754bbc9a84428d16e389ef25a291afc0d01671c35fe0ab7092473d2f98",
+      "bytes": 8364
+    },
+    "freellmapi/cloudflare/src/tools/bridge-fs.ts": {
+      "sha256": "61fad1502da9fb2cf80dd6ae2b9edc2a86e7288e02bd88c839d49b10505f1647",
+      "bytes": 6183
+    },
+    "freellmapi/cloudflare/src/tools/destination-policy.d.mts": {
+      "sha256": "db7ef77df3968f97735b08df3c9d4576d0eccdf09f29fbfd08dabf3163a53b27",
+      "bytes": 1004
+    },
+    "freellmapi/cloudflare/src/tools/destination-policy.mjs": {
+      "sha256": "f29ddecef19501d1d4773e376d8078fc137e6f6c21f1688a6130603a701ccdc0",
+      "bytes": 7735
+    },
+    "freellmapi/cloudflare/src/tools/gateway.ts": {
+      "sha256": "36dc3fc30458f5e99e4e4ecc56d4857d19b475407407745392cdbf97d9a1d129",
+      "bytes": 3777
+    },
+    "freellmapi/cloudflare/src/tools/media-type.d.mts": {
+      "sha256": "c75afafa51b3f1392c3d3e80a0dbe00f799a7c7f734a91e384388505152a6d43",
+      "bytes": 1410
+    },
+    "freellmapi/cloudflare/src/tools/media-type.mjs": {
+      "sha256": "275c0bdc0f59daa0c732cd58821ae72f456012c2d87e1f71cfc1f0e65064dcb8",
+      "bytes": 13604
+    },
+    "freellmapi/cloudflare/src/tools/protocol.ts": {
+      "sha256": "7122bcea122ccef3301206afd11bea8b91434454b27d419b5d3dc16cf1b00c56",
+      "bytes": 3445
+    },
+    "freellmapi/cloudflare/src/tools/registry.ts": {
+      "sha256": "882562b9d723acd1f98889dc09c3fa2049b041d99141c28c548e02ecafd5f088",
+      "bytes": 38825
+    },
+    "freellmapi/cloudflare/src/tools/runtime.ts": {
+      "sha256": "1c0cc1b48bdf8589c2da81658c45c883b3c8f3094fd601a9df650f6b85c6a94f",
+      "bytes": 3671
+    },
+    "freellmapi/cloudflare/src/tools/workspace.ts": {
+      "sha256": "b802defd7d1c262159ef3d8e05e074fe5306637d4b7e7f7ed6f6eccd87104f3b",
+      "bytes": 11535
+    },
+    "freellmapi/cloudflare/src/watchdog.ts": {
+      "sha256": "9129ceff1415837e7077e5ddea12c09df5b770c5860eba9b16977316e6783073",
+      "bytes": 2150
+    },
+    "freellmapi/cloudflare/src/worker.ts": {
+      "sha256": "501d377c6ee80a6e7a27e58cd41856357732d29bd69e901b67156b6d1b0fb2c6",
+      "bytes": 52548
+    },
+    "freellmapi/cloudflare/src/workspace-editor.ts": {
+      "sha256": "39252a39fbb9832c5452ce6c0c4f6ba9ed4fba46123fb7dd8cd5cacf32657a8d",
+      "bytes": 18696
+    },
+    "freellmapi/cloudflare/tests/adapter.test.ts": {
+      "sha256": "59ac843fa8df6f1f0d0af2a0ecc41285c9d6a5a65d1e053e67a5de571336ed12",
+      "bytes": 846
+    },
+    "freellmapi/cloudflare/tests/agent-registry.test.ts": {
+      "sha256": "7ee402ecf716eb6c690d70965d1a93d5d140e7d8e63bd09dec90c383ce9fb46e",
+      "bytes": 4888
+    },
+    "freellmapi/cloudflare/tests/agent-socket-routes.test.ts": {
+      "sha256": "3e277dcbecd46c176d871a36791fa3f674738898c819153610cbb5a540813cd3",
+      "bytes": 10739
+    },
+    "freellmapi/cloudflare/tests/agent-socket.test.ts": {
+      "sha256": "b5e309c53351c667e8024e9459177e64218377cca6211f11e853a99ab8f556dd",
+      "bytes": 18120
+    },
+    "freellmapi/cloudflare/tests/api-tuning-tool.test.ts": {
+      "sha256": "cb3138feeaa3f770a7e8396c51a2fd50062217a7871057b95b56e31de1ed9171",
+      "bytes": 5183
+    },
+    "freellmapi/cloudflare/tests/api-tuning.test.ts": {
+      "sha256": "35b52302e205626edc9217663ebcc265588b1b926edc4f3018bc8b55cd4e483a",
+      "bytes": 5489
+    },
+    "freellmapi/cloudflare/tests/attachments.test.ts": {
+      "sha256": "a158af8679dc442c278b81b29e527023d89e701d3da77724ac2e33e17da9657c",
+      "bytes": 16366
+    },
+    "freellmapi/cloudflare/tests/attempt-deadline-propagation.test.ts": {
+      "sha256": "58f5c834ba5122206349f985673a0e5a26679cd1fac2a331214217a634040870",
+      "bytes": 13809
+    },
+    "freellmapi/cloudflare/tests/bridge-engines.d.ts": {
+      "sha256": "bad5be33761458271387a6850ffd19dcfaafb183c75e7bdbfafa8df10e2fd7ed",
+      "bytes": 838
+    },
+    "freellmapi/cloudflare/tests/bridge-hub-runtimes.test.ts": {
+      "sha256": "a3700eb34c02d227d07963cf09b4940d24e0ea2ae4226dc6fadba2fdb087975c",
+      "bytes": 5739
+    },
+    "freellmapi/cloudflare/tests/bridge-hub-socket.test.ts": {
+      "sha256": "61a04e70fb6cb34248e07a8fd0f60ca12db1aad8cb0caf57c9641572e54ea972",
+      "bytes": 4753
+    },
+    "freellmapi/cloudflare/tests/bridge-hub.test.ts": {
+      "sha256": "e24d4a536f3a93cdc9c9295f85759b502d9fd7fabd86efa9ad121f4dbf4b6e4a",
+      "bytes": 4208
+    },
+    "freellmapi/cloudflare/tests/connect-create-idempotency.test.ts": {
+      "sha256": "41647d55aea5f1ae6212814e9e721683d7699721fee0328e61fb86fd04b4421b",
+      "bytes": 6194
+    },
+    "freellmapi/cloudflare/tests/connect-fetch-receiver.test.ts": {
+      "sha256": "49d8ce760932f9a829bc8723e3f1baceee2789ae5ff6a8cddd7754025487f9d3",
+      "bytes": 6556
+    },
+    "freellmapi/cloudflare/tests/contracts.test.ts": {
+      "sha256": "d0d1d8bc13d00ac044c35fc49ad8c522d33a91d6c25b1d50077db3e802570ed9",
+      "bytes": 3880
+    },
+    "freellmapi/cloudflare/tests/destination-policy.test.ts": {
+      "sha256": "72f16bfd3e7e6322e18dc6e58225e94076092d039ea55e77d694aa8d689f62cd",
+      "bytes": 4575
+    },
+    "freellmapi/cloudflare/tests/filesystem-tools.test.ts": {
+      "sha256": "20f9bcaee5bb8425ff91e49cbcf9ea1615a3a0e7730dd60ae8def15f6e23b4b0",
+      "bytes": 9405
+    },
+    "freellmapi/cloudflare/tests/fixtures/expense-tracker-specification.json": {
+      "sha256": "e8d9357128ea9207dd8a3a1027ab526e745c31d102ed56868d5f5a4b436028d2",
+      "bytes": 31308
+    },
+    "freellmapi/cloudflare/tests/gateway.test.ts": {
+      "sha256": "5b037008e64e7776db1cc4e9dea94ccfee538f5f73306bcac8afc54994bec814",
+      "bytes": 3447
+    },
+    "freellmapi/cloudflare/tests/mission-artifact-delivery.test.ts": {
+      "sha256": "0aa4d650b73124cec4305b02a800dc532d80d85abe80a5928eb9b9d3cd9b66f1",
+      "bytes": 10566
+    },
+    "freellmapi/cloudflare/tests/mission-contracts.test.ts": {
+      "sha256": "8badfedbb2fd8a7608b38bb5ef8eb7e3b55167f3311d172eb7d4119a62e3df0b",
+      "bytes": 6186
+    },
+    "freellmapi/cloudflare/tests/mission-phase-c.test.ts": {
+      "sha256": "e720561dc71e08db410bb9a6720e55869c02fe163845faa6a489a19c6cde3cd5",
+      "bytes": 19034
+    },
+    "freellmapi/cloudflare/tests/mission-planner-integration.test.ts": {
+      "sha256": "8cef3b522b5d0c7535102925cf43555063712cc651b715315f3fc7874e749e7a",
+      "bytes": 15428
+    },
+    "freellmapi/cloudflare/tests/mission-schema.test.ts": {
+      "sha256": "9911af72c2ca13b4c4d39b7d3a6183bb034bd2065366499fcc56eaf9b4bd1c77",
+      "bytes": 3313
+    },
+    "freellmapi/cloudflare/tests/module-bridge.test.ts": {
+      "sha256": "0a3d7bc9c3c87d5474dd409213a5488df7f9417f45c3984e90c0f645288ed6bb",
+      "bytes": 8039
+    },
+    "freellmapi/cloudflare/tests/native-tools.test.ts": {
+      "sha256": "fcf9969cd6588663c19aad51f511ec1f674488296bcbbfc5b51b69727500c3f7",
+      "bytes": 23535
+    },
+    "freellmapi/cloudflare/tests/neuromesh-acceptance.test.ts": {
+      "sha256": "cdb16c5286ab311bbb218375b2b77bd98b80c343cf8fde3eff86b9b694a748e7",
+      "bytes": 1948
+    },
+    "freellmapi/cloudflare/tests/neuromesh-collective.test.ts": {
+      "sha256": "452647bbb240f885722ede358fc6b6304804b1c136cccd469c0c1c24c932cf59",
+      "bytes": 6490
+    },
+    "freellmapi/cloudflare/tests/neuromesh-host.test.ts": {
+      "sha256": "07b88819438fbbd28191e66ad353e165608239860d4b191e944a3610b7d39a51",
+      "bytes": 38574
+    },
+    "freellmapi/cloudflare/tests/neuromesh-synthesis.test.ts": {
+      "sha256": "5bd282789d7185c0c09e57892f425e0eed12848798dd933788fae652754a5150",
+      "bytes": 10032
+    },
+    "freellmapi/cloudflare/tests/orchestrator-approval.test.ts": {
+      "sha256": "3ce3c08b9b3aa6a42fc959f98298ba2d2321644e6be038ea440d2d16ca6127cd",
+      "bytes": 3764
+    },
+    "freellmapi/cloudflare/tests/orchestrator-budget.test.ts": {
+      "sha256": "98c9240f7a690e061bf15c87891635ead716a010cf0b7a1715725286f2cea929",
+      "bytes": 7392
+    },
+    "freellmapi/cloudflare/tests/personas.test.ts": {
+      "sha256": "fc5b664fc8a9bd36d982c71d0a5f32626398679daa485eddde31d5fabd644f31",
+      "bytes": 8266
+    },
+    "freellmapi/cloudflare/tests/phase-e-supervisor.test.ts": {
+      "sha256": "d73c54e28063eb5bf897a6187c1793ce18927fc068d5ce569c74b514765d966a",
+      "bytes": 37534
+    },
+    "freellmapi/cloudflare/tests/phase-e-worker-integration.test.ts": {
+      "sha256": "b23fc9717469af442a8d3890633871b95b2fb56139711af5b6e921a3b94db6b3",
+      "bytes": 11170
+    },
+    "freellmapi/cloudflare/tests/phase-f-mission-recovery.test.ts": {
+      "sha256": "8ac162b8245939160120e3d1a83c0ef35e1236e30f8213d6df1c6f20041b186f",
+      "bytes": 21204
+    },
+    "freellmapi/cloudflare/tests/phase-g-mission-read-api.test.ts": {
+      "sha256": "43669ac485ee2e3bbfa241d84863367073c7cbd3ed9112b53ba032cdb9cda8be",
+      "bytes": 21419
+    },
+    "freellmapi/cloudflare/tests/phase-g3-paused-at.test.ts": {
+      "sha256": "6fe348a27ddab50605457fa6328781d039cd145dec48adb985bc54ae099d9988",
+      "bytes": 5546
+    },
+    "freellmapi/cloudflare/tests/phase1-storm-connect.test.ts": {
+      "sha256": "8b40bcac8420506e9a76108734dbb238359511ba9802a0f88c6d840e49e86053",
+      "bytes": 27620
+    },
+    "freellmapi/cloudflare/tests/phase2-connector-agent.test.ts": {
+      "sha256": "eae85c9822b4a820785ab35626ed98b2bfcf97c2697441aaede37e05972f7c27",
+      "bytes": 17788
+    },
+    "freellmapi/cloudflare/tests/phase2-storm-connectors.test.ts": {
+      "sha256": "4cc66a4625a7d15492495cfb65748d439e5dafe04456df4ba1dd0642a046e5ab",
+      "bytes": 39213
+    },
+    "freellmapi/cloudflare/tests/phase3-storm-agents.test.ts": {
+      "sha256": "dbc4498f27a100b506a4755aeecbc942fc629455d80feab7971a3d45a2a83c8d",
+      "bytes": 18036
+    },
+    "freellmapi/cloudflare/tests/phase3a-connect-lifecycle.test.ts": {
+      "sha256": "2bbe60ee9236660a3948a412fb2108464aae94f9e424cdacdd69018eab3ea960",
+      "bytes": 23577
+    },
+    "freellmapi/cloudflare/tests/phase3b-connect-intelligence.test.ts": {
+      "sha256": "9656bbff4fed473ab0f273b896e448a7b302a286f4d6646cf42cc220fd6e0c03",
+      "bytes": 27741
+    },
+    "freellmapi/cloudflare/tests/phase4-connection-method-persistence.test.ts": {
+      "sha256": "46b74a5346ae4660078ed8afed98c16618ce2fa65b2373f5e881e5506a408da1",
+      "bytes": 6924
+    },
+    "freellmapi/cloudflare/tests/phase4-connection-request-resolution.test.ts": {
+      "sha256": "54ab2b0f5c5f6d6422592c9c03f1072fbcb70ed4edfa13cf72a715753a1b2a01",
+      "bytes": 4731
+    },
+    "freellmapi/cloudflare/tests/phase4-connections-center.test.ts": {
+      "sha256": "27183bf26d04f70d6eb4d763377b7bd065876ee9a512d3dfb80658bc5cddad73",
+      "bytes": 10932
+    },
+    "freellmapi/cloudflare/tests/phase4-mcp.test.ts": {
+      "sha256": "642d963a92b12c4e0020983475162129393d3a9b33db19d1853f8b2d70e5c83e",
+      "bytes": 8740
+    },
+    "freellmapi/cloudflare/tests/phase4-multi-service-connectors.test.ts": {
+      "sha256": "71211d10a96500a99b1056649e3283251d616d4aa582d0b472671ae91ea14dbd",
+      "bytes": 11184
+    },
+    "freellmapi/cloudflare/tests/phase4-openconnector.test.ts": {
+      "sha256": "4b403a9a513f698cdf0b7af7a4f366883d39e9f9d94f9149b90f3c994059b34d",
+      "bytes": 7240
+    },
+    "freellmapi/cloudflare/tests/phase4-runtime-sources.test.ts": {
+      "sha256": "98ca188ec58dfdc80708bbacb8729d967850c8c44b21bed7f1bdc1fc70dce449",
+      "bytes": 6248
+    },
+    "freellmapi/cloudflare/tests/phase5-inline-connection-requests.test.ts": {
+      "sha256": "8375c3d7240bb8349ec71eff5bdd27534a1aeea509bc8998e4e7d89b71db7cb3",
+      "bytes": 11871
+    },
+    "freellmapi/cloudflare/tests/phase6-connection-protocol.test.ts": {
+      "sha256": "e9e87b91fae98c599997e8a948c18ec2b63c30e249c4e3ca0d9e30352b32272f",
+      "bytes": 4014
+    },
+    "freellmapi/cloudflare/tests/phase7-connection-discovery.test.ts": {
+      "sha256": "26f74ee0c9c397eaa7db7cf745e3532ff9df06a395af9187f505faa5be95e6cb",
+      "bytes": 11986
+    },
+    "freellmapi/cloudflare/tests/phase8-parallel-mission.test.ts": {
+      "sha256": "cfa9eaa0900e2c9b94b0d720a8a483c1701a91eb2c5fc7eb79c7e90fe3a46cc6",
+      "bytes": 12976
+    },
+    "freellmapi/cloudflare/tests/phase9-migration-consistency.test.ts": {
+      "sha256": "8484987dc067cc945790c0f385b88b3f50d21df1ed7a83395b66411d37e6fd54",
+      "bytes": 2887
+    },
+    "freellmapi/cloudflare/tests/phase9-resume-lease.test.ts": {
+      "sha256": "b6b8afe17fd356685e592b3a0c83833cda251de6681ea0a4ca8aa77dcb4654f5",
+      "bytes": 9043
+    },
+    "freellmapi/cloudflare/tests/phase9-runtime-concurrency.test.ts": {
+      "sha256": "71e83a6e74b650ddc2bcf72daae2beedc7bc3a577ddc0e996c3198b5fb2feb81",
+      "bytes": 12559
+    },
+    "freellmapi/cloudflare/tests/plan-repair-regression.test.ts": {
+      "sha256": "ac9cfd3dc73a4ab3218086a3542a302200153665553dec141c30afb03d2d90db",
+      "bytes": 16191
+    },
+    "freellmapi/cloudflare/tests/plan-validation-phase-d.test.ts": {
+      "sha256": "2b91eb1ac81ed85596625089e7451ca456df864df84553afa62716fed00de6f3",
+      "bytes": 17409
+    },
+    "freellmapi/cloudflare/tests/resource-allowlist-wiring.test.ts": {
+      "sha256": "2a0ff7b9b4906881795afdf1fec33d92f0fbcbbe0c0541ef7295d3ebd859b273",
+      "bytes": 4654
+    },
+    "freellmapi/cloudflare/tests/run-budget-approval.test.ts": {
+      "sha256": "aa3f36289f95e5bcfb0be2c943699b89b73a968840d1c63364cd12766868443b",
+      "bytes": 12636
+    },
+    "freellmapi/cloudflare/tests/runtime-routes.test.ts": {
+      "sha256": "042ccc5cfabb9de1319826c4409ac1e3ba30a099e6811d94ef283643b0cd3859",
+      "bytes": 7579
+    },
+    "freellmapi/cloudflare/tests/ssh-sftp-loopback.test.ts": {
+      "sha256": "ce80a71a9bcf7006784f838ec4099e7585b3f53760cb38b8a6c444ee4548edb3",
+      "bytes": 10516
+    },
+    "freellmapi/cloudflare/tests/task-timeout-cancellation.test.ts": {
+      "sha256": "9d9e9beb84b764fdb631a4dc43b465ee58ddcb20c5762f120cc01e258b82b902",
+      "bytes": 10543
+    },
+    "freellmapi/cloudflare/tests/task-timeout-rootfix.test.ts": {
+      "sha256": "98979b8c1c61bf866d49a44be4a7a2e73eddb5cfa487908127c252f992efe53b",
+      "bytes": 14705
+    },
+    "freellmapi/cloudflare/tests/team-orchestrator.test.ts": {
+      "sha256": "19e7728f4a4bb95b4c9e8365102122c8a88a7c183e0a245570e4a2a67565d9bb",
+      "bytes": 39617
+    },
+    "freellmapi/cloudflare/tests/team-run-default-route.test.ts": {
+      "sha256": "ea3c4b084a20493c96d53fd3aabe54f55212304829171f1047cf07741276751b",
+      "bytes": 4612
+    },
+    "freellmapi/cloudflare/tests/team-tool-budget.test.ts": {
+      "sha256": "493ac863e83a7348401396436ffc395701bf8fbbf0309f5214607412ad068016",
+      "bytes": 10174
+    },
+    "freellmapi/cloudflare/tests/tool-preflight.test.ts": {
+      "sha256": "71a05c7e70dee9ef911f9f53ecc8c29f2fec80afaa0803cdf50b58b32378d098",
+      "bytes": 2419
+    },
+    "freellmapi/cloudflare/tests/tool-resource-preflight.test.ts": {
+      "sha256": "256d80681e7a534d0efcf08460951719be70ee8141c6e15bee3371a7ce4bd670",
+      "bytes": 4904
+    },
+    "freellmapi/cloudflare/tests/watchdog-route.test.ts": {
+      "sha256": "f1afca3a71bf4ec7cda383119f1a53dd4057b9e0f38df8df7976873142618538",
+      "bytes": 4491
+    },
+    "freellmapi/bridge/bridge.mjs": {
+      "sha256": "19e7bd9890f0eebe4c08241b87e7e1e144300ef3f9378bc6e4101dca2fca30af",
+      "bytes": 34227
+    },
+    "freellmapi/bridge/browser-ops.d.mts": {
+      "sha256": "ad736c401d872cde12cabbe6d4ea130184e1e9091529b21880159d8900e74d9e",
+      "bytes": 1134
+    },
+    "freellmapi/bridge/browser-ops.mjs": {
+      "sha256": "cf93b85a49eb86bf2f21b432023d92a725bbdd4c9b95be94e9008134bf10048d",
+      "bytes": 12553
+    },
+    "freellmapi/bridge/e2e-ui-check.txt": {
+      "sha256": "7eaae628514faad40b7a75018a72e457404bab99a31d7792cd261d22da9a025e",
+      "bytes": 13
+    },
+    "freellmapi/bridge/e2e-ws-check.txt": {
+      "sha256": "fc9a30477dec0273eedb3fc0c1cb8a376a7fa0fc04bbc075d95ba14cfc7d3049",
+      "bytes": 14
+    },
+    "freellmapi/bridge/fs-ops.mjs": {
+      "sha256": "ac6503ba2457cbfd0e6ab6d8c6501bfacab15287ba1522646045c6161c8190ff",
+      "bytes": 17450
+    },
+    "freellmapi/bridge/login-form.html": {
+      "sha256": "b94455f36454a7ce94bc8f70e8ef47cd4ddb002169de68365807851e57d6794c",
+      "bytes": 8755
+    },
+    "freellmapi/bridge/module-ops.d.mts": {
+      "sha256": "7df41d3d39c006e2b5c7ac088d4b6e4227f32e2b7d64e561d6144a9f98e827ba",
+      "bytes": 1462
+    },
+    "freellmapi/bridge/module-ops.mjs": {
+      "sha256": "b76c5dbe4d5c6859980a5f0b7ac259c2d8f3fe06a68abf254a20c42420420302",
+      "bytes": 7945
+    },
+    "freellmapi/bridge/package-lock.json": {
+      "sha256": "032a4e1e5cb10bdc26cc3fd1f569357f5e038d55f48c8c2a671e26702497cb84",
+      "bytes": 20670
+    },
+    "freellmapi/bridge/package.json": {
+      "sha256": "f42ecc186dd164849ee9d9461cf354d67fbb8ae8152be6ade52925e8613f1017",
+      "bytes": 376
+    },
+    "freellmapi/bridge/preview-ops.mjs": {
+      "sha256": "b0fd7ad12a0fe6e9ccadadff507a54181e641735324fb281aacb307c9b71a2fb",
+      "bytes": 27448
+    },
+    "freellmapi/bridge/runtime-ops.mjs": {
+      "sha256": "c7c4d5df84232cd36e32113efc04bf5f434156a44b4273d55cad316f70d16e8e",
+      "bytes": 12508
+    },
+    "freellmapi/bridge/telegram-ops.mjs": {
+      "sha256": "c44b82a589105ebdde8b5bec2692ff9a6b00b8e3942a0ab0143e584c6c262d36",
+      "bytes": 10970
+    },
+    "freellmapi/bridge/tests/browser-ops.test.mjs": {
+      "sha256": "6ad0917502b519d16c010849919e87ed857d884b39c3659135f9fb961e73fdab",
+      "bytes": 4402
+    },
+    "freellmapi/bridge/tests/cancel-message.test.mjs": {
+      "sha256": "bdf8c229b78e9417c0956417ae59ac832bff2bf995ff661c6b1aae98363bf833",
+      "bytes": 1365
+    },
+    "freellmapi/bridge/tests/cancel-semantics.test.mjs": {
+      "sha256": "31925bc1f7684b3df159f3e5a0a95ac93396c396cb892fd27e989369342e8f5a",
+      "bytes": 1204
+    },
+    "freellmapi/bridge/tests/media-ops.test.mjs": {
+      "sha256": "bf53dfd579e535f05e9e93a284c1225c2e8d33368bc32841cfdb25f40fdd5035",
+      "bytes": 4714
+    },
+    "freellmapi/bridge/tests/module-ops.test.mjs": {
+      "sha256": "e3e913696e229e62c4491e7b1b079b081285ab898cd2bb56486965920ae233fd",
+      "bytes": 5544
+    },
+    "freellmapi/bridge/tests/package.json": {
+      "sha256": "665401bed5e4b582e69d7ef2711d44d0c715d6d2dd08a5a37782e4d030cfb160",
+      "bytes": 43
+    },
+    "freellmapi/bridge/tests/parse-reply.test.mjs": {
+      "sha256": "722b92c47a45a03a4ef6fe196741a472f7ec30ef78f2b0ac6bec1e3535308016",
+      "bytes": 7500
+    },
+    "freellmapi/bridge/tests/preview-recovery.test.mjs": {
+      "sha256": "885638e1623b4331e4a831acd2e585b4610ef68b739a670f490ea45f9e8c38e5",
+      "bytes": 9580
+    },
+    "freellmapi/bridge/tests/preview-static.test.mjs": {
+      "sha256": "ec723070231b28ee374fcc2d9c830187becaa0f596d03ab723db8a2bb22cb290",
+      "bytes": 3149
+    },
+    "freellmapi/bridge/tests/run-all.mjs": {
+      "sha256": "d47eb3497f0af4aa8cee7d162832fe47848586d18da361e6277509db2b493c9f",
+      "bytes": 1103
+    },
+    "freellmapi/bridge/tests/runtime-ops.test.mjs": {
+      "sha256": "93e0d737171c927e90257ea19e7fefab1b00ffda16e5d62eb3c48ecd96ae7c74",
+      "bytes": 5495
+    },
+    "freellmapi/bridge/tests/session-gone.test.mjs": {
+      "sha256": "95827af8624f3c8bcd7f1d5c6acc9a48a2364cc9b832eb070add8e3a83a6af4f",
+      "bytes": 1120
+    },
+    "freellmapi/bridge/tests/transcript-baseline.test.mjs": {
+      "sha256": "a5459e6814cbb4315d48c725ce87f50028d3721282ce6518e379309661826637",
+      "bytes": 1486
+    },
+    "freellmapi/bridge/tests/watchdog-config.test.mjs": {
+      "sha256": "5cc6b748b65a5007ff30ff41fde31230d352498bc9385a892326ee63f16aa89c",
+      "bytes": 2007
+    },
+    "freellmapi/bridge/tests/watchdog-core.test.mjs": {
+      "sha256": "c9720e232dc40220efc39ae6a5ed57566c77482e5bce8d7c95b0a6da6e008282",
+      "bytes": 10332
+    },
+    "freellmapi/bridge/watchdog/core.mjs": {
+      "sha256": "38d2daa861699929e936f0b95e3dfb65fc7dca3a586e645317a11e63cb5fabc3",
+      "bytes": 10849
+    },
+    "freellmapi/bridge/watchdog/index.mjs": {
+      "sha256": "eae1e5fd579e24f02ab32886e06aa3d3fa1276f93bc8ceb2ee22ec92d7146d98",
+      "bytes": 6776
+    },
+    "freellmapi/bridge/watchdog/runtime.mjs": {
+      "sha256": "27066a45ce8cbbf7f565e75017dcdce86c0471527cbd1998170af7d93e9d611f",
+      "bytes": 13119
+    },
+    "freellmapi/bridge/watchdog/util.mjs": {
+      "sha256": "8ab73073d91d084bb981cec7c4c39063c3fb26b491fa635356c605413fa63c32",
+      "bytes": 2069
+    },
+    "freellmapi/cli/LICENSE": {
+      "sha256": "d32d45dfea4847f158db264ae8afb67f1a390e4f28cf18bf088a564f44c7f0b9",
+      "bytes": 1071
+    },
+    "freellmapi/cli/README.md": {
+      "sha256": "d0d920bc5841416c78487f8b2b876d610ce19a12d50c189ac181c64c942d2e26",
+      "bytes": 4951
+    },
+    "freellmapi/cli/eslint.config.js": {
+      "sha256": "4d69aa060f18d48f21a529235cfd17c247c57294d0eb332f4a41c6fbd53485e9",
+      "bytes": 724
+    },
+    "freellmapi/cli/package.json": {
+      "sha256": "5b0ccda90eb32ca2f0932a5bbb52890e74a74f972a225a2d6a5c018f0a21769f",
+      "bytes": 1734
+    },
+    "freellmapi/cli/src/__snapshots__/tools.test.ts.snap": {
+      "sha256": "ccc31267405b86f06c81282f3f3c77d9f22431b7967e7522f34795fcfcaf0161",
+      "bytes": 31651
+    },
+    "freellmapi/cli/src/config-files.test.ts": {
+      "sha256": "3f663079893c6f707a7ddd3fdba93cfeaf719898ac1d545184177f1d99448f1d",
+      "bytes": 22567
+    },
+    "freellmapi/cli/src/config-files.ts": {
+      "sha256": "ccf87a380621c7277a33ece96291e52a6da8c619143014efa7b2684470c8e75c",
+      "bytes": 19101
+    },
+    "freellmapi/cli/src/detect.test.ts": {
+      "sha256": "1453b675435abf14bed6b963c8de8fe7fbee70d4a95a585b5c6795aa59cfdfc2",
+      "bytes": 3148
+    },
+    "freellmapi/cli/src/detect.ts": {
+      "sha256": "f2430cd0ea11848ea1d1fa3df4e330c571b91cd7ac92aed9306d2c67cce3da83",
+      "bytes": 3502
+    },
+    "freellmapi/cli/src/doctor.test.ts": {
+      "sha256": "910126eccbb2c04a08ea2b13756a50ebc038d99a35e61e6ffc6d3f0094f272b4",
+      "bytes": 17047
+    },
+    "freellmapi/cli/src/doctor.ts": {
+      "sha256": "4d3d48012c42c253fab9353ce8476fe9d44bd0ff7321d47d21096de49dfceba9",
+      "bytes": 18748
+    },
+    "freellmapi/cli/src/index.test.ts": {
+      "sha256": "c685834a0c83e41abcee08a1cb2515a22333b561f37e07111add804e0e1a956a",
+      "bytes": 12228
+    },
+    "freellmapi/cli/src/index.ts": {
+      "sha256": "5b0334b21ee3198dcaaa191b4cbfc52ffa177b073a626fdfde98e9873810f03b",
+      "bytes": 21501
+    },
+    "freellmapi/cli/src/keys.test.ts": {
+      "sha256": "97de2721b513e2dc67ee8cf1405540734d003bae115ebf3f9a19d0ef490736ea",
+      "bytes": 10699
+    },
+    "freellmapi/cli/src/keys.ts": {
+      "sha256": "ff795c372d5ac3c690a5411e41500b2cc11cc7be1d0ac85b01dcc14458a3fdae",
+      "bytes": 8810
+    },
+    "freellmapi/cli/src/models.test.ts": {
+      "sha256": "abf1131d544c9aefc83914ba731c5f6ae571c741a55c8421591b37f2140e94d8",
+      "bytes": 3417
+    },
+    "freellmapi/cli/src/models.ts": {
+      "sha256": "143cb814761ce551fac839bb3d7c09d368a466a863f746b685d16240b3fa1a72",
+      "bytes": 3415
+    },
+    "freellmapi/cli/src/tools.test.ts": {
+      "sha256": "fdb0dda09923e23cda1b1accb26e6e7590a9bb71a58135bf000e863b73ae4631",
+      "bytes": 40061
+    },
+    "freellmapi/cli/src/tools.ts": {
+      "sha256": "185c1c628429f6504381a70da77dbc585b097384c09e8795def797d83407bd82",
+      "bytes": 52357
+    },
+    "freellmapi/cli/src/types.ts": {
+      "sha256": "bc07ae98cc2c20ae1ab79ee477386857e87900f261f4d6990ff1967df3b42809",
+      "bytes": 1948
+    },
+    "freellmapi/cli/tools.json": {
+      "sha256": "eb1f322df8e747542429e2d0f977cb3a73089e7995daef7277c3d4e6b453bd91",
+      "bytes": 4174
+    },
+    "freellmapi/cli/tsconfig.json": {
+      "sha256": "771a17045c57f533f0c0b38b9a4c5c6cbad32c6f05b6a2c8b6acd245d4c463bf",
+      "bytes": 406
+    },
+    "freellmapi/client/.gitignore": {
+      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "bytes": 253
+    },
+    "freellmapi/client/README.md": {
+      "sha256": "8dc9e0ee2281acb3324624fbe6eb7e1377cc626f616ea4dc90e3a90ae094374d",
+      "bytes": 2425
+    },
+    "freellmapi/client/components.json": {
+      "sha256": "156858e2da20785ac0f1853580c7e34d5b8496f519e8839d2176e85947d4f779",
+      "bytes": 515
+    },
+    "freellmapi/client/dev/mockApi.ts": {
+      "sha256": "b43a95339bd22a6e149411a5da30bab0b7be83ad8ca9b40f4d3c9e4a55fab4d9",
+      "bytes": 8374
+    },
+    "freellmapi/client/eslint.config.js": {
+      "sha256": "4efe97b16d1200fac0eaf07aa00930a8668b1f96a0be1891ace8c1e712ff0ccb",
+      "bytes": 616
+    },
+    "freellmapi/client/index.html": {
+      "sha256": "8297a64075d26b00e6d645d070932b9e4e97d14f5c4f3b6b93b2ef07bcdb5a5b",
+      "bytes": 1474
+    },
+    "freellmapi/client/package.json": {
+      "sha256": "9a4d23c9d6f4eb847169e86c59391de3e0fc7f8d79d7ffc3cd15b5e2a9a5191c",
+      "bytes": 1645
+    },
+    "freellmapi/client/public/calculator.html": {
+      "sha256": "23109ae9e8ccb33ed55702709859c8d9d7b6558ed3a1d9cdfbfa9bec5904534f",
+      "bytes": 11399
+    },
+    "freellmapi/client/public/favicon.svg": {
+      "sha256": "2e03899abef98f9172a7c7d0462a77424422d1ff87c29ae185b0b4961ff4e290",
+      "bytes": 549
+    },
+    "freellmapi/client/public/icons.svg": {
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "bytes": 5031
+    },
+    "freellmapi/client/public/login-form.html": {
+      "sha256": "e85e33d3e6e88c4777c86841b4c61e80c9e1069d738b6eefd604036202d7a5f6",
+      "bytes": 14179
+    },
+    "freellmapi/client/public/login-glass.html": {
+      "sha256": "a1a59d801f294c06842da8ab2d1798deefd67e45c8d9b9a5a9789b46797c02cd",
+      "bytes": 17353
+    },
+    "freellmapi/client/public/login-otp.html": {
+      "sha256": "0268d528414dafe79af7d3ef3ca11840a408299b06df531727a565ae8b487071",
+      "bytes": 22062
+    },
+    "freellmapi/client/public/login.html": {
+      "sha256": "8f7b370bad119c1bb83696104e35715ed6a43a02e38ff7393a04972ffd805ec5",
+      "bytes": 14027
+    },
+    "freellmapi/client/public/simple-form.html": {
+      "sha256": "2936ce69f33331cdc683eb7e8f1d2cc157c13cf6d726390a856d2e176a2945df",
+      "bytes": 7164
+    },
+    "freellmapi/client/scripts/check-i18n.mjs": {
+      "sha256": "22f7c8b797b6865a545ca94902477d5a77b46dcbcaaa07327f5c1fb10ddd5b31",
+      "bytes": 3395
+    },
+    "freellmapi/client/src/App.test.ts": {
+      "sha256": "abcde37f2ce891c7f382643a9bf8c3053fbb23561b31372c5c11f0f179007a38",
+      "bytes": 1892
+    },
+    "freellmapi/client/src/App.tsx": {
+      "sha256": "8f7589c4220dcbbf7fd4fd5b036e7c66cea7bd14c4efde69a345258a1d202ea8",
+      "bytes": 23223
+    },
+    "freellmapi/client/src/assets/vite.svg": {
+      "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+      "bytes": 8709
+    },
+    "freellmapi/client/src/components/agent-icons.tsx": {
+      "sha256": "7a8798cbd34b5e550d9d72503fc07c0aa47e46deb9a66bb1344b66599c5af0b9",
+      "bytes": 29679
+    },
+    "freellmapi/client/src/components/api-usage.tsx": {
+      "sha256": "5c71f6179b51031b5b13025fb57a51eeb462790e62f84a77286a5d7fe3447f5d",
+      "bytes": 1158
+    },
+    "freellmapi/client/src/components/auth-gate.desktop-browser.test.tsx": {
+      "sha256": "f6ec1bad184b8206106460889c244468635ca6bb3e13b4d357fbe6c4810de79a",
+      "bytes": 3250
+    },
+    "freellmapi/client/src/components/auth-gate.desktop.test.tsx": {
+      "sha256": "102aed6c08f0a59c141112a19c1a67e13155242c407bf283567b9cc1c52db2f3",
+      "bytes": 6334
+    },
+    "freellmapi/client/src/components/auth-gate.login-identifier.test.tsx": {
+      "sha256": "28c1181594737fcdda2c953ba9e7dd0f91f022a46ee3d530c5c34f14d5e1b4c4",
+      "bytes": 4107
+    },
+    "freellmapi/client/src/components/auth-gate.reset-signs-in.test.tsx": {
+      "sha256": "12ffe72c4242a6fdebd843892e4533cd245e9b02e44df2ce8c1286f51adade83",
+      "bytes": 4634
+    },
+    "freellmapi/client/src/components/auth-gate.tsx": {
+      "sha256": "ec9553ef0e2b82e7a888695d8627183ac1e547550f14355a90419c41dd60dc3e",
+      "bytes": 23417
+    },
+    "freellmapi/client/src/components/chain-manager.test.ts": {
+      "sha256": "c932ef66a63b5cc029331bbf950d1e9b3d974cf5f763ea2f144cbab3b5bc4877",
+      "bytes": 5681
+    },
+    "freellmapi/client/src/components/chain-manager.tsx": {
+      "sha256": "9923b6f983a33c98088c116896ec2a02945fc270cd047b9c13f374d978cebe06",
+      "bytes": 16151
+    },
+    "freellmapi/client/src/components/code-block.tsx": {
+      "sha256": "fe850781a9bde468eb9de938761a359d1fd6804f2ddb59a7a0c3968dd9738d92",
+      "bytes": 854
+    },
+    "freellmapi/client/src/components/command-palette-state.ts": {
+      "sha256": "078ad6ae11561c8885885e15db5a41cd55d5a67deacd5e0f1d81bdcee3b508c5",
+      "bytes": 171
+    },
+    "freellmapi/client/src/components/command-palette.tsx": {
+      "sha256": "d759058b8a1a806546f20c930f0ea3db20c7afb747da027b51e31324e616a0b6",
+      "bytes": 11871
+    },
+    "freellmapi/client/src/components/confirm-button.tsx": {
+      "sha256": "0085f1a511a4565023509ba3b572c00fbfa5090c5b4aa05a8e689555d07d8ee3",
+      "bytes": 2408
+    },
+    "freellmapi/client/src/components/copy-button.tsx": {
+      "sha256": "a194456ef180fbb41c33b0002a3cae9146d6eec603d52b7da24db281c4b4cb63",
+      "bytes": 1472
+    },
+    "freellmapi/client/src/components/custom-weights-popover.tsx": {
+      "sha256": "e51deae98dd5b73d158669689c84615ae4c38888def34cc2a40271495b39b73a",
+      "bytes": 4515
+    },
+    "freellmapi/client/src/components/decision-models.test.tsx": {
+      "sha256": "12dcc570237a8ec41e0a2a7da2f4dba23f1458fd949826a3dcc303bffe4f5707",
+      "bytes": 5783
+    },
+    "freellmapi/client/src/components/decision-models.tsx": {
+      "sha256": "12a5cfc520bfdc31c58bdb7d0443165b432eaccc542c6ae668f99e4c0b75c1d8",
+      "bytes": 11207
+    },
+    "freellmapi/client/src/components/decision-routing-popover.test.tsx": {
+      "sha256": "6cfcf0e84ac62ca1b9d459ecf6bec5f5e2fa50120e3d3928bb7cb0df7e6809b0",
+      "bytes": 7289
+    },
+    "freellmapi/client/src/components/decision-routing-popover.tsx": {
+      "sha256": "e87bf4cc495c5b39793b46498f2d2c34d2927fbb096e87b1437286714e798158",
+      "bytes": 7949
+    },
+    "freellmapi/client/src/components/empty-state.tsx": {
+      "sha256": "225066dc66bd1125a3c4caefd489bda1d87c03f968e335ef14f4088184a8f502",
+      "bytes": 981
+    },
+    "freellmapi/client/src/components/error-boundary.tsx": {
+      "sha256": "0b45d59d3820e1370d4b954a0082019f081d7defe634e357118aaf5163af7ba9",
+      "bytes": 2153
+    },
+    "freellmapi/client/src/components/floating-bar.tsx": {
+      "sha256": "a800dd775106fd9a086127da4b96535d2104fdee05b399e887fdb2cd6540f0ef",
+      "bytes": 1071
+    },
+    "freellmapi/client/src/components/getting-started.test.tsx": {
+      "sha256": "caf1c0e13795595af587f4a68fe647d8963b66e542ba845a98ca0c34d5404b29",
+      "bytes": 2837
+    },
+    "freellmapi/client/src/components/getting-started.tsx": {
+      "sha256": "ecf93e7fd1a6a8d772665747a2a3d19746a1c57f409ccb2878ebd00ffa5b294a",
+      "bytes": 6788
+    },
+    "freellmapi/client/src/components/keys/add-endpoint-key-dialog.tsx": {
+      "sha256": "b922982af948ace980406cda00629acbafdcc6804889185f5cdb2ea683efdb06",
+      "bytes": 3824
+    },
+    "freellmapi/client/src/components/keys/add-key-dialog.tsx": {
+      "sha256": "5e63e4d82a375969903c76f379600400f85bad4212a41540725c7bea713b87eb",
+      "bytes": 3913
+    },
+    "freellmapi/client/src/components/keys/add-key-form.test.tsx": {
+      "sha256": "ff79ffe43d5ef81975fc04966f39d2623037f97a899e4693d6ba7220045580ae",
+      "bytes": 7817
+    },
+    "freellmapi/client/src/components/keys/add-key-form.tsx": {
+      "sha256": "a4e3cac6c0863aa63ccfee03d184a3a0055ad022c885e6dc4b93068a47671dcc",
+      "bytes": 15956
+    },
+    "freellmapi/client/src/components/keys/add-model-dialog.test.tsx": {
+      "sha256": "8049f3bfe8c3138135045b9e08144ec276203ff5217810b8cfed65bcc162fac2",
+      "bytes": 3934
+    },
+    "freellmapi/client/src/components/keys/add-model-dialog.tsx": {
+      "sha256": "8da4e3d6781939bf74fe1e9c96ca00dd4f128500d43ff0910eeaf7732c147cf7",
+      "bytes": 14352
+    },
+    "freellmapi/client/src/components/keys/agent-compatibility-section.tsx": {
+      "sha256": "a3e97f39cf4f441c172b9ea5c96bad3cdcbb63d9222d82f0cbdd098d9b34a332",
+      "bytes": 10254
+    },
+    "freellmapi/client/src/components/keys/anthropic-section.tsx": {
+      "sha256": "194ff0964219393e4e0535e5c9c06f443ef27fa894b285f943585ed1ad7120b2",
+      "bytes": 4819
+    },
+    "freellmapi/client/src/components/keys/apinex-checkin-notice.test.tsx": {
+      "sha256": "c74fac97c20cedba01d7252ed63230ef735c2f0a449567afbd030c5da4d0c6ea",
+      "bytes": 2700
+    },
+    "freellmapi/client/src/components/keys/apinex-checkin-notice.tsx": {
+      "sha256": "70fe6f61f116584533ca8d908c976c31d1284fca43d01016962f645e6665faa3",
+      "bytes": 964
+    },
+    "freellmapi/client/src/components/keys/backups-section.tsx": {
+      "sha256": "93abe9bce15ee5ea6b32ef57ad7e122b48bd26fe51238de060c8fdae77e67030",
+      "bytes": 14021
+    },
+    "freellmapi/client/src/components/keys/cap-usage.ts": {
+      "sha256": "d1247e01d75845a83cdf6ed28a96ce88c85035e0c290cfcee0b407112865b5de",
+      "bytes": 475
+    },
+    "freellmapi/client/src/components/keys/client-profiles-section.tsx": {
+      "sha256": "a6dd6809b60ad3ca6f1a7ed3725ab0c6f87087b176ce3de3be3a0035fafc7792",
+      "bytes": 7302
+    },
+    "freellmapi/client/src/components/keys/copy-key-dialog.tsx": {
+      "sha256": "2411ccf55f44b63392d54f273c7c18a50afbf80f090947e4a4379b9efd82e814",
+      "bytes": 4815
+    },
+    "freellmapi/client/src/components/keys/custom-provider-section.modalities.test.tsx": {
+      "sha256": "df818d1f91bf7024d3aff73f587de798fbfa77622828d1bd3126738db9fe4760",
+      "bytes": 5035
+    },
+    "freellmapi/client/src/components/keys/custom-provider-section.test.tsx": {
+      "sha256": "9edff3873a00c3651c77d4246b9aa9c3cdd6e7278a5915e3649796b246936509",
+      "bytes": 3711
+    },
+    "freellmapi/client/src/components/keys/custom-provider-section.tsx": {
+      "sha256": "7aaaafe77b81eec9b5150e81e047f4790ed320b6473bc0d9efd598d355a24f86",
+      "bytes": 13314
+    },
+    "freellmapi/client/src/components/keys/discover-models-dialog.tsx": {
+      "sha256": "7fb5ebcd9bac92b4008c5f9fef87497d240a78403c8ace1d6115b1f3310426b0",
+      "bytes": 10623
+    },
+    "freellmapi/client/src/components/keys/edit-key-dialog.test.tsx": {
+      "sha256": "8cc9654fa7c2cd21535d456fea532d07bb4ab9401fd0230a64738e576d7229f5",
+      "bytes": 11745
+    },
+    "freellmapi/client/src/components/keys/edit-key-dialog.tsx": {
+      "sha256": "283ee3240ae2a01beaa468b55e0e19ee5d7248caccac2e99dc683db9362ab4e8",
+      "bytes": 15299
+    },
+    "freellmapi/client/src/components/keys/edit-models-dialog.tsx": {
+      "sha256": "04b6b8a0217d9056f7ef0dcd7e856f7749774822c219cfd2af70f6ece7aac0b1",
+      "bytes": 7731
+    },
+    "freellmapi/client/src/components/keys/export-keys-dialog.tsx": {
+      "sha256": "1f7947d5b251e7405f37b3465cad37c7c43f5d6e1363d2a41fd50a85ce07539a",
+      "bytes": 8798
+    },
+    "freellmapi/client/src/components/keys/group-label-field.tsx": {
+      "sha256": "9b17d3f137c5c59cefd956f7aa9cb9a5102fe75457947a0f7b00b63126674e83",
+      "bytes": 1715
+    },
+    "freellmapi/client/src/components/keys/import-keys-section.tsx": {
+      "sha256": "1841f482f9eb7d180b1cd4254bfa7d4d24bae37aea3977fde6781310e4129a8a",
+      "bytes": 11700
+    },
+    "freellmapi/client/src/components/keys/keyless-notice.test.tsx": {
+      "sha256": "63c79f1a5e7408f87793c3ceca3e1c7949bf72ac25fd4b0697ff37f9667a7d93",
+      "bytes": 3462
+    },
+    "freellmapi/client/src/components/keys/keyless-notice.tsx": {
+      "sha256": "850e4b8f129d20715510f775f976556e159db800ae8e8dfd02e68539b4cc6c22",
+      "bytes": 2347
+    },
+    "freellmapi/client/src/components/keys/model-scope-dialog.tsx": {
+      "sha256": "01463e2aaad3915f32629498e7ddc75db42a3ab7edd88540e94ddcc0afb62cde",
+      "bytes": 5312
+    },
+    "freellmapi/client/src/components/keys/model-select-dialog.tsx": {
+      "sha256": "f6cab6e9c1aa4e5108184ee1c2b5bf059211aa17afa62b67d54d0a317cf7e2df",
+      "bytes": 6537
+    },
+    "freellmapi/client/src/components/keys/provider-checklist-section.tsx": {
+      "sha256": "da0697588774560698ee71e57345dd4ccc5a9c9f35c1c89b6eb931305838ca45",
+      "bytes": 5463
+    },
+    "freellmapi/client/src/components/keys/provider-checklist-signup.test.tsx": {
+      "sha256": "d05b728a15255a888b85165532d78074ad3376c49005c15ae9cc05c4eeb4ecc4",
+      "bytes": 4085
+    },
+    "freellmapi/client/src/components/keys/provider-list-add-another-key.test.tsx": {
+      "sha256": "34a81455fea18e61cbc0a7dde068224daff9712bb9ca302c3ca583278c23e925",
+      "bytes": 4250
+    },
+    "freellmapi/client/src/components/keys/provider-list-balance.test.tsx": {
+      "sha256": "6ab948d9cee14a804a8a17b0c82f5bee95b78d7c20dd783f8141de574c72ee96",
+      "bytes": 5804
+    },
+    "freellmapi/client/src/components/keys/provider-list-search.test.tsx": {
+      "sha256": "52908a610d723e2a309edeb3983270c3e7796dd899872727a5dd894b1f419c4e",
+      "bytes": 4153
+    },
+    "freellmapi/client/src/components/keys/provider-list-status-filter.test.tsx": {
+      "sha256": "d429f9ba9a719f8689dd6e52715576e5cf9c42139f180e77e9d3f167dc2b67ad",
+      "bytes": 6469
+    },
+    "freellmapi/client/src/components/keys/provider-list.tsx": {
+      "sha256": "0c556dae905494b857b30320be0c4dd54c1394fe1f152347b796b6ca0b6636f7",
+      "bytes": 59358
+    },
+    "freellmapi/client/src/components/keys/provider-visibility.test.tsx": {
+      "sha256": "9b8d2deec0d5ac7fb32414602be297bbe3bc909a8137e0502d887337471fcb5b",
+      "bytes": 4520
+    },
+    "freellmapi/client/src/components/keys/proxy-settings-section.tsx": {
+      "sha256": "63e767fc7a95538367d167929b0d5f38aa7c9b66be0023c23ff351ea879465f4",
+      "bytes": 12501
+    },
+    "freellmapi/client/src/components/keys/quota-balance.ts": {
+      "sha256": "9e5c209f695ac899ab96d1721101dc5b095fa7ebdecc4e493112b43c2050bd1e",
+      "bytes": 2185
+    },
+    "freellmapi/client/src/components/keys/quota-outlook-section.tsx": {
+      "sha256": "4d66b7068cb443130a5e2d197184485394d129b475e2688ce4546d96e4e7bc94",
+      "bytes": 7784
+    },
+    "freellmapi/client/src/components/keys/quota-signals-section.test.tsx": {
+      "sha256": "302515468f0bb5542e5f4701828ad9db7714772bf88551263352e3a336176ba5",
+      "bytes": 8460
+    },
+    "freellmapi/client/src/components/keys/quota-signals-section.tsx": {
+      "sha256": "2cdea7033c44fc615390b807013a507fb8baa7eada7c7dde94533468c91a73fc",
+      "bytes": 3236
+    },
+    "freellmapi/client/src/components/keys/search-readiness-cache.test.tsx": {
+      "sha256": "69795c485c701063f226f988a577a172d9a4a1ad02f1bdb8a510f94944805ba0",
+      "bytes": 5908
+    },
+    "freellmapi/client/src/components/keys/shared.tsx": {
+      "sha256": "16e81f9e647b3449ecc308e9032cb50f9c1ab4bac0f6541c8e02d29d39702843",
+      "bytes": 13681
+    },
+    "freellmapi/client/src/components/keys/test-models-dialog.test.tsx": {
+      "sha256": "3709f2f6d21eb946e9f3bc3980a8b3ac95d2e2389d6a4703c3f0f44e084fcef9",
+      "bytes": 6650
+    },
+    "freellmapi/client/src/components/keys/test-models-dialog.tsx": {
+      "sha256": "d672e62fe7893705896dbe1944e104489b5e56a8262aef0d61f9665d6302a49c",
+      "bytes": 8422
+    },
+    "freellmapi/client/src/components/keys/unified-key-section.test.tsx": {
+      "sha256": "2b5164b044f48cb4600878f6308993f5b8a581a99d91e2c3d847c21614d732f5",
+      "bytes": 5134
+    },
+    "freellmapi/client/src/components/keys/unified-key-section.tsx": {
+      "sha256": "b557c2edaf1bff8c609eca027497ea7ac86873cfcda1bfd817b10c978a71da4a",
+      "bytes": 6182
+    },
+    "freellmapi/client/src/components/login-form.test.tsx": {
+      "sha256": "6360ac6f35c8fa078571744ae166dd6cb31c2e6e75bd3b2fc54aa3226454ed07",
+      "bytes": 5404
+    },
+    "freellmapi/client/src/components/login-form.tsx": {
+      "sha256": "b4c979d0b985e496b89b702f49cd798fef36c250156554439309fe913c3a0a9f",
+      "bytes": 7131
+    },
+    "freellmapi/client/src/components/markdown.tsx": {
+      "sha256": "2a9e9e4ed1f6d57f0a6e9afc6cb0aaef53a664fc0755dc810db21e9c0aa0fa7e",
+      "bytes": 6679
+    },
+    "freellmapi/client/src/components/media-models.tsx": {
+      "sha256": "119d2f7428d5555a39234799c2c1e144f762e26cbcef5f02dda7186484b99060",
+      "bytes": 10457
+    },
+    "freellmapi/client/src/components/model-combobox.tsx": {
+      "sha256": "8fadedbe94bfb52cda3d2c938434c5c00610296161361a906a3291e9770e88bf",
+      "bytes": 6929
+    },
+    "freellmapi/client/src/components/model-maker-icon.tsx": {
+      "sha256": "e34de0b36aedab1fdbe21a21a45eae35e1c4a4bb99373c7c14681f208896a20a",
+      "bytes": 1989
+    },
+    "freellmapi/client/src/components/model-table.range-bar.test.tsx": {
+      "sha256": "6035d33f1b220c45a21f92bc6649b8420928964fa5f9f927a7aebcfc42abe8d8",
+      "bytes": 1838
+    },
+    "freellmapi/client/src/components/model-table.rank.test.tsx": {
+      "sha256": "362e65ed6eea2f5fc0526554e24b68e709348125fac02691463b846c08e4ab3f",
+      "bytes": 6937
+    },
+    "freellmapi/client/src/components/model-table.tsx": {
+      "sha256": "f02c0f3fd42b730ee7e3005d2656aad688564df78af8c17decfa1a25d1a97433",
+      "bytes": 25224
+    },
+    "freellmapi/client/src/components/models-tabs.tsx": {
+      "sha256": "bb8e3fdf585859025e558ad427ac59ec6d958062342b61ce964e9824f34965c1",
+      "bytes": 1735
+    },
+    "freellmapi/client/src/components/new-build-prompt.tsx": {
+      "sha256": "5d43e6bd2b62d368609fb37f5383702e7eb4e8d6ff5d32fdd844dc0a7c756da5",
+      "bytes": 2645
+    },
+    "freellmapi/client/src/components/page-header.tsx": {
+      "sha256": "a262e46d5e424af571aca87727cef25caed1aa7461b7e0a5b0731ddc26ea9461",
+      "bytes": 707
+    },
+    "freellmapi/client/src/components/peak-hours-controls.tsx": {
+      "sha256": "44c95f1e85a5ce23cd5c1d80e6dab0df4eb77509942c90aafe0bf72b7aee1f3c",
+      "bytes": 4958
+    },
+    "freellmapi/client/src/components/penalty-inspector.tsx": {
+      "sha256": "1aa679ed7e440647a329d5351f6bc92ca98e552c13e9ba6e5b4cf009d494b9ae",
+      "bytes": 10466
+    },
+    "freellmapi/client/src/components/playground/artifact-panel.tsx": {
+      "sha256": "029050674d6578e6b301b36544c7b855d4a3615d38f872d6e3a6e67f05a6dee0",
+      "bytes": 8927
+    },
+    "freellmapi/client/src/components/playground/conversation-sidebar.tsx": {
+      "sha256": "db762f7a261599f0a2d59fee34d28e7fa5ceeb84a70356828e007c190e1b30f6",
+      "bytes": 9673
+    },
+    "freellmapi/client/src/components/playground/dictation-button.tsx": {
+      "sha256": "ad1656a6b85bbd68a0f3e5cbde3f376376b4d49ba63d3c7fd414cc32de6230d7",
+      "bytes": 5516
+    },
+    "freellmapi/client/src/components/playground/dictation-wave.tsx": {
+      "sha256": "5ad9621a70d7f5ea899fd3a18bd498c75fb2b67ac32bfe5b42fb15dc4592fbd7",
+      "bytes": 2584
+    },
+    "freellmapi/client/src/components/playground/liquid-composer.test.tsx": {
+      "sha256": "fdbf99fdf51d894fcf484ba450d089bf4325447eaab7c2d209de8ea7b37569d8",
+      "bytes": 3961
+    },
+    "freellmapi/client/src/components/playground/liquid-composer.tsx": {
+      "sha256": "8dd175d26af746fdb37c36466ea9bcda05c41c7645f38fec202bdb3560e0deb8",
+      "bytes": 10074
+    },
+    "freellmapi/client/src/components/playground/search-sources.tsx": {
+      "sha256": "f37db9e63acdf01d61ed0737bc218d24ba9c5a3cb640da3be283ee2cbec19a53",
+      "bytes": 1571
+    },
+    "freellmapi/client/src/components/playground/settings-rail.tsx": {
+      "sha256": "5eb0009e1f726b0d3514c6c9c40c337c91220916d4fed93502c97a6c01a6a34e",
+      "bytes": 12619
+    },
+    "freellmapi/client/src/components/provider-moment-control.tsx": {
+      "sha256": "9cb00be9b4978f9e10e543ba5ecccf3cbdf7abdc9ec696997a81434603f59327",
+      "bytes": 1877
+    },
+    "freellmapi/client/src/components/reliability-floor-control.tsx": {
+      "sha256": "ac31f42368d4117fa81147e0350b4fd4b2373ef716e671d00f0903c8c0a04249",
+      "bytes": 2555
+    },
+    "freellmapi/client/src/components/search-engines.test.tsx": {
+      "sha256": "5c024c84c0eac783a659652891086f60bb38035791b76c3c9508fd30f91184b9",
+      "bytes": 7786
+    },
+    "freellmapi/client/src/components/search-engines.tsx": {
+      "sha256": "0db8ab388603e0c9533656d3531b88c8875fbffb70dd9e289e6ddb63f811d33b",
+      "bytes": 7802
+    },
+    "freellmapi/client/src/components/search-readiness-notice.tsx": {
+      "sha256": "9832810faa66ac72a587671e3a09615208ad0f6e1fa43c08fa0449c9c9cb8360",
+      "bytes": 1676
+    },
+    "freellmapi/client/src/components/settings-dialog.test.ts": {
+      "sha256": "cc85cf4e55b3fc35c1f6b842c2612c00d3cdbd3b25074b05177d9c105219c1df",
+      "bytes": 2047
+    },
+    "freellmapi/client/src/components/settings-dialog.tsx": {
+      "sha256": "aec3e63640d145aaf0a73dc70557ffc64b2ba9a31f3b2682e6bb45416dc1cd19",
+      "bytes": 25870
+    },
+    "freellmapi/client/src/components/settings-start-at-login.test.tsx": {
+      "sha256": "c79a3d06f81c8fd15884fc5462dcb4d31cad71e367da408ec35284c372c2cb58",
+      "bytes": 3285
+    },
+    "freellmapi/client/src/components/sortable-header.tsx": {
+      "sha256": "f71c7d8c584c674a0da41d91c1fa311a1b6c05a0ca1aa18b582641ead4cb430c",
+      "bytes": 1623
+    },
+    "freellmapi/client/src/components/toaster.tsx": {
+      "sha256": "c02b1eb884359335e043c6a6ef3708e0154fbe6519a31d21cab6a93eb2322083",
+      "bytes": 3128
+    },
+    "freellmapi/client/src/components/token-usage-bar.tsx": {
+      "sha256": "68ebe641a5165bb08912d4acd5ae94b56bf64dcd136c74ac2c36bec91682cbcc",
+      "bytes": 5873
+    },
+    "freellmapi/client/src/components/tooltip.tsx": {
+      "sha256": "6084f979c70d71db7415a0e33a876ddc3bec0a2ef12c25f7c01d29dbebd0d573",
+      "bytes": 3560
+    },
+    "freellmapi/client/src/components/ui/badge.tsx": {
+      "sha256": "968b0403af74a785c9408ca69a677235e49d0c80b2c27fb9858ad421a8778c7d",
+      "bytes": 1925
+    },
+    "freellmapi/client/src/components/ui/button.tsx": {
+      "sha256": "d2e8735a5f512c36094a70585fecef266b45ade89b5b23ea4914275cffc5a4f8",
+      "bytes": 3093
+    },
+    "freellmapi/client/src/components/ui/card.tsx": {
+      "sha256": "11a55889749e5b779a674b84d95a25e78358f9efe53326b9f0926c394c2cf120",
+      "bytes": 2646
+    },
+    "freellmapi/client/src/components/ui/dialog.tsx": {
+      "sha256": "f94c6bc7831332b84f12be74fe7a319a946f7c9543aa4c4370484f414ba0ae25",
+      "bytes": 2560
+    },
+    "freellmapi/client/src/components/ui/dropdown-menu.tsx": {
+      "sha256": "fba9ed769f3ec47a62e30237684cc6bb95a58d5b28fe523e816247379e597eef",
+      "bytes": 8718
+    },
+    "freellmapi/client/src/components/ui/field-error.tsx": {
+      "sha256": "90f0759fa28ebf8533b161e9a0e66b8f5a18c85bbdd82c2594613664d36c1d42",
+      "bytes": 579
+    },
+    "freellmapi/client/src/components/ui/input.tsx": {
+      "sha256": "f7d6ecff9a4d631feeaf401c02bb87e26ddb38131c55d15a43b9290747390847",
+      "bytes": 1040
+    },
+    "freellmapi/client/src/components/ui/label.tsx": {
+      "sha256": "fc58859ab5ee622b2fe853a6501a0ed8008d022ab34a4f0bf98bb7324c5b3619",
+      "bytes": 504
+    },
+    "freellmapi/client/src/components/ui/password-input.tsx": {
+      "sha256": "86c71d73b5a07a866ade3308f6f9c530e96dd4da651a6bddbf934b624668d1e7",
+      "bytes": 1126
+    },
+    "freellmapi/client/src/components/ui/popover.tsx": {
+      "sha256": "ccb25e28de3c59e0511daaf3e439dbd074e0c415f88a4dec29b14087d6ee159a",
+      "bytes": 1580
+    },
+    "freellmapi/client/src/components/ui/segmented-control.tsx": {
+      "sha256": "a5b7a13b3f13ca410110f5b068dc4cabc4b0c2a2e7f91e0e6c6c21bb782c5e5a",
+      "bytes": 1394
+    },
+    "freellmapi/client/src/components/ui/select.tsx": {
+      "sha256": "f7f245d2b244989898344db85c9af55787578669bc418a5bc734338bf7a8907f",
+      "bytes": 6629
+    },
+    "freellmapi/client/src/components/ui/separator.tsx": {
+      "sha256": "082aff76b823256112a622d92dcef79dd008fe8c252611e184c002db770763f3",
+      "bytes": 531
+    },
+    "freellmapi/client/src/components/ui/skeleton.tsx": {
+      "sha256": "ba9ae152ba9c8c9a81a2cc707e88b3d658fdd70015edfb7d501c7abe84416e4f",
+      "bytes": 1634
+    },
+    "freellmapi/client/src/components/ui/switch.tsx": {
+      "sha256": "5762b1a46dd7739e535bfdefbccc3afe4932023800c74d6160c49fd59f6a1e6b",
+      "bytes": 1693
+    },
+    "freellmapi/client/src/components/ui/table.tsx": {
+      "sha256": "a13f55a7c1406197608f223006cf16f211a257b213362caaef0d2abf3a389c8f",
+      "bytes": 2402
+    },
+    "freellmapi/client/src/components/ui/textarea.tsx": {
+      "sha256": "58b58d84fc54ba5f4ca46937870c619349fd9eccc4d494250ac7bc73a94e05e9",
+      "bytes": 842
+    },
+    "freellmapi/client/src/components/update-reminder.tsx": {
+      "sha256": "4333501d0f7256020753b6f81b96e1f0bc8b289aecb50f92f518c4b21b083241",
+      "bytes": 8354
+    },
+    "freellmapi/client/src/components/updates-dialog.tsx": {
+      "sha256": "86e14aab5a3af042d9a64b2b0b6a2b5c7d0f27cfac678111dbeef28ab74e0e79",
+      "bytes": 12459
+    },
+    "freellmapi/client/src/components/usage-summary-card.tsx": {
+      "sha256": "5d672bf4f72d5aacf0636c051509cf3a2269291c41aa9da26ffdf045079a8f43",
+      "bytes": 3790
+    },
+    "freellmapi/client/src/data/agent-tools.json": {
+      "sha256": "eb1f322df8e747542429e2d0f977cb3a73089e7995daef7277c3d4e6b453bd91",
+      "bytes": 4174
+    },
+    "freellmapi/client/src/hooks/use-premium.ts": {
+      "sha256": "975df3a9680b4cf25ff020655fb1ebcfde0b2e67f7d96e4297bf2b171bcc35f6",
+      "bytes": 884
+    },
+    "freellmapi/client/src/hooks/use-search-readiness.ts": {
+      "sha256": "e898d292006c281e3dfceeca2de262b4ce6d5e881c03c835e8c55888a7e8f5fc",
+      "bytes": 1962
+    },
+    "freellmapi/client/src/i18n/I18nProvider.tsx": {
+      "sha256": "fa5b304495257ae0ab7e331901cf7604fe193a384dd4433197f7d2552eaf40e2",
+      "bytes": 5133
+    },
+    "freellmapi/client/src/i18n/context.ts": {
+      "sha256": "4d3dc8802464589f4ff097e5c34748c04780c7a5e47bdba0d5510f3ce34d7963",
+      "bytes": 573
+    },
+    "freellmapi/client/src/i18n/index.ts": {
+      "sha256": "277c579b00aceb7e9fae79199b38cab618b71028328db0702f71b7fa80b31997",
+      "bytes": 222
+    },
+    "freellmapi/client/src/i18n/locale-config.ts": {
+      "sha256": "e5109d7b00acf3ecf022cfbd6dedc42e02fd89eec74a2cdc9dec50293f8cc301",
+      "bytes": 707
+    },
+    "freellmapi/client/src/i18n/locales/am.json": {
+      "sha256": "e4501e06cca37f0cf51abafe6601ac8246c8983e55c6045bb1b27aadf3fa5e1a",
+      "bytes": 95844
+    },
+    "freellmapi/client/src/i18n/locales/ar.json": {
+      "sha256": "005eab6d4ceb032dd14c1ec4a608554cc3d28945e71d37a1e7edfc6e6334c7d3",
+      "bytes": 93906
+    },
+    "freellmapi/client/src/i18n/locales/az.json": {
+      "sha256": "8b7ac6d92643d766d154d0a8ba687c849b8af23c245710648a79f064f77b5f59",
+      "bytes": 79696
+    },
+    "freellmapi/client/src/i18n/locales/bg.json": {
+      "sha256": "cc09abaa821ade683ab9ff1eb3e4885672c10830184c463c2d3bfc9ce88627e1",
+      "bytes": 101955
+    },
+    "freellmapi/client/src/i18n/locales/bn.json": {
+      "sha256": "dfc543b10c58024c0e224fc107d68e57d20514f1221c5570d01d833dea159aab",
+      "bytes": 121356
+    },
+    "freellmapi/client/src/i18n/locales/cs.json": {
+      "sha256": "9708b7c2120c635331179c348dc4af2931ba1fb6a6de739248996ff32ceae943",
+      "bytes": 77483
+    },
+    "freellmapi/client/src/i18n/locales/da.json": {
+      "sha256": "00d8591ad0ec1e3e239b1dcc9b607e8622c1a09389dcf1319d5b35e7e59c2bcc",
+      "bytes": 74472
+    },
+    "freellmapi/client/src/i18n/locales/de.json": {
+      "sha256": "36b6a8a79d69f7dac0230a0587145c9d9dbd78ae5d666fea921c3e2089ab724b",
+      "bytes": 80394
+    },
+    "freellmapi/client/src/i18n/locales/el.json": {
+      "sha256": "79b59b6b507798455e57c8602126e37367fd1423613881576c93fed8924415b3",
+      "bytes": 108823
+    },
+    "freellmapi/client/src/i18n/locales/en.json": {
+      "sha256": "e82846072d1379bdb7f8583afbbc4556c2e3ad0abbad7d1022b8d1f52466c696",
+      "bytes": 71192
+    },
+    "freellmapi/client/src/i18n/locales/es.json": {
+      "sha256": "fe3147482b869ae8368f025e5a123ff4c64a0e846cb773fed9457c437cc812ae",
+      "bytes": 78980
+    },
+    "freellmapi/client/src/i18n/locales/fa.json": {
+      "sha256": "de1ea053597a815a389dac92c326e77abed05d3a927f69c83afc6f6fefd0106e",
+      "bytes": 96894
+    },
+    "freellmapi/client/src/i18n/locales/fi.json": {
+      "sha256": "7df4102157e7b2cf7eccd10d1af235f9c7adc274853cf6560341a0fa143d63d8",
+      "bytes": 77413
+    },
+    "freellmapi/client/src/i18n/locales/fr.json": {
+      "sha256": "ce7e54ecc96a5e985a92254ab64e8aae6e977607b6ce58ebfe359a032ff59772",
+      "bytes": 81681
+    },
+    "freellmapi/client/src/i18n/locales/gu.json": {
+      "sha256": "5a7e04daae54eab9213c9b38dd1bfcf28a04398c964f6a556553f63a04a831be",
+      "bytes": 115889
+    },
+    "freellmapi/client/src/i18n/locales/ha.json": {
+      "sha256": "f17332bdc062b4b7b17e2184649c6ebd9cbc8acd462165ff5fe9e394f85c257d",
+      "bytes": 76577
+    },
+    "freellmapi/client/src/i18n/locales/he.json": {
+      "sha256": "a7ba90ec1afb4e1c734773e737f8c79547b737d771b85c5b70aec93dd074878a",
+      "bytes": 84849
+    },
+    "freellmapi/client/src/i18n/locales/hi.json": {
+      "sha256": "85763364bd56f6352552671cffdb525e0291412bc89a81ef0e4ee1a12100e04c",
+      "bytes": 123620
+    },
+    "freellmapi/client/src/i18n/locales/hr.json": {
+      "sha256": "eb5baed196d4ae03875d3eab795598f80d2987d0a5ae3bc1151433b9ccc4e8f0",
+      "bytes": 75901
+    },
+    "freellmapi/client/src/i18n/locales/hu.json": {
+      "sha256": "f4876e94a67a019836fcd3b1a05f5c89816733e44955db49975e292c44c4a323",
+      "bytes": 79899
+    },
+    "freellmapi/client/src/i18n/locales/id.json": {
+      "sha256": "32192376c1a1444b30513d1ac44c2a21a45c2d0377d67f475eb9e8eec6c72bba",
+      "bytes": 75583
+    },
+    "freellmapi/client/src/i18n/locales/ig.json": {
+      "sha256": "e19d461b2b1a5e82ac626de2c85fab1dcefaea86a4aaae1b5bf9d244855af474",
+      "bytes": 78595
+    },
+    "freellmapi/client/src/i18n/locales/it.json": {
+      "sha256": "a87405f1e5badaf683dc51c9192f2d38d802e1bb5d23fd06a7257c61d54429f2",
+      "bytes": 77659
+    },
+    "freellmapi/client/src/i18n/locales/ja.json": {
+      "sha256": "30e2c1ca49d9577b939777db6639719b1ee32219f5176569a980c9bac9fdde68",
+      "bytes": 90512
+    },
+    "freellmapi/client/src/i18n/locales/ka.json": {
+      "sha256": "f6d775f740800ebe29ad076bcce39d2b14870626173cd9aa0bc79afa1331e23a",
+      "bytes": 131494
+    },
+    "freellmapi/client/src/i18n/locales/km.json": {
+      "sha256": "ae0ea0579f2c4294148c97fa1def802245a3c26ea269ade6b72177f8f6d7ebf7",
+      "bytes": 124714
+    },
+    "freellmapi/client/src/i18n/locales/kn.json": {
+      "sha256": "67fbe9caffec1a5f6ee648585daf2e36c3c995e3a98163082f0e121768734b55",
+      "bytes": 130727
+    },
+    "freellmapi/client/src/i18n/locales/ko.json": {
+      "sha256": "881b346ed3d1439728d0e45dbbd0a6ebe1f2ac50ac2871520dae607723b81a18",
+      "bytes": 81228
+    },
+    "freellmapi/client/src/i18n/locales/lt.json": {
+      "sha256": "05f05eaba0eb4311596836af07b88bc0b654a44e2f89530505e07be5a20920c2",
+      "bytes": 78359
+    },
+    "freellmapi/client/src/i18n/locales/ml.json": {
+      "sha256": "6ef68866410dc014c40249773fe8d188561077fe6c7a469b5ac9a36306a2f309",
+      "bytes": 136969
+    },
+    "freellmapi/client/src/i18n/locales/mr.json": {
+      "sha256": "760a8cabd85e139c24c2e14d0a9681a3f364f8beba73274d6d7a53c76caba18c",
+      "bytes": 118381
+    },
+    "freellmapi/client/src/i18n/locales/ms.json": {
+      "sha256": "602ce836559395cd51c0c750495d5ada9855004551d517d90502f8bf3164b253",
+      "bytes": 75429
+    },
+    "freellmapi/client/src/i18n/locales/my.json": {
+      "sha256": "c14e4d975ba61b74c38cab844567fbb161c6d3a8597af994b5d524de8055a0d9",
+      "bytes": 141181
+    },
+    "freellmapi/client/src/i18n/locales/ne.json": {
+      "sha256": "0dbf7de6cd2011e04c637076bd48ffd6ad0516d5e1227db5a8020d6349b60fe2",
+      "bytes": 126949
+    },
+    "freellmapi/client/src/i18n/locales/nl.json": {
+      "sha256": "b10b6b1ad93332b3e67b60d3bc1bebded5a2e097d72fa888608a274af6c48f10",
+      "bytes": 76651
+    },
+    "freellmapi/client/src/i18n/locales/no.json": {
+      "sha256": "92c51465050f8a4bbeed127641e2cafafaabb6e25e7d49919a330e1147c8a1a2",
+      "bytes": 74983
+    },
+    "freellmapi/client/src/i18n/locales/or.json": {
+      "sha256": "630b7a943defe32d66aea58093a1003675b3cf9b6efaff3d2a4fdad1dd71f98b",
+      "bytes": 126273
+    },
+    "freellmapi/client/src/i18n/locales/pa.json": {
+      "sha256": "b703ec7ccd43734c8add02a4ddc6155ef1bb4b5d7e5eaa50694dbac9e9448407",
+      "bytes": 118499
+    },
+    "freellmapi/client/src/i18n/locales/pl.json": {
+      "sha256": "d1fce30408589f882aeb63c7f332921f032f824e5aecee945e09a8403c992754",
+      "bytes": 77951
+    },
+    "freellmapi/client/src/i18n/locales/pt-BR.json": {
+      "sha256": "9fb2b92738561d41ed6749e402ca10f2ec75a17485d952dc9d9bf5f8e53ddb5a",
+      "bytes": 77853
+    },
+    "freellmapi/client/src/i18n/locales/pt-PT.json": {
+      "sha256": "0a7e50f6bc4d0687abc0b27a7961fb5c85c25853f2f2a73b8874582ef0237466",
+      "bytes": 77933
+    },
+    "freellmapi/client/src/i18n/locales/ro.json": {
+      "sha256": "6526a2434949dfd02430321ff4d123a93c0a1fdd547151cd5f7e96e3ee767d9a",
+      "bytes": 77934
+    },
+    "freellmapi/client/src/i18n/locales/ru.json": {
+      "sha256": "4796c74e739f4dba30277e11bafd12f02e23ff79aa0dde60eec443881958ad9b",
+      "bytes": 106993
+    },
+    "freellmapi/client/src/i18n/locales/si.json": {
+      "sha256": "545566cd7788ff3a730319ae38d40058a843a68de165cd082f05732e2dbe9b58",
+      "bytes": 120233
+    },
+    "freellmapi/client/src/i18n/locales/sk.json": {
+      "sha256": "ac0915b8902157d7bad50481fdc65cd94ce30ad150b96f62663a0b3d10d26c2c",
+      "bytes": 77790
+    },
+    "freellmapi/client/src/i18n/locales/sr.json": {
+      "sha256": "b7cda2fb956b6e2bbbf50f9f3d895825131d3bbb0d8babb6f7ed53a81239ea00",
+      "bytes": 98816
+    },
+    "freellmapi/client/src/i18n/locales/sv.json": {
+      "sha256": "fdb9fb92b2725a2ea7ca3a3da8e04db90a907cff27ebc4349dcbe5a2992fa53c",
+      "bytes": 75653
+    },
+    "freellmapi/client/src/i18n/locales/sw.json": {
+      "sha256": "5746d7766f0a4b2db0645cbdb863c28d9ec03e195b392732b1576f8af1d5853f",
+      "bytes": 76689
+    },
+    "freellmapi/client/src/i18n/locales/ta.json": {
+      "sha256": "80b317aa4c2a40fc63d415823e4910d9f651af95a013b4ff0e23c905d6baab79",
+      "bytes": 140833
+    },
+    "freellmapi/client/src/i18n/locales/te.json": {
+      "sha256": "f2637301bd5e90723ce6525e99df5ccad6a3cd4daae814500ba1d3e36953dcf5",
+      "bytes": 129594
+    },
+    "freellmapi/client/src/i18n/locales/th.json": {
+      "sha256": "c50bf784384b9038fa5e9bb0fd511a6b22397bcd16ed9cf8381923fbfff374d1",
+      "bytes": 120969
+    },
+    "freellmapi/client/src/i18n/locales/tl.json": {
+      "sha256": "cb7e2ae0219668885f15b07ad90b8d13c2b53cec520ca6d43eb118d06ff945a4",
+      "bytes": 79173
+    },
+    "freellmapi/client/src/i18n/locales/tr.json": {
+      "sha256": "1151a76d43f8b26e855c2512162c7dfdc5a013e284679e88a707e1e6b93cabc7",
+      "bytes": 79812
+    },
+    "freellmapi/client/src/i18n/locales/uk.json": {
+      "sha256": "89bded4966b417a440ae43109a686af831caead4075b716d37c0c7bf8d02b09c",
+      "bytes": 103062
+    },
+    "freellmapi/client/src/i18n/locales/ur.json": {
+      "sha256": "aaa26d6fe02caee3c54e53628d9cf24803c65a9c2eacd3fa00d2d1f2d8fe85ae",
+      "bytes": 96945
+    },
+    "freellmapi/client/src/i18n/locales/uz.json": {
+      "sha256": "6dd4da3e4fe6e5b8619e17689b6b74ff1d81b0c79f398e5c5d32cc90103f13f0",
+      "bytes": 78348
+    },
+    "freellmapi/client/src/i18n/locales/vi.json": {
+      "sha256": "21a0ca53b2c7adec9270f9169f6c3a3979610506d164aa6f7407539bc43e7c9e",
+      "bytes": 86703
+    },
+    "freellmapi/client/src/i18n/locales/yo.json": {
+      "sha256": "5d764721b6d1bc808dff8203570811cede4358f3c55a6c772b91d40151319a9b",
+      "bytes": 82466
+    },
+    "freellmapi/client/src/i18n/locales/zh-CN.json": {
+      "sha256": "649619bb7bb5d0652176afa30397b0b613e220d642b81993a0a37007bd9af8dc",
+      "bytes": 71702
+    },
+    "freellmapi/client/src/i18n/locales/zh-TW.json": {
+      "sha256": "cabbf1a6ee47d2f4e6b26198076359fd654288381d6571c2bb640cbb12d97c23",
+      "bytes": 71652
+    },
+    "freellmapi/client/src/index.css": {
+      "sha256": "21be8a66acd4e9f0e87bb099b8e705c548a65c4aea7652741e3a2bb547e40374",
+      "bytes": 10068
+    },
+    "freellmapi/client/src/lib/alias-merge.test.ts": {
+      "sha256": "a985ec1038a929a1a5bb260fe7b26c9b6713fb80826941cd7f86a19d4a5bd3f7",
+      "bytes": 3294
+    },
+    "freellmapi/client/src/lib/alias-merge.ts": {
+      "sha256": "2da8d0d5c6e696952568de5031f7c96586dcaacc601099f8657ac54f72ee769b",
+      "bytes": 2289
+    },
+    "freellmapi/client/src/lib/api.test.ts": {
+      "sha256": "82c1f436e76c7da425e6be6b92f9b5ceeaacebf60db3ff3d46c5b8a13ca253d4",
+      "bytes": 4558
+    },
+    "freellmapi/client/src/lib/api.ts": {
+      "sha256": "c34d27e9b94a9e2cc0b0f343d6e1608fd8e0e263c24076465bc66e5dc1eb4564",
+      "bytes": 4015
+    },
+    "freellmapi/client/src/lib/artifact-host.ts": {
+      "sha256": "0ea8425647fc7b00f034e72460f014f98e0769862a6ed86dbdd5a8d52b3a182f",
+      "bytes": 670
+    },
+    "freellmapi/client/src/lib/artifact-panel-size.test.ts": {
+      "sha256": "e306aca6590c3d1d20282b0df93f3046a68f8ef37c550e6557fd0aa78362b8ac",
+      "bytes": 1820
+    },
+    "freellmapi/client/src/lib/artifact-panel-size.ts": {
+      "sha256": "c4f86ff4da9954975526387227f2adea080f0233c313f6de925b55540eab735e",
+      "bytes": 2086
+    },
+    "freellmapi/client/src/lib/artifacts.test.ts": {
+      "sha256": "7f07676c1739099a0b100ca8958d8924d5c66c66c4c641c652f3586a4f8a9a86",
+      "bytes": 2899
+    },
+    "freellmapi/client/src/lib/artifacts.ts": {
+      "sha256": "220b6b0af8bea0c26e8b8493e95c717e3fc8c1b0d8d80654efc3b9e2b2856f7f",
+      "bytes": 3564
+    },
+    "freellmapi/client/src/lib/attachments.test.ts": {
+      "sha256": "c8aab6289a5385a52dc31e55429a0cab12ceaa017735a416277b02d7f2e626b1",
+      "bytes": 4918
+    },
+    "freellmapi/client/src/lib/attachments.ts": {
+      "sha256": "c220d4b16f8d800954358e19528f90365388bd9d25dba4bdb2dcd24928a22518",
+      "bytes": 8476
+    },
+    "freellmapi/client/src/lib/budget-legend.test.ts": {
+      "sha256": "002475881094774ba532292c98d35fcedf2f4905dda9927643e3ccf9cac8ec5b",
+      "bytes": 3249
+    },
+    "freellmapi/client/src/lib/budget-legend.ts": {
+      "sha256": "526189cc85ccba0373f20ad0793b9397cc692ed8e1e86220e12f8eee7450b80f",
+      "bytes": 2141
+    },
+    "freellmapi/client/src/lib/chart-axis.render.test.tsx": {
+      "sha256": "597e70efee5884681f97c15dc894fa7c8bcc61dc75d3970de0527643cec04f98",
+      "bytes": 6389
+    },
+    "freellmapi/client/src/lib/chart-axis.test.ts": {
+      "sha256": "2772668959e1567f098fc150d61d1180b19734b734e7f87c449200a8d35fc3e4",
+      "bytes": 5558
+    },
+    "freellmapi/client/src/lib/chart-axis.ts": {
+      "sha256": "ca2b2162ca0e514f4b16044fa567efd4ca4efb028215717a0a05957220b49c41",
+      "bytes": 6256
+    },
+    "freellmapi/client/src/lib/clipboard.test.ts": {
+      "sha256": "31857baf9f1cc6bbaa242933d26fe640e66a8e9a26e47b613e135b4074de8bd9",
+      "bytes": 2993
+    },
+    "freellmapi/client/src/lib/clipboard.ts": {
+      "sha256": "7e44b2c8285250d7d16dd46404fe9d6a1d52430605ef0ef94ac77b70806c57dd",
+      "bytes": 2026
+    },
+    "freellmapi/client/src/lib/composer-geometry.test.ts": {
+      "sha256": "8e0c80b76b13fd9954c7ab5c6840e54e9747c1e61076bfc66aef78df78aa62e1",
+      "bytes": 1483
+    },
+    "freellmapi/client/src/lib/composer-geometry.ts": {
+      "sha256": "0339b1ae5bd6f147d7bc4e25331c6ed2090fc5c2bee540931e6c9397f8a23d12",
+      "bytes": 2165
+    },
+    "freellmapi/client/src/lib/decision.test.ts": {
+      "sha256": "1ce7292e981459acf1ae55fb0e6b755cda8bb41e1b2c0dbb4bedea063df5e6d6",
+      "bytes": 821
+    },
+    "freellmapi/client/src/lib/decision.ts": {
+      "sha256": "548f0e875a258e7be83d9f8d4fe0f1e791d71327dc8f1c3975f8f4fbab5240a5",
+      "bytes": 1648
+    },
+    "freellmapi/client/src/lib/desktop-login-item.ts": {
+      "sha256": "48631522ab95e215d00d071c42c299247666d3fc0bfd718da220b2576a91f7fc",
+      "bytes": 1529
+    },
+    "freellmapi/client/src/lib/desktop-updater.ts": {
+      "sha256": "0c23a109699679c8c677f05fab834ecea8bca43a32306ce4d0f6719c8b274e9a",
+      "bytes": 2469
+    },
+    "freellmapi/client/src/lib/docker-update.ts": {
+      "sha256": "a0efaf3728cb5ebc8832a2428abdb1967e3a3db2a973e01ad65454d4031ecd4a",
+      "bytes": 1446
+    },
+    "freellmapi/client/src/lib/endpoint-groups.ts": {
+      "sha256": "286815e7b16436856f306a3154f4e8b045223176ab6edfa0e992bc2b1ad8d72d",
+      "bytes": 880
+    },
+    "freellmapi/client/src/lib/fusion-filter.test.ts": {
+      "sha256": "3ba095908e4ee7c75887ca2be5f9ad821e01b4e9927694b67dc7f7d2d054d0c6",
+      "bytes": 2068
+    },
+    "freellmapi/client/src/lib/fusion-filter.ts": {
+      "sha256": "149af618455b4114dbfba0646ea81ec95a8e1cd4de88c65d847234b418496fd8",
+      "bytes": 1415
+    },
+    "freellmapi/client/src/lib/highlight.test.ts": {
+      "sha256": "74fb66e9745fb5ab621a06a31c94186a66fefba26485715302657ce0852651a0",
+      "bytes": 2191
+    },
+    "freellmapi/client/src/lib/highlight.ts": {
+      "sha256": "05150309cb9130d0094a8cb6d84a91429d16db1947ababfa0ff4af3f616d1a3f",
+      "bytes": 3569
+    },
+    "freellmapi/client/src/lib/key-search.test.ts": {
+      "sha256": "ff8ca87a3d6a8351e1d557c923a4bef2763ea9980622da37bf27fb9576b411ae",
+      "bytes": 1488
+    },
+    "freellmapi/client/src/lib/key-search.ts": {
+      "sha256": "761fe00f7fc0695b235a8f0c7b7066049723d41f441611073ea328562bf0e220",
+      "bytes": 757
+    },
+    "freellmapi/client/src/lib/logs.test.ts": {
+      "sha256": "67b041185cb6c6b2f21781850722f91e6cce5865da09789f77ba7ce6eba8b3cc",
+      "bytes": 6904
+    },
+    "freellmapi/client/src/lib/logs.ts": {
+      "sha256": "a1d59b918e0d88f5adae4b317d995115c10a7178211b53472db966c16199c6e9",
+      "bytes": 7652
+    },
+    "freellmapi/client/src/lib/model-groups.ts": {
+      "sha256": "1802c7b18757b650fc5c2751a6e692f1e44d4d69550f984e90ffaf4a8bec920c",
+      "bytes": 3163
+    },
+    "freellmapi/client/src/lib/model-maker.test.ts": {
+      "sha256": "49ae8e3923fa285216ce53be7b656cccab0fd9e1e8b57f15e91805e26054136f",
+      "bytes": 2368
+    },
+    "freellmapi/client/src/lib/model-maker.ts": {
+      "sha256": "d1c20982d940f83efa326fe488cd18229dc43fac1402352c92a0a90b865c1902",
+      "bytes": 4176
+    },
+    "freellmapi/client/src/lib/model-scope-selection.test.ts": {
+      "sha256": "68528822aaf7b930a7f1f5adda27ba0c1e63025a7ad813596e7fa4f0e08d1f51",
+      "bytes": 5016
+    },
+    "freellmapi/client/src/lib/model-scope-selection.ts": {
+      "sha256": "758c9cbabc7504371cf3f91ae6630a4e6e6d8bfa4f6cf5fc3aed712ae26c2d94",
+      "bytes": 4486
+    },
+    "freellmapi/client/src/lib/model-settings.test.ts": {
+      "sha256": "d27f312d951f2c3eb5847630f16a741d07e8ab48b2430ed6c7f2b4d34ba20219",
+      "bytes": 3334
+    },
+    "freellmapi/client/src/lib/model-settings.ts": {
+      "sha256": "6ec337971e4b937dda213c270d3b33e41ed0df35df829c9e1cdfce6bc1119983",
+      "bytes": 7176
+    },
+    "freellmapi/client/src/lib/new-build.test.ts": {
+      "sha256": "652a79b9a3743ae53f672739c55411cd030b866f7379a34671201e4f639b022b",
+      "bytes": 1324
+    },
+    "freellmapi/client/src/lib/new-build.ts": {
+      "sha256": "28d9bf894f24dea40e300df18955cf342d6556e7b3c781db4de832dc19018020",
+      "bytes": 1943
+    },
+    "freellmapi/client/src/lib/playground-conversations.test.ts": {
+      "sha256": "2a879f0424ff68b16c59847ef5a68baa08233139523783682dacf246900d3aac",
+      "bytes": 6254
+    },
+    "freellmapi/client/src/lib/playground-conversations.ts": {
+      "sha256": "08ece3f6442457f96bc8dd83e314d51737f1900fcd6fa4bae8e343b4b3900618",
+      "bytes": 7409
+    },
+    "freellmapi/client/src/lib/playground-sampling.test.ts": {
+      "sha256": "854b012e19e6530175ad7f015548d6b7ffc025a125b49d961893354ad9bad661",
+      "bytes": 6051
+    },
+    "freellmapi/client/src/lib/playground-sampling.ts": {
+      "sha256": "61cc35c8b32e16233ab8cda941fd4920c51b4ab3bb7863f20730aebdec7ebc03",
+      "bytes": 7338
+    },
+    "freellmapi/client/src/lib/playground-stream.test.ts": {
+      "sha256": "4736bde7599ce5d281c3339906f68cda4722571f10bc7d177e1a5fd85747264f",
+      "bytes": 9125
+    },
+    "freellmapi/client/src/lib/playground-stream.ts": {
+      "sha256": "029dba49502c2686d6f579778b66959e346744a61b78f1f1ca74f4292691b439",
+      "bytes": 6933
+    },
+    "freellmapi/client/src/lib/routing.test.ts": {
+      "sha256": "734099c3026b46957a4121af973b144e9bbff5aa1a256e26c2907da2cbd60e95",
+      "bytes": 17281
+    },
+    "freellmapi/client/src/lib/routing.ts": {
+      "sha256": "8138c1fb42cae0fdff18d4e7a1f4d97bb2d236131cfb99c7a273b8ccfeb798fe",
+      "bytes": 25760
+    },
+    "freellmapi/client/src/lib/search.test.ts": {
+      "sha256": "92c6bb1c139d08990ac6662fea69a9a91b6f7a0881d9ea449e429e70de886e1f",
+      "bytes": 4622
+    },
+    "freellmapi/client/src/lib/search.ts": {
+      "sha256": "cf28e045e0bd1fef824dab81c9701a1954949dfe43e9ce2a5fa58cfe59c5f8af",
+      "bytes": 7185
+    },
+    "freellmapi/client/src/lib/table-sort.ts": {
+      "sha256": "599ac5152324ca1b89613ebb27a50694e3a9a77646cb62d69dc667581747a556",
+      "bytes": 3710
+    },
+    "freellmapi/client/src/lib/test-models.ts": {
+      "sha256": "c16f385edadb0a1c7b32f71c66c72fde37524b10f99120bc02fa9a8905715d88",
+      "bytes": 962
+    },
+    "freellmapi/client/src/lib/toast-timer.test.ts": {
+      "sha256": "e8aa877c8676d6be41f9296ceb4cb515a4698bc6a21265b1c4a7eb0716e0a548",
+      "bytes": 2322
+    },
+    "freellmapi/client/src/lib/toast-timer.ts": {
+      "sha256": "f769e12d83d8c059f99e6640fcfcae14cd7f969fbc5c19ce0ad419c06630e127",
+      "bytes": 1614
+    },
+    "freellmapi/client/src/lib/toast.test.ts": {
+      "sha256": "0512cca65d342f6b781b8f029c96daf11bed45a14ba370fc5625f072f4dc8750",
+      "bytes": 3349
+    },
+    "freellmapi/client/src/lib/toast.ts": {
+      "sha256": "42fb35c67f51c3c1a5ca354456d466431163a99e064d101e2b9d27bef0a3376f",
+      "bytes": 2814
+    },
+    "freellmapi/client/src/lib/transcription.test.ts": {
+      "sha256": "fd1e844b760963a9d85e391c8d27a55880be58bb081e0dc1d817712c0c94a605",
+      "bytes": 3630
+    },
+    "freellmapi/client/src/lib/transcription.ts": {
+      "sha256": "214df919419896aa2c23782919743ae509ef0c1ec818c630a9ea1ad99d6308ad",
+      "bytes": 3518
+    },
+    "freellmapi/client/src/lib/updates.ts": {
+      "sha256": "535f16221720995d895bf8f510e3162e2f0fb660bd1d93810f9905d27cbac33b",
+      "bytes": 333
+    },
+    "freellmapi/client/src/lib/utils.ts": {
+      "sha256": "63116bf0676ba21cd02781866d3c376cd0823d66189f5255123f6c55b1a08ddf",
+      "bytes": 1196
+    },
+    "freellmapi/client/src/lib/validate.ts": {
+      "sha256": "c1059a2fc7d156dc478e58388e8c2f6c71b883ae82b22be13dd0cfb23f3b32c0",
+      "bytes": 529
+    },
+    "freellmapi/client/src/lib/waveform.test.ts": {
+      "sha256": "ad2207dcb255714ca5400514419c70dc87191c825c85eb1ab1b0cde086d367bd",
+      "bytes": 1244
+    },
+    "freellmapi/client/src/lib/waveform.ts": {
+      "sha256": "d3b18759b49d8165b879aa862dc1a64b7418626b5b22c4c52e7cfa70206eb6c6",
+      "bytes": 1838
+    },
+    "freellmapi/client/src/main.tsx": {
+      "sha256": "c89383baab814e1388ba5d9aa211b237ba9a35bf0a07ef3e73364a7fff84361b",
+      "bytes": 226
+    },
+    "freellmapi/client/src/pages/AgentsPage.tsx": {
+      "sha256": "322178195b872344395557a1e70311cf43c63ee7d2255d0f8381e7af5d683fed",
+      "bytes": 7373
+    },
+    "freellmapi/client/src/pages/AnalyticsPage.tsx": {
+      "sha256": "6486df9dea0c3d25bdd4fc417c5fe5b0039e67eca0d1a63c8392697cfcf4c1e6",
+      "bytes": 65590
+    },
+    "freellmapi/client/src/pages/AudioPage.tsx": {
+      "sha256": "a3bb32f78a4420c58e9026b215f9e87c6841a764ca1a819e242dd5192d0e7ded",
+      "bytes": 147
+    },
+    "freellmapi/client/src/pages/DecisionPage.tsx": {
+      "sha256": "1f8797fc42da028eba9b6f7f887d2617abab670dc812054b6466c5b81be04d69",
+      "bytes": 142
+    },
+    "freellmapi/client/src/pages/DesktopAgentsPage.tsx": {
+      "sha256": "eecf4a14671d7f371a6f2343e6ea32011fd83c3b2582ac9bff3e0b1379cb9f50",
+      "bytes": 10289
+    },
+    "freellmapi/client/src/pages/EmbeddingDetailPage.tsx": {
+      "sha256": "4fb4cf6c8385f68470411cc338903103bde04d0a0815e83a096357592a88376e",
+      "bytes": 4195
+    },
+    "freellmapi/client/src/pages/EmbeddingsPage.tsx": {
+      "sha256": "c2771388404ab71eeb8f12d5b8e7633abdcd0629c429d896dfbf1e9c3d42733c",
+      "bytes": 13458
+    },
+    "freellmapi/client/src/pages/FallbackPage.toggle-persistence.test.tsx": {
+      "sha256": "bbb5c8df6d24659c8843e0e702fabb735c770bf9490fd4e0ddf3e6fcd7426683",
+      "bytes": 14702
+    },
+    "freellmapi/client/src/pages/FallbackPage.tsx": {
+      "sha256": "01adf9cbc96099766e0ff2c4fb9a42494c3565210cf39155976cfe1ac44b3d72",
+      "bytes": 37745
+    },
+    "freellmapi/client/src/pages/FusionPage.tsx": {
+      "sha256": "446aa9187c7c22ed0fa88f205451c22e3f601beec2106b4af0e0d0f1e5d87af6",
+      "bytes": 14203
+    },
+    "freellmapi/client/src/pages/ImagePage.tsx": {
+      "sha256": "75390aa1e63cae1993b75b656bb952bed298faac2aff7908546abc52076d7aa3",
+      "bytes": 147
+    },
+    "freellmapi/client/src/pages/KeysPage.add-link.test.tsx": {
+      "sha256": "d767d54aea7da72b342a72ec62f776123b54dabf3fc9821c79527e4f99b00a10",
+      "bytes": 3560
+    },
+    "freellmapi/client/src/pages/KeysPage.tsx": {
+      "sha256": "2a3e8a5e4ba5aeafc0b8d8a58bc2907a7f0aaeca380c9c6f3cef560ff561011e",
+      "bytes": 6456
+    },
+    "freellmapi/client/src/pages/LogsPage.tsx": {
+      "sha256": "ff92c40046b70403cba4d2a370fbaa4f8f6d34e6cd6b0bcfd93bc45c7ce2e052",
+      "bytes": 17146
+    },
+    "freellmapi/client/src/pages/MediaDetailPage.tsx": {
+      "sha256": "6323a0ebf4bb5b1133e4abab987b961c37ef9cdbed2ef3c5e4142aeedd477481",
+      "bytes": 5722
+    },
+    "freellmapi/client/src/pages/ModelDetailPage.tsx": {
+      "sha256": "6763a9c36c603d763e1b49654b1cdf007b7c88535146b1b21dad4237bf952950",
+      "bytes": 29092
+    },
+    "freellmapi/client/src/pages/NotFoundPage.tsx": {
+      "sha256": "5119ad881f9ec57cb97448146552348a702e297be2f730b216b880a65493d3d4",
+      "bytes": 882
+    },
+    "freellmapi/client/src/pages/PlaygroundPage.dictation.test.tsx": {
+      "sha256": "8c14f366a440259a3e2d35eaff3465df927f520f6c236252344cfc2ac78a6405",
+      "bytes": 4680
+    },
+    "freellmapi/client/src/pages/PlaygroundPage.tsx": {
+      "sha256": "24a473c7692fae7ac456f15f192326cfb16dc51b4b15440e10638d7838bedb31",
+      "bytes": 61416
+    },
+    "freellmapi/client/src/pages/PremiumPage.tsx": {
+      "sha256": "37596ea9456dbc680cf462849c22436327750a0e4b3321e5425ceca4d6b3fad9",
+      "bytes": 10280
+    },
+    "freellmapi/client/src/pages/SearchPage.tsx": {
+      "sha256": "26a2936bc7cdaf93ce1a3e74cc4a73aaac250dca67f1d0a4865eedc944c9df01",
+      "bytes": 137
+    },
+    "freellmapi/client/src/pages/VideoPage.tsx": {
+      "sha256": "19e0a7669cc0995145f43b3fed73aea81dbfe09e289d7cf2a5e753b7de78e05e",
+      "bytes": 147
+    },
+    "freellmapi/client/src/pages/agent-descriptions.test.ts": {
+      "sha256": "8ffb22030b735cd2b5587d993003396fae8e441c826db52056f90e4cca324cfc",
+      "bytes": 2284
+    },
+    "freellmapi/client/src/pages/capability-tier-hint.test.ts": {
+      "sha256": "3ccd3c442ab459e69d9c9796b754dd4458fa6d48cb757c93cf0037eca7fa4fd3",
+      "bytes": 3531
+    },
+    "freellmapi/client/src/pages/desktop-agents.css": {
+      "sha256": "430c366504ac336767b7b2443210616a8ed364be1091c0c3ae2cd53d2c0078dc",
+      "bytes": 5750
+    },
+    "freellmapi/client/src/pages/model-limit-hints.test.ts": {
+      "sha256": "11ee97c3e6fb85b171228d859e7415bba47393492d2e65985f2916c85b09d42c",
+      "bytes": 2299
+    },
+    "freellmapi/client/src/pages/routing-more-options.test.ts": {
+      "sha256": "d5395040a93bc014fa58e030f45611ffc4b770d9e3b791cb5fee19d6bb21541f",
+      "bytes": 2933
+    },
+    "freellmapi/client/src/pages/useRecentAgents.ts": {
+      "sha256": "b307656b5b6a740f95516566269ec5cbe4101db0faaff5de4a3d9302832fd651",
+      "bytes": 1256
+    },
+    "freellmapi/client/src/theme-context.ts": {
+      "sha256": "c60146830b585152a7b141383f2343851b72168a44fb7336ab316cbb838b0374",
+      "bytes": 489
+    },
+    "freellmapi/client/src/theme.tsx": {
+      "sha256": "3d33b99dd496dc1df2854136cfab9b7a75e7ec59f86bea2a6615b7b99e94c92a",
+      "bytes": 1859
+    },
+    "freellmapi/client/src/vite-env.d.ts": {
+      "sha256": "7728dfae794b5411778345021c3a166692caf73a11eaf84527723113a3c7feb5",
+      "bytes": 77
+    },
+    "freellmapi/client/tsconfig.app.json": {
+      "sha256": "b16478308659033cbdd43bb1f7f31a4c09279681e052f4249674058cd83b1eaf",
+      "bytes": 767
+    },
+    "freellmapi/client/tsconfig.json": {
+      "sha256": "903d6121e4e92966f661b93c0615fe6b74c2e175ade38cdec456b03f521a040d",
+      "bytes": 253
+    },
+    "freellmapi/client/tsconfig.node.json": {
+      "sha256": "90a22c920cbc14624fb4658b58f15c875abf3234224f3933f211849c3ada3242",
+      "bytes": 591
+    },
+    "freellmapi/client/tsconfig.test.json": {
+      "sha256": "5548365cca8efcdabb731d6e2c4405cac63dded80caa534ac51218d1a415af81",
+      "bytes": 286
+    },
+    "freellmapi/client/vite.config.ts": {
+      "sha256": "8b9c075f0484d1b26f258222f036aee0daaee1ec658600e3d0f4745381a861ce",
+      "bytes": 950
+    },
+    "freellmapi/client/vitest.config.ts": {
+      "sha256": "2cd8b7b6e506e8fd2d7405692dd6acc654cfe8b4614cea2a0c701ae7c5130f49",
+      "bytes": 2450
+    },
+    "freellmapi/client/vitest.setup-storage.ts": {
+      "sha256": "918d8410c54741dc5085721eedaac946fb56d3bb0784d5bdda0a30e00ddc67ec",
+      "bytes": 1897
+    },
+    "freellmapi/desktop/.gitignore": {
+      "sha256": "82a6ab3b81acc7c950c2d307338d687a9c8b27868f9181856724dd2b7a07b079",
+      "bytes": 139
+    },
+    "freellmapi/desktop/README.md": {
+      "sha256": "c1b7d3e44c9cdea00ab880c3137f1c47c556b5a1b9c8d9c9981f9336632bdf21",
+      "bytes": 3010
+    },
+    "freellmapi/desktop/assets/appicon_1024.png": {
+      "sha256": "f17c1d5ecbad59fe663c3a582e31f5b13c1f1bba3041b857723b9bbe7dd1f142",
+      "bytes": 18059
+    },
+    "freellmapi/desktop/assets/entitlements.mac.inherit.plist": {
+      "sha256": "86cd809dc213b42e402af81ba8091274132b7f9d983b8da0abcb0c4d77fe8ab1",
+      "bytes": 444
+    },
+    "freellmapi/desktop/assets/entitlements.mac.plist": {
+      "sha256": "030b52ac0a901986b3c61cda71d9df30a98e6478db792ef7d4a3f45af75cf855",
+      "bytes": 394
+    },
+    "freellmapi/desktop/assets/icon.icns": {
+      "sha256": "fe1d7c21329547ab87b0c0fd2234f289b7edd2e16787295e3fb524bc241c4ee4",
+      "bytes": 123939
+    },
+    "freellmapi/desktop/assets/tray.ico": {
+      "sha256": "bd8f2725e7692c10b7a3ba512072b395bfe2b6f5af4fb2f21f91082925f09a52",
+      "bytes": 43006
+    },
+    "freellmapi/desktop/assets/tray.png": {
+      "sha256": "e19e013aa9ed431c37f012a1a48519f97664d11627cb0ba077ccd2721314cf84",
+      "bytes": 988
+    },
+    "freellmapi/desktop/assets/trayTemplate.png": {
+      "sha256": "e2529ca29d0e0df93765d8a71713e6f3ba4aab51d06018ab45d55b3d486fcdba",
+      "bytes": 196
+    },
+    "freellmapi/desktop/assets/trayTemplate@2x.png": {
+      "sha256": "90f418fdfd413e03436b6cea5c9c738c62ffafa60d5e0b4410f1c73294a18b6a",
+      "bytes": 337
+    },
+    "freellmapi/desktop/electron-builder.yml": {
+      "sha256": "e1231e6923902cdd85a078b25ce8be75823f506722091587caaf837140297303",
+      "bytes": 5125
+    },
+    "freellmapi/desktop/installer/installer.nsh": {
+      "sha256": "2a020ef39d87e3e8d8d1ba9e8a10092034e058379e9033f7687938de89546579",
+      "bytes": 892
+    },
+    "freellmapi/desktop/package-lock.json": {
+      "sha256": "0fc85952c9db5b06f0a118248a767e7550fd57256d5fe0b21dbadcaef665ed9c",
+      "bytes": 275868
+    },
+    "freellmapi/desktop/package.json": {
+      "sha256": "d7a7ef670bdaa3158c5fc4afea38697f30f687983fe189f2c054ee261f9fbfe9",
+      "bytes": 2056
+    },
+    "freellmapi/desktop/renderer/popover.html": {
+      "sha256": "ae5813dcb7f159452b035eb32aa72e388b89e56067dbb48543248786fbe52369",
+      "bytes": 12863
+    },
+    "freellmapi/desktop/scripts/after-pack-linux-sandbox.mjs": {
+      "sha256": "0501e1fdeb67a3acc897865e21d002b725e203df9d587300f38d9776bdedb636",
+      "bytes": 881
+    },
+    "freellmapi/desktop/scripts/after-sign-notarize.mjs": {
+      "sha256": "ea661b41199fd9237fea191d58ded10f9f2289a712674b9c16816dd34eb136fe",
+      "bytes": 5321
+    },
+    "freellmapi/desktop/scripts/agent-setup-smoke.ts": {
+      "sha256": "b9b0a13f9a9f33840df8df0f82619e332170243697cdd5842b5a4762f1efc3dc",
+      "bytes": 7073
+    },
+    "freellmapi/desktop/scripts/bundle-main.mjs": {
+      "sha256": "8bf28b389b035157bde5acb52042ff0f2d094cd082d1344c2f9b4ab3ba7d039d",
+      "bytes": 534
+    },
+    "freellmapi/desktop/scripts/bundle-server.mjs": {
+      "sha256": "aef2bc5d31f4b7156e9481dc6c7b4132a61aa4f7f4672864dc0d6c85b1fb4faf",
+      "bytes": 1328
+    },
+    "freellmapi/desktop/scripts/gen-icons.mjs": {
+      "sha256": "a346772889850f9d2da2c5e94f32d1145167753f4404c080429bd5263dffcf66",
+      "bytes": 6118
+    },
+    "freellmapi/desktop/scripts/make-tray-icons.mjs": {
+      "sha256": "7db7787a1ada90aa37de557bca650da755c4b2873b43d9b1802064042bfdda71",
+      "bytes": 4010
+    },
+    "freellmapi/desktop/scripts/merge-mac-update-metadata.mjs": {
+      "sha256": "e3549981a79b75c58046f55d83baa6bc81ca3aa4c3c8cae366f0bbc60788b1b3",
+      "bytes": 2945
+    },
+    "freellmapi/desktop/scripts/refresh-mac-update-metadata.mjs": {
+      "sha256": "b67a34faa9574481986acbee99920bc908326c09b73276846272cfcf8d634c60",
+      "bytes": 4567
+    },
+    "freellmapi/desktop/scripts/retry-network-step.checks.mjs": {
+      "sha256": "180b7ea804c9dc819c5a33bf40d1f9262a7a22d5a0869e0e1664c18e79b28115",
+      "bytes": 4408
+    },
+    "freellmapi/desktop/scripts/retry-network-step.sh": {
+      "sha256": "b905f7f89bd7d9ca7d28e469beb0db1ce77ce725f251d06e671b25f6861075af",
+      "bytes": 1990
+    },
+    "freellmapi/desktop/scripts/smoke-agent-setup.mjs": {
+      "sha256": "bc70fee7035ce3d2a56635be2423d5f70de300fbbc297bc3686e9d6faf37ee51",
+      "bytes": 4790
+    },
+    "freellmapi/desktop/scripts/smoke-mac-package.mjs": {
+      "sha256": "3bcecc9107adc2e02d80165eb9ad2766eb4982955398b082be0d7aa483645f71",
+      "bytes": 3233
+    },
+    "freellmapi/desktop/scripts/smoke-win-gpu-sandbox.ps1": {
+      "sha256": "6c37f223fae7117e81cfec19ee0bc7f86b538a0374afd70d5224af0f24cee976",
+      "bytes": 4708
+    },
+    "freellmapi/desktop/scripts/stage-client.mjs": {
+      "sha256": "7570f24076870048a54bf18b4d12d99374e147bc43b44ff1086a22c57bc0a1ce",
+      "bytes": 1176
+    },
+    "freellmapi/desktop/src/__tests__/after-sign-notarize.test.ts": {
+      "sha256": "cf45308411a0b556806fc933326f0d017db94a96aad18e587b34b289c7a5620c",
+      "bytes": 5123
+    },
+    "freellmapi/desktop/src/__tests__/base-urls.test.ts": {
+      "sha256": "a1e6e3ff63abe0666feedd56947e354f16745b1e18d3209714d5c1b2ec37d92a",
+      "bytes": 1416
+    },
+    "freellmapi/desktop/src/__tests__/fixtures/isrg-root-x2-cross-signed-expired-2025.pem": {
+      "sha256": "a1527ba8f3ee2c252376f893bae90eaf925c70f28deaa3286edb885fb32a65f9",
+      "bytes": 1578
+    },
+    "freellmapi/desktop/src/__tests__/gpu-recovery.test.ts": {
+      "sha256": "8c36e1882931452fdda49a07e7174474464d1245bfa000f3de9f2fb4ab456166",
+      "bytes": 3712
+    },
+    "freellmapi/desktop/src/__tests__/linux-chrome-sandbox-packaging.test.ts": {
+      "sha256": "8dd2619683767a7d29af5fc8f426463e9fe0e0b038b3086b1c85889cfee5b573",
+      "bytes": 3534
+    },
+    "freellmapi/desktop/src/__tests__/linux-release-runner.test.ts": {
+      "sha256": "e3123541a0093f31731b0e002a6badaaf0daffba6904e5a58eb37ebf84c3cb77",
+      "bytes": 1100
+    },
+    "freellmapi/desktop/src/__tests__/logger.test.ts": {
+      "sha256": "09f1eede0fe1b30a73424cb70014f892a9b9c4a6d3694d27f6207d3b40147079",
+      "bytes": 3908
+    },
+    "freellmapi/desktop/src/__tests__/merge-mac-update-metadata.test.ts": {
+      "sha256": "da3859d21fe02d42ec9be1f18157f7bea8fdcdae095d0ca399785e371459e163",
+      "bytes": 5369
+    },
+    "freellmapi/desktop/src/__tests__/notarization-network.test.ts": {
+      "sha256": "6ed80c1e653a02c223107b659fe1e3b0135dfd78836e4cdefa473c060acf7578",
+      "bytes": 4139
+    },
+    "freellmapi/desktop/src/__tests__/refresh-mac-update-metadata.test.ts": {
+      "sha256": "dd0ce7ebadb6e7c894db1a79034b6245a93add3e56c748cb7064e49adc2366eb",
+      "bytes": 3847
+    },
+    "freellmapi/desktop/src/__tests__/server-host-boot.test.ts": {
+      "sha256": "409571edcef2a1d5f573a6422d249544d0dafa640f21b2eddbc0b0a54e9a404c",
+      "bytes": 7246
+    },
+    "freellmapi/desktop/src/__tests__/system-certificates.test.ts": {
+      "sha256": "0c4b29280f00a225f01a7fdbdf5149efdb924f1931ce46b75b0e1aebf378cbfe",
+      "bytes": 5486
+    },
+    "freellmapi/desktop/src/__tests__/tray-platform.test.ts": {
+      "sha256": "edea6af1a75fbed9155f3eb1d11addf77ad366a6cba6d3bce3b7120522c4962a",
+      "bytes": 6315
+    },
+    "freellmapi/desktop/src/__tests__/tray-visibility.test.ts": {
+      "sha256": "7d3c32f47d7c5f5ed4a77245a57a60826e167aa0f4feb89f3391442248e4db1f",
+      "bytes": 1627
+    },
+    "freellmapi/desktop/src/__tests__/update-support.test.ts": {
+      "sha256": "ce74b073c3ad3629215efef9961c5c67e04ffc06f8b2bb6d11c197562dd37c86",
+      "bytes": 3474
+    },
+    "freellmapi/desktop/src/__tests__/updater-artifact-names.test.ts": {
+      "sha256": "f5c7fd0fc13fdb8fb821cf14898a601a0e08e4081cdb77ed0da42d43cb295fa3",
+      "bytes": 1983
+    },
+    "freellmapi/desktop/src/__tests__/updater-check-timeout.test.ts": {
+      "sha256": "df6e920fa4b21343bf77d9cd23258a17353f6101a2a6cfb303e0ce2673bbebd6",
+      "bytes": 3949
+    },
+    "freellmapi/desktop/src/__tests__/version.test.ts": {
+      "sha256": "517cb818b2e2e086e3bf81faf36c646f124daa2e5b70fa14bdad648132494951",
+      "bytes": 1780
+    },
+    "freellmapi/desktop/src/__tests__/window-chrome.test.ts": {
+      "sha256": "4bc7898794bbff6f364f8c410e8ace9319c5a13d697c0611e74968d653571f1a",
+      "bytes": 1360
+    },
+    "freellmapi/desktop/src/agent-setup.ts": {
+      "sha256": "e7998b46d69243f741d96215cfb6a460aaa0587960364848ad080030761adb71",
+      "bytes": 3469
+    },
+    "freellmapi/desktop/src/agent-terminal.ts": {
+      "sha256": "b8a7c802dfdb16d872aa78f519a48559e7edb992fe1de50056367d8d5495c8ae",
+      "bytes": 4029
+    },
+    "freellmapi/desktop/src/base-urls.ts": {
+      "sha256": "021b2ad84c2be690da62543655a2ba120d32897b5ddfe9935e11f2559fb7f01e",
+      "bytes": 1034
+    },
+    "freellmapi/desktop/src/config.ts": {
+      "sha256": "25dac56e15a9ee3ebcd23ad2828590817fd141047777d80ecbc10430c2435472",
+      "bytes": 1992
+    },
+    "freellmapi/desktop/src/gpu-recovery-host.ts": {
+      "sha256": "fc42ec81681e22a5719cd7977c0fb3c7bc1b09b9f7891080d1e10193054f2f2a",
+      "bytes": 2848
+    },
+    "freellmapi/desktop/src/gpu-recovery.ts": {
+      "sha256": "709d627c321793b01c431884917d269560a3d7e0daefeb3780e45e9660a35c5d",
+      "bytes": 4807
+    },
+    "freellmapi/desktop/src/i18n.ts": {
+      "sha256": "7f7f12e1ab725c491e70617d4ea4158053785b47de5fd6cc2147971af35e985f",
+      "bytes": 12502
+    },
+    "freellmapi/desktop/src/logger.ts": {
+      "sha256": "b8ff46bda41ff721e7dda578d7f6fd1ff28f356b4353320d221ae6c3055d0afb",
+      "bytes": 4664
+    },
+    "freellmapi/desktop/src/main.ts": {
+      "sha256": "4952793072661ecd521dc982d4a25810cd9f14a8cc71fb25be415ce4e5c7d0a3",
+      "bytes": 18578
+    },
+    "freellmapi/desktop/src/popover.ts": {
+      "sha256": "737bd96198d51a5cef6f1583bb74711b36b128fc20398ec5f73b95d6b099cd19",
+      "bytes": 3771
+    },
+    "freellmapi/desktop/src/preload-popover.ts": {
+      "sha256": "a938520e9ad38d0f02b9ea2398bb1562f23c49aac6f36718fda7070955258248",
+      "bytes": 736
+    },
+    "freellmapi/desktop/src/preload.ts": {
+      "sha256": "54c50c412ac8bd724a000df820e712695bdc9489fb3fcdc893febf32a49c9d66",
+      "bytes": 6108
+    },
+    "freellmapi/desktop/src/server-host.ts": {
+      "sha256": "37c5e9a93da29e0efb359243674dec3f732967f52156e0b5184017dbe3a3c5ad",
+      "bytes": 12381
+    },
+    "freellmapi/desktop/src/server.d.mts": {
+      "sha256": "dad755756b129b29e2acc3a9306fa3bcc66b900af16ffccedd6b783a1ad73923",
+      "bytes": 975
+    },
+    "freellmapi/desktop/src/stats.ts": {
+      "sha256": "41f3ba101d64081ddd3130900f5b89d30480a0f9a22cc8c742fbd11542e64f40",
+      "bytes": 2569
+    },
+    "freellmapi/desktop/src/tray-platform.ts": {
+      "sha256": "114bc948f679ba96a985d18a1e167073996632e0f449dd584f6e72777005b00d",
+      "bytes": 3277
+    },
+    "freellmapi/desktop/src/tray-visibility.ts": {
+      "sha256": "56e9096b79423f1cf72210bab0e9986016bc6d22c29b80ae0f12942dd1e85fd5",
+      "bytes": 1394
+    },
+    "freellmapi/desktop/src/tray.ts": {
+      "sha256": "94e8b12c23f5079dad99cc38353e5ddd834bf5e736d34ab66ea9b6971aa867b8",
+      "bytes": 5097
+    },
+    "freellmapi/desktop/src/update-support.ts": {
+      "sha256": "4d08367d274f0e7f001b9b104c5809236e4f1f25706637d3a7780165072d85d8",
+      "bytes": 3715
+    },
+    "freellmapi/desktop/src/updater.ts": {
+      "sha256": "507af58a0ab6be28a052351d768ad9d4a5eeeb91b1ec1b018514e77065145a0a",
+      "bytes": 12647
+    },
+    "freellmapi/desktop/src/window-chrome.ts": {
+      "sha256": "e4d538ddab35e6d6930e2aaba5e9a458d1edb1a273d340defbe4e53c8ab39a64",
+      "bytes": 2058
+    },
+    "freellmapi/desktop/src/window.ts": {
+      "sha256": "bbe97e83e94bcd8b11bae5b8c83d81ff338a42c91424edb3ba4e72c953ab3135",
+      "bytes": 1576
+    },
+    "freellmapi/desktop/store-assets/appx/LargeTile.png": {
+      "sha256": "967ec8fefeddb36ad7481be56ace2b63d1ab611ae0cfcf42aafdb325a6a53343",
+      "bytes": 11380
+    },
+    "freellmapi/desktop/store-assets/appx/LargeTile.scale-200.png": {
+      "sha256": "91bf81276943b4d69ac6e5753afa7a2d5c1eb1ef653f508c43b2acff9e9ca853",
+      "bytes": 28398
+    },
+    "freellmapi/desktop/store-assets/appx/SmallTile.png": {
+      "sha256": "045e460efa2c1c008280ffd94f831b1a2a2494bafe8a343687cb15ac392b54d7",
+      "bytes": 2174
+    },
+    "freellmapi/desktop/store-assets/appx/SmallTile.scale-200.png": {
+      "sha256": "827c8951c4c072ca595066150b0fe95fc369302414b1d4376e50abf1d2cdf028",
+      "bytes": 4648
+    },
+    "freellmapi/desktop/store-assets/appx/Square150x150Logo.png": {
+      "sha256": "f82e9fc33ce9ea24d8c04be5f7db9f75d6a12bd749a44f43738f3d149f5727f0",
+      "bytes": 5080
+    },
+    "freellmapi/desktop/store-assets/appx/Square150x150Logo.scale-200.png": {
+      "sha256": "4a2a5f78423cb803d2523ea6b0472bd03d415299f7cfad3bbe9aad699e32d0f2",
+      "bytes": 10962
+    },
+    "freellmapi/desktop/store-assets/appx/Square44x44Logo.png": {
+      "sha256": "b5e62ebca7939e4a37ba48dcff4877f915a0b93568a2135d17c8970d8b5cbf54",
+      "bytes": 1212
+    },
+    "freellmapi/desktop/store-assets/appx/Square44x44Logo.scale-200.png": {
+      "sha256": "4e38eb2c60b1d12f8fd233b82d160bea861c3bce0f17bade32684ed0a1dc79ae",
+      "bytes": 2664
+    },
+    "freellmapi/desktop/store-assets/appx/StoreLogo.png": {
+      "sha256": "db85dc20d7514cad21ce4008450827f7b6d276bc21eae72821f9e36fdeda29ce",
+      "bytes": 1557
+    },
+    "freellmapi/desktop/store-assets/appx/StoreLogo.scale-200.png": {
+      "sha256": "c30cfefcb5fb3ba34cda6ab4d079a8904772764bf5011f97cb3dbf301e9c0992",
+      "bytes": 3152
+    },
+    "freellmapi/desktop/store-assets/appx/Wide310x150Logo.png": {
+      "sha256": "b6f26ad223ffda9f64153a25006f9d1ed6e82673aa1dbac5f9b7adc20f781e6a",
+      "bytes": 5742
+    },
+    "freellmapi/desktop/store-assets/appx/Wide310x150Logo.scale-200.png": {
+      "sha256": "ee363d4b4919238fedb7be8029669b17b4d7f499a00b21edc7eb7fb6eca07e6e",
+      "bytes": 12545
+    },
+    "freellmapi/desktop/tsconfig.json": {
+      "sha256": "64b417bedb3d01ad541486c1f905e178c331dd9e5facdfb14b4783541de21c2c",
+      "bytes": 327
+    },
+    "freellmapi/docs/APINEX.md": {
+      "sha256": "c078f6f5de683f369cc8b7e9a13a1c8c12fdf280ebf5f40a7de109843ab46059",
+      "bytes": 2259
+    },
+    "freellmapi/docs/BEATAPI-SERPSEARCH.md": {
+      "sha256": "710e80bc2b8c3382922dafa58e34293dd322ed34a056416e2e1eacc9b38553a5",
+      "bytes": 2606
+    },
+    "freellmapi/docs/CHANGELOG.md": {
+      "sha256": "5c7fb64ef21d64fbd54d16cf4a64c571ac877c12c19a952b8b7c956f3f80b1fa",
+      "bytes": 6108
+    },
+    "freellmapi/docs/ITERACOMPUTE.md": {
+      "sha256": "0c43c5008932c9189d69af1bd105ecda0e3ff6b0abf4be728e29ab77e3b47373",
+      "bytes": 2072
+    },
+    "freellmapi/docs/ONOMEO.md": {
+      "sha256": "2985e719961d73d1be750c9a2596306607f9abad6af8942c4b36a99d1d0b2357",
+      "bytes": 2034
+    },
+    "freellmapi/docs/OVERVIEW.md": {
+      "sha256": "baa6655d6bd1a7f4c05d1438f574939fdc32775de7a15c76ce8b596b394897bc",
+      "bytes": 1614
+    },
+    "freellmapi/docs/README.md": {
+      "sha256": "4f52c60b9d5741d7d4cbb46c6b52647a103a1a03563965bbf0029621a16f08f0",
+      "bytes": 313
+    },
+    "freellmapi/docs/TRANSLATION.md": {
+      "sha256": "39ee027aa471a2f0f8b4f4e3b57078fd88064440135a65e8fffbc8d02750a31c",
+      "bytes": 4230
+    },
+    "freellmapi/docs/VAROSITY.md": {
+      "sha256": "1999fc87c9d8281455be8b3cef3d8872a016aeb71d5de5d50cb8f78cfd04538f",
+      "bytes": 3101
+    },
+    "freellmapi/docs/aclide.md": {
+      "sha256": "4f49f7d8ca1bfcd9d9827c40542ae8ccb6b28d797065e013ad9559508e07d12f",
+      "bytes": 1631
+    },
+    "freellmapi/docs/adr/0001-connect-lifecycle-capability-evidence.md": {
+      "sha256": "6ad0d762189c57552ae9330110581d64becb01ac0e157592f38dd00fa11396d4",
+      "bytes": 2814
+    },
+    "freellmapi/docs/api/01-rest-api.md": {
+      "sha256": "ae8ae8faf290a4f0ed6bf61c7f92c926c7f5d705abbe57b14ba8d678f643872f",
+      "bytes": 163
+    },
+    "freellmapi/docs/api.md": {
+      "sha256": "31b570b07f4adedb032eaf2001dfc6920aaea70e727695091418be4c02829ad5",
+      "bytes": 157
+    },
+    "freellmapi/docs/architecture.md": {
+      "sha256": "fe95ddc5bec29db81a216c8aa1d789db525b310157ab5b1e2e6ae187a64976c1",
+      "bytes": 225
+    },
+    "freellmapi/docs/clients/01-agent-clients.md": {
+      "sha256": "ab76829e879d6c639ee066471c84d3cc5c6b23d67450202acd17ce7ae4741a42",
+      "bytes": 199
+    },
+    "freellmapi/docs/cloudflare-migration/PHASE-1-ARCHITECTURE-REPORT.md": {
+      "sha256": "19ee35dd6a906d4b249a9caac37eb7383f39455d8698f9df4e8e1960b8007207",
+      "bytes": 5111
+    },
+    "freellmapi/docs/decision-extraction.md": {
+      "sha256": "9279e3c472eb634b1ce1520fa08c2e5e134968e96d63f86392301caf4ceccee0",
+      "bytes": 3641
+    },
+    "freellmapi/docs/en/CHANGELOG.md": {
+      "sha256": "f5a006b88ed6c0af5d95229f5271d922b13045f3fca17cbbc5218c9ae061030d",
+      "bytes": 1572
+    },
+    "freellmapi/docs/en/OVERVIEW.md": {
+      "sha256": "508a858b79d48ba24df2f013d363ee271c9666c4a6ad685592108b43ae33845f",
+      "bytes": 2574
+    },
+    "freellmapi/docs/en/README.md": {
+      "sha256": "d9027800b55066ef444e6bd775deff959e9a27c2d78c2cec63e6692fd0480acf",
+      "bytes": 2850
+    },
+    "freellmapi/docs/en/api/01-rest-api.md": {
+      "sha256": "34f79b4d74407e9b03f442beef09acc14e27cbc7e2774a99f6a0e99441a967f2",
+      "bytes": 32968
+    },
+    "freellmapi/docs/en/api/02-idempotency.md": {
+      "sha256": "e64a1a00fafc77237a12d2260e22a8092f3cf6afeb7255767a208271aaaf1fb5",
+      "bytes": 10905
+    },
+    "freellmapi/docs/en/api/CHANGELOG.md": {
+      "sha256": "069e5ccd4b8e426e00c8b0e668b62f43b5b460fae48bd1362b74c77285d247d7",
+      "bytes": 3875
+    },
+    "freellmapi/docs/en/api/OVERVIEW.md": {
+      "sha256": "1349c97308116217521f52997583633e1c42d3ceadba8280ba4f11a21caea760",
+      "bytes": 1827
+    },
+    "freellmapi/docs/en/architecture/00-high-level-index.md": {
+      "sha256": "bb9c9bc1df4dc0c90daac87e261b60fd5add9b7277d673db904b8799627359c7",
+      "bytes": 9648
+    },
+    "freellmapi/docs/en/architecture/01-routing-and-bandit-scoring.md": {
+      "sha256": "a849f8af7d9ebbbb9f2230e972167486ab5bf13534b1d8b4fc1ac2c7cf53c407",
+      "bytes": 20037
+    },
+    "freellmapi/docs/en/architecture/02-quota-and-cooldown-engine.md": {
+      "sha256": "9dfd4ad88be5760f47f9b7ead05ee73a725bbe9c95c1b5b043e17739b65da82c",
+      "bytes": 14809
+    },
+    "freellmapi/docs/en/architecture/03-streaming-pipeline.md": {
+      "sha256": "12d38d28a465397ca476efc08792e106738d35bac45f84085f4e068a849c05ef",
+      "bytes": 13326
+    },
+    "freellmapi/docs/en/architecture/04-degraded-mode-and-failover.md": {
+      "sha256": "c8a01375842e6ee27e34bf01dba37bf8a2ccdc7d7bcea9707167fcfe59ce68ee",
+      "bytes": 18890
+    },
+    "freellmapi/docs/en/architecture/05-catalog-sync.md": {
+      "sha256": "c6aa117678daf356f4eacd6cb08baa0a1cf369f03b04400c70cb71ea602d057a",
+      "bytes": 11370
+    },
+    "freellmapi/docs/en/architecture/06-observability.md": {
+      "sha256": "fe795f1d2c35ce91ab42d2daeb7f0ca33c45dcb80e7a227d05668674ae7fe78b",
+      "bytes": 12929
+    },
+    "freellmapi/docs/en/architecture/CHANGELOG.md": {
+      "sha256": "2feb51e949d6c01d0c24ff3c27942786c92c9e387a3906f4168462b869512f22",
+      "bytes": 14453
+    },
+    "freellmapi/docs/en/architecture/OVERVIEW.md": {
+      "sha256": "4f8fa3bdbe673530f5cecd4ae57aa3cdf1f38e67fc08ea9741355203c64f2ae4",
+      "bytes": 3263
+    },
+    "freellmapi/docs/en/cli/01-generators.md": {
+      "sha256": "fb515fe905ce017f00b7f4d0d98133e1cbeb758bb49f309290d1272f2fab1059",
+      "bytes": 3716
+    },
+    "freellmapi/docs/en/cli/02-config-files.md": {
+      "sha256": "84562b01b46982f23b6de7dc2dbd97fcb8e022f10306e4972ad94252a8d81ab2",
+      "bytes": 2360
+    },
+    "freellmapi/docs/en/cli/CHANGELOG.md": {
+      "sha256": "e3d2cf0551fcf875575339f8fbdeab1c221c20044b609feecfc61cdd5654aa55",
+      "bytes": 713
+    },
+    "freellmapi/docs/en/cli/OVERVIEW.md": {
+      "sha256": "c4b1a8a68a40a785373000881ada9ec3f12d0ed9a14abea3cb295d1ab2d931c4",
+      "bytes": 1862
+    },
+    "freellmapi/docs/en/clients/01-agent-clients.md": {
+      "sha256": "71b02e7969aaaf784eebed66b78329bddd9e9f6b3544bcda37247171c059b26c",
+      "bytes": 27978
+    },
+    "freellmapi/docs/en/clients/02-supported-agents.md": {
+      "sha256": "8e154769302f2446d6be475f793e9c5e349ecce914ab24a74bbb343099ccc019",
+      "bytes": 4977
+    },
+    "freellmapi/docs/en/clients/CHANGELOG.md": {
+      "sha256": "ce7987cee256d610f5d251e6a34beb514594c09a37da6840372a8d484f3a4c3b",
+      "bytes": 604
+    },
+    "freellmapi/docs/en/clients/OVERVIEW.md": {
+      "sha256": "5b2e8cbc8df4f23f7e3ab6ee089569e4b0ea9a28308193fbe782f256b68b5c99",
+      "bytes": 1210
+    },
+    "freellmapi/docs/en/compression/01-compression-pipeline.md": {
+      "sha256": "884c3c05c937188a8ae61682da91601e222f0d98fe72294aaf79ff747a867569",
+      "bytes": 5365
+    },
+    "freellmapi/docs/en/compression/CHANGELOG.md": {
+      "sha256": "ac174fc7f25e304cda030d66971cebb74b92eead220fa4a2038b6d26ba43c561",
+      "bytes": 481
+    },
+    "freellmapi/docs/en/compression/OVERVIEW.md": {
+      "sha256": "ad18c9d381e990750a49c3be77aedacbbb1d32d39f37adeb337343cd34bc939e",
+      "bytes": 1010
+    },
+    "freellmapi/docs/en/deployment/01-docker.md": {
+      "sha256": "700a738a9411bf0164903f0fec67036f47fd0a7cabb979efceae9b53303d8641",
+      "bytes": 6995
+    },
+    "freellmapi/docs/en/deployment/02-updates-and-backup.md": {
+      "sha256": "c4db3f7b2414d37f37a3be004a19532593bc1ac3b49b4fef06117cf06ca3e14d",
+      "bytes": 5704
+    },
+    "freellmapi/docs/en/deployment/03-storm-watchdog.md": {
+      "sha256": "aed66c94f297056c2e8edace1eb27fc7aef086b37c9f885547e69414f61ca537",
+      "bytes": 3943
+    },
+    "freellmapi/docs/en/deployment/CHANGELOG.md": {
+      "sha256": "ec164717c44a3f0bb777dd8b11104a59a719101476a9ccf6e9fadbce377ff1ca",
+      "bytes": 1447
+    },
+    "freellmapi/docs/en/deployment/OVERVIEW.md": {
+      "sha256": "2cef14df2d77ab508a9876114add834eddbf85d057d0a4946f3085d65bcf07a2",
+      "bytes": 1674
+    },
+    "freellmapi/docs/en/desktop/01-desktop-app.md": {
+      "sha256": "79611bdae4f888aba1d5d059c9bcdbbe5a0f682fa54c5143af2476f884e35fbb",
+      "bytes": 4152
+    },
+    "freellmapi/docs/en/desktop/02-logging-and-updates.md": {
+      "sha256": "2b4e4d1b289c8c2042152ada99e5aec3e0585409ca225ace3c65b87f489ffc6c",
+      "bytes": 4273
+    },
+    "freellmapi/docs/en/desktop/CHANGELOG.md": {
+      "sha256": "748746274969e2f9829778537b4821460284bfc69d24bf10d94115ea7eb6f4bf",
+      "bytes": 1127
+    },
+    "freellmapi/docs/en/desktop/OVERVIEW.md": {
+      "sha256": "611bf8562969c3ae0a63d61641949a9239c2b42d76601e4dd897e6df97a4766c",
+      "bytes": 6086
+    },
+    "freellmapi/docs/en/env/01-variables.md": {
+      "sha256": "b858d7dc0878be03c1313236e2e2a071232a358137f6a739406cb688391e4d3d",
+      "bytes": 34753
+    },
+    "freellmapi/docs/en/env/02-security-and-keys.md": {
+      "sha256": "e0c2d199848d4f62367b1a9b6541f577e6fb696783a5507e4c190afe1f028194",
+      "bytes": 6099
+    },
+    "freellmapi/docs/en/env/03-outbound-proxies.md": {
+      "sha256": "e28e429d9c2d90e579d76a76c42eb5280032029cfc97f077b40be51f0a5df944",
+      "bytes": 14690
+    },
+    "freellmapi/docs/en/env/CHANGELOG.md": {
+      "sha256": "eb4cdd7d8bba4e73226508435e5ccedbc36798718f6509cdc5a6f6862627676c",
+      "bytes": 4884
+    },
+    "freellmapi/docs/en/env/OVERVIEW.md": {
+      "sha256": "0e600fefe87eb35c4c07bbf61f6f4e438e7407ce84e0b9331fb68279df905832",
+      "bytes": 1847
+    },
+    "freellmapi/docs/en/fallback/01-named-chains.md": {
+      "sha256": "629c2beff6f82193db42a9484016eee3bd7082c1027003cdd0af2634cb309852",
+      "bytes": 6108
+    },
+    "freellmapi/docs/en/fallback/CHANGELOG.md": {
+      "sha256": "790459b7193c9e3bfe17f4297759f3a372d6b2cc10b91b4f12bc63e4691fa4a2",
+      "bytes": 922
+    },
+    "freellmapi/docs/en/fallback/OVERVIEW.md": {
+      "sha256": "2baf758914c7eda2e1c63412566a9701cb8d6980db9963b087f812fb37c4620e",
+      "bytes": 1346
+    },
+    "freellmapi/docs/en/glossary/01-glossary.md": {
+      "sha256": "ec96433b9dfc7e6e86526fde2a59276f06023aed69629e38fb21c1cda6bf3b6b",
+      "bytes": 2285
+    },
+    "freellmapi/docs/en/glossary/CHANGELOG.md": {
+      "sha256": "65787ed7023f56db4618a5d76351eadb538e7b7a28eb2b07cbafac694c46b2f6",
+      "bytes": 525
+    },
+    "freellmapi/docs/en/glossary/OVERVIEW.md": {
+      "sha256": "719923b1f1fa9f3b43fcc62b358270cdd2554458533355347c88f3adffb17c9f",
+      "bytes": 865
+    },
+    "freellmapi/docs/en/install/01-install.md": {
+      "sha256": "d2c07bdccf23fd307f301d2ebac7016043998b72954a55423590084bafc62f4b",
+      "bytes": 21761
+    },
+    "freellmapi/docs/en/install/02-android-termux.md": {
+      "sha256": "54b495cfe08f0c37e94aeb9f0980a4b4965e9e6ad76e3ffda18a9c5d6511a5e3",
+      "bytes": 3072
+    },
+    "freellmapi/docs/en/install/CHANGELOG.md": {
+      "sha256": "58548ad76756d4c1f0fa0bcdcab160990e66a024361237ffea9b7eb3fc59dec3",
+      "bytes": 382
+    },
+    "freellmapi/docs/en/install/OVERVIEW.md": {
+      "sha256": "b74cf55f7d9d677fb1f940db4cde263d248ab97200a91d167a97deb7127361c4",
+      "bytes": 1055
+    },
+    "freellmapi/docs/en/logs/01-server-logs-viewer.md": {
+      "sha256": "32a0be1c769bcdf31061d90b20269ac13d339e32f2b708dcfee898e8d9b49b04",
+      "bytes": 7817
+    },
+    "freellmapi/docs/en/logs/CHANGELOG.md": {
+      "sha256": "3a3b9be8e73a542f5d7e2bf7ba056a235fda5dc8c328b166186cca8503204a82",
+      "bytes": 500
+    },
+    "freellmapi/docs/en/logs/OVERVIEW.md": {
+      "sha256": "77d4bb7dc9b299b8cae29517a458b063667e9cc45c07b0cba73f84279e76436b",
+      "bytes": 1223
+    },
+    "freellmapi/docs/en/providers/01-supported-platforms.md": {
+      "sha256": "34e70e2c5d64216cc982a9b02678a46eda84bc936711dec9157525d4d2d0c938",
+      "bytes": 13162
+    },
+    "freellmapi/docs/en/providers/02-quotas-and-cooldowns.md": {
+      "sha256": "78febc6e89ceee1c62f7086d1f937fdd027a95d2dc7812afc7ee2412b88f2841",
+      "bytes": 10396
+    },
+    "freellmapi/docs/en/providers/03-adding-a-new-provider.md": {
+      "sha256": "63a26d7a625c691613e763eaa93f8299546f3babf46bd439e4342aed7d48ad19",
+      "bytes": 5758
+    },
+    "freellmapi/docs/en/providers/04-recurring-credit-gateways.md": {
+      "sha256": "3ad2a19af2a2c075cfe466a1d47f7f19b74ed640f41ca57d1824c5f826a60d77",
+      "bytes": 4677
+    },
+    "freellmapi/docs/en/providers/09-groq-speech.md": {
+      "sha256": "5c4944467daa9d583da92def65b902b6c2024d42f988d94bb4a70d475e04bb0a",
+      "bytes": 1468
+    },
+    "freellmapi/docs/en/providers/09-rime.md": {
+      "sha256": "e38a73d3071b3537661ac064f4c15df02e9e4439f57e5134d8b5dae5d89feb66",
+      "bytes": 2166
+    },
+    "freellmapi/docs/en/providers/CHANGELOG.md": {
+      "sha256": "0bdd70e6a596ada77576445e6ff5437f6eb758f71c03336c1f93fd643a46ae8f",
+      "bytes": 1740
+    },
+    "freellmapi/docs/en/providers/OVERVIEW.md": {
+      "sha256": "8219e47e8b01cbed19757afddde836f51a83c9f06b5078569f62db5a2ca7c433",
+      "bytes": 2747
+    },
+    "freellmapi/docs/en/providers/freemodel.md": {
+      "sha256": "876daf1dd5bb2062f89a76be64c69d97d4a9d974e50ecc20ef45d359ace43b08",
+      "bytes": 2197
+    },
+    "freellmapi/docs/en/providers/freetts.md": {
+      "sha256": "30acb1b8ed44d526eede917208e13b075b362dba31a6a38a2eeab90f1c893b47",
+      "bytes": 2479
+    },
+    "freellmapi/docs/en/providers/voice-gateways.md": {
+      "sha256": "1dc6a25d6cbb1ae05f00ed27f6c57c7685f2b06f2c94843acddda80005e0f92b",
+      "bytes": 2170
+    },
+    "freellmapi/docs/en/providers/zro.md": {
+      "sha256": "ce00da2825cc090d63e4f418957c169e82d831ce367407dd39fe875381a79aff",
+      "bytes": 1577
+    },
+    "freellmapi/docs/en/proxy/01-fetch-relay.md": {
+      "sha256": "5335209a9438c70da3748cf6976111ac545cc4c065b24bd327b2c8e8f4037e9c",
+      "bytes": 2746
+    },
+    "freellmapi/docs/en/proxy/CHANGELOG.md": {
+      "sha256": "caa39402a1c9ae94852e31eba6ab7b04696b73d2788ac61361d03ce6acbd9bb3",
+      "bytes": 2609
+    },
+    "freellmapi/docs/en/proxy/OVERVIEW.md": {
+      "sha256": "d751460d35dea23fcc089697cc45bee85a1479051eb057bbba9f91582471bef5",
+      "bytes": 4231
+    },
+    "freellmapi/docs/en/testing/01-running-tests.md": {
+      "sha256": "b45df8a5df73fd66690dd54ae0f3d173199ced6809bdc68c19398b91db8f023f",
+      "bytes": 3046
+    },
+    "freellmapi/docs/en/testing/02-server-suite.md": {
+      "sha256": "717497647faf04f7806ebe64b0fc8df68b15bc40cb0067c6272a434c4793c055",
+      "bytes": 4695
+    },
+    "freellmapi/docs/en/testing/03-compatibility-suite.md": {
+      "sha256": "c6792d3df9388519f980a7c85128a971a805fe0531a0dcf2d8b2a0ab489a2fc2",
+      "bytes": 3135
+    },
+    "freellmapi/docs/en/testing/CHANGELOG.md": {
+      "sha256": "32c0bab3cdc74aa099b2f465d64babbc2abd8710233ee1fc2d149ec96133c861",
+      "bytes": 885
+    },
+    "freellmapi/docs/en/testing/OVERVIEW.md": {
+      "sha256": "2a146490f3db22920c9b411212703eac0d194773aed2d4934ca9c8bb53c27ad3",
+      "bytes": 1840
+    },
+    "freellmapi/docs/en/troubleshooting/01-common-issues.md": {
+      "sha256": "5bd107f98b5d0d158827bfeda6026d6abf8772b3d628033acd6237b03b2ba27d",
+      "bytes": 5325
+    },
+    "freellmapi/docs/en/troubleshooting/CHANGELOG.md": {
+      "sha256": "c9fcc059143b2610fe3b4e43bf5e8480975eaacc2f12bb47747ab28c0a96d130",
+      "bytes": 709
+    },
+    "freellmapi/docs/en/troubleshooting/OVERVIEW.md": {
+      "sha256": "60fe9dd975ea66e1b88e75e0f8da07f625ee538a12811deb957b200cc5665228",
+      "bytes": 897
+    },
+    "freellmapi/docs/index.html": {
+      "sha256": "771deb9c6db2cb87ba60ea20a3fc4604eb37d6b3d936e223f6f279e142808157",
+      "bytes": 483
+    },
+    "freellmapi/docs/install.md": {
+      "sha256": "93217e7d526985fa914fc85cd99bca12a610591dff7ef7094ac20ff18a252a45",
+      "bytes": 169
+    },
+    "freellmapi/docs/install.ps1": {
+      "sha256": "2d190e9728570253dcdda457c299d9cb4067d61c98ca31a5008a0d7f561588ce",
+      "bytes": 271
+    },
+    "freellmapi/docs/install.sh": {
+      "sha256": "763293832c43d8092d2e9c4c53ec7763c1f1c062c8c880a685fa580a282f2cee",
+      "bytes": 243
+    },
+    "freellmapi/docs/lucidity-airforce-dreamprompting-waterfall-logfare.md": {
+      "sha256": "85f9aab4c01b22402eb5ce2db510df9c9455f6cb6fabd62828f87b8d42717d69",
+      "bytes": 3510
+    },
+    "freellmapi/docs/moondream.md": {
+      "sha256": "b979200311bbf3bdeb4c880484a49fd867d8473776d047b909690766cd73e2f8",
+      "bytes": 2158
+    },
+    "freellmapi/docs/phase-g25-mission-sse-notes.md": {
+      "sha256": "59fb0ae64acd6ac364f0b264cba659fbe9a8a343fa9e3e7cf59db01b18898014",
+      "bytes": 1844
+    },
+    "freellmapi/docs/providers/freeai.md": {
+      "sha256": "2e7d125675c3a04bbe86c3efe66233da5ac28c87232dc62236a283a647865088",
+      "bytes": 2485
+    },
+    "freellmapi/docs/providers/gizmo-blockrun.md": {
+      "sha256": "721f5dbab0690327597009844a89c1052ec2f327dd810de72c415021148243b8",
+      "bytes": 2377
+    },
+    "freellmapi/docs/providers/llmtr.md": {
+      "sha256": "f4867e7441cc1e8901a9e9efe00a9356bf98ad2b3145eb96e63874f4b0cf13d8",
+      "bytes": 3263
+    },
+    "freellmapi/docs/providers/plugsky.md": {
+      "sha256": "899bb28077af7cabc91e51cec57cff1ec02c36fa03afc5d2fe0b86b5fd9e91c3",
+      "bytes": 1535
+    },
+    "freellmapi/docs/providers/speka.md": {
+      "sha256": "3865c0bd08b9b9c8a94fc82042dcef27c9fbc18d381d6b79737e79254ee153f8",
+      "bytes": 1617
+    },
+    "freellmapi/docs/providers/typhoon.md": {
+      "sha256": "fbddfb5f35e1050647802ab3f7b10708081a0a21eaade47e84fdfc99fef624cf",
+      "bytes": 2373
+    },
+    "freellmapi/docs/router9-septor.md": {
+      "sha256": "bfd18185fc1fc7ae6391e1b7f509394ab6df845e97084cf92a525a1ef5840496",
+      "bytes": 2659
+    },
+    "freellmapi/docs/specialist-text.md": {
+      "sha256": "434b81324754c956bf2b4a422f28c48a29e0a1626aa9e10f51ca4d35b3c2aa5d",
+      "bytes": 705
+    },
+    "freellmapi/docs/success.html": {
+      "sha256": "487b269daf1f99f70d8ae536d4176ff890f32b894f785dc167684fe447d287c6",
+      "bytes": 385
+    },
+    "freellmapi/docs/zh-cn/CHANGELOG.md": {
+      "sha256": "1e246d284770643a4a8c00b9dc400164e81063d08ba19c23a63feaa9423fdc9c",
+      "bytes": 3467
+    },
+    "freellmapi/docs/zh-cn/OVERVIEW.md": {
+      "sha256": "04fc30dccc37d780a35d290dcb79b43280f1d37f65ab5cf197092493dd77b1cf",
+      "bytes": 3947
+    },
+    "freellmapi/docs/zh-cn/README.md": {
+      "sha256": "22a7cb4cbd49f1e22b66454fb8c81af7e2417a3603fbc64f01b42dbf7f3ae9f6",
+      "bytes": 3189
+    },
+    "freellmapi/docs/zh-cn/api/01-rest-api.md": {
+      "sha256": "042ee5e775aabf131438a9dc921ffd1f60cf3ad6771450a04f4a19b385caa135",
+      "bytes": 16021
+    },
+    "freellmapi/docs/zh-cn/api/02-idempotency.md": {
+      "sha256": "6259260cb5ac37c9dabd70cb74b00de9ada874b513c350e269cbeb372fe3f3f1",
+      "bytes": 10855
+    },
+    "freellmapi/docs/zh-cn/api/CHANGELOG.md": {
+      "sha256": "8036ee6415809ffe6fe1d0d2bd486eb78a19ee6eb67198ddb40bcbf001e60f6b",
+      "bytes": 1016
+    },
+    "freellmapi/docs/zh-cn/api/OVERVIEW.md": {
+      "sha256": "c2fda67cdf911a01cef56e1d18598a76ff47ff1403c6e1d71768aff50f8cd33b",
+      "bytes": 1182
+    },
+    "freellmapi/docs/zh-cn/architecture/00-high-level-index.md": {
+      "sha256": "b6881c6725ec413dd9d994cba5068e38c1bb6939b9eb3b3a80235174e978510e",
+      "bytes": 9504
+    },
+    "freellmapi/docs/zh-cn/architecture/01-routing-and-bandit-scoring.md": {
+      "sha256": "497120cf780221dcd1dcba74adeabe1a6c85e4d713d3728b7d1ac8e93bfa8a5d",
+      "bytes": 10992
+    },
+    "freellmapi/docs/zh-cn/architecture/02-quota-and-cooldown-engine.md": {
+      "sha256": "5560f493a5370b1ab31ebbe92d7de7b3ba333ef0fd93339343d0f98b207d4046",
+      "bytes": 11173
+    },
+    "freellmapi/docs/zh-cn/architecture/03-streaming-pipeline.md": {
+      "sha256": "4fb8c4e8c79c9f9da290d14b9eb778e786d15592d76f077d70b780555ea6676a",
+      "bytes": 12646
+    },
+    "freellmapi/docs/zh-cn/architecture/04-degraded-mode-and-failover.md": {
+      "sha256": "269422b3d4a389e6f4e610e6301e6bc4ca8ec43c16fa05b764144dadd6a8292c",
+      "bytes": 14650
+    },
+    "freellmapi/docs/zh-cn/architecture/05-catalog-sync.md": {
+      "sha256": "e8bb0a5dda67ef6eadc9763ed17f0ede6743ea64da5e7c11ec2992069833b72b",
+      "bytes": 10896
+    },
+    "freellmapi/docs/zh-cn/architecture/06-observability.md": {
+      "sha256": "ce8075f61c53fb12bef315d14fb95a52dde3be899cf5024152c6531c2d8c01e7",
+      "bytes": 12588
+    },
+    "freellmapi/docs/zh-cn/architecture/CHANGELOG.md": {
+      "sha256": "d90dd894f9a50b202c922ba65dc4a9be5280de83a43938329278ba27103cd2ef",
+      "bytes": 8409
+    },
+    "freellmapi/docs/zh-cn/architecture/OVERVIEW.md": {
+      "sha256": "c76a7a969c7effc30c11439713c61ce811e6766e253a65d7645e57c896412db6",
+      "bytes": 1927
+    },
+    "freellmapi/docs/zh-cn/cli/01-generators.md": {
+      "sha256": "21034dce3560d1cedef41bed00d85dd7f47cd1605ca35f4ecfe0b82d8d48f69e",
+      "bytes": 3784
+    },
+    "freellmapi/docs/zh-cn/cli/02-config-files.md": {
+      "sha256": "6d0b5cddced703a081506bf1a211c479b0c9ea8dc8061df1a232eaab5568c8e0",
+      "bytes": 2517
+    },
+    "freellmapi/docs/zh-cn/cli/CHANGELOG.md": {
+      "sha256": "3b5e4499b3bbf0a6a656a372a58a4186a40516c3e6ab5c4cb3c002009118471b",
+      "bytes": 770
+    },
+    "freellmapi/docs/zh-cn/cli/OVERVIEW.md": {
+      "sha256": "5873e6e3d06902f3eb5fd8c6920ec05aa5d568206c7a85a46dda5f53e43499c3",
+      "bytes": 1855
+    },
+    "freellmapi/docs/zh-cn/clients/01-agent-clients.md": {
+      "sha256": "5952a160b629a6455e796d0d22dddc55ada44a671774d7590df8a06097129859",
+      "bytes": 19323
+    },
+    "freellmapi/docs/zh-cn/clients/02-supported-agents.md": {
+      "sha256": "450018b63c31a18fd151f608bab8d2527b99aebf7aeb0c5f447905ea31a53b21",
+      "bytes": 5028
+    },
+    "freellmapi/docs/zh-cn/clients/CHANGELOG.md": {
+      "sha256": "0543456b84445996953280372af5228003c71690b616d0b3485e14d9bd4a6338",
+      "bytes": 383
+    },
+    "freellmapi/docs/zh-cn/clients/OVERVIEW.md": {
+      "sha256": "07b3caf971d6acf9a7fabbc29e4131a36f2392c833cbc6e1a3899cedf5132b40",
+      "bytes": 833
+    },
+    "freellmapi/docs/zh-cn/compression/01-compression-pipeline.md": {
+      "sha256": "973c8c804978918902329304ba02cb3f507fd6a0f0644551e6fa506201ba7837",
+      "bytes": 4709
+    },
+    "freellmapi/docs/zh-cn/compression/CHANGELOG.md": {
+      "sha256": "20effa41e14727bf9bfbb02ea9642a65c648a50b551692c4c742009f32ff4671",
+      "bytes": 417
+    },
+    "freellmapi/docs/zh-cn/compression/OVERVIEW.md": {
+      "sha256": "ff60fb8284b9e5e292812acf14ad8de3cea7959ef6a621eb3aa5705aa1774f2f",
+      "bytes": 612
+    },
+    "freellmapi/docs/zh-cn/deployment/01-docker.md": {
+      "sha256": "cce2de3e62bf6917adbc55ce047a7c46e327ae4a6343c44741580f1e12467179",
+      "bytes": 6876
+    },
+    "freellmapi/docs/zh-cn/deployment/02-updates-and-backup.md": {
+      "sha256": "f6ded3adb6ffb3d3efc7004a52db5c2c4603d5729124a2bbedae6ca1f4265814",
+      "bytes": 5561
+    },
+    "freellmapi/docs/zh-cn/deployment/CHANGELOG.md": {
+      "sha256": "aa6c0798bb20ff825ee36529e49002881e35cdd86fe6f8e4531bac9d05d65ec4",
+      "bytes": 1415
+    },
+    "freellmapi/docs/zh-cn/deployment/OVERVIEW.md": {
+      "sha256": "47a896e4912378b79bf206e76365048502b302c4307d599358a924e95cbd66be",
+      "bytes": 1660
+    },
+    "freellmapi/docs/zh-cn/desktop/01-desktop-app.md": {
+      "sha256": "5818350ac16e0dc1d73f83e57a232feacd30e2231b16380b9bf68acc1f189461",
+      "bytes": 4345
+    },
+    "freellmapi/docs/zh-cn/desktop/02-logging-and-updates.md": {
+      "sha256": "3208d3666cfcaec865c58a08beefbd8763f159a0f455b42f134582cc744a5cb2",
+      "bytes": 4291
+    },
+    "freellmapi/docs/zh-cn/desktop/CHANGELOG.md": {
+      "sha256": "a42ce0a0524035b3d397f4ece615139e2969ac2506390311ea903ea3c6da3f43",
+      "bytes": 1190
+    },
+    "freellmapi/docs/zh-cn/desktop/OVERVIEW.md": {
+      "sha256": "4f1a9e2abb34d1b857de994fdaca50f62fb22a0bd1e94351da4a5b27992ac07b",
+      "bytes": 6069
+    },
+    "freellmapi/docs/zh-cn/env/01-variables.md": {
+      "sha256": "aba19fa135f4621aa6cff703579243ac16fe8cbd4c647b1938a62a03ac8c315a",
+      "bytes": 24437
+    },
+    "freellmapi/docs/zh-cn/env/02-security-and-keys.md": {
+      "sha256": "b0d0edcba5a825a7e2f1d5d1627ae30d3bedb038228be72892a9159cfc2737f6",
+      "bytes": 6093
+    },
+    "freellmapi/docs/zh-cn/env/03-outbound-proxies.md": {
+      "sha256": "ad5a2eaf7054c83197c308f62a24144a4b6ca272064b782327cb9da971403a92",
+      "bytes": 4041
+    },
+    "freellmapi/docs/zh-cn/env/CHANGELOG.md": {
+      "sha256": "15d37d8119a89d3941e3476ffa47fe73c2d817a1be80148b6b1259bba69d34d5",
+      "bytes": 1476
+    },
+    "freellmapi/docs/zh-cn/env/OVERVIEW.md": {
+      "sha256": "ddbbe48ee6f57eed78ebeda9a2e8669f6b2be0b6a9d9af405e2567fe248a7435",
+      "bytes": 1795
+    },
+    "freellmapi/docs/zh-cn/fallback/01-named-chains.md": {
+      "sha256": "010282fd455ad7fdee5377d6b7de084f680e34a6c0ac6540900807090554b0f9",
+      "bytes": 5800
+    },
+    "freellmapi/docs/zh-cn/fallback/CHANGELOG.md": {
+      "sha256": "36b139cd44ccfe7ca8dd5a1a6705207d37ed3cb4b8d337dd11129cb97b177420",
+      "bytes": 872
+    },
+    "freellmapi/docs/zh-cn/fallback/OVERVIEW.md": {
+      "sha256": "bc7e3ff479f31bc9ee7b42156fc020fdc5a40b95cabba9d74544a001f6be1e7f",
+      "bytes": 1243
+    },
+    "freellmapi/docs/zh-cn/glossary/01-glossary.md": {
+      "sha256": "02c613aa31c0723a4d8d652243e36057c1384c36a8d02a24a5c414076f472ed5",
+      "bytes": 2415
+    },
+    "freellmapi/docs/zh-cn/glossary/CHANGELOG.md": {
+      "sha256": "f08d282e4183738117d650ec5c504d15c0da679a13d669e5d1f6836e1de7126f",
+      "bytes": 549
+    },
+    "freellmapi/docs/zh-cn/glossary/OVERVIEW.md": {
+      "sha256": "bb47bc3c9b9c212db5eba86165ebe18c057c1b7695f725b4cbe420f6a98a82b7",
+      "bytes": 789
+    },
+    "freellmapi/docs/zh-cn/install/01-install.md": {
+      "sha256": "3f0e2886085c0c94cef1486e843da19e817cc16d90450cd33e66e8820f921a76",
+      "bytes": 16573
+    },
+    "freellmapi/docs/zh-cn/install/02-android-termux.md": {
+      "sha256": "b6d17d5ed160192b830c4ffa48c028d8d26ddf1a444c4e23d8ed4b6e410034c8",
+      "bytes": 2975
+    },
+    "freellmapi/docs/zh-cn/install/CHANGELOG.md": {
+      "sha256": "32e8db882186244d685a401e6f938ab960d1f984b649e9af0efab6c5ce5ec89c",
+      "bytes": 176
+    },
+    "freellmapi/docs/zh-cn/install/OVERVIEW.md": {
+      "sha256": "d23e75eed1dc264eba772430e546e1727743190390d7a3186ea99bc0f7f5e88b",
+      "bytes": 1004
+    },
+    "freellmapi/docs/zh-cn/logs/01-server-logs-viewer.md": {
+      "sha256": "82b7f401c83346d30ee70941dc23b390bc9a9012a85834e58d634eae8b5894ca",
+      "bytes": 6637
+    },
+    "freellmapi/docs/zh-cn/logs/CHANGELOG.md": {
+      "sha256": "4338c04a80bbd59a17fe73fd757ad9b372147e751e96467d7a54022fb7cbe456",
+      "bytes": 507
+    },
+    "freellmapi/docs/zh-cn/logs/OVERVIEW.md": {
+      "sha256": "df2ab71220c9de877ecdea9e32096c1baca782cf325897a5400e28e956a8b157",
+      "bytes": 803
+    },
+    "freellmapi/docs/zh-cn/providers/01-supported-platforms.md": {
+      "sha256": "b892870bf48215ec3fc03a15866bd851db616cc4153b743b24fce930a434cd1b",
+      "bytes": 12283
+    },
+    "freellmapi/docs/zh-cn/providers/02-quotas-and-cooldowns.md": {
+      "sha256": "82dc5b63b0ca841aea4d32f522e630307cd1657ae5a592f526ebe80a5f712a3b",
+      "bytes": 9249
+    },
+    "freellmapi/docs/zh-cn/providers/03-adding-a-new-provider.md": {
+      "sha256": "e9a0d62a08988f68352f818d5c402bb5db2127a33cb77ef5b6029f3b8d4cd239",
+      "bytes": 5690
+    },
+    "freellmapi/docs/zh-cn/providers/04-recurring-credit-gateways.md": {
+      "sha256": "6fd07ca760f83078880ed5983de1af6cf16717ccfed5578634314ffe13a485ac",
+      "bytes": 2880
+    },
+    "freellmapi/docs/zh-cn/providers/CHANGELOG.md": {
+      "sha256": "e7903a3f8a4218b1cb0d067b5d84254f2fe3aa6e774fae985e611492a5395913",
+      "bytes": 1143
+    },
+    "freellmapi/docs/zh-cn/providers/OVERVIEW.md": {
+      "sha256": "9fe0cc00e15e6bbdc36f4e54e310b633835d8a7c420e1fe8182330108bedc49c",
+      "bytes": 2667
+    },
+    "freellmapi/docs/zh-cn/proxy/01-fetch-relay.md": {
+      "sha256": "4a89dba57474cf1ed479dcd1c6cd4938495a4b77cc8662864cf1ec7da77c7793",
+      "bytes": 2554
+    },
+    "freellmapi/docs/zh-cn/proxy/CHANGELOG.md": {
+      "sha256": "b64d9f46d7d79ff138536e17e6dd1952bd8f92f8292fda719d6c096c6e094cab",
+      "bytes": 2648
+    },
+    "freellmapi/docs/zh-cn/proxy/OVERVIEW.md": {
+      "sha256": "bcfce912111935a24b40ef614c2429b1bec8a1ceed707284415d6d63979776a6",
+      "bytes": 4242
+    },
+    "freellmapi/docs/zh-cn/testing/01-running-tests.md": {
+      "sha256": "d02d44832b553ebc2753af506a11742edcb105da16325edd745aef7c4a9e24f3",
+      "bytes": 3040
+    },
+    "freellmapi/docs/zh-cn/testing/02-server-suite.md": {
+      "sha256": "77b57893b3ce8172654af8d937c1e571789594e708c70b003d963b3e17f14639",
+      "bytes": 4759
+    },
+    "freellmapi/docs/zh-cn/testing/03-compatibility-suite.md": {
+      "sha256": "6e240fae4cf25946b9f84c8a4098bb170e4380633f08abda5c4e7298dd46e197",
+      "bytes": 3060
+    },
+    "freellmapi/docs/zh-cn/testing/CHANGELOG.md": {
+      "sha256": "a2cff574c8615207b936fa0be6b616fcc5eb76778ddee493bf5a0d3a4c560e22",
+      "bytes": 501
+    },
+    "freellmapi/docs/zh-cn/testing/OVERVIEW.md": {
+      "sha256": "4e4507e8df15ed76a927962ced41cb46dbc295a93ab3653d573437fb982b0dff",
+      "bytes": 1830
+    },
+    "freellmapi/docs/zh-cn/troubleshooting/01-common-issues.md": {
+      "sha256": "d2adf45cae55e3cf0cd714102559aa97aadc24877c7589922c7207f32d4eded4",
+      "bytes": 4489
+    },
+    "freellmapi/docs/zh-cn/troubleshooting/CHANGELOG.md": {
+      "sha256": "bffd2af242b3fec42a5826779ca9c9af1239ed364dea979618972239564c49c0",
+      "bytes": 762
+    },
+    "freellmapi/docs/zh-cn/troubleshooting/OVERVIEW.md": {
+      "sha256": "df23c09b47888268112ac0c9a7cf4c90379974b2d3b9f121bbbb59e3ecec7f7f",
+      "bytes": 860
+    },
+    "freellmapi/package.json": {
+      "sha256": "d3121c43f3c5eabb4fd0a7a2efc2e46586232b628fbd2f333626e8c7ab94c631",
+      "bytes": 1988
+    },
+    "package.json": {
+      "sha256": "719aab8af3ef7167a6fd3915a6153fddb4107e343c69e2c542d10f2da9086868",
+      "bytes": 291
+    },
+    "vite.config.ts": {
+      "sha256": "98c0a3aac4eedd0d7c8885a962353a49507c71b1076f7e83dd49609cd9524699",
+      "bytes": 781
+    },
+    "PLAN.md": {
+      "sha256": "3422884cf2958dc1761c30cbd2f149c431a94789862d7533d8f9317390fd0ca4",
+      "bytes": 2850
+    },
+    "README.md": {
+      "sha256": "5e991bf91ec33352091967acca16a5c744b5c62b66aa89295b8ba039e96c277e",
+      "bytes": 39
+    }
+  }
+}

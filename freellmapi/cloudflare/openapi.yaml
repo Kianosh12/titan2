@@ -1,0 +1,2410 @@
+openapi: 3.1.0
+info:
+  title: FreeLLMAPI Orchestration API
+  version: 0.1.0
+  description: >
+    Contract for the agent orchestration endpoints implemented in
+    src/worker.ts. POST /v1/orchestrate/agents runs a multi-agent flow
+    (plan -> specialist agents -> synthesis) and returns either a JSON
+    result or, with stream=true, a text/event-stream of envelope events.
+paths:
+  /v1/orchestrate/agents:
+    post:
+      summary: Run automatic agent orchestration
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request]
+              properties:
+                request:
+                  type: string
+                  minLength: 1
+                model:
+                  type: [string, "null"]
+                  description: Selected chat model id; null lets the backend route.
+                stream:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: >
+            JSON result (stream=false) or an SSE stream (stream=true) of
+            OrchestratorEvent envelopes terminated by exactly one
+            type=run_final event whose data is the OrchestrateAgentsResponse.
+            Events carry a monotonic seq; duplicates carry the same seq+type.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrchestrateAgentsResponse"
+            text/event-stream:
+              schema:
+                type: string
+                description: |-
+                  data: lines, each a JSON envelope:
+                    { seq, run_id, type, at, agent_id, model_id, platform, data }
+                  Final line: type=run_final with data=OrchestrateAgentsResponse.
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /v1/team/agents:
+    get:
+      summary: Discover specialists and their capabilities
+      responses:
+        "200":
+          description: Capability descriptors for every registered specialist.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/AgentCapability" }
+
+  /v1/team/agents/{agent_id}/prompts:
+    get:
+      summary: Inspect a specialist's prompt version history
+      parameters:
+        - { name: agent_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Prompt version metadata (content withheld; use run events for assembled prompts).
+        "404": { $ref: "#/components/responses/BadRequest" }
+
+  /v1/team/run:
+    post:
+      summary: Run the professional agent team (planner, specialists, review, synthesis)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request]
+              properties:
+                request: { type: string, minLength: 1 }
+                model: { type: [string, "null"] }
+                stream: { type: boolean, default: false }
+                allow_sensitive: { type: boolean, default: false, description: "Master approval for side-effecting tools (write_file, edit_file, delete_file, create_directory, move_file, kv_put) on this run" }
+                workspace_root: { type: [string, "null"], description: "Optional absolute workspace root for the file tools (list_files, read_file, write_file, edit_file, delete_file, create_directory, move_file); all tool paths are relative to it — escaping paths, traversal, symlink escapes and protected secret files are refused and every operation is audited. Without it the file tools fail with a configuration error instead of simulating." }
+                budget:
+                  type: [object, "null"]
+                  properties:
+                    max_model_calls: { type: integer }
+                    max_total_tokens: { type: integer }
+                    max_duration_ms: { type: integer }
+                    max_concurrency: { type: integer }
+                    max_retries_per_task: { type: integer }
+                    max_correction_cycles: { type: integer }
+      responses:
+        "200":
+          description: >
+            JSON TeamRunResult (stream=false) or an SSE stream (stream=true) of
+            AgentEvent envelopes. Every event carries event_id, run_id, task_id,
+            seq (monotonic per run), timestamp, type, agent_id and data; the
+            final event is type=run_final whose data is the TeamRunResult.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TeamRunResult" }
+            text/event-stream:
+              schema: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  # Phase G1 — Mission read API. Read-only projection of the Phase F tables
+  # (missions, mission_documents, mission_runtime_state, mission_task_state,
+  # mission_attempts, mission_evidence, mission_event_log). Same bearer key as
+  # POST /v1/missions/{mission_id}/resume. Nothing here executes, schedules or
+  # writes; the Agent UI rebuilds its workspace from these three routes after a
+  # refresh and uses the live SSE stream of POST /v1/team/run while a run is open.
+  /v1/missions/{mission_id}:
+    get:
+      summary: Read one stored mission (brief, specification, plan, tasks, attempts, evidence, runtime)
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: >
+            The mission as persisted, in one snapshot. Every field comes from a
+            stored row; a document, runtime record or evidence row that was never
+            written is null (or an empty list), never synthesized, and no timestamp
+            is estimated. Events are not inlined: use /events (the snapshot carries
+            their count). The `counts` block is computed from the stored rows.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MissionSnapshot" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /v1/missions/{mission_id}/tasks:
+    get:
+      summary: Page one plan version's tasks, each with its stored attempts
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+        - { name: plan_version, in: query, required: false, schema: { type: integer, minimum: 0 }, description: Defaults to the mission's current plan version }
+        - { name: after, in: query, required: false, schema: { type: string }, description: "Keyset cursor: the last task_id of the previous page (exclusive). Omit for the first page." }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 500, default: 100 } }
+      responses:
+        "200":
+          description: >
+            Tasks ordered by task_id ascending (stable keyset order), each carrying
+            its persisted attempts. `has_more` is true when more rows follow;
+            `next_cursor` is then the last returned task_id, else null.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MissionTaskPage" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /v1/missions/{mission_id}/events:
+    get:
+      summary: Page the append-only mission event log in stable append order
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: mission_id, in: path, required: true, schema: { type: string } }
+        - { name: after, in: query, required: false, schema: { type: string }, description: "Keyset cursor: the last event `id` of the previous page (exclusive). Omit for the first page." }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 500, default: 100 } }
+        - { name: type, in: query, required: false, schema: { type: string }, description: Exact AgentEvent type filter }
+        - { name: task_id, in: query, required: false, schema: { type: string }, description: Exact task filter }
+      responses:
+        "200":
+          description: >
+            Events ordered by their storage id ascending — the append order of the
+            log, which is unique and stable (a replayed event is deduplicated by
+            event_id and never appears twice). `seq` is the per-run sequence number
+            and is reported as stored. `data` is the stored event payload's data
+            field, or null when the stored payload is unreadable; nothing is
+            reconstructed.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MissionEventPage" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /ws:
+    get:
+      summary: Public agent WebSocket channel (upgrade)
+      description: >
+        The Ubuntu runtime inside Termux dials OUT to this endpoint, so no port
+        is opened on the phone. Requires a WebSocket upgrade; a plain GET gets
+        426. The upgrade is routed to that agent's own Durable Object
+        (`AgentSocket`, one per `agent_id`), which answers 101 Switching
+        Protocols. The socket is unauthenticated until the first frame:
+
+        `{"type":"register","agent_id":"<id>","secret":"<agent secret>","meta":{...}}`
+
+        answered with `{"type":"registered","agent_id":"<id>","request_id":<id|null>,"ts":<ms>}`;
+        a wrong or missing secret gets `{"type":"error","code":"unauthorized",...}`
+        and close code 4401 (4400 for an agent_id mismatch, 1011 when the worker
+        has no agent secret configured — fail closed). Every later frame is JSON:
+        `ping` -> `pong`, server `tool_request` -> agent `tool_result`, and
+        `error` from either side. All request/response pairs carry `request_id`.
+      parameters:
+        - name: agent_id
+          in: query
+          required: true
+          description: Stable agent id (1-64 chars, `A-Z a-z 0-9 . _ -`); also accepted as `x-agent-id` header.
+          schema: { type: string, pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" }
+        - name: Upgrade
+          in: header
+          required: true
+          schema: { type: string, enum: [websocket] }
+      responses:
+        "101": { description: Switching Protocols — WebSocket accepted }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "426": { $ref: "#/components/responses/UpgradeRequired" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /ws/request:
+    post:
+      summary: Send a tool_request to one connected agent and await its tool_result
+      description: >
+        Server -> agent direction. The worker routes to the Durable Object of
+        `agent_id`, which sends `{"type":"tool_request","request_id":...,"tool":...,
+        "args":...,"deadline_ts":...}` and resolves when that same agent replies
+        with `tool_result` for the same `request_id`. A retried `request_id`
+        returns the recorded answer without dispatching twice. A tool-level
+        failure is a completed exchange (200 with `ok:false`); transport
+        failures are non-2xx. Tool execution itself is not implemented on the
+        worker — it belongs to the agent.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_id, tool]
+              properties:
+                agent_id: { type: string }
+                tool: { type: string, minLength: 1 }
+                args: { type: object, additionalProperties: true }
+                request_id: { type: string, maxLength: 128, description: Caller-supplied correlation id; generated when omitted. }
+                timeout_ms: { type: integer, minimum: 1000, maximum: 120000, default: 30000 }
+      responses:
+        "200":
+          description: Completed exchange (ok true or false).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentToolExchange" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "502":
+          description: The agent answered with an `error` frame instead of a result.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+        "503":
+          description: No registered agent connection for that agent id (`agent_offline`), or it disconnected (`agent_disconnected`).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+        "504":
+          description: The agent did not answer within timeout_ms (`agent_timeout`).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+  /ws/status:
+    get:
+      summary: Connection status of one agent channel
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: agent_id
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Derived from the live sockets of that agent's Durable Object.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentChannelStatus" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /v1/neuromesh/catalog:
+    get:
+      summary: Agent Pro catalog
+      operationId: getNeuromeshCatalog
+      description: >
+        Modes, roles, analysis levels, routes and providers. FreePi readiness is
+        reported from a real CLI probe (`available`, `lifecycle`), never inferred
+        from a connected bridge.
+      responses:
+        "200":
+          description: Catalog
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshCatalog" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/organization:
+    get:
+      summary: Effective organization document
+      operationId: getNeuromeshOrganization
+      responses:
+        "200":
+          description: Organization
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshOrganization" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    put:
+      summary: Save the organization document
+      operationId: putNeuromeshOrganization
+      description: >
+        Replaces the document. `revision` must match the stored revision, or the
+        write fails with `revision_conflict` (409); `default_route` and every
+        team route must exist in the catalog.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshOrganizationWrite" }
+      responses:
+        "200":
+          description: Saved organization
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshOrganization" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/neuromesh/missions:
+    get:
+      summary: List recent missions
+      operationId: listNeuromeshMissions
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: Mission list
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshMissionList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      summary: Create a mission
+      operationId: createNeuromeshMission
+      description: >
+        Creates the mission row, then launches it. `idempotency_key` makes a
+        retried create return the same mission instead of starting a second run.
+        An absent `model_route` uses the default FreePi route.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshCreateMission" }
+      responses:
+        "201":
+          description: Created mission
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshMissionResponse" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/BudgetLedgerUnavailable" }
+  /v1/neuromesh/missions/{mission_id}:
+    get:
+      summary: Mission status
+      operationId: getNeuromeshMission
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      responses:
+        "200":
+          description: Mission, with its derived lifecycle
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshMissionResponse" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+  /v1/neuromesh/missions/{mission_id}/events:
+    get:
+      summary: Stored mission events
+      operationId: listNeuromeshMissionEvents
+      parameters:
+        - { $ref: "#/components/parameters/MissionId" }
+        - name: after
+          in: query
+          description: Return events with `seq` greater than this value.
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 500, default: 200 }
+      responses:
+        "200":
+          description: Events in `seq` order
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshEventList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+  /v1/neuromesh/missions/{mission_id}/stream:
+    get:
+      summary: Mission event stream (SSE)
+      operationId: streamNeuromeshMission
+      description: >
+        Server-sent events. Each frame is `id`/`event`/`data` JSON, a comment
+        heartbeat, or a `retry` hint. The Worker closes the stream after 30 s by
+        design; reconnect with `after`/`Last-Event-ID` set to the last received id.
+      parameters:
+        - { $ref: "#/components/parameters/MissionId" }
+        - name: after
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: Last-Event-ID
+          in: header
+          schema: { type: string }
+      responses:
+        "200":
+          description: Event stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+  /v1/neuromesh/missions/{mission_id}/result:
+    get:
+      summary: Mission result and evidence
+      operationId: getNeuromeshMissionResult
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      responses:
+        "200":
+          description: Result, plan, review and evidence
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshResult" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+  /v1/neuromesh/missions/{mission_id}/hierarchy:
+    get:
+      summary: Mission assignment hierarchy
+      operationId: getNeuromeshHierarchy
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      responses:
+        "200":
+          description: Hierarchy
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshHierarchy" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+  /v1/neuromesh/missions/{mission_id}/mesh:
+    get:
+      summary: Read-only collaboration mesh snapshot
+      operationId: getNeuromeshMesh
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      responses:
+        "200":
+          description: Nodes, delivery counts, retries, evidence and peer edges read from D1.
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+  /v1/neuromesh/missions/{mission_id}/control:
+    post:
+      summary: Pause, resume or cancel a mission
+      operationId: controlNeuromeshMission
+      description: >
+        `pause` stops new launches; in-flight bridge operations are not abortable.
+        `resume` continues the same run (`runner_run_id`) when the mission is
+        parked; it does not create a new one. `cancel` is terminal. A mission
+        parked on an approval is resumed by granting that approval, not by
+        `resume` alone.
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshControlRequest" }
+      responses:
+        "200":
+          description: Updated mission
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshMissionResponse" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+        "405": { $ref: "#/components/responses/NeuromeshMethodNotAllowed" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/BudgetLedgerUnavailable" }
+  /v1/neuromesh/missions/{mission_id}/approval:
+    post:
+      summary: Grant or reject the parked sensitive-tool approval
+      operationId: decideNeuromeshApproval
+      description: >
+        The only way out of `approval_required`. The host matches `approval_id`
+        against the parked run and refuses a stale, already-decided or wider
+        request; a grant resumes that same run and the response carries both the
+        mission and the recorded decision.
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshApprovalRequest" }
+      responses:
+        "200":
+          description: Mission and recorded approval
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshApprovalResponse" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+  /v1/neuromesh/missions/{mission_id}/configuration:
+    put:
+      summary: Update a non-terminal mission's execution configuration
+      operationId: configureNeuromeshMission
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshExecutionWrite" }
+      responses:
+        "200":
+          description: Updated mission
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshMissionResponse" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+  /v1/neuromesh/missions/{mission_id}/budget:
+    get:
+      summary: Read a mission's effective budget, consumption and remaining capacity
+      operationId: readNeuromeshBudget
+      description: >
+        Consumption is the engine's durable `mission_budget_ledger` row for the
+        mission's run (the same row a resume adopts), never recomputed from
+        events. `configured` is the Agent Pro profile widened by any stored
+        extension; `remaining` is per limit and never negative; `stop` names the
+        first limit already reached, or is `null`.
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      responses:
+        "200":
+          description: Budget state
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshBudgetState" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+        "405": { $ref: "#/components/responses/NeuromeshMethodNotAllowed" }
+        "503": { $ref: "#/components/responses/BudgetLedgerUnavailable" }
+    post:
+      summary: Extend a non-terminal mission's ceilings without touching consumption
+      operationId: extendNeuromeshBudget
+      description: >
+        Raises one or more ceilings and never rewrites what was already spent.
+        A value below what the mission already consumed is refused with 422
+        `budget_below_consumed`; an empty patch is refused. The extension is
+        stored on the mission and also recorded as `mission.budget_extended`.
+      parameters: [{ $ref: "#/components/parameters/MissionId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshBudgetExtension" }
+      responses:
+        "200":
+          description: Budget state after the extension
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshBudgetState" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/MissionNotFound" }
+        "405": { $ref: "#/components/responses/NeuromeshMethodNotAllowed" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "422":
+          description: A requested ceiling is below what the mission already consumed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+        "503": { $ref: "#/components/responses/BudgetLedgerUnavailable" }
+  /v1/neuromesh/evolution/diagnose:
+    post:
+      summary: Diagnose recent mission outcomes
+      operationId: diagnoseNeuromeshEvolution
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mission_ids: { type: array, items: { type: string } }
+      responses:
+        "200":
+          description: Diagnosis
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/evaluate:
+    post:
+      summary: Evaluate a candidate payload
+      operationId: evaluateNeuromeshEvolution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payload]
+              properties:
+                payload: {}
+                revision: { type: integer }
+                schema_version: { type: integer }
+                version_id: { type: string }
+                digest: { type: string }
+                parent_organization_version: { type: string }
+      responses:
+        "200":
+          description: Evaluation
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/proposals:
+    get:
+      summary: List proposals for a diagnosis
+      operationId: listNeuromeshEvolutionProposals
+      parameters:
+        - name: diagnosis_id
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Proposals
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [proposals]
+                properties:
+                  proposals: { type: array, items: { $ref: "#/components/schemas/NeuromeshEvolutionProposal" } }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+    post:
+      summary: Propose changes for a diagnosis
+      operationId: proposeNeuromeshEvolution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [diagnosis_id]
+              properties:
+                diagnosis_id: { type: string }
+      responses:
+        "200":
+          description: Proposal
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshEvolutionProposal" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/proposals/{proposal_id}:
+    get:
+      summary: Proposal view
+      operationId: getNeuromeshEvolutionProposal
+      parameters: [{ $ref: "#/components/parameters/ProposalId" }]
+      responses:
+        "200":
+          description: Proposal view
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/proposals/{proposal_id}/decision:
+    post:
+      summary: Authorize, reject or defer a proposal
+      operationId: decideNeuromeshEvolutionProposal
+      description: >
+        Only a human actor with a dated activation grant can authorize. Without
+        one the route answers `authorization_required` (403) and changes nothing.
+      parameters: [{ $ref: "#/components/parameters/ProposalId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshEvolutionDecision" }
+      responses:
+        "200":
+          description: Proposal view
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/NeuromeshForbidden" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/proposals/{proposal_id}/transition:
+    post:
+      summary: Move a proposal to another lifecycle state
+      operationId: transitionNeuromeshEvolutionProposal
+      parameters: [{ $ref: "#/components/parameters/ProposalId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshEvolutionTransition" }
+      responses:
+        "200":
+          description: Proposal view
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/NeuromeshForbidden" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/proposals/{proposal_id}/simulate:
+    post:
+      summary: Start a deterministic simulation for a proposal
+      operationId: simulateNeuromeshEvolutionProposal
+      parameters: [{ $ref: "#/components/parameters/ProposalId" }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                candidate:
+                  type: object
+                  properties:
+                    payload: {}
+                seed: { type: integer }
+                concurrency: { type: integer }
+      responses:
+        "201":
+          description: Simulation run
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshSimulationRun" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/simulations:
+    get:
+      summary: List simulation runs
+      operationId: listNeuromeshSimulations
+      parameters:
+        - name: proposal_id
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [queued, running, paused, completed, failed, cancelled] }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 25 }
+      responses:
+        "200":
+          description: Runs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [runs]
+                properties:
+                  runs: { type: array, items: { $ref: "#/components/schemas/NeuromeshSimulationRun" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/simulations/{proposal_id}:
+    get:
+      summary: Simulation run view for a proposal
+      operationId: getNeuromeshSimulation
+      parameters: [{ $ref: "#/components/parameters/ProposalId" }]
+      responses:
+        "200":
+          description: Run view
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshSimulationRun" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/evolution/simulations/{proposal_id}/{action}:
+    post:
+      summary: Cancel, resume or validate a simulation run
+      operationId: actNeuromeshSimulation
+      parameters:
+        - { $ref: "#/components/parameters/ProposalId" }
+        - name: action
+          in: path
+          required: true
+          schema: { type: string, enum: [cancel, resume, validate] }
+      responses:
+        "200":
+          description: Run view
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshSimulationRun" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/eligibility:
+    get:
+      summary: Preview activation eligibility
+      operationId: getNeuromeshActivationEligibility
+      description: Side-effect free; never consumes a grant or moves the pointer.
+      parameters:
+        - { name: proposal_id, in: query, required: true, schema: { type: string } }
+        - { name: authorization_id, in: query, schema: { type: string } }
+        - { name: candidate_digest, in: query, schema: { type: string } }
+        - { name: candidate_version_id, in: query, schema: { type: string } }
+        - { name: validation_report_id, in: query, schema: { type: string } }
+        - { name: run_id, in: query, schema: { type: string } }
+        - { name: parent_organization_version, in: query, schema: { type: string } }
+        - { name: parent_revision, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: Eligibility
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationEligibility" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "422": { $ref: "#/components/responses/NeuromeshIneligible" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/authorizations:
+    post:
+      summary: Issue an activation authorization
+      operationId: authorizeNeuromeshActivation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshActivationAuthorizationRequest" }
+      responses:
+        "200":
+          description: Authorization
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/NeuromeshForbidden" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "422": { $ref: "#/components/responses/NeuromeshIneligible" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/requests:
+    post:
+      summary: Request a controlled activation
+      operationId: requestNeuromeshActivation
+      description: >
+        Requires `Idempotency-Key` (header) or `idempotency_key` in the body; a
+        retry returns the stored outcome. Guarded on the active revision.
+      parameters: [{ $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshActivationRequest" }
+      responses:
+        "200":
+          description: Activation status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationStatus" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "422": { $ref: "#/components/responses/NeuromeshIneligible" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/history:
+    get:
+      summary: Activation history
+      operationId: listNeuromeshActivations
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        "200":
+          description: History
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/recover:
+    post:
+      summary: Recover interrupted activation work
+      operationId: recoverNeuromeshActivations
+      responses:
+        "200":
+          description: Recovery outcome
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/rollback:
+    get:
+      summary: Rollback status for a named activation (alias)
+      operationId: getNeuromeshActivationRollbackAlias
+      description: A collection-level rollback is not a resource; name the activation instead.
+      responses:
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/neuromesh/activations/{activation_id}:
+    get:
+      summary: Activation status
+      operationId: getNeuromeshActivation
+      parameters: [{ $ref: "#/components/parameters/ActivationId" }]
+      responses:
+        "200":
+          description: Activation status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationStatus" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/{activation_id}/rollout/{action}:
+    post:
+      summary: Advance, pause, resume or cancel a rollout
+      operationId: actNeuromeshRollout
+      parameters:
+        - { $ref: "#/components/parameters/ActivationId" }
+        - name: action
+          in: path
+          required: true
+          schema: { type: string, enum: [advance, pause, resume, cancel] }
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NeuromeshActorRequest" }
+      responses:
+        "200":
+          description: Activation status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationStatus" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/{activation_id}/health:
+    post:
+      summary: Record a canary health observation
+      operationId: recordNeuromeshActivationHealth
+      parameters: [{ $ref: "#/components/parameters/ActivationId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [observation_id, mission_id]
+              properties:
+                observation_id: { type: string }
+                mission_id: { type: string }
+              additionalProperties: true
+      responses:
+        "200":
+          description: Activation status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationStatus" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/{activation_id}/assignments:
+    post:
+      summary: Assign a mission to a canary
+      operationId: assignNeuromeshActivationMission
+      parameters: [{ $ref: "#/components/parameters/ActivationId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mission_id]
+              properties:
+                mission_id: { type: string }
+      responses:
+        "200":
+          description: Activation status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationStatus" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  /v1/neuromesh/activations/{activation_id}/rollback:
+    get:
+      summary: Rollback record and decisions
+      operationId: getNeuromeshActivationRollback
+      parameters: [{ $ref: "#/components/parameters/ActivationId" }]
+      responses:
+        "200":
+          description: Rollback view
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NeuromeshNotFound" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+    post:
+      summary: Request a controlled rollback
+      operationId: requestNeuromeshActivationRollback
+      parameters:
+        - { $ref: "#/components/parameters/ActivationId" }
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [actor, reason]
+              properties:
+                actor: { $ref: "#/components/schemas/NeuromeshActor" }
+                reason: { type: string }
+                target_version_id: { type: string, nullable: true }
+                idempotency_key: { type: string }
+      responses:
+        "200":
+          description: Activation status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshActivationStatus" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/NeuromeshConflict" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+  # --- Execution engines (NeuroMesh) ---------------------------------------
+  /v1/neuromesh/engines:
+    get:
+      operationId: getNeuromeshEngines
+      summary: The four execution engines and their registry-derived capabilities
+      description: >
+        Membership and capabilities come from the Tool Registry alone: a tool's
+        `engine` tag is the only rule, so this response changes when the registry
+        does. `registry_gaps` lists any engine whose tag has no tool; it is empty
+        on a complete registry and is a real defect signal, not a placeholder.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: engine
+          in: query
+          required: false
+          description: Restrict the response to one engine.
+          schema: { type: string, enum: [terminal, browser, api-tuning, test-runner] }
+      responses:
+        "200":
+          description: Engine capabilities as discovered from the registry
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NeuromeshEngines" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "503": { $ref: "#/components/responses/NeuromeshUnavailable" }
+
+  # --- Storm Connect (connector surface used by NeuroMesh) ------------------
+  /v1/connect/connectors:
+    get:
+      operationId: listConnectors
+      summary: Connector catalog registered in code
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Registered connectors and their declared capabilities
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, data]
+                properties:
+                  object: { type: string, const: list }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ConnectConnector" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/overview:
+    get:
+      operationId: getConnectOverview
+      summary: Connection counts and recent audit activity for the owner
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Overview snapshot
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConnectOverview" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/connections:
+    get:
+      operationId: listConnections
+      summary: The owner's connections, without any credential material
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Connections
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, data]
+                properties:
+                  object: { type: string, const: list }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ConnectConnection" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      operationId: createConnection
+      summary: Create (or idempotently reuse) a connection and seal its credentials
+      description: >
+        Credentials are sealed with AES-GCM before they reach the database and are
+        never returned. Re-posting the same connector, name and config returns the
+        existing row instead of creating a duplicate.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [connector_id, name]
+              properties:
+                connector_id: { type: string }
+                name: { type: string }
+                config: { type: object, additionalProperties: true }
+                credentials: { type: object, additionalProperties: { type: string } }
+                expires_at: { type: string, format: date-time, nullable: true }
+                validate: { type: boolean, default: true }
+      responses:
+        "201":
+          description: Created or reused connection
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, connection]
+                properties:
+                  object: { type: string, const: connection }
+                  connection: { $ref: "#/components/schemas/ConnectConnection" }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/audit:
+    get:
+      operationId: listConnectAudit
+      summary: Audit rows for capability calls and lifecycle changes, refusals included
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: connector, in: query, schema: { type: string } }
+        - { name: agent, in: query, schema: { type: string } }
+        - { name: capability, in: query, schema: { type: string } }
+        - { name: action, in: query, schema: { type: string } }
+        - { name: outcome, in: query, schema: { type: string, enum: [ok, denied, error] } }
+        - { name: since, in: query, schema: { type: string, format: date-time } }
+        - { name: until, in: query, schema: { type: string, format: date-time } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+        - { name: after_id, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: Audit page, keyset-paginated by row id
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, data, next_after_id]
+                properties:
+                  object: { type: string, const: list }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ConnectAuditEntry" }
+                  next_after_id: { type: integer, nullable: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/execute:
+    post:
+      operationId: executeConnectorCapability
+      summary: Run one connector capability through the gateway
+      description: >
+        Read and write capabilities run without human approval. A restricted
+        (destructive) capability without `approval: true` is refused with
+        `needs_approval`; inside an autonomous NeuroMesh mission the Tool Runtime
+        refuses it before this surface with `POLICY_DESTRUCTIVE_CAPABILITY` and
+        never creates an approval. Every refusal is audited.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [connection_id, capability]
+              properties:
+                connection_id: { type: string }
+                capability: { type: string }
+                args: { type: object, additionalProperties: true }
+                agent_id: { type: string, nullable: true }
+                approval: { type: boolean }
+      responses:
+        "200":
+          description: Execution outcome (success or a structured connector error)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object]
+                additionalProperties: true
+                properties:
+                  object: { type: string, const: execution }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: Permission refused (`forbidden`, `needs_approval`) — the audit row carries the reason
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+  /v1/connect/catalog:
+    get:
+      operationId: getConnectCatalog
+      summary: Ranked capability offers for a natural-language goal
+      description: Computed live from the Connector Registry; nothing is persisted.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Catalog page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, count, data]
+                properties:
+                  object: { type: string, const: catalog }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/actions/execute:
+    post:
+      operationId: executeConnectorAction
+      summary: Resolve and run one capability from a natural-language action
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string }
+                args: { type: object, additionalProperties: true }
+                connection_id: { type: string }
+      responses:
+        "200":
+          description: Execution outcome
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: Permission refused
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+  /v1/connect/missions/plan:
+    post:
+      operationId: planConnectMission
+      summary: Plan a multi-connector mission without executing it
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "200":
+          description: Plan result
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/missions/run:
+    post:
+      operationId: runConnectMission
+      summary: Run a planned multi-connector mission
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "200":
+          description: Mission result, one outcome per planned step
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: Permission refused
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+  /v1/connect/discovery:
+    post:
+      operationId: discoverConnections
+      summary: Discover connectors and methods for a query (stateless)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query: { type: string }
+      responses:
+        "200":
+          description: Discovery result, possibly `needs_clarification`
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/discovery/select:
+    post:
+      operationId: selectDiscoveryMethod
+      summary: Select one discovered method (only implemented methods are selectable)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "200":
+          description: Selected method
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/connect/requests:
+    get:
+      operationId: listConnectionRequests
+      summary: Connection requests raised by agents
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Requests
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, data]
+                properties:
+                  object: { type: string, const: list }
+                  data: { type: array, items: { type: object, additionalProperties: true } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      operationId: createConnectionRequest
+      summary: Ask the user to connect a service (the only human step)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "201":
+          description: Created request (or an already-connected resolution)
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                required: [object]
+                properties:
+                  object: { type: string, const: connection_request_result }
+        "200":
+          description: The service was already connected; the request resolves in place
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                required: [object]
+                properties:
+                  object: { type: string, const: connection_request_result }
+        "400": { $ref: "#/components/responses/NeuromeshBadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    MissionId:
+      name: mission_id
+      in: path
+      required: true
+      schema: { type: string }
+    ProposalId:
+      name: proposal_id
+      in: path
+      required: true
+      schema: { type: string }
+    ActivationId:
+      name: activation_id
+      in: path
+      required: true
+      schema: { type: string }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Required by activation requests and rollbacks; a retry returns the stored outcome.
+      schema: { type: string }
+  responses:
+    UpgradeRequired:
+      description: The endpoint only speaks WebSocket.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    BadRequest:
+      description: Invalid request body
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+    Unauthorized:
+      description: Missing or invalid API key
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+    Unavailable:
+      description: No orchestrator-capable model/key available
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+    BudgetLedgerUnavailable:
+      description: >
+        The durable budget ledger (`mission_budget_ledger`, migration 0017) is
+        missing or failing. Agent Pro refuses to create, start, resume or extend
+        a mission rather than run with unknown consumption; existing missions
+        and their completed work are left untouched. `ledger.status` is
+        `missing` (apply the migration) or `unavailable` (a database failure —
+        retry once it clears).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/NeuromeshBudgetLedgerUnavailable" }
+    NotFound:
+      description: No stored mission with that id
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+    MissionNotFound:
+      description: No mission with that id (`not_found`)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshBadRequest:
+      description: Invalid input (`invalid_request`); the message names the field.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshNotFound:
+      description: Unknown resource (`not_found`)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshMethodNotAllowed:
+      description: Wrong method for this route (`method_not_allowed`)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshConflict:
+      description: >
+        The stored state refuses this write: `conflict`, `revision_conflict`,
+        `approval_not_pending` or `mission_terminal`; nothing was written.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshForbidden:
+      description: >
+        A required independent authorization is missing or not bound to this
+        candidate (`authorization_required`).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshIneligible:
+      description: >
+        The candidate is not eligible (`ineligible`): failed validation, a
+        mandatory-dimension regression, stale or mismatched lineage.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+    NeuromeshUnavailable:
+      description: >
+        The route exists but its storage is not present (`migration_not_applied`,
+        `configuration_error`) — the body names the missing migration.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+  schemas:
+    NeuromeshEngines:
+      type: object
+      required: [object, registry_gaps, engines]
+      properties:
+        object: { type: string, const: neuromesh.engines }
+        registry_gaps:
+          type: array
+          items:
+            type: object
+            required: [engine, reason]
+            properties:
+              engine: { type: string, enum: [terminal, browser, api-tuning, test-runner] }
+              reason: { type: string }
+        engines:
+          type: array
+          items:
+            type: object
+            required: [engine, capability, input_schema, output_schema, timeout_ms, error_classes, policy_class, registered]
+            properties:
+              engine: { type: string, enum: [terminal, browser, api-tuning, test-runner] }
+              engine_description: { type: string }
+              capability: { type: string }
+              description: { type: string }
+              input_schema: { type: object, additionalProperties: true }
+              output_schema:
+                type: object
+                required: [type, fields]
+                properties:
+                  type: { type: string, const: object }
+                  fields: { type: array, items: { type: string } }
+              timeout_ms: { type: integer }
+              cancellable: { type: boolean }
+              error_classes: { type: array, items: { type: string } }
+              policy_class: { type: string, enum: [open, confirm, deny] }
+              permission: { type: string }
+              registered: { type: boolean }
+    ConnectConnector:
+      type: object
+      required: [id, label, description, auth, capabilities]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        description: { type: string }
+        auth: { type: string }
+        credential_fields: { type: array, items: { type: string } }
+        capabilities:
+          type: array
+          items:
+            type: object
+            required: [id, description, access]
+            properties:
+              id: { type: string }
+              description: { type: string }
+              access: { type: string, enum: [read, write, restricted] }
+              args: { type: array, items: { type: string } }
+        supports: { type: object, additionalProperties: { type: boolean } }
+    ConnectConnection:
+      type: object
+      required: [id, connector_id, name, status, capabilities]
+      properties:
+        id: { type: string }
+        connector_id: { type: string }
+        name: { type: string }
+        config: { type: object, additionalProperties: true }
+        status: { type: string, enum: [pending, connected, expired, disabled, error] }
+        credential_fields: { type: array, items: { type: string } }
+        capabilities:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        expires_at: { type: string, format: date-time, nullable: true }
+        last_tested_at: { type: string, format: date-time, nullable: true }
+        last_error: { type: string, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    ConnectOverview:
+      type: object
+      required: [object, connectors_available, connections, disconnected, recent_activity]
+      properties:
+        object: { type: string, const: overview }
+        connectors_available: { type: integer }
+        connections:
+          type: object
+          required: [total, connected, pending, failed, expired, disabled]
+          properties:
+            total: { type: integer }
+            connected: { type: integer }
+            pending: { type: integer }
+            failed: { type: integer }
+            expired: { type: integer }
+            disabled: { type: integer }
+        disconnected: { type: integer }
+        recent_activity:
+          type: array
+          items: { $ref: "#/components/schemas/ConnectAuditEntry" }
+    ConnectAuditEntry:
+      type: object
+      required: [id, actor_kind, actor_id, action, outcome, created_at]
+      properties:
+        id: { type: integer }
+        connection_id: { type: string, nullable: true }
+        actor_kind: { type: string, enum: [user, agent] }
+        actor_id: { type: string }
+        action: { type: string }
+        capability: { type: string, nullable: true }
+        outcome: { type: string, enum: [ok, denied, error] }
+        error_code: { type: string, nullable: true }
+        detail: { type: string, nullable: true, description: "JSON string, scrubbed of credential values" }
+        created_at: { type: string, format: date-time }
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+    AgentToolExchange:
+      type: object
+      required: [ok, request_id, tool]
+      properties:
+        ok: { type: boolean }
+        request_id: { type: string }
+        tool: { type: string }
+        result: { description: Agent-supplied payload when ok is true. }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+    AgentChannelStatus:
+      type: object
+      required: [agent_id, online, connections]
+      properties:
+        agent_id: { type: string }
+        online: { type: boolean }
+        connections: { type: integer, description: Open sockets held by the agent's Durable Object (registered or not). }
+        connected_at: { type: [integer, "null"], description: Epoch ms of the current registration. }
+        last_seen_ms: { type: [integer, "null"], description: Milliseconds since the last frame from the agent. }
+        meta: { type: [object, "null"], description: Agent-supplied host/os/arch metadata (small, non-sensitive fields only). }
+        inflight: { type: integer }
+    AgentCapability:
+      type: object
+      required: [agent_id, name, role, expertise, capabilities, allowed_tools, enabled]
+      properties:
+        agent_id: { type: string }
+        name: { type: string }
+        role: { type: string }
+        expertise: { type: array, items: { type: string } }
+        capabilities: { type: array, items: { type: string } }
+        allowed_tools: { type: array, items: { type: string } }
+        enabled: { type: boolean }
+        execution_limits: { type: object }
+        prompt_version: { type: integer }
+    AgentEvent:
+      type: object
+      required: [event_id, run_id, task_id, seq, timestamp, at, type, agent_id, model_id, platform, data]
+      properties:
+        event_id: { type: string, description: Globally unique event identifier }
+        run_id: { type: string }
+        task_id: { type: [string, "null"] }
+        seq: { type: integer, description: Monotonic within the run }
+        timestamp: { type: string }
+        at: { type: string }
+        type: { type: string, enum: [run_started, run_final, run_failed, planning_started, planning_completed, task_assigned, task_failed, task_cancelled, task_blocked, parallel_execution_started, agent_started, agent_completed, review_started, review_completed, correction_requested, correction_applied, retry_started, execution_paused, execution_resumed, model_response, tool_call, tool_result] }
+        agent_id: { type: [string, "null"] }
+        model_id: { type: [string, "null"] }
+        platform: { type: [string, "null"] }
+        data: { type: object }
+    TeamRunResult:
+      type: object
+      required: [run_id, status, plan, task_results, review, correction_cycles, summary, usage, events, error]
+      properties:
+        run_id: { type: string }
+        status: { type: string, enum: [completed, failed, budget_exceeded, segment_exhausted, cancelled, blocked], description: "blocked = at least one task never ran because required tools are missing or unapproved (capability gap, HTTP 200, structured body); never a server error" }
+        plan:
+          type: object
+          properties:
+            objective: { type: string }
+            mode: { type: string, enum: [direct_response, single_tool, single_agent, team_workflow] }
+            direct_response: { type: [string, "null"] }
+            synthesis_agent: { type: string }
+            tasks:
+              type: array
+              items:
+                type: object
+                properties:
+                  task_id: { type: string }
+                  agent_id: { type: string }
+                  objective: { type: string }
+                  expected_output: { type: string }
+                  depends_on: { type: array, items: { type: string } }
+                  acceptance_criteria: { type: array, items: { type: string } }
+        task_results:
+          type: array
+          items:
+            type: object
+            properties:
+              task_id: { type: string }
+              agent_id: { type: string }
+              content: { type: [string, "null"] }
+              status: { type: string, enum: [planned, running, waiting, completed, failed, cancelled, blocked] }
+              error: { type: [string, "null"] }
+              attempts: { type: integer }
+              duration_ms: { type: integer }
+        review:
+          type: [object, "null"]
+          properties:
+            verdict: { type: string, enum: [approved, needs_correction, incomplete, failed, requires_user_input] }
+            reasons: { type: array, items: { type: string } }
+            corrections:
+              type: array
+              items:
+                type: object
+                properties:
+                  task_id: { type: string }
+                  feedback: { type: string }
+        correction_cycles: { type: integer }
+        summary: { type: [string, "null"] }
+        usage: { type: object }
+        events: { type: array, items: { $ref: "#/components/schemas/AgentEvent" } }
+        error: { type: [string, "null"] }
+        context_snapshot: { type: object }
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            message: { type: string }
+            type: { type: string }
+    MissionDocument:
+      type: object
+      required: [kind, version, reason, created_at, payload]
+      properties:
+        kind: { type: string, enum: [brief, specification, plan] }
+        version: { type: integer }
+        reason: { type: [string, "null"], description: Why this revision was written (e.g. a Phase C validation failure) }
+        created_at: { type: string }
+        payload:
+          type: object
+          description: >
+            brief -> MissionBrief; specification -> Specification;
+            plan -> { plan: ExecutionPlan, validation: PlanValidationReport | null }.
+    MissionRuntime:
+      type: object
+      description: mission_runtime_state row — lifecycle, timers, degraded record, recovery, verification and progress, exactly as stored.
+      required: [lifecycle_status, revision, history, created_at, updated_at]
+      properties:
+        mission_id: { type: string }
+        run_id: { type: [string, "null"] }
+        lifecycle_status:
+          type: string
+          enum: [created, analyzing, specifying, planning, validating, ready, running, paused, recovering, verifying, completed, failed, cancelled]
+        legacy_status: { type: [string, "null"] }
+        objective: { type: [string, "null"] }
+        degraded: { type: boolean }
+        degraded_reason: { type: [string, "null"] }
+        pause_reason: { type: [string, "null"] }
+        failure_reason: { type: [string, "null"] }
+        recovery: { type: [object, "null"] }
+        verification: { type: [object, "null"] }
+        progress: { type: [array, "null"] }
+        history: { type: array, items: { type: object } }
+        revision: { type: integer }
+        started_at: { type: [string, "null"] }
+        paused_at: { type: [string, "null"] }
+        finished_at: { type: [string, "null"] }
+        created_at: { type: string }
+        updated_at: { type: string }
+    MissionAttempt:
+      type: object
+      required: [attempt_no, status, duration_ms, started_at]
+      properties:
+        task_id: { type: string }
+        plan_version: { type: integer }
+        attempt_no: { type: integer }
+        agent_id: { type: [string, "null"] }
+        status: { type: string, enum: [running, completed, failed, not_started] }
+        failure_kind: { type: [string, "null"] }
+        error: { type: [string, "null"] }
+        duration_ms: { type: integer }
+        started_at: { type: string }
+        finished_at: { type: [string, "null"] }
+    MissionTaskState:
+      type: object
+      required: [plan_version, task_id, status, attempts, tools_used, started_at, finished_at, updated_at]
+      properties:
+        plan_version: { type: integer }
+        task_id: { type: string }
+        agent_id: { type: [string, "null"] }
+        assigned_agent: { type: [string, "null"] }
+        status: { type: string, enum: [pending, ready, running, blocked, completed, failed, cancelled, unknown] }
+        attempts: { type: integer, description: Stored attempt counter (mission_task_state.attempts), not the length of attempt_details }
+        tools_used: { type: array, items: { type: string } }
+        content_chars: { type: integer }
+        execution_status: { type: [string, "null"] }
+        error: { type: [string, "null"] }
+        result: { type: [object, "null"], description: The stored TaskResult, or null when none was written }
+        started_at: { type: [string, "null"] }
+        finished_at: { type: [string, "null"] }
+        updated_at: { type: string }
+        attempt_details: { type: array, items: { $ref: "#/components/schemas/MissionAttempt" } }
+    MissionEvidence:
+      type: object
+      required: [id, plan_version, criterion_id, task_id, kind, detail, created_at]
+      properties:
+        id: { type: integer, description: Storage row id; also the evidence pagination cursor }
+        plan_version: { type: integer }
+        criterion_id: { type: string }
+        task_id: { type: string }
+        kind: { type: string, enum: [tool_execution, artifact, review] }
+        tool_id: { type: [string, "null"] }
+        tool_call_id: { type: [string, "null"] }
+        artifact_path: { type: [string, "null"] }
+        detail: { type: string }
+        created_at: { type: string }
+    MissionSnapshot:
+      type: object
+      required: [object, mission_id, objective, status, revision, created_at, updated_at, runtime, brief, specification, plan, tasks, evidence, counts, cli_session_id, turn_token_budget]
+      properties:
+        object: { type: string, enum: [mission] }
+        mission_id: { type: string }
+        objective: { type: string }
+        status: { type: string, description: missions.status (legacy status column) }
+        revision: { type: integer }
+        created_at: { type: string }
+        updated_at: { type: string }
+        current_versions:
+          type: object
+          properties:
+            brief: { type: integer }
+            specification: { type: integer }
+            plan: { type: integer }
+        runtime: { oneOf: [{ type: "null" }, { $ref: "#/components/schemas/MissionRuntime" }] }
+        brief: { oneOf: [{ type: "null" }, { $ref: "#/components/schemas/MissionDocument" }] }
+        specification: { oneOf: [{ type: "null" }, { $ref: "#/components/schemas/MissionDocument" }] }
+        plan: { oneOf: [{ type: "null" }, { $ref: "#/components/schemas/MissionDocument" }] }
+        tasks: { type: array, items: { $ref: "#/components/schemas/MissionTaskState" }, description: Tasks of the current plan version, ordered by task_id }
+        evidence: { type: array, items: { $ref: "#/components/schemas/MissionEvidence" }, description: All stored evidence, ordered by id }
+        counts:
+          type: object
+          properties:
+            tasks: { type: integer }
+            attempts: { type: integer }
+            evidence: { type: integer }
+            events: { type: integer }
+        cli_session_id:
+          type: [string, "null"]
+          description: Agent Pro — the CLI conversation this mission's turns run in; null until a turn reports one (and after a terminal mission releases it).
+        turn_token_budget:
+          type: integer
+          description: Agent Pro — the enforced per-turn token budget every turn of this mission is held to.
+    MissionTaskPage:
+      type: object
+      required: [object, mission_id, plan_version, data, has_more, next_cursor]
+      properties:
+        object: { type: string, enum: [list] }
+        mission_id: { type: string }
+        plan_version: { type: integer }
+        data: { type: array, items: { $ref: "#/components/schemas/MissionTaskState" } }
+        has_more: { type: boolean }
+        next_cursor: { type: [string, "null"] }
+    MissionEvent:
+      type: object
+      required: [id, event_id, run_id, seq, type, plan_version, created_at]
+      properties:
+        id: { type: integer, description: Storage row id (append order, unique); also the pagination cursor }
+        event_id: { type: string }
+        run_id: { type: string }
+        seq: { type: integer, description: Per-run sequence number as stored }
+        type: { type: string }
+        task_id: { type: [string, "null"] }
+        agent_id: { type: [string, "null"] }
+        plan_version: { type: integer }
+        timestamp: { type: [string, "null"], description: Event timestamp from the stored payload; null when the payload is unreadable }
+        created_at: { type: string, description: When the store persisted the event }
+        data: { type: [object, "null"], description: The stored payload's data field, or null when unreadable }
+    MissionEventPage:
+      type: object
+      required: [object, mission_id, data, has_more, next_cursor]
+      properties:
+        object: { type: string, enum: [list] }
+        mission_id: { type: string }
+        data: { type: array, items: { $ref: "#/components/schemas/MissionEvent" } }
+        has_more: { type: boolean }
+        next_cursor: { type: [string, "null"], description: Pass as `after` to fetch the next page }
+    ToolEventType:
+      type: string
+      enum:
+        - run_started
+        - model_response
+        - tool_call
+        - tool_result
+        - agent_started
+        - agent_completed
+        - fallback_parse_error
+        - budget_exceeded
+        - run_completed
+        - run_failed
+    OrchestratorEvent:
+      type: object
+      required: [seq, run_id, type, at, data]
+      properties:
+        seq: { type: integer }
+        run_id: { type: string }
+        type: { $ref: "#/components/schemas/ToolEventType" }
+        at: { type: string, format: date-time }
+        agent_id: { type: [string, "null"] }
+        model_id: { type: [string, "null"] }
+        platform: { type: [string, "null"] }
+        data: { type: object, additionalProperties: true }
+    OrchestrateToolCall:
+      type: object
+      properties:
+        call_id: { type: string }
+        tool_id: { type: string }
+        agent_id: { type: string }
+        status: { type: string }
+        output: {}
+        error: { type: [string, "null"] }
+        duration_ms: { type: [integer, "null"] }
+    OrchestrateAgentsResponse:
+      type: object
+      required: [run_id, status, plan, task_results, summary, usage, events, error]
+      properties:
+        run_id: { type: string }
+        status:
+          type: string
+          enum: [completed, failed, budget_exceeded]
+        plan:
+          oneOf:
+            - type: [object, "null"]
+              properties:
+                steps:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      agent_id: { type: string }
+                      task: { type: string }
+        task_results:
+          type: array
+          items:
+            type: object
+            properties:
+              agent_id: { type: string }
+              agent_name: { type: string }
+              content: { type: [string, "null"] }
+              error: { type: [string, "null"] }
+        summary: { type: [string, "null"] }
+        usage:
+          type: object
+          properties:
+            prompt_tokens: { type: integer }
+            completion_tokens: { type: integer }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/OrchestratorEvent" }
+        error: { type: [string, "null"] }
+    NeuromeshLifecycleStatus:
+      type: string
+      description: >
+        Derived, authoritative lifecycle. `approval_required` is its own status:
+        the persisted `status` column stays `paused` (six-value CHECK) and is
+        never rewritten to `failed` for a parked approval. Only completed,
+        failed and cancelled are terminal.
+      enum: [queued, running, approval_required, paused, completed, failed, cancelled]
+    NeuromeshPersistedStatus:
+      type: string
+      enum: [queued, running, paused, completed, failed, cancelled]
+    NeuromeshActor:
+      type: object
+      required: [kind, id]
+      properties:
+        kind: { type: string, enum: [human, system, policy] }
+        id: { type: string }
+    NeuromeshPendingApproval:
+      type: object
+      required: [approval_id, run_id, tools, reason, requested_at, decided]
+      properties:
+        approval_id: { type: string }
+        run_id: { type: string, description: The parked run; a grant resumes this run. }
+        tools: { type: array, items: { type: string } }
+        reason: { type: string }
+        requested_at: { type: string, format: date-time }
+        decided: { type: [string, "null"], enum: [granted, rejected, null] }
+        decided_at: { type: [string, "null"], format: date-time }
+    NeuromeshMission:
+      type: object
+      required: [id, status, lifecycle_status, terminal]
+      properties:
+        id: { type: string }
+        object: { type: string, enum: [neuromesh.mission] }
+        status: { $ref: "#/components/schemas/NeuromeshPersistedStatus" }
+        lifecycle_status: { $ref: "#/components/schemas/NeuromeshLifecycleStatus" }
+        terminal: { type: boolean }
+        mode: { type: string, enum: [pro] }
+        brief: { type: string }
+        model_route: { type: [string, "null"] }
+        runner_run_id: { type: [string, "null"], description: Set from the first real run event, so a resume continues it. }
+        pending_approval: { oneOf: [{ $ref: "#/components/schemas/NeuromeshPendingApproval" }, { type: "null" }] }
+        plan: { type: [object, "null"], additionalProperties: true }
+        task_results:
+          type: array
+          items: { type: object, additionalProperties: true }
+        result: { type: [object, "null"], additionalProperties: true }
+        review: { type: [object, "null"], additionalProperties: true }
+        error: { type: [object, "null"], additionalProperties: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      additionalProperties: true
+    NeuromeshMissionResponse:
+      type: object
+      required: [mission]
+      properties:
+        mission: { $ref: "#/components/schemas/NeuromeshMission" }
+    NeuromeshMissionList:
+      type: object
+      required: [object, data]
+      properties:
+        object: { type: string, enum: [list] }
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/NeuromeshMission" }
+    NeuromeshCatalog:
+      type: object
+      required: [object, modes, roles, analysis_levels, routes, providers, teams]
+      properties:
+        object: { type: string, enum: [neuromesh.catalog] }
+        modes:
+          type: array
+          items:
+            type: object
+            properties:
+              mode: { type: string, enum: [chat, light, pro] }
+              endpoint: { type: string }
+        roles: { type: array, items: { type: string } }
+        analysis_levels: { type: array, items: { type: string } }
+        routes: { type: array, items: { type: object, additionalProperties: true } }
+        providers: { type: array, items: { type: object, additionalProperties: true } }
+        teams: { type: array, items: { type: object, additionalProperties: true } }
+      additionalProperties: true
+    NeuromeshOrganization:
+      type: object
+      required: [revision, teams]
+      properties:
+        revision: { type: integer }
+        default_route: { type: [string, "null"] }
+        teams: { type: object, additionalProperties: true }
+      additionalProperties: true
+    NeuromeshOrganizationWrite:
+      type: object
+      required: [revision]
+      properties:
+        revision: { type: integer }
+        default_route: { type: [string, "null"] }
+        teams: { type: object, additionalProperties: true }
+      additionalProperties: true
+    NeuromeshCreateMission:
+      type: object
+      required: [brief]
+      properties:
+        brief: { type: string }
+        model_route: { type: [string, "null"], description: Absent or `auto` uses the default FreePi route. }
+        mode: { type: string, enum: [pro], default: pro }
+        execution: { $ref: "#/components/schemas/NeuromeshExecutionWrite" }
+        idempotency_key: { type: string }
+      additionalProperties: true
+    NeuromeshExecutionWrite:
+      type: object
+      description: >
+        Accepted fields: teams, analysis_level, model_route, roles (per-role
+        route), budget {max_concurrency, max_tool_calls}, sensitive_tools, and
+        review settings. Unknown roles or routes are rejected, never ignored.
+      additionalProperties: true
+    NeuromeshLifecycleView:
+      type: object
+      properties:
+        status: { $ref: "#/components/schemas/NeuromeshLifecycleStatus" }
+        persisted_status: { $ref: "#/components/schemas/NeuromeshPersistedStatus" }
+        terminal: { type: boolean }
+        run_id: { type: [string, "null"] }
+        resumed: { type: boolean }
+        pending_approval:
+          oneOf: [{ $ref: "#/components/schemas/NeuromeshPendingApproval" }, { type: "null" }]
+    NeuromeshControlRequest:
+      type: object
+      required: [action]
+      properties:
+        action: { type: string, enum: [pause, resume, cancel] }
+        reason: { type: string }
+    NeuromeshBudgetExtension:
+      type: object
+      description: >
+        Every field is optional; at least one is required. A ceiling is only
+        ever raised: a value below what the mission already consumed is refused
+        with 422 `budget_below_consumed`, and consumption is never reset.
+      properties:
+        max_model_calls: { type: integer, minimum: 1 }
+        max_total_tokens: { type: integer, minimum: 1 }
+        max_tool_calls: { type: integer, minimum: 1 }
+        max_transport_failures: { type: integer, minimum: 1 }
+        max_retries_per_task: { type: integer, minimum: 0 }
+        max_concurrency: { type: integer, minimum: 1 }
+        max_correction_cycles: { type: integer, minimum: 0 }
+        reason: { type: string }
+    NeuromeshBudgetUsage:
+      type: object
+      description: Mission-scope counters from the durable budget ledger.
+      properties:
+        attempted_calls: { type: integer }
+        confirmed_invocations: { type: integer }
+        unknown_outcomes: { type: integer }
+        transport_failures: { type: integer }
+        retries: { type: integer }
+        tool_calls: { type: integer }
+        prompt_tokens: { type: integer }
+        completion_tokens: { type: integer }
+        estimated_tokens: { type: integer }
+        missing_usage_records: { type: integer }
+    NeuromeshBudgetLedgerStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [missing, unavailable]
+          description: >
+            `missing` — the table does not exist (0017 not applied);
+            `unavailable` — the database failed for another reason.
+        detail: { type: [string, "null"], description: The underlying database error. }
+    NeuromeshBudgetLedgerUnavailable:
+      type: object
+      required: [error, ledger]
+      properties:
+        error:
+          type: object
+          required: [code, message, ledger]
+          properties:
+            code: { type: string, enum: [budget_ledger_unavailable] }
+            message: { type: string }
+            ledger: { $ref: "#/components/schemas/NeuromeshBudgetLedgerStatus" }
+        ledger: { $ref: "#/components/schemas/NeuromeshBudgetLedgerStatus" }
+    NeuromeshBudgetState:
+      type: object
+      required: [object, mission_id, status, lifecycle, resumable, configured, consumed, remaining, stop]
+      properties:
+        object: { type: string, enum: [neuromesh.budget] }
+        mission_id: { type: string }
+        status: { $ref: "#/components/schemas/NeuromeshPersistedStatus" }
+        lifecycle: { $ref: "#/components/schemas/NeuromeshLifecycleStatus" }
+        resumable: { type: boolean }
+        configured:
+          type: object
+          additionalProperties: { type: integer }
+        consumed: { $ref: "#/components/schemas/NeuromeshBudgetUsage" }
+        remaining:
+          type: object
+          additionalProperties: { type: integer }
+        stop:
+          oneOf:
+            - type: object
+              required: [limit, configured, consumed, remaining, detail]
+              properties:
+                limit: { type: string, enum: [max_model_calls, max_total_tokens, max_tool_calls, max_transport_failures] }
+                configured: { type: integer }
+                consumed: { type: integer }
+                remaining: { type: integer }
+                detail: { type: string }
+            - type: "null"
+    NeuromeshApprovalRequest:
+      type: object
+      required: [decision, approval_id]
+      properties:
+        decision: { type: string, enum: [grant, reject] }
+        approval_id: { type: string, description: Must match the parked approval; a stale id is refused. }
+        tools: { type: array, items: { type: string }, description: Optional subset; it may not widen the parked set. }
+        reason: { type: string }
+    NeuromeshApprovalResponse:
+      type: object
+      required: [mission, approval]
+      properties:
+        mission: { $ref: "#/components/schemas/NeuromeshMission" }
+        approval: { $ref: "#/components/schemas/NeuromeshPendingApproval" }
+    NeuromeshEventList:
+      type: object
+      required: [object, data]
+      properties:
+        object: { type: string, enum: [list] }
+        data:
+          type: array
+          items:
+            type: object
+            required: [id, seq, type, at]
+            properties:
+              id: { type: string }
+              mission_id: { type: string }
+              seq: { type: integer }
+              type: { type: string }
+              at: { type: string, format: date-time }
+              data: { type: object, additionalProperties: true }
+    NeuromeshResult:
+      type: object
+      required: [object, mission_id, status]
+      properties:
+        object: { type: string, enum: [neuromesh.result] }
+        mission_id: { type: string }
+        status: { $ref: "#/components/schemas/NeuromeshPersistedStatus" }
+        lifecycle_status: { $ref: "#/components/schemas/NeuromeshLifecycleStatus" }
+        runner_run_id: { type: [string, "null"] }
+        result: { type: [object, "null"], additionalProperties: true }
+        plan: { type: [object, "null"], additionalProperties: true }
+        review: { type: [object, "null"], additionalProperties: true }
+        evidence: { type: array, items: { type: object, additionalProperties: true } }
+        error: { type: [object, "null"], additionalProperties: true }
+      additionalProperties: true
+    NeuromeshHierarchy:
+      type: object
+      properties:
+        mission_id: { type: string }
+        status: { $ref: "#/components/schemas/NeuromeshPersistedStatus" }
+        hierarchy: { type: object, additionalProperties: true }
+      additionalProperties: true
+    NeuromeshEvolutionProposal:
+      type: object
+      required: [proposal_id, diagnosis_id, proposal_version, state]
+      properties:
+        proposal_id: { type: string }
+        diagnosis_id: { type: string }
+        proposal_version: { type: integer }
+        state:
+          type: string
+          description: Evolution lifecycle state (proposed, authorized, simulated, validated, activated, rejected, ...).
+        parent_organization_version: { type: string }
+        kind: { type: string }
+        risk: { type: string }
+        structural: { type: boolean }
+        revision: { type: integer }
+        payload: { type: object, additionalProperties: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      additionalProperties: true
+    NeuromeshEvolutionDecision:
+      type: object
+      required: [decision, actor, reason]
+      properties:
+        decision: { type: string, enum: [authorize, reject, defer] }
+        actor: { $ref: "#/components/schemas/NeuromeshActor" }
+        reason: { type: string }
+        grant:
+          type: object
+          properties:
+            scope: { type: string, enum: [high_risk, activation] }
+            granted_by: { type: string }
+            granted_at: { type: string, format: date-time }
+            reason: { type: string }
+    NeuromeshEvolutionTransition:
+      type: object
+      required: [to, actor, reason]
+      properties:
+        to: { type: string }
+        actor: { $ref: "#/components/schemas/NeuromeshActor" }
+        reason: { type: string }
+    NeuromeshSimulationRun:
+      type: object
+      required: [proposal_id, status]
+      properties:
+        proposal_id: { type: string }
+        status: { type: string, enum: [queued, running, paused, completed, failed, cancelled] }
+        seed: { type: integer }
+        scenario_count: { type: integer }
+        validation_report: { type: [object, "null"], additionalProperties: true }
+        comparison: { type: [object, "null"], additionalProperties: true }
+      additionalProperties: true
+    NeuromeshActivationEligibility:
+      type: object
+      required: [eligible]
+      properties:
+        eligible: { type: boolean }
+        reasons: { type: array, items: { type: string } }
+        canary_evidence_required: { type: array, items: { type: string } }
+        authorization_id: { type: [string, "null"] }
+        validation_report_id: { type: [string, "null"] }
+      additionalProperties: true
+    NeuromeshActivationAuthorizationRequest:
+      type: object
+      required: [proposal_id, actor, expires_at, reason]
+      properties:
+        proposal_id: { type: string }
+        proposal_version: { type: integer }
+        run_id: { type: string }
+        candidate_digest: { type: string }
+        candidate_version_id: { type: string }
+        parent_organization_version: { type: string }
+        validation_report_id: { type: string }
+        actor: { $ref: "#/components/schemas/NeuromeshActor" }
+        expires_at: { type: string, format: date-time }
+        reason: { type: string }
+        granted_at: { type: string, format: date-time }
+    NeuromeshActivationRequest:
+      type: object
+      required: [proposal_id, authorization_id, actor]
+      properties:
+        proposal_id: { type: string }
+        authorization_id: { type: string }
+        run_id: { type: string }
+        actor: { $ref: "#/components/schemas/NeuromeshActor" }
+        idempotency_key: { type: string, description: Alternative to the Idempotency-Key header. }
+        expected_parent_revision: { type: integer }
+        candidate_digest: { type: string }
+        policy: { type: object, additionalProperties: true }
+    NeuromeshActivationStatus:
+      type: object
+      properties:
+        record:
+          type: object
+          properties:
+            activation_id: { type: string }
+            status: { type: string, enum: [pending, active, failed, rolled_back, cancelled] }
+            activated_version_id: { type: [string, "null"] }
+            activated_revision: { type: [integer, "null"] }
+        plan: { type: [object, "null"], additionalProperties: true }
+        route: { type: [object, "null"], additionalProperties: true }
+        stage: { type: [object, "null"], additionalProperties: true }
+        stage_health: { type: [object, "null"], additionalProperties: true }
+        canary_evidence_required: { type: array, items: { type: string } }
+        rollback: { type: [object, "null"], additionalProperties: true }
+        lineage: { type: object, additionalProperties: true }
+        transitions: { type: array, items: { type: object, additionalProperties: true } }
+        proposal_state: { type: [string, "null"] }
+        proposal_sync: { type: string, enum: [in_sync, pending_recovery, unknown] }
+        warnings: { type: array, items: { type: string } }
+      additionalProperties: true
+    NeuromeshActorRequest:
+      type: object
+      required: [actor]
+      properties:
+        actor: { $ref: "#/components/schemas/NeuromeshActor" }
+        reason: { type: string }
+        idempotency_key: { type: string }

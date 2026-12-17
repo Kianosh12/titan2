@@ -1,0 +1,6 @@
+{
+  "name": "Audit Definition Agent",
+  "version": 2,
+  "instructions": "Answer briefly.",
+  "skills": ["workspace"]
+}

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   base.css — layout, controls and states for the two auth surfaces.
+   Colours come exclusively from tokens.css; this file declares no brand hue.
+   Directional rules use logical properties only (inline/block), so the same
+   sheet is correct in RTL and would stay correct if the document flipped.
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body.page {
+  margin: 0;
+  min-block-size: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-6);
+  padding-inline: var(--space-4);
+  background: var(--color-surface-page);
+  color: var(--color-text);
+  font-family: var(--font-stack);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.card {
+  inline-size: 100%;
+  max-inline-size: 27rem;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-block-start: 4px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+  box-shadow: var(--shadow-card);
+}
+
+h1 {
+  margin-block: 0 var(--space-2);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.muted {
+  margin-block: 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+label {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+input {
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface-card);
+  padding-block: 0.65rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  inline-size: 100%;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+input::placeholder { color: var(--color-text-muted); }
+
+/* Focus is always visible and is the accent role at 7.31:1 against white. */
+input:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-focus-halo);
+}
+
+/* Invalid state: hue is never the only signal — the message text carries it. */
+.field input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  border-inline-start-width: 4px;
+  background: var(--color-danger-tint);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Error text plus a glyph, at 8.17:1 on the card and 7.15:1 on the tint. */
+.field-error,
+.form-error {
+  margin: 0;
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.field-error::before,
+.form-error::before {
+  content: "⚠ ";
+  font-weight: 400;
+}
+
+.form-error {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-inline-start: 4px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-tint);
+}
+
+/* Primary action: the only large orange fill on the page. */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding-block: 0.75rem;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+
+.btn[disabled],
+.btn[aria-busy="true"] {
+  cursor: progress;
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--color-accent-contrast);
+}
+
+a { color: var(--color-accent-strong); text-underline-offset: 3px; }
+a:hover { color: var(--color-accent-hover); }
+
+/* Honest busy state: the label says the request is in flight. */
+.btn[aria-busy="true"] { opacity: 0.92; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none; }
+}

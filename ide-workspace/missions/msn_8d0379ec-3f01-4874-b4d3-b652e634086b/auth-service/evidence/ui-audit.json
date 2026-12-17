@@ -1,0 +1,700 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "generatedAt": "2026-12-14T00:59:34.114Z",
+  "viewports": [
+    {
+      "name": "phone",
+      "width": 360,
+      "height": 800,
+      "pages": [
+        {
+          "page": "login",
+          "url": "http://127.0.0.1:8000/login",
+          "dir": "rtl",
+          "lang": "fa",
+          "headingText": "ورود به حساب",
+          "headingIsPersian": true,
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "scrollWidth": 360,
+          "noHorizontalOverflow": true,
+          "inputs": [
+            {
+              "id": "login-email",
+              "type": "email",
+              "autocomplete": "email",
+              "labelResolved": true,
+              "labelText": "ایمیل",
+              "describedByCount": 1,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 41,
+                "width": 278,
+                "top": 334,
+                "bottom": 385
+              },
+              "insideViewport": true
+            },
+            {
+              "id": "login-password",
+              "type": "password",
+              "autocomplete": "current-password",
+              "labelResolved": true,
+              "labelText": "رمز عبور",
+              "describedByCount": 1,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 41,
+                "width": 278,
+                "top": 437,
+                "bottom": 487
+              },
+              "insideViewport": true
+            }
+          ],
+          "textRunCount": 7,
+          "minTextContrast": 5.178415705888697,
+          "lowestTextRuns": [
+            {
+              "text": "ورود",
+              "tag": "button",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgb(194, 65, 12)",
+              "ratio": 5.178415705888697
+            },
+            {
+              "text": "برای ادامه، ایمیل و رمز عبور خود را وارد",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "حساب ندارید؟",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "ثبت‌نام کنید",
+              "tag": "a",
+              "color": "rgb(154, 52, 18)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.3070519776298735
+            },
+            {
+              "text": "ورود به حساب",
+              "tag": "h1",
+              "color": "rgb(27, 27, 24)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 17.26171518180944
+            }
+          ],
+          "button": {
+            "background": "rgb(194, 65, 12)",
+            "hue": 17,
+            "sat": 88,
+            "light": 40,
+            "redHighest": true,
+            "labelColor": "rgb(255, 255, 255)",
+            "contrastWithLabel": 5.178415705888697
+          },
+          "bodyBackground": {
+            "value": "rgb(245, 245, 242)",
+            "hue": 60,
+            "sat": 13,
+            "light": 95,
+            "redHighest": true
+          },
+          "inputBorder": {
+            "color": "rgb(87, 87, 79)",
+            "contrastVsOwnBackground": 7.288053037678534
+          },
+          "focus": [
+            {
+              "id": "login-email",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            },
+            {
+              "id": "login-password",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            }
+          ],
+          "styleSheets": [
+            "tokens.css",
+            "base.css"
+          ]
+        },
+        {
+          "page": "register",
+          "url": "http://127.0.0.1:8000/register",
+          "dir": "rtl",
+          "lang": "fa",
+          "headingText": "ساخت حساب جدید",
+          "headingIsPersian": true,
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "scrollWidth": 360,
+          "noHorizontalOverflow": true,
+          "inputs": [
+            {
+              "id": "register-email",
+              "type": "email",
+              "autocomplete": "email",
+              "labelResolved": true,
+              "labelText": "ایمیل",
+              "describedByCount": 2,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 41,
+                "width": 278,
+                "top": 251,
+                "bottom": 301
+              },
+              "insideViewport": true
+            },
+            {
+              "id": "register-password",
+              "type": "password",
+              "autocomplete": "new-password",
+              "labelResolved": true,
+              "labelText": "رمز عبور",
+              "describedByCount": 2,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 41,
+                "width": 278,
+                "top": 385,
+                "bottom": 436
+              },
+              "insideViewport": true
+            },
+            {
+              "id": "register-password-confirm",
+              "type": "password",
+              "autocomplete": "new-password",
+              "labelResolved": true,
+              "labelText": "تکرار رمز عبور",
+              "describedByCount": 1,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 41,
+                "width": 278,
+                "top": 520,
+                "bottom": 571
+              },
+              "insideViewport": true
+            }
+          ],
+          "textRunCount": 10,
+          "minTextContrast": 5.178415705888697,
+          "lowestTextRuns": [
+            {
+              "text": "ثبت‌نام",
+              "tag": "button",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgb(194, 65, 12)",
+              "ratio": 5.178415705888697
+            },
+            {
+              "text": "برای شروع، ایمیل و یک رمز عبور قوی انتخا",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "آدرس ایمیل شما نام کاربری حساب است.",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "حداقل ۸ کاراکتر.",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "حساب دارید؟",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            }
+          ],
+          "button": {
+            "background": "rgb(194, 65, 12)",
+            "hue": 17,
+            "sat": 88,
+            "light": 40,
+            "redHighest": true,
+            "labelColor": "rgb(255, 255, 255)",
+            "contrastWithLabel": 5.178415705888697
+          },
+          "bodyBackground": {
+            "value": "rgb(245, 245, 242)",
+            "hue": 60,
+            "sat": 13,
+            "light": 95,
+            "redHighest": true
+          },
+          "inputBorder": {
+            "color": "rgb(87, 87, 79)",
+            "contrastVsOwnBackground": 7.288053037678534
+          },
+          "focus": [
+            {
+              "id": "register-email",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            },
+            {
+              "id": "register-password",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            },
+            {
+              "id": "register-password-confirm",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            }
+          ],
+          "styleSheets": [
+            "tokens.css",
+            "base.css"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "pages": [
+        {
+          "page": "login",
+          "url": "http://127.0.0.1:8000/login",
+          "dir": "rtl",
+          "lang": "fa",
+          "headingText": "ورود به حساب",
+          "headingIsPersian": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "scrollWidth": 1280,
+          "noHorizontalOverflow": true,
+          "inputs": [
+            {
+              "id": "login-email",
+              "type": "email",
+              "autocomplete": "email",
+              "labelResolved": true,
+              "labelText": "ایمیل",
+              "describedByCount": 1,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 449,
+                "width": 382,
+                "top": 321,
+                "bottom": 371
+              },
+              "insideViewport": true
+            },
+            {
+              "id": "login-password",
+              "type": "password",
+              "autocomplete": "current-password",
+              "labelResolved": true,
+              "labelText": "رمز عبور",
+              "describedByCount": 1,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 449,
+                "width": 382,
+                "top": 423,
+                "bottom": 474
+              },
+              "insideViewport": true
+            }
+          ],
+          "textRunCount": 7,
+          "minTextContrast": 5.178415705888697,
+          "lowestTextRuns": [
+            {
+              "text": "ورود",
+              "tag": "button",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgb(194, 65, 12)",
+              "ratio": 5.178415705888697
+            },
+            {
+              "text": "برای ادامه، ایمیل و رمز عبور خود را وارد",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "حساب ندارید؟",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "ثبت‌نام کنید",
+              "tag": "a",
+              "color": "rgb(154, 52, 18)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.3070519776298735
+            },
+            {
+              "text": "ورود به حساب",
+              "tag": "h1",
+              "color": "rgb(27, 27, 24)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 17.26171518180944
+            }
+          ],
+          "button": {
+            "background": "rgb(194, 65, 12)",
+            "hue": 17,
+            "sat": 88,
+            "light": 40,
+            "redHighest": true,
+            "labelColor": "rgb(255, 255, 255)",
+            "contrastWithLabel": 5.178415705888697
+          },
+          "bodyBackground": {
+            "value": "rgb(245, 245, 242)",
+            "hue": 60,
+            "sat": 13,
+            "light": 95,
+            "redHighest": true
+          },
+          "inputBorder": {
+            "color": "rgb(87, 87, 79)",
+            "contrastVsOwnBackground": 7.288053037678534
+          },
+          "focus": [
+            {
+              "id": "login-email",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            },
+            {
+              "id": "login-password",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            }
+          ],
+          "styleSheets": [
+            "tokens.css",
+            "base.css"
+          ]
+        },
+        {
+          "page": "register",
+          "url": "http://127.0.0.1:8000/register",
+          "dir": "rtl",
+          "lang": "fa",
+          "headingText": "ساخت حساب جدید",
+          "headingIsPersian": true,
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "scrollWidth": 1280,
+          "noHorizontalOverflow": true,
+          "inputs": [
+            {
+              "id": "register-email",
+              "type": "email",
+              "autocomplete": "email",
+              "labelResolved": true,
+              "labelText": "ایمیل",
+              "describedByCount": 2,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 449,
+                "width": 382,
+                "top": 237,
+                "bottom": 288
+              },
+              "insideViewport": true
+            },
+            {
+              "id": "register-password",
+              "type": "password",
+              "autocomplete": "new-password",
+              "labelResolved": true,
+              "labelText": "رمز عبور",
+              "describedByCount": 2,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 449,
+                "width": 382,
+                "top": 372,
+                "bottom": 423
+              },
+              "insideViewport": true
+            },
+            {
+              "id": "register-password-confirm",
+              "type": "password",
+              "autocomplete": "new-password",
+              "labelResolved": true,
+              "labelText": "تکرار رمز عبور",
+              "describedByCount": 1,
+              "describedByAllResolve": true,
+              "borderColor": "rgb(87, 87, 79)",
+              "borderWidth": "1px",
+              "rect": {
+                "x": 449,
+                "width": 382,
+                "top": 506,
+                "bottom": 557
+              },
+              "insideViewport": true
+            }
+          ],
+          "textRunCount": 10,
+          "minTextContrast": 5.178415705888697,
+          "lowestTextRuns": [
+            {
+              "text": "ثبت‌نام",
+              "tag": "button",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgb(194, 65, 12)",
+              "ratio": 5.178415705888697
+            },
+            {
+              "text": "برای شروع، ایمیل و یک رمز عبور قوی انتخا",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "آدرس ایمیل شما نام کاربری حساب است.",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "حداقل ۸ کاراکتر.",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            },
+            {
+              "text": "حساب دارید؟",
+              "tag": "p",
+              "color": "rgb(87, 87, 79)",
+              "background": "rgb(255, 255, 255)",
+              "ratio": 7.288053037678534
+            }
+          ],
+          "button": {
+            "background": "rgb(194, 65, 12)",
+            "hue": 17,
+            "sat": 88,
+            "light": 40,
+            "redHighest": true,
+            "labelColor": "rgb(255, 255, 255)",
+            "contrastWithLabel": 5.178415705888697
+          },
+          "bodyBackground": {
+            "value": "rgb(245, 245, 242)",
+            "hue": 60,
+            "sat": 13,
+            "light": 95,
+            "redHighest": true
+          },
+          "inputBorder": {
+            "color": "rgb(87, 87, 79)",
+            "contrastVsOwnBackground": 7.288053037678534
+          },
+          "focus": [
+            {
+              "id": "register-email",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            },
+            {
+              "id": "register-password",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            },
+            {
+              "id": "register-password-confirm",
+              "changed": true,
+              "outline": "3px solid rgb(154, 52, 18)",
+              "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+              "ringColor": "rgb(154, 52, 18)",
+              "ringVsBackground": 7.3070519776298735,
+              "boxShadowPresent": true
+            }
+          ],
+          "styleSheets": [
+            "tokens.css",
+            "base.css"
+          ]
+        }
+      ]
+    }
+  ],
+  "errorState": {
+    "formPresent": true,
+    "formErrorVisible": false,
+    "formErrorText": "",
+    "errorNodes": [
+      {
+        "field": "email",
+        "hidden": false,
+        "text": "ایمیل را وارد کنید.",
+        "role": "alert",
+        "live": "assertive",
+        "linkedFromAnInput": true
+      },
+      {
+        "field": "password",
+        "hidden": false,
+        "text": "رمز عبور را وارد کنید.",
+        "role": "alert",
+        "live": "assertive",
+        "linkedFromAnInput": true
+      }
+    ],
+    "visibleTextNodes": 2,
+    "inputs": [
+      {
+        "name": "email",
+        "ariaInvalid": "true",
+        "borderColor": "rgb(155, 28, 19)",
+        "background": "rgb(253, 236, 234)"
+      },
+      {
+        "name": "password",
+        "ariaInvalid": "true",
+        "borderColor": "rgb(155, 28, 19)",
+        "background": "rgb(253, 236, 234)"
+      }
+    ],
+    "focusedAfterSubmit": "login-email"
+  },
+  "screenshots": [
+    "evidence/screenshots/login-360.png",
+    "evidence/screenshots/register-360.png",
+    "evidence/screenshots/login-1280.png",
+    "evidence/screenshots/register-1280.png",
+    "evidence/screenshots/login-error-360.png",
+    "evidence/screenshots/login-server-rejection-360.png"
+  ],
+  "serverRejection": {
+    "formPresent": true,
+    "formErrorVisible": true,
+    "formErrorText": "ایمیل یا رمز عبور نادرست است.",
+    "errorNodes": [
+      {
+        "field": "email",
+        "hidden": true,
+        "text": "",
+        "role": "alert",
+        "live": "assertive",
+        "linkedFromAnInput": true
+      },
+      {
+        "field": "password",
+        "hidden": true,
+        "text": "",
+        "role": "alert",
+        "live": "assertive",
+        "linkedFromAnInput": true
+      }
+    ],
+    "visibleTextNodes": 0,
+    "inputs": [
+      {
+        "name": "email",
+        "ariaInvalid": null,
+        "borderColor": "rgb(87, 87, 79)",
+        "background": "rgb(255, 255, 255)"
+      },
+      {
+        "name": "password",
+        "ariaInvalid": null,
+        "borderColor": "rgb(87, 87, 79)",
+        "background": "rgb(255, 255, 255)"
+      }
+    ],
+    "focusedAfterSubmit": "BODY"
+  }
+}

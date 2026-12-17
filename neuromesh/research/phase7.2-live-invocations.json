@@ -1,0 +1,957 @@
+{
+ "phase": "7.2",
+ "work_package": "WP-04 independent live verification",
+ "recorded_at": "2026-12-07",
+ "environment": {
+  "worker": "wrangler dev on http://127.0.0.1:8787 (health 200)",
+  "bridge": "freepi-cli-bridge job, status connected=true runtimes=1",
+  "endpoint": "http://127.0.0.1:8787/v1/neuromesh/missions",
+  "cost": "zero-cost FreePi CLI routes only; no paid provider route named"
+ },
+ "method": {
+  "request": "POST /v1/neuromesh/missions with model_assignments for one role per mission; objective and acceptance criterion identical in all four missions",
+  "poll": "GET /v1/neuromesh/missions/:id every 5 s until status completed|failed|cancelled",
+  "result": "GET /v1/neuromesh/missions/:id/result -> model_assignments (required/requested/actual/provider/status) + model_attribution.invocations (kind, route label, channel, model_id, status, source, timestamp)",
+  "identity_rule": "confirmed only when at least one invocation is status=attributed and its model_id equals the required model; a route label alone never confirms"
+ },
+ "missions": [
+  {
+   "scenario": "brain-deepseek",
+   "objective": "A payment API accepts a client-supplied idempotency key on POST /charges. Explain in at most four sentences why a retried request with the same key cannot create a second charge, and name the single observable fact that proves a retry was deduplicated rather than executed again.",
+   "requested_assignments": {
+    "central_brain": {
+     "required_model": "deepseek-v4.1-flash",
+     "requested_route": "freepi:deepseek-v4.1-flash",
+     "critical": true,
+     "on_mismatch": "refuse"
+    }
+   },
+   "idempotency_key": "wp04r2-brain-deepseek-1796671369804",
+   "mission_id": "msn_wp04r2-brain-deepseek-1796671369804",
+   "mission_status": "failed",
+   "mission_error": {
+    "code": "model_assignment_refused",
+    "message": "model_assignment_refused: central_brain requires deepseek-v4.1-flash but required deepseek-v4.1-flash; invocation evidence proves particle answered"
+   },
+   "created_at": "2026-12-07T19:22:49.804Z",
+   "terminal_at": "2026-12-07T19:22:54.902Z",
+   "duration_ms": 5098,
+   "mission_route_field": "freepi:particle",
+   "assignment": {
+    "role": "central_brain",
+    "required_model": "deepseek-v4.1-flash",
+    "requested_model": "deepseek-v4.1-flash",
+    "critical": true,
+    "on_mismatch": "refuse",
+    "invocations": 1,
+    "attributed": 1,
+    "fallback_used": false,
+    "actual_model": "particle",
+    "provider": "cli-bridge",
+    "assignment_status": "mismatch",
+    "reason": "required deepseek-v4.1-flash; invocation evidence proves particle answered"
+   },
+   "invocations": [
+    {
+     "kind": "probe",
+     "route": "freepi:deepseek-v4.1-flash",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:22:51.553Z"
+    }
+   ],
+   "route_evidence": [
+    {
+     "route": "freepi:deepseek-v4.1-flash",
+     "channel": "cli-bridge",
+     "calls": 1,
+     "failures": 0,
+     "kinds": {
+      "probe": 1,
+      "producer": 0,
+      "verifier": 0
+     },
+     "models": [
+      {
+       "model_id": "particle",
+       "status": "attributed",
+       "source": "assistant_message",
+       "calls": 1,
+       "failures": 0
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "stage": "mission_created",
+     "status": "succeeded",
+     "detail": "route=freepi:particle cost_policy=zero_cost_cli plan=pending"
+    },
+    {
+     "stage": "model_assignment",
+     "status": "failed",
+     "detail": "central_brain required=deepseek-v4.1-flash requested=deepseek-v4.1-flash actual=particle provider=cli-bridge status=mismatch"
+    },
+    {
+     "stage": "mission_failed",
+     "status": "failed",
+     "detail": "model_assignment_refused: model_assignment_refused: central_brain requires deepseek-v4.1-flash but required deepseek-v4.1-flash; invocation evidence proves particle answered"
+    }
+   ],
+   "tasks": [],
+   "summary": {
+    "tasks": 0,
+    "succeeded": 0,
+    "verifications": 0,
+    "verification_failures": 0,
+    "producer_calls": 0,
+    "verifier_calls": 0,
+    "probe_calls": 1,
+    "provider_round_trips": 1,
+    "memo_hits": 0,
+    "retries": 0,
+    "failed_calls": 0,
+    "zero_cost": true,
+    "cost_basis": "zero_cost_cli",
+    "artifacts": 0,
+    "independent_evidence": 0,
+    "replans": 0
+   },
+   "verification": {
+    "verdict": null,
+    "reason": null
+   }
+  },
+  {
+   "scenario": "engineering-glm",
+   "objective": "A payment API accepts a client-supplied idempotency key on POST /charges. Explain in at most four sentences why a retried request with the same key cannot create a second charge, and name the single observable fact that proves a retry was deduplicated rather than executed again.",
+   "requested_assignments": {
+    "specialist": {
+     "required_model": "glm-5.3-flash",
+     "requested_route": "freepi:glm-5.3-flash",
+     "critical": false,
+     "on_mismatch": "report"
+    }
+   },
+   "idempotency_key": "wp04r2-engineering-glm-1796671374912",
+   "mission_id": "msn_wp04r2-engineering-glm-1796671374912",
+   "mission_status": "completed",
+   "mission_error": null,
+   "created_at": "2026-12-07T19:22:54.912Z",
+   "terminal_at": "2026-12-07T19:24:50.260Z",
+   "duration_ms": 115348,
+   "mission_route_field": "freepi:particle",
+   "assignment": {
+    "role": "specialist",
+    "required_model": "glm-5.3-flash",
+    "requested_model": "glm-5.3-flash",
+    "critical": false,
+    "on_mismatch": "report",
+    "invocations": 4,
+    "attributed": 4,
+    "fallback_used": false,
+    "actual_model": "particle",
+    "provider": "cli-bridge",
+    "assignment_status": "mismatch",
+    "reason": "required glm-5.3-flash; invocation evidence proves particle answered"
+   },
+   "invocations": [
+    {
+     "kind": "producer",
+     "route": "freepi:glm-5.3-flash",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:23:13.174Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:glm-5.3-flash",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:23:34.905Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:glm-5.3-flash",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:23:53.112Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:glm-5.3-flash",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:24:17.331Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:24:27.025Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:24:30.211Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:24:40.909Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:24:45.590Z"
+    }
+   ],
+   "route_evidence": [
+    {
+     "route": "freepi:glm-5.3-flash",
+     "channel": "cli-bridge",
+     "calls": 4,
+     "failures": 0,
+     "kinds": {
+      "probe": 0,
+      "producer": 4,
+      "verifier": 0
+     },
+     "models": [
+      {
+       "model_id": "particle",
+       "status": "attributed",
+       "source": "assistant_message",
+       "calls": 4,
+       "failures": 0
+      }
+     ]
+    },
+    {
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "calls": 4,
+     "failures": 0,
+     "kinds": {
+      "probe": 0,
+      "producer": 0,
+      "verifier": 4
+     },
+     "models": [
+      {
+       "model_id": "particle",
+       "status": "attributed",
+       "source": "assistant_message",
+       "calls": 4,
+       "failures": 0
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "stage": "mission_created",
+     "status": "succeeded",
+     "detail": "route=freepi:particle cost_policy=zero_cost_cli plan=pending"
+    },
+    {
+     "stage": "planning_finished",
+     "status": "succeeded",
+     "detail": "decision=execute strategy=critique_revision nodes=5 tasks=4 capped=0 cross_task_covered=0 probe_cached=true"
+    },
+    {
+     "stage": "pass1_started",
+     "status": "running",
+     "detail": "execution pass over plan version 1"
+    },
+    {
+     "stage": "task:task_analysis_1",
+     "status": "success",
+     "detail": "agent=agt_analysis-1 self=success observed=success latency_ms=18205 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_2",
+     "status": "success",
+     "detail": "agent=agt_analysis-2 self=success observed=success latency_ms=21712 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_3",
+     "status": "success",
+     "detail": "agent=agt_analysis-1 self=success observed=success latency_ms=39919 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_4",
+     "status": "success",
+     "detail": "agent=agt_analysis-2 self=success observed=success latency_ms=42403 model=particle"
+    },
+    {
+     "stage": "pass1_finished",
+     "status": "succeeded",
+     "detail": "tasks=4 evidence=4 model_calls=4"
+    },
+    {
+     "stage": "verification_finished",
+     "status": "succeeded",
+     "detail": "independent_verdicts=4 producer_failed=0 review_failed=0"
+    },
+    {
+     "stage": "pass2_started",
+     "status": "running",
+     "detail": "evaluation pass over committed evidence"
+    },
+    {
+     "stage": "pass2_finished",
+     "status": "succeeded",
+     "detail": "accepted=4/4 evidence=8"
+    },
+    {
+     "stage": "synthesis_finished",
+     "status": "succeeded",
+     "detail": "overall=supported topics=1 findings=4 skipped=0 basis=evidence"
+    },
+    {
+     "stage": "mission_completed",
+     "status": "succeeded",
+     "detail": "verified tasks=4 verifications=4 provider_round_trips=8 memo_hits=5"
+    }
+   ],
+   "tasks": [
+    {
+     "task_id": "task_analysis_1",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_2",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_3",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_4",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    }
+   ],
+   "summary": {
+    "tasks": 4,
+    "succeeded": 4,
+    "verifications": 4,
+    "verification_failures": 0,
+    "producer_calls": 4,
+    "verifier_calls": 4,
+    "probe_calls": 0,
+    "provider_round_trips": 8,
+    "memo_hits": 5,
+    "retries": 0,
+    "failed_calls": 0,
+    "zero_cost": true,
+    "cost_basis": "zero_cost_cli",
+    "artifacts": 4,
+    "independent_evidence": 4,
+    "replans": 0
+   },
+   "verification": {
+    "verdict": null,
+    "reason": null
+   }
+  },
+  {
+   "scenario": "qa-particle",
+   "objective": "A payment API accepts a client-supplied idempotency key on POST /charges. Explain in at most four sentences why a retried request with the same key cannot create a second charge, and name the single observable fact that proves a retry was deduplicated rather than executed again.",
+   "requested_assignments": {
+    "verifier": {
+     "required_model": "particle",
+     "requested_route": "freepi:particle",
+     "critical": false,
+     "on_mismatch": "report"
+    }
+   },
+   "idempotency_key": "wp04r2-qa-particle-1796671490269",
+   "mission_id": "msn_wp04r2-qa-particle-1796671490269",
+   "mission_status": "completed",
+   "mission_error": null,
+   "created_at": "2026-12-07T19:24:50.269Z",
+   "terminal_at": "2026-12-07T19:27:00.591Z",
+   "duration_ms": 130322,
+   "mission_route_field": "freepi:particle",
+   "assignment": {
+    "role": "verifier",
+    "required_model": "particle",
+    "requested_model": "particle",
+    "critical": false,
+    "on_mismatch": "report",
+    "invocations": 4,
+    "attributed": 4,
+    "fallback_used": false,
+    "actual_model": "particle",
+    "provider": "cli-bridge",
+    "assignment_status": "confirmed",
+    "reason": "4 attributed invocation(s) answered on particle"
+   },
+   "invocations": [
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:24:59.484Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:25:40.728Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:26:03.432Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:26:29.140Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:26:38.834Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:26:45.511Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:26:55.188Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:26:58.355Z"
+    }
+   ],
+   "route_evidence": [
+    {
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "calls": 8,
+     "failures": 0,
+     "kinds": {
+      "probe": 0,
+      "producer": 4,
+      "verifier": 4
+     },
+     "models": [
+      {
+       "model_id": "particle",
+       "status": "attributed",
+       "source": "assistant_message",
+       "calls": 8,
+       "failures": 0
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "stage": "mission_created",
+     "status": "succeeded",
+     "detail": "route=freepi:particle cost_policy=zero_cost_cli plan=pending"
+    },
+    {
+     "stage": "planning_finished",
+     "status": "succeeded",
+     "detail": "decision=execute strategy=critique_revision nodes=5 tasks=4 capped=0 cross_task_covered=0 probe_cached=true"
+    },
+    {
+     "stage": "pass1_started",
+     "status": "running",
+     "detail": "execution pass over plan version 1"
+    },
+    {
+     "stage": "task:task_analysis_1",
+     "status": "success",
+     "detail": "agent=agt_analysis-1 self=success observed=success latency_ms=9186 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_2",
+     "status": "success",
+     "detail": "agent=agt_analysis-2 self=success observed=success latency_ms=41233 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_3",
+     "status": "success",
+     "detail": "agent=agt_analysis-1 self=success observed=success latency_ms=63937 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_4",
+     "status": "success",
+     "detail": "agent=agt_analysis-2 self=success observed=success latency_ms=48397 model=particle"
+    },
+    {
+     "stage": "pass1_finished",
+     "status": "succeeded",
+     "detail": "tasks=4 evidence=4 model_calls=4"
+    },
+    {
+     "stage": "verification_finished",
+     "status": "succeeded",
+     "detail": "independent_verdicts=4 producer_failed=0 review_failed=0"
+    },
+    {
+     "stage": "pass2_started",
+     "status": "running",
+     "detail": "evaluation pass over committed evidence"
+    },
+    {
+     "stage": "pass2_finished",
+     "status": "succeeded",
+     "detail": "accepted=4/4 evidence=8"
+    },
+    {
+     "stage": "synthesis_finished",
+     "status": "succeeded",
+     "detail": "overall=supported topics=1 findings=4 skipped=0 basis=evidence"
+    },
+    {
+     "stage": "mission_completed",
+     "status": "succeeded",
+     "detail": "verified tasks=4 verifications=4 provider_round_trips=8 memo_hits=5"
+    }
+   ],
+   "tasks": [
+    {
+     "task_id": "task_analysis_1",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_2",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_3",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_4",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    }
+   ],
+   "summary": {
+    "tasks": 4,
+    "succeeded": 4,
+    "verifications": 4,
+    "verification_failures": 0,
+    "producer_calls": 4,
+    "verifier_calls": 4,
+    "probe_calls": 0,
+    "provider_round_trips": 8,
+    "memo_hits": 5,
+    "retries": 0,
+    "failed_calls": 0,
+    "zero_cost": true,
+    "cost_basis": "zero_cost_cli",
+    "artifacts": 4,
+    "independent_evidence": 4,
+    "replans": 0
+   },
+   "verification": {
+    "verdict": null,
+    "reason": null
+   }
+  },
+  {
+   "scenario": "brain-deepseek-report",
+   "objective": "A payment API accepts a client-supplied idempotency key on POST /charges. Explain in at most four sentences why a retried request with the same key cannot create a second charge, and name the single observable fact that proves a retry was deduplicated rather than executed again.",
+   "requested_assignments": {
+    "central_brain": {
+     "required_model": "deepseek-v4.1-flash",
+     "requested_route": "freepi:deepseek-v4.1-flash",
+     "critical": false,
+     "on_mismatch": "report"
+    }
+   },
+   "idempotency_key": "wp04r2-brain-deepseek-report-1796671620600",
+   "mission_id": "msn_wp04r2-brain-deepseek-report-1796671620600",
+   "mission_status": "completed",
+   "mission_error": null,
+   "created_at": "2026-12-07T19:27:00.600Z",
+   "terminal_at": "2026-12-07T19:29:35.968Z",
+   "duration_ms": 155368,
+   "mission_route_field": "freepi:particle",
+   "assignment": {
+    "role": "central_brain",
+    "required_model": "deepseek-v4.1-flash",
+    "requested_model": "deepseek-v4.1-flash",
+    "critical": false,
+    "on_mismatch": "report",
+    "invocations": 1,
+    "attributed": 0,
+    "fallback_used": false,
+    "actual_model": null,
+    "provider": "freepi",
+    "assignment_status": "unattributed",
+    "reason": "required deepseek-v4.1-flash but 1 invocation(s) carry no invocation-level model identity"
+   },
+   "invocations": [
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:27:23.331Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:27:38.534Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:28:07.249Z"
+    },
+    {
+     "kind": "producer",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:28:31.456Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:28:46.426Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:28:54.605Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:29:28.824Z"
+    },
+    {
+     "kind": "verifier",
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "model_id": "particle",
+     "status": "attributed",
+     "source": "assistant_message",
+     "ok": true,
+     "at": "2026-12-07T19:29:32.008Z"
+    }
+   ],
+   "route_evidence": [
+    {
+     "route": "freepi:particle",
+     "channel": "cli-bridge",
+     "calls": 8,
+     "failures": 0,
+     "kinds": {
+      "probe": 0,
+      "producer": 4,
+      "verifier": 4
+     },
+     "models": [
+      {
+       "model_id": "particle",
+       "status": "attributed",
+       "source": "assistant_message",
+       "calls": 8,
+       "failures": 0
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "stage": "mission_created",
+     "status": "succeeded",
+     "detail": "route=freepi:particle cost_policy=zero_cost_cli plan=pending"
+    },
+    {
+     "stage": "model_assignment",
+     "status": "failed",
+     "detail": "central_brain required=deepseek-v4.1-flash requested=deepseek-v4.1-flash actual=none provider=freepi status=unattributed"
+    },
+    {
+     "stage": "planning_finished",
+     "status": "succeeded",
+     "detail": "decision=execute strategy=critique_revision nodes=5 tasks=4 capped=0 cross_task_covered=0 probe_cached=true"
+    },
+    {
+     "stage": "pass1_started",
+     "status": "running",
+     "detail": "execution pass over plan version 1"
+    },
+    {
+     "stage": "task:task_analysis_1",
+     "status": "success",
+     "detail": "agent=agt_analysis-1 self=success observed=success latency_ms=22703 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_2",
+     "status": "success",
+     "detail": "agent=agt_analysis-2 self=success observed=success latency_ms=15190 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_3",
+     "status": "success",
+     "detail": "agent=agt_analysis-1 self=success observed=success latency_ms=43905 model=particle"
+    },
+    {
+     "stage": "task:task_analysis_4",
+     "status": "success",
+     "detail": "agent=agt_analysis-2 self=success observed=success latency_ms=52907 model=particle"
+    },
+    {
+     "stage": "pass1_finished",
+     "status": "succeeded",
+     "detail": "tasks=4 evidence=4 model_calls=4"
+    },
+    {
+     "stage": "verification_finished",
+     "status": "succeeded",
+     "detail": "independent_verdicts=4 producer_failed=0 review_failed=0"
+    },
+    {
+     "stage": "pass2_started",
+     "status": "running",
+     "detail": "evaluation pass over committed evidence"
+    },
+    {
+     "stage": "pass2_finished",
+     "status": "succeeded",
+     "detail": "accepted=4/4 evidence=8"
+    },
+    {
+     "stage": "synthesis_finished",
+     "status": "succeeded",
+     "detail": "overall=supported topics=1 findings=4 skipped=0 basis=evidence"
+    },
+    {
+     "stage": "mission_completed",
+     "status": "succeeded",
+     "detail": "verified tasks=4 verifications=4 provider_round_trips=8 memo_hits=5"
+    }
+   ],
+   "tasks": [
+    {
+     "task_id": "task_analysis_1",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_2",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_3",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    },
+    {
+     "task_id": "task_analysis_4",
+     "status": "succeeded",
+     "role": null,
+     "model": null,
+     "error_code": null
+    }
+   ],
+   "summary": {
+    "tasks": 4,
+    "succeeded": 4,
+    "verifications": 4,
+    "verification_failures": 0,
+    "producer_calls": 4,
+    "verifier_calls": 4,
+    "probe_calls": 0,
+    "provider_round_trips": 8,
+    "memo_hits": 5,
+    "retries": 0,
+    "failed_calls": 0,
+    "zero_cost": true,
+    "cost_basis": "zero_cost_cli",
+    "artifacts": 4,
+    "independent_evidence": 4,
+    "replans": 0
+   },
+   "verification": {
+    "verdict": null,
+    "reason": null
+   }
+  }
+ ],
+ "machine_side_evidence": {
+  "bridge_log_window": "2026-12-07T19:20-19:29Z",
+  "execute_lines": 38,
+  "done_lines": 37,
+  "sample_execute": [
+   "[bridge] 2026-11-27T19:23:44.974Z execute 4409d5d8-5a0d-4e10-ad9d-8c0efeec742a (37 chars, 239998ms budget, queue-wait 1ms)",
+   "[bridge] 2026-11-27T19:24:03.859Z execute 0b3aa764-a569-4640-a543-67f2950f42da (37 chars, 239998ms budget, queue-wait 0ms)"
+  ],
+  "sample_done": [
+   "[bridge] 2026-11-25T05:19:22.139Z done 02a59af9-b7e3-459a-b692-25735dbcad55 in 19678ms (3514 chars)",
+   "[bridge] 2026-11-27T19:24:00.263Z done 4409d5d8-5a0d-4e10-ad9d-8c0efeec742a in 15289ms (2 chars)"
+  ]
+ },
+ "statuses_exercised_live": {
+  "confirmed": "qa-particle: 4/4 attributed invocations on particle, required particle",
+  "mismatch + refuse": "brain-deepseek: probe proved particle answering a deepseek-v4.1-flash requirement -> mission failed before any task ran",
+  "mismatch + report": "engineering-glm: 4 producer invocations on the glm route all proved particle -> mission completed, mismatch recorded, no substitution claimed",
+  "unattributed": "brain-deepseek-report: non-critical brain requirement read a cached capability measurement (no fresh probe), so no identity existed; mission completed under report policy"
+ },
+ "statuses_not_exercised_live": {
+  "fallback": "no declared fallback_models were requested; covered by unit tests only",
+  "unavailable": "no provider was taken down; would abort the shared dev stack, covered by unit tests only",
+  "not_required": "every mission declared one requirement; covered by unit tests only"
+ },
+ "findings": [
+  "Every FreePi route label (freepi:deepseek-v4.1-flash, freepi:glm-5.3-flash, freepi:particle) was answered with CLI-reported model_id \"particle\" (25 invocations across four missions). The CLI label is not an identity: R12 is reproduced live.",
+  "Enforcement is correct and fail-closed: a critical brain requirement that the invocation evidence contradicts refuses the mission (stages mission_created:succeeded, model_assignment:failed, mission_failed:failed) and no producer ran.",
+  "A non-critical requirement is judged against a cached capability measurement, which carries no model identity, so the status is always \"unattributed\" once the profile cache is warm (fresh probe is reserved for critical roles, capability-probe.ts:336-359, host.ts:704-714).",
+  "The \"provider\" field of an unattributed assignment echoes the declared policy default (\"freepi\"), not an observation (model-assignment.ts:126-129).",
+  "Probe telemetry records ok:true unconditionally (host.ts:721), so a probe that produced no identity is still counted as a successful call."
+ ]
+}

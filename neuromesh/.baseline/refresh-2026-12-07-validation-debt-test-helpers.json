@@ -1,0 +1,24 @@
+{
+  "id": "validation-debt-test-helpers",
+  "reviewed_at": "2026-12-07",
+  "captured_at": "2026-12-07T22:27:07Z",
+  "summary": "Validation debt: the two test helpers that failed `tsc --noEmit` were corrected (a default ScriptedChannel in the host-test deps helper; the already-declared `yaml` package instead of the untyped `js-yaml` import in the contract test). No assertion changed.",
+  "verification": {},
+  "previous_snapshot": {
+    "path": ".baseline/workspace-baseline.json",
+    "sha256": "37b9bf9f09e393b3e66b8f385b22a0cb39e8b60e9521b125e5e1a6b0903fc0e3",
+    "entries": 927
+  },
+  "files": {
+    "freellmapi/cloudflare/tests/neuromesh-host.test.ts": {
+      "sha256_before": "ce2221d20083aa1aa3454e75ae12c8bdc6652ceb42f1888cc9f1ec7096ec8637",
+      "sha256_after": "be6b54ce3e459bcd7c5f00fc3e1e71a901ab8e14b551db3d278c6131e3d501c7",
+      "reason": "Validation debt: depsFor() defaults its model channel to ScriptedChannel so the required `provider` dep is always supplied; assertions unchanged."
+    },
+    "freellmapi/cloudflare/tests/neuromesh-contract.test.ts": {
+      "sha256_before": "2fd0d0cd515ed957e2f38c53e084e172e833e8193d1f48d455163b2279f2b4da",
+      "sha256_after": "9bfe3865e53ea64f5ab1f712e1f16cc12972bf1f07ebe9a536805f235008c891",
+      "reason": "Validation debt: parses openapi.yaml with the already-declared `yaml` dependency instead of the untyped `js-yaml`; assertions unchanged."
+    }
+  }
+}

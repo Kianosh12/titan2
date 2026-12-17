@@ -1,0 +1,45 @@
+{
+  "kind": "baseline_refresh",
+  "mission": "NEUROMESH-MASTER-COMPLETION-001 addendum 003",
+  "phase": "C — negotiated arbitration commit boundary",
+  "recorded_at": "2026-12-06",
+  "previous_stamp": "2026-12-06 autonomy-validation end-of-phase",
+  "new_stamp": "2026-12-06 master-completion-001 phase C negotiation commit",
+  "git": {
+    "workspace": "b3d7f9e4c7e783f6d2194aff082e7c6207de05b9",
+    "freellmapi": "e984c83295c81512404979130b80577d40d8ee34"
+  },
+  "policy": "Accepted-source baseline (tools/record-baseline.mjs; research/runtime-maturity-acceptance.md:80). A refresh is allowed only when the drift is exactly the mission's files, each named here, and protected_paths plus unrelated dirty content are untouched.",
+  "counts": { "before": 898, "after": 900 },
+  "unexpected": { "changed": [], "added": [], "removed": [] },
+  "entries": [
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/host.ts",
+      "change": "modified",
+      "sha256_before": "b1b8c9cf6e5d79a3df0b2b5a76bd11ed3ae8b63d50dcbbc64478d5768485992a",
+      "sha256_after": "642b0f34090f8a42ec702b584fb383bc873879b3afb5d239e19366fbe6a91515",
+      "reason": "Commits negotiation outcomes once per plan (fresh, restored checkpoint and replanned plans) through the collective adapter before any runtime pass, and reports the committed outcomes in the mission result document."
+    },
+    {
+      "file": "freellmapi/cloudflare/src/neuromesh/collective.ts",
+      "change": "added",
+      "sha256_after": "df4bac72048036610e7c87a63f5e93b3b54eb869998506953848b03cd1a62606",
+      "reason": "New Worker host adapter: one stable negotiation per conflict, idempotent replay of committed outcomes, refuses duplicate conflict identities and cross-mission conflicts. Never creates a CentralArbitrationDecision."
+    },
+    {
+      "file": "freellmapi/cloudflare/tests/neuromesh-collective.test.ts",
+      "change": "added",
+      "sha256_after": "452647bbb240f885722ede358fc6b6304804b1c136cccd469c0c1c24c932cf59",
+      "reason": "Tests for the adapter: compute-once, idempotent replay, checkpoint round trip, policy-mismatch reporting, duplicate and cross-mission refusal."
+    }
+  ],
+  "protected_paths_absorbed": "none",
+  "protected_files_unchanged": {
+    "agent-ui/src/hooks/useChatEngine.ts": "55db5486a5d2a1ee450e6becccea21de57313b0c6d46edf01a4b0e910c9cd8a3",
+    "agent-ui/src/api/orchestrator.ts": "6abb62909b89742d1cd487f5e4c8142c15d1a42ab2f0ae70b0467479bf47e8ad",
+    "freellmapi/cloudflare/src/agent-core/agent-registry.ts": "2b26b4056e1a06cbfad8df234da52d11324a33ba460d767e496e3ac5d78f5afd",
+    "freellmapi/cloudflare/src/bridge-hub.ts": "81c8e786f3b5b351aa4371aa555dbc0cc7f754131884e07051e535d5cb604d45"
+  },
+  "unrelated_work_preserved": true,
+  "drift_detection_after_refresh": "neuromesh/tests/baseline.test.ts keeps hashing every protected_path (file_count > 800) and pins both git HEADS, so any later unexpected change still fails the guard."
+}

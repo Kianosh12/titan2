@@ -1,0 +1,747 @@
+/* =========================================================================
+   Storm Runtime panel — same dark matte language as the services watchdog.
+   Every class is scoped with `rt-`, RTL, mobile-first.
+   ========================================================================= */
+
+.rt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 76;
+  display: flex;
+  flex-direction: column;
+  background: rgba(4, 6, 12, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.rt-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  direction: rtl;
+  color: var(--ws-text, #e9ecfb);
+  font-family: var(--ws-font, "Vazirmatn", ui-sans-serif, system-ui, sans-serif);
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(79, 107, 255, 0.16), transparent 60%),
+    radial-gradient(90% 50% at 10% 110%, rgba(123, 108, 255, 0.12), transparent 62%),
+    #080a13;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rt-panel *,
+.rt-panel *::before,
+.rt-panel *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.rt-panel button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.rt-panel :focus-visible {
+  outline: 2px solid #4f8bff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.rt-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  flex: none;
+}
+
+.rt-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: #b7aaff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.rt-title h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ws-text, #e9ecfb);
+}
+
+.rt-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: auto;
+  border-radius: 10px;
+  color: #8d93b8;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.rt-icon-btn:hover {
+  color: #e9ecfb;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- tabs ---------- */
+
+.rt-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 10px;
+  flex: none;
+  overflow-x: auto;
+}
+
+.rt-tab {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: #8d93b8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+}
+
+.rt-tab:hover {
+  color: #e9ecfb;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rt-tab--active {
+  color: #dcd7ff;
+  background: rgba(124, 108, 255, 0.18);
+  border-color: rgba(124, 108, 255, 0.42);
+}
+
+/* ---------- body ---------- */
+
+.rt-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 16px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rt-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  font-size: 13px;
+  color: #8d93b8;
+}
+
+.rt-empty {
+  margin: 0;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #8d93b8;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.rt-error {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #ffb3bf;
+  background: rgba(255, 107, 129, 0.12);
+  border: 1px solid rgba(255, 107, 129, 0.35);
+}
+
+.rt-error p {
+  flex: 1 1 200px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  color: #e9ecfb;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+}
+
+.rt-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rt-btn--run {
+  color: #7ee2c0;
+  background: rgba(61, 220, 151, 0.14);
+  border-color: rgba(61, 220, 151, 0.38);
+}
+
+.rt-btn--run:hover {
+  background: rgba(61, 220, 151, 0.22);
+}
+
+.rt-btn--stop {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 4px 12px;
+  color: #ffb3bf;
+  background: rgba(255, 107, 129, 0.14);
+  border-color: rgba(255, 107, 129, 0.4);
+}
+
+/* ---------- status ---------- */
+
+.rt-status-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rt-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rt-chip--online {
+  color: #7ee2c0;
+  background: rgba(61, 220, 151, 0.12);
+  border-color: rgba(61, 220, 151, 0.3);
+}
+
+.rt-chip--offline {
+  color: #ffb3bf;
+  background: rgba(255, 107, 129, 0.14);
+  border-color: rgba(255, 107, 129, 0.4);
+}
+
+.rt-chip--mode {
+  color: #b9c6ff;
+  background: rgba(120, 140, 255, 0.14);
+  border-color: rgba(120, 140, 255, 0.32);
+}
+
+/* One chip per registered device: the cloud bridge and the phone coexist. */
+.rt-devices {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex-wrap: wrap;
+}
+
+.rt-device {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11.5px;
+  color: #b8bdd8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.rt-device:hover {
+  color: #e8ecff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rt-device--active {
+  color: #eef1ff;
+  background: rgba(120, 140, 255, 0.16);
+  border-color: rgba(120, 140, 255, 0.45);
+}
+
+.rt-device-kind {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rt-device-host,
+.rt-device-arch {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 22ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-device-arch {
+  color: #8d93b8;
+  max-width: 10ch;
+}
+
+.rt-device-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff6b81;
+}
+
+.rt-device-dot.is-online {
+  background: #3ddc97;
+  box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.16);
+}
+
+.rt-last-seen {
+  font-size: 11.5px;
+  color: #8d93b8;
+  overflow-wrap: anywhere;
+}
+
+.rt-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rt-meta > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rt-meta > div:last-child {
+  border-bottom: 0;
+}
+
+.rt-meta dt {
+  flex: none;
+  font-size: 11.5px;
+  color: #8d93b8;
+}
+
+.rt-meta dd {
+  margin: 0;
+  font-size: 12px;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.rt-meta-sub {
+  display: block;
+  font-size: 10.5px;
+  color: #7d83a8;
+  direction: ltr;
+  text-align: end;
+}
+
+.rt-offline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.rt-offline-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e9ecfb;
+}
+
+.rt-offline-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #a9afd1;
+  overflow-wrap: anywhere;
+}
+
+.rt-tools h3 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.rt-tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rt-tool-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rt-tool-name {
+  font-weight: 600;
+  color: #c7ccea;
+}
+
+.rt-tool-version {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color: #8d93b8;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- terminal ---------- */
+
+.rt-terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 320px;
+}
+
+.rt-scrollback {
+  flex: 1;
+  min-height: 160px;
+  max-height: 54vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rt-run {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rt-run--running {
+  border-color: rgba(79, 139, 255, 0.32);
+}
+
+.rt-run--failed,
+.rt-run--error {
+  border-color: rgba(255, 107, 129, 0.32);
+}
+
+.rt-run-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rt-run-cmd {
+  min-width: 0;
+  max-width: 100%;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #b7aaff;
+  direction: ltr;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.rt-run-state {
+  flex: none;
+  font-size: 11px;
+  color: #8d93b8;
+}
+
+.rt-output {
+  margin: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #d7dcf5;
+  background: rgba(0, 0, 0, 0.35);
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rt-output--stderr {
+  color: #ffc0c9;
+}
+
+.rt-run-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #ffb3bf;
+  overflow-wrap: anywhere;
+}
+
+.rt-run-note {
+  margin: 0;
+  font-size: 11px;
+  color: #ffc98a;
+}
+
+.rt-run-foot {
+  margin: 0;
+  font-size: 11.5px;
+  color: #8d93b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex: none;
+}
+
+.rt-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: #e9ecfb;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rt-input::placeholder {
+  color: #6f7597;
+}
+
+.rt-input:focus {
+  outline: none;
+  border-color: rgba(79, 139, 255, 0.6);
+}
+
+.rt-running-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: #8d93b8;
+}
+
+/* ---------- processes ---------- */
+
+.rt-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rt-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fixed layout with px widths: the four identifier/metric columns get exactly
+   the room their widest real value needs, the command column takes the rest and
+   wraps. Every cell clips instead of painting over its neighbour. */
+.rt-table th:nth-child(1),
+.rt-table td:nth-child(1) {
+  width: 58px;
+  padding-inline: 8px 2px;
+}
+
+.rt-table th:nth-child(2),
+.rt-table td:nth-child(2) {
+  width: 52px;
+}
+
+.rt-table th:nth-child(3),
+.rt-table td:nth-child(3) {
+  width: 52px;
+}
+
+.rt-table th:nth-child(4),
+.rt-table td:nth-child(4) {
+  width: 52px;
+}
+
+.rt-table th,
+.rt-table td {
+  padding: 8px 6px;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rt-table th:last-child,
+.rt-table td:last-child {
+  padding-inline-end: 10px;
+  text-align: left;
+}
+
+.rt-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8d93b8;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rt-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rt-table-cmd {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  min-width: 0;
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+/* ---------- desktop ---------- */
+
+@media (min-width: 640px) {
+  .rt-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .rt-panel {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    max-height: min(86vh, 900px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .rt-head {
+    padding: 18px 22px 10px;
+  }
+
+  .rt-tabs {
+    padding: 0 22px 12px;
+  }
+
+  .rt-body {
+    padding: 4px 22px 26px;
+  }
+
+  .rt-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rt-meta > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .rt-terminal {
+    min-height: 380px;
+  }
+
+  .rt-table th:nth-child(1),
+  .rt-table td:nth-child(1) {
+    width: 68px;
+  }
+
+  .rt-table th:nth-child(2),
+  .rt-table td:nth-child(2) {
+    width: 84px;
+  }
+
+  .rt-table th:nth-child(3),
+  .rt-table td:nth-child(3) {
+    width: 70px;
+  }
+
+  .rt-table th:nth-child(4),
+  .rt-table td:nth-child(4) {
+    width: 76px;
+  }
+
+  .rt-table th,
+  .rt-table td {
+    padding: 8px 10px;
+  }
+
+  .rt-table {
+    font-size: 11.5px;
+  }
+}

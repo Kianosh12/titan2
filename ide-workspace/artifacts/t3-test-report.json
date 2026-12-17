@@ -1,0 +1,9 @@
+{
+  "kind": "tests",
+  "runner": "node --test (per-file)",
+  "files": 7,
+  "pass": 7,
+  "fail": 0,
+  "failing": [],
+  "ok": true
+}

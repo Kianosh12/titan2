@@ -1,0 +1,406 @@
+{
+  "target": "login.html",
+  "checks": [
+    {
+      "id": "REQ-single-file-artifact.AC-1",
+      "ok": true,
+      "detail": {
+        "file": "login.html",
+        "bytes": 5625,
+        "otherHtmlFilesInRoot": [
+          "signup-fa.html"
+        ]
+      }
+    },
+    {
+      "id": "REQ-single-file-artifact.AC-2:no-external-refs",
+      "ok": true,
+      "detail": {
+        "externalRefs": 0
+      }
+    },
+    {
+      "id": "REQ-single-file-artifact.AC-3:inline-blocks",
+      "ok": true,
+      "detail": {
+        "styleTags": 1,
+        "scriptTags": 1
+      }
+    },
+    {
+      "id": "REQ-no-authentication-claim.AC-1:no-network-or-navigation-api",
+      "ok": true,
+      "detail": {
+        "scanned": [
+          "fetch(",
+          "XMLHttpRequest",
+          "sendBeacon",
+          "location =",
+          "location=",
+          "localStorage"
+        ],
+        "found": []
+      }
+    },
+    {
+      "id": "structure:single-email-single-password",
+      "ok": true,
+      "detail": {
+        "compatMode": "CSS1Compat",
+        "doctype": "html",
+        "htmlLang": "fa",
+        "htmlDir": "rtl",
+        "htmlDirection": "rtl",
+        "emailCount": 1,
+        "passwordCount": 1,
+        "formNoValidate": true,
+        "formActionAttr": null,
+        "emailDir": "ltr",
+        "passwordDir": "rtl",
+        "labelDir": "rtl",
+        "labels": [
+          {
+            "text": "ایمیل",
+            "for": "email"
+          },
+          {
+            "text": "رمز عبور",
+            "for": "password"
+          }
+        ],
+        "errorIds": [
+          "email-error",
+          "password-error"
+        ]
+      }
+    },
+    {
+      "id": "REQ-login-form-fields.AC-2:labels-for-persian",
+      "ok": true,
+      "detail": [
+        {
+          "text": "ایمیل",
+          "for": "email"
+        },
+        {
+          "text": "رمز عبور",
+          "for": "password"
+        }
+      ]
+    },
+    {
+      "id": "structure:novalidate-present",
+      "ok": true,
+      "detail": {
+        "noValidate": true
+      }
+    },
+    {
+      "id": "REQ-single-file-artifact.AC-3:chromium-parse",
+      "ok": true,
+      "detail": {
+        "compatMode": "CSS1Compat",
+        "doctype": "html",
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "REQ-login-form-fields.AC-3:label-click-focus",
+      "ok": true,
+      "detail": {
+        "afterEmailLabel": "email",
+        "afterPasswordLabel": "password"
+      }
+    },
+    {
+      "id": "REQ-accessible-error-announcement.AC-1:describedby-alert",
+      "ok": true,
+      "detail": [
+        {
+          "id": "email",
+          "describedBy": "email-error",
+          "nodeExists": true,
+          "role": "alert",
+          "ariaLive": "polite",
+          "insideOwnField": true
+        },
+        {
+          "id": "password",
+          "describedBy": "password-error",
+          "nodeExists": true,
+          "role": "alert",
+          "ariaLive": "polite",
+          "insideOwnField": true
+        }
+      ]
+    },
+    {
+      "id": "REQ-no-authentication-claim.AC-2:visible-persian-note",
+      "ok": true,
+      "detail": {
+        "text": "این صفحه فقط قالب ایمیل و طول رمز را در مرورگر بررسی می‌کند و هیچ کاربری را احراز هویت نمی‌کند. اعتبارسنجی سمت کاربر یک کنترل امنیتی نیست و رمز شما به جایی فرستاده نمی‌شود.",
+        "width": 336,
+        "height": 109,
+        "persian": true
+      }
+    },
+    {
+      "id": "REQ-rtl-direction.AC-1-2:computed-direction",
+      "ok": true,
+      "detail": {
+        "html": "rtl",
+        "email": "ltr",
+        "password": "rtl",
+        "label": "rtl"
+      }
+    },
+    {
+      "id": "REQ-client-side-validation.AC-1:empty-two-invalid",
+      "ok": true,
+      "detail": [
+        "email",
+        "password"
+      ]
+    },
+    {
+      "id": "REQ-persian-error-messages.AC-1:both-errors-persian",
+      "ok": true,
+      "detail": {
+        "emailError": "ایمیل را وارد کنید.",
+        "passwordError": "رمز عبور را وارد کنید."
+      }
+    },
+    {
+      "id": "REQ-persian-error-messages.AC-2:distinct-and-adjacent",
+      "ok": true,
+      "detail": {
+        "emailError": "ایمیل را وارد کنید.",
+        "passwordError": "رمز عبور را وارد کنید."
+      }
+    },
+    {
+      "id": "REQ-persian-error-messages.AC-3:no-latin-browser-strings",
+      "ok": true,
+      "detail": {
+        "latinBrowserStrings": null
+      }
+    },
+    {
+      "id": "REQ-accessible-error-announcement.AC-3:no-duplicate-error-nodes",
+      "ok": true,
+      "detail": {
+        "errorNodeCount": 2
+      }
+    },
+    {
+      "id": "REQ-accessible-error-announcement.AC-3b:no-node-growth",
+      "ok": true,
+      "detail": {
+        "first": 2,
+        "second": 2
+      }
+    },
+    {
+      "id": "REQ-client-side-validation.AC-2a:bad-email-only",
+      "ok": true,
+      "detail": {
+        "emailError": "قالب ایمیل معتبر نیست. نمونه درست: name@example.com",
+        "passwordError": "",
+        "invalidFields": [
+          "email"
+        ],
+        "errorNodeCount": 2,
+        "href": "http://127.0.0.1:35214/login.html",
+        "bodyText": "ورود به حساب\nایمیل\n\nقالب ایمیل معتبر نیست. نمونه درست: name@example.com\n\nرمز عبور\n\nورود\n\nاین صفحه فقط قالب ایمیل و طول رمز را در مرورگر بررسی می‌کند و هیچ کاربری را احراز هویت نمی‌کند. اعتبارسنجی سمت کاربر یک کنترل امنیتی نیست و رمز شما به جایی فرستاده نمی‌شود.",
+        "storage": 0
+      }
+    },
+    {
+      "id": "REQ-client-side-validation.AC-2b:short-password-only",
+      "ok": true,
+      "detail": {
+        "emailError": "",
+        "passwordError": "رمز عبور باید دست‌کم ۸ نویسه باشد.",
+        "invalidFields": [
+          "password"
+        ],
+        "errorNodeCount": 2,
+        "href": "http://127.0.0.1:35214/login.html",
+        "bodyText": "ورود به حساب\nایمیل\n\nرمز عبور\n\nرمز عبور باید دست‌کم ۸ نویسه باشد.\n\nورود\n\nاین صفحه فقط قالب ایمیل و طول رمز را در مرورگر بررسی می‌کند و هیچ کاربری را احراز هویت نمی‌کند. اعتبارسنجی سمت کاربر یک کنترل امنیتی نیست و رمز شما به جایی فرستاده نمی‌شود.",
+        "storage": 0
+      }
+    },
+    {
+      "id": "REQ-valid-submit-clears-errors.AC-1:errors-cleared",
+      "ok": true,
+      "detail": {
+        "emailError": "",
+        "passwordError": "",
+        "invalidFields": [],
+        "errorNodeCount": 2,
+        "href": "http://127.0.0.1:35214/login.html",
+        "bodyText": "ورود به حساب\nایمیل\n\nرمز عبور\n\nورود\n\nاین صفحه فقط قالب ایمیل و طول رمز را در مرورگر بررسی می‌کند و هیچ کاربری را احراز هویت نمی‌کند. اعتبارسنجی سمت کاربر یک کنترل امنیتی نیست و رمز شما به جایی فرستاده نمی‌شود.",
+        "storage": 0
+      }
+    },
+    {
+      "id": "REQ-valid-submit-clears-errors.AC-2:no-navigation-no-leak",
+      "ok": true,
+      "detail": {
+        "href": "http://127.0.0.1:35214/login.html",
+        "requestsDuringSubmit": []
+      }
+    },
+    {
+      "id": "REQ-no-authentication-claim.AC-3:no-success-claim",
+      "ok": true,
+      "detail": {
+        "successClaimMatch": null,
+        "storageKeys": 0
+      }
+    },
+    {
+      "id": "REQ-accessible-error-announcement.AC-2:focus-outline",
+      "ok": true,
+      "detail": [
+        {
+          "id": "email",
+          "tag": "INPUT",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "password",
+          "tag": "INPUT",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "submit-button",
+          "tag": "BUTTON",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px"
+        }
+      ]
+    },
+    {
+      "id": "REQ-responsive-mobile-and-desktop.AC-3:desktop-card",
+      "ok": true,
+      "detail": {
+        "before": {
+          "cardWidth": 384,
+          "cardHeight": 442,
+          "innerWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "after": {
+          "cardHeight": 501,
+          "scrollWidth": 1280,
+          "innerWidth": 1280
+        },
+        "heightDelta": 59
+      }
+    },
+    {
+      "id": "REQ-responsive-mobile-and-desktop.AC-1:no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "outside": []
+      }
+    },
+    {
+      "id": "REQ-responsive-mobile-and-desktop.AC-2:tap-targets-and-font",
+      "ok": true,
+      "detail": {
+        "heights": {
+          "email": 44,
+          "password": 44,
+          "button": 44
+        },
+        "fontSizes": {
+          "email": "16px",
+          "password": "16px"
+        }
+      }
+    },
+    {
+      "id": "REQ-rtl-direction.AC-3:rtl-block-alignment",
+      "ok": true,
+      "detail": {
+        "cardRight": 355,
+        "cardLeft": 20,
+        "labelCenterX": 188,
+        "fieldCenterX": 188
+      }
+    }
+  ],
+  "url": "http://127.0.0.1:35214/login.html",
+  "mobile": {
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "elementsOutsideViewport": [],
+    "cardHeightAfterErrors": 501,
+    "cardRight": 355,
+    "cardLeft": 20,
+    "labelCenterX": 188,
+    "fieldCenterX": 188,
+    "heights": {
+      "email": 44,
+      "password": 44,
+      "button": 44
+    },
+    "fontSizes": {
+      "email": "16px",
+      "password": "16px"
+    },
+    "dir": {
+      "html": "rtl",
+      "email": "ltr",
+      "password": "rtl"
+    }
+  },
+  "desktop": {
+    "before": {
+      "cardWidth": 384,
+      "cardHeight": 442,
+      "innerWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "after": {
+      "cardHeight": 501,
+      "scrollWidth": 1280,
+      "innerWidth": 1280
+    },
+    "heightDelta": 59,
+    "heightDeltaMobile": 59
+  },
+  "consoleErrors": [],
+  "requestCount": 4,
+  "requests": [
+    {
+      "url": "http://127.0.0.1:35214/login.html",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "url": "http://127.0.0.1:35214/login.html",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "url": "http://127.0.0.1:35214/login.html",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "url": "http://127.0.0.1:35214/login.html",
+      "method": "GET",
+      "hasBody": false
+    }
+  ],
+  "failed": [],
+  "passed": 28,
+  "total": 28
+}

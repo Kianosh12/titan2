@@ -1,0 +1,10 @@
+# task_architecture_1 — Planner review of mission closure (lifecycle stage accounting)
+
+- **Result shape for every premature exit: satisfied.** On the current file (18:42:10) all nine exits — cancel-before, planning-fail, plan-rejected forced, cancel-after-plan, delegation-fail, no-evaluation, cancel-after-eval, terminal-cancel, happy path — yield 15 records in `LIFECYCLE_STAGES` order with `missing=[]`, so both contract clauses ("one outcome per stage … in this order", "never omitted") hold for the three named exits.
+- **Correction to the brief:** the suite is **4 passed**, not 3, and the patch is now four edits (the terminal cancellation guard at `:535-546` was added at 18:42:10), so this closes more than the described three lines.
+- **Cancellation must still record committed work — yes.** `lifecycle.ts:15` states cancellation "stops new stages and never re-enables committed work"; the early `#finish` therefore has to carry `execution`, `collaboration`, `evaluation` and `evidence_ids` through, and discarding them to simplify the branch would break that clause.
+- **A skipped stage is not contract-equivalent to an omitted one.** `skipped` is a recorded outcome with status, detail, timestamp and an audit entry; omission leaves the stage unrepresentable and is precisely what the two off-by-one defects produced.
+- **Residual for closure, measured not inferred:** the terminal guard fixes the *label*, not the *effects* — a cancellation observed there reports `status=cancelled` while `memory_ids=["mry_late"]`, `memory_capture=ok` and the record is stored. The stage-shape contract is met; the cancellation guarantee is only partly met.
+- **First assertion a regression gate should make:** `result.stages.map(s => s.stage)` deep-equals `[...LIFECYCLE_STAGES]` on **every** exit — it is the cheapest invariant that catches index drift in a single line — then per-stage statuses and finally `status`/`error.code`; asserting the terminal status first would let an omitted stage pass.
+
+NEUROMESH_STATUS: {"outcome":"success","confidence":0.9}

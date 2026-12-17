@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ورود به حساب کاربری</title>
+<style>
+  :root{
+    --bg:#f2f5fa;
+    --card:#ffffff;
+    --ink:#1b2430;
+    --muted:#5b6b7f;
+    --brand:#1f6feb;
+    --brand-ink:#ffffff;
+    --danger:#c0263b;
+    --line:#cfd8e3;
+    --ring:#8ab4f8;
+    --ok-bg:#eaf7ef;
+    --ok-line:#b7e4c7;
+    --ok-ink:#0f6b3d;
+    --radius:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-block:24px;
+    padding-inline:16px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Vazirmatn","Noto Naskh Arabic","Iranian Sans",sans-serif;
+    line-height:1.6;
+  }
+  .card{
+    inline-size:100%;
+    max-inline-size:420px;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(16,24,40,0.12);
+    padding-inline:clamp(18px,5vw,32px);
+    padding-block:clamp(22px,5vw,36px);
+    text-align:start;
+  }
+  .card h1{
+    font-size:1.35rem;
+    margin-block:0 6px;
+    text-align:start;
+  }
+  .card .sub{
+    color:var(--muted);
+    font-size:0.9rem;
+    margin-block:0 22px;
+    text-align:start;
+  }
+  .field{margin-block-end:16px}
+  label{
+    display:block;
+    font-size:0.92rem;
+    font-weight:700;
+    margin-block-end:8px;
+    text-align:start;
+  }
+  input{
+    display:block;
+    inline-size:100%;
+    min-block-size:48px;
+    padding-block:12px;
+    padding-inline:14px;
+    font-family:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    background:#fbfcfe;
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+  #email{direction:ltr}
+  input:focus-visible{
+    outline:3px solid var(--ring);
+    outline-offset:1px;
+    border-color:var(--brand);
+  }
+  input[aria-invalid="true"]{
+    border-color:var(--danger);
+    background:#fff7f8;
+  }
+  .error{
+    display:block;
+    color:var(--danger);
+    font-size:0.86rem;
+    margin-block:6px 0;
+    text-align:start;
+    min-block-size:0;
+  }
+  button{
+    display:block;
+    inline-size:100%;
+    min-block-size:48px;
+    margin-block-start:8px;
+    padding-block:12px;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--brand-ink);
+    background:var(--brand);
+    border:0;
+    border-radius:10px;
+    cursor:pointer;
+  }
+  button:focus-visible{
+    outline:3px solid var(--ring);
+    outline-offset:2px;
+  }
+  .notice{
+    margin-block:18px 0;
+    padding-block:10px;
+    padding-inline:12px;
+    font-size:0.9rem;
+    text-align:start;
+    color:var(--ok-ink);
+    background:var(--ok-bg);
+    border:1px solid var(--ok-line);
+    border-radius:10px;
+  }
+  [hidden]{display:none !important}
+  @media (max-width:360px){
+    body{padding-inline:12px}
+    .card{padding-inline:16px}
+  }
+</style>
+</head>
+<body>
+  <main class="card" aria-labelledby="formTitle">
+    <h1 id="formTitle">ورود به حساب کاربری</h1>
+    <p class="sub">برای ادامه، ایمیل و رمز عبور خود را وارد کنید.</p>
+
+    <form id="loginForm" action="#" method="post" novalidate>
+      <div class="field">
+        <label for="email">ایمیل</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="username" aria-describedby="emailError" required>
+        <p class="error" id="emailError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">رمز عبور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="passwordError" required>
+        <p class="error" id="passwordError" role="alert"></p>
+      </div>
+
+      <button type="submit">ورود</button>
+      <p class="notice" id="formNotice" role="status" hidden></p>
+    </form>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  window.__loginPageLoads = (window.__loginPageLoads || 0) + 1;
+
+  var MSG = {
+    emailEmpty: "لطفاً ایمیل خود را وارد کنید.",
+    emailInvalid: "ایمیل وارد شده معتبر نیست.",
+    passwordEmpty: "لطفاً رمز عبور را وارد کنید.",
+    passwordShort: "رمز عبور باید حداقل ۸ کاراکتر باشد.",
+    valid: "اطلاعات فرم معتبر است. این یک فرم نمونه است و هیچ درخواستی ارسال نشد."
+  };
+
+  var MIN_PASSWORD = 8;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+  var form = document.getElementById("loginForm");
+  var email = document.getElementById("email");
+  var password = document.getElementById("password");
+  var emailError = document.getElementById("emailError");
+  var passwordError = document.getElementById("passwordError");
+  var notice = document.getElementById("formNotice");
+
+  function setError(input, errorNode, message) {
+    errorNode.textContent = message;
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", errorNode.id);
+  }
+
+  function clearError(input, errorNode) {
+    errorNode.textContent = "";
+    input.removeAttribute("aria-invalid");
+    input.setAttribute("aria-describedby", errorNode.id);
+  }
+
+  function emailMessage() {
+    var value = email.value.trim();
+    if (value === "") { return MSG.emailEmpty; }
+    if (!EMAIL_RE.test(value)) { return MSG.emailInvalid; }
+    return "";
+  }
+
+  function passwordMessage() {
+    var value = password.value;
+    if (value === "") { return MSG.passwordEmpty; }
+    if (value.length < MIN_PASSWORD) { return MSG.passwordShort; }
+    return "";
+  }
+
+  function checkEmail() {
+    var message = emailMessage();
+    if (message) { setError(email, emailError, message); } else { clearError(email, emailError); }
+    return message === "";
+  }
+
+  function checkPassword() {
+    var message = passwordMessage();
+    if (message) { setError(password, passwordError, message); } else { clearError(password, passwordError); }
+    return message === "";
+  }
+
+  function hideNotice() {
+    notice.textContent = "";
+    notice.hidden = true;
+  }
+
+  function showNotice() {
+    notice.textContent = MSG.valid;
+    notice.hidden = false;
+  }
+
+  email.addEventListener("blur", function () { hideNotice(); checkEmail(); });
+  password.addEventListener("blur", function () { hideNotice(); checkPassword(); });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    hideNotice();
+    var emailOk = checkEmail();
+    var passwordOk = checkPassword();
+    if (!emailOk) { email.focus(); return; }
+    if (!passwordOk) { password.focus(); return; }
+    showNotice();
+  });
+})();
+</script>
+</body>
+</html>

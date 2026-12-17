@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>فرم تماس ساده</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 48px;background:#f4f6fb;color:#1c2430;font-family:Tahoma,Vazirmatn,system-ui,sans-serif;direction:rtl;text-align:right;line-height:1.7}
+.shell{max-width:620px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 6px}
+.lede{color:#5d6a7a;margin:0 0 20px;font-size:.95rem}
+.card{background:#fff;border:1px solid #d7dee8;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(28,36,48,.06)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+.req{color:#c02b3a;margin-inline-start:2px}
+.field input,.field textarea{width:100%;padding:10px 12px;border:1px solid #d7dee8;border-radius:10px;font:inherit;color:inherit;background:#fbfcfe}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:#2f6df6;box-shadow:0 0 0 3px rgba(47,109,246,.15)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#c02b3a;background:#fdecee}
+.error-message{color:#c02b3a;font-size:.85rem;margin:6px 0 0}
+.error-summary{color:#c02b3a;background:#fdecee;border:1px solid #c02b3a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:0 0 16px}
+.error-summary[hidden]{display:none}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:700;padding:11px 26px;border-radius:10px;border:1px solid #2f6df6;background:#2f6df6;color:#fff;cursor:pointer}
+button:hover{background:#1f52c8;border-color:#1f52c8}
+button:focus-visible{outline:3px solid rgba(47,109,246,.4);outline-offset:2px}
+.feedback{margin-top:20px;background:#e8f7ee;border:1px solid #2fa36b;border-radius:12px;padding:16px;color:#12603c}
+.feedback h2{margin:0 0 10px;font-size:1.05rem}
+.feedback dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 12px}
+.feedback dt{font-weight:700}
+.feedback dd{margin:0;word-break:break-word}
+.feedback[hidden]{display:none}
+@media (max-width:420px){.card{padding:16px}button{width:100%}.feedback dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<h1>فرم تماس</h1>
+<p class="lede">لطفاً اطلاعات خود را وارد کنید و سپس فرم را ارسال کنید.</p>
+<section class="card">
+<form id="contact-form" novalidate>
+<div id="error-summary" class="error-summary" role="alert" hidden></div>
+<div class="field">
+  <label for="full-name">نام و نام خانوادگی <span class="req" aria-hidden="true">*</span></label>
+  <input id="full-name" name="fullName" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+  <label for="email">ایمیل <span class="req" aria-hidden="true">*</span></label>
+  <input id="email" name="email" type="email" autocomplete="email" required>
+</div>
+<div class="field">
+  <label for="message">پیام <span class="req" aria-hidden="true">*</span></label>
+  <textarea id="message" name="message" required></textarea>
+</div>
+<div class="actions">
+  <button type="submit">ارسال فرم</button>
+</div>
+</form>
+<div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+</section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("contact-form");
+  var summary = document.getElementById("error-summary");
+  var feedback = document.getElementById("feedback");
+  var fields = [
+    { input: document.getElementById("full-name"), label: "نام و نام خانوادگی" },
+    { input: document.getElementById("email"), label: "ایمیل" },
+    { input: document.getElementById("message"), label: "پیام" }
+  ];
+  function clearErrors() {
+    var old = form.querySelectorAll(".error-message");
+    for (var i = 0; i < old.length; i = i + 1) { old[i].parentNode.removeChild(old[i]); }
+    summary.textContent = "";
+    summary.hidden = true;
+    for (var j = 0; j < fields.length; j = j + 1) { fields[j].input.removeAttribute("aria-invalid"); }
+  }
+  function hideFeedback() { feedback.hidden = true; feedback.textContent = ""; }
+  function showFieldError(field, text) {
+    field.input.setAttribute("aria-invalid", "true");
+    var note = document.createElement("p");
+    note.className = "error-message";
+    note.textContent = text;
+    field.input.parentNode.appendChild(note);
+  }
+  function validate() {
+    var problems = [];
+    for (var i = 0; i < fields.length; i = i + 1) {
+      var field = fields[i];
+      var value = field.input.value.trim();
+      if (value === "") {
+        showFieldError(field, field.label + " را وارد کنید.");
+        problems.push(field.label + " را وارد کنید.");
+      } else if (field.input.type === "email" && value.indexOf("@") < 1) {
+        showFieldError(field, "ایمیل واردشده معتبر نیست.");
+        problems.push("ایمیل واردشده معتبر نیست.");
+      }
+    }
+    return problems;
+  }
+  function renderFeedback(values) {
+    feedback.textContent = "";
+    var heading = document.createElement("h2");
+    heading.textContent = "ارسال با موفقیت انجام شد.";
+    feedback.appendChild(heading);
+    var intro = document.createElement("p");
+    intro.textContent = "اطلاعات ثبت‌شدهٔ شما در همین صفحه:";
+    feedback.appendChild(intro);
+    var list = document.createElement("dl");
+    for (var i = 0; i < values.length; i = i + 1) {
+      var dt = document.createElement("dt");
+      dt.textContent = values[i].label;
+      var dd = document.createElement("dd");
+      dd.textContent = values[i].value;
+      list.appendChild(dt);
+      list.appendChild(dd);
+    }
+    feedback.appendChild(list);
+    feedback.hidden = false;
+  }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearErrors();
+    hideFeedback();
+    var problems = validate();
+    if (problems.length > 0) {
+      summary.textContent = "فرم کامل نیست: " + problems.join(" ");
+      summary.hidden = false;
+      return;
+    }
+    var values = [];
+    for (var i = 0; i < fields.length; i = i + 1) {
+      values.push({ label: fields[i].label, value: fields[i].input.value.trim() });
+    }
+    renderFeedback(values);
+  });
+  form.addEventListener("input", function (event) {
+    if (event.target && event.target.getAttribute) {
+      event.target.removeAttribute("aria-invalid");
+      var note = event.target.parentNode.querySelector(".error-message");
+      if (note) { note.parentNode.removeChild(note); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

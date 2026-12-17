@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Connector — Integration Verification Report</title>
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --surface: #ffffff;
+    --surface-2: #efece5;
+    --text: #1c1b19;
+    --muted: #5b574f;
+    --border: #ddd7cb;
+    --accent: #8a3d00;
+    --accent-soft: #f6e7d8;
+    --pass: #1d6b40;
+    --pass-soft: #e3f0e7;
+    --block: #7a4a00;
+    --block-soft: #f7ecd6;
+    --gap: #545049;
+    --gap-soft: #ebe8e1;
+    --radius-s: 4px;
+    --radius-m: 10px;
+    --shadow-1: 0 1px 2px rgba(28, 27, 25, 0.06);
+    --shadow-2: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+    --step-0: 0.875rem;
+    --step-1: 1rem;
+    --step-2: 1.125rem;
+    --step-3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    --step-4: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+    --space-5: 64px;
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-text: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-3) var(--space-3) var(--space-5); }
+
+  header.masthead {
+    border-bottom: 2px solid var(--text);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .kicker {
+    font-size: var(--step-0);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 var(--space-1);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--space-2);
+    max-width: 20ch;
+  }
+
+  .standfirst { color: var(--muted); max-width: 68ch; margin: 0 0 var(--space-2); }
+
+  .meta {
+    display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+    font-size: var(--step-0); color: var(--muted);
+  }
+  .meta b { color: var(--text); font-weight: 600; }
+
+  .verdict {
+    display: grid; gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius-m);
+    overflow: hidden; margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-2);
+  }
+  @media (min-width: 760px) { .verdict { grid-template-columns: repeat(4, 1fr); } }
+  .verdict div { background: var(--surface); padding: var(--space-2); }
+  .verdict .label { font-size: var(--step-0); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .verdict .value { font-family: var(--font-display); font-size: var(--step-3); margin-top: 4px; }
+  .verdict .pass .value { color: var(--pass); }
+  .verdict .block .value { color: var(--block); }
+  .verdict .gap .value { color: var(--gap); }
+
+  section { margin-bottom: var(--space-4); }
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--space-2);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--border);
+  }
+  p { max-width: 72ch; }
+  p.lede { color: var(--muted); margin-top: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: var(--step-0); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 600; color: var(--text); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td code, code.inline { font-family: var(--font-mono); font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border-radius: var(--radius-s); overflow-wrap: anywhere; }
+
+  .table-wrap { border: 1px solid var(--border); border-radius: var(--radius-m); overflow-x: auto; background: var(--surface); box-shadow: var(--shadow-1); }
+  @media (max-width: 640px) { table { min-width: 560px; } }
+
+  .pill {
+    display: inline-block; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .pill.pass { background: var(--pass-soft); color: var(--pass); }
+  .pill.block { background: var(--block-soft); color: var(--block); }
+  .pill.gap { background: var(--gap-soft); color: var(--gap); }
+
+  pre {
+    font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.5;
+    background: #23211d; color: #efece5; padding: var(--space-2);
+    border-radius: var(--radius-m); overflow-x: auto; margin: var(--space-2) 0 0;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  pre .ok { color: #9fd6ae; }
+  pre .warn { color: #e9c07a; }
+
+  .split { display: grid; gap: var(--space-3); }
+  @media (min-width: 760px) { .split { grid-template-columns: 1.15fr 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-m); padding: var(--space-3);
+    box-shadow: var(--shadow-1);
+  }
+  .card h3 { margin: 0 0 var(--space-1); font-size: var(--step-2); }
+  .card p { margin: 0 0 var(--space-1); color: var(--muted); font-size: var(--step-0); }
+
+  .statband {
+    display: grid; gap: var(--space-2); background: var(--accent-soft);
+    border-radius: var(--radius-m); padding: var(--space-3);
+  }
+  @media (min-width: 700px) { .statband { grid-template-columns: repeat(3, 1fr); } }
+  .statband .n { font-family: var(--font-display); font-size: var(--step-3); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .statband .t { font-size: var(--step-0); color: var(--muted); }
+
+  ul.tight { margin: var(--space-1) 0 0; padding-left: 1.2em; }
+  ul.tight li { margin-bottom: 6px; }
+
+  footer { border-top: 1px solid var(--border); padding-top: var(--space-2); color: var(--muted); font-size: var(--step-0); }
+
+  @media print {
+    :root { --bg: #ffffff; }
+    @page { size: A4; margin: 16mm 14mm; }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .wrap { max-width: none; padding: 0; }
+    header.masthead { break-after: avoid; }
+    .verdict, .table-wrap, .card, .statband, pre { box-shadow: none; break-inside: avoid; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0 !important; font-size: 9pt; }
+    h2 { break-after: avoid; }
+    section { break-inside: auto; margin-bottom: 20px; }
+    pre { background: #f2f0ec; color: #1c1b19; border: 1px solid var(--border); }
+    pre .ok { color: var(--pass); }
+    pre .warn { color: var(--block); }
+    footer { break-before: avoid; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="kicker">Verification report</p>
+    <h1>Agent Connector as a NeuroMesh team</h1>
+    <p class="standfirst">
+      What the working tree actually proves about the Storm&nbsp;Connect connector, its execution paths,
+      and the governance that pins them. Every figure below is a command result from this tree;
+      anything that did not run is labelled, not inferred.
+    </p>
+    <div class="meta">
+      <span><b>Date</b> 2026-12-12</span>
+      <span><b>Tree</b> uncommitted working tree on <code class="inline">b3d7f9e</code></span>
+      <span><b>Scope</b> connector · NeuroMesh org · worker · governance · Agent&nbsp;Lite</span>
+      <span><b>Remote</b> none — no commit, push, deploy or DB mutation</span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <div class="pass"><div class="label">Connector (Node path)</div><div class="value">PASS</div></div>
+    <div class="block"><div class="label">Worker-path GitHub</div><div class="value">BLOCKED</div></div>
+    <div class="pass"><div class="label">Governance trilogy</div><div class="value">52/52</div></div>
+    <div class="block"><div class="label">Four-engine mission</div><div class="value">BLOCKED</div></div>
+  </div>
+
+  <section>
+    <h2>Connector capability evidence</h2>
+    <p class="lede">
+      Three live tests against the real GitHub API on the current tree, through the real stack:
+      D1 schema, AES vault, Connection Manager, Permission Manager, Gateway, audit log and Tool Runtime.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Capability</th><th>Expected</th><th>Observed</th><th class="num">Time</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>repo.get</code> — autonomous read</td>
+            <td>Real read, audited, token never in the audit row</td>
+            <td>Returned the real repository payload; audit recorded team, task and execution ids with the credential redacted</td>
+            <td class="num">712 ms</td>
+            <td><span class="pill pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td><code>pull.merge</code> — out of scope</td>
+            <td>Blocked by policy before any network call</td>
+            <td>Restricted tool refused locally; no request reached GitHub</td>
+            <td class="num">293 ms</td>
+            <td><span class="pill pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Revocation</td>
+            <td>Access stops and the refusal is audited</td>
+            <td>Connection disabled; next call refused and audited</td>
+            <td class="num">292 ms</td>
+            <td><span class="pill pass">Verified</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><span class="ok">✓</span> tests/connect-live-github.live.ts  (vitest.live.config.ts)
+  Test Files  1 passed (1)   Tests  3 passed (3)</pre>
+  </section>
+
+  <section>
+    <h2>Worker connectivity</h2>
+    <div class="split">
+      <div class="card">
+        <h3>Node runtime <span class="pill pass">Pass</span></h3>
+        <p>The live connector suite above runs on Node, uses a real token from the environment and reaches <code>api.github.com</code> through the sandbox egress proxy.</p>
+      </div>
+      <div class="card">
+        <h3>Inside workerd <span class="pill block">Blocked</span></h3>
+        <p><code>wrangler dev</code> runs workerd, which performs its own DNS and does not inherit the proxy. Outbound GitHub resolution fails (<code>EAI_AGAIN</code>) in this environment. This is environmental, not a connector defect — the Node path proves the connector itself. Not re-attempted in this pass; carried forward as BLOCKED.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>NeuroMesh organization</h2>
+    <div class="statband">
+      <div><div class="n">11</div><div class="t">teams in the canonical organization, including the new <code>connector</code> team</div></div>
+      <div><div class="n">119</div><div class="t">specialties, matching <code>EXPECTED_SPECIALTY_COUNT</code></div></div>
+      <div><div class="n">2</div><div class="t">stale “10-team / 115-specialty” descriptions corrected in the worker module</div></div>
+    </div>
+    <p style="margin-top: var(--space-3);">
+      The corrected strings were descriptive only — a refusal message and a docstring. Canonical shape is decided by
+      <code>isCanonicalShape()</code> against the live canonical organization and the specialty constant, not by any literal
+      in the message. No test pins the old wording, and version resolution behaviour is unchanged.
+    </p>
+    <pre><span class="ok">✓</span> tests/neuromesh-organization-version.test.ts + tests/organization-migration-readiness.test.ts
+  Test Files  2 passed (2)   Tests  18 passed (18)</pre>
+  </section>
+
+  <section>
+    <h2>Governance</h2>
+    <p class="lede">
+      Four protected-tree paths differ from their snapshots. Three existing approved hashes were re-pinned in their
+      existing groups (<code>stage5-organization-resolution</code> ×2, <code>stage4-agent-execution-integration-2026-12-12</code> ×1),
+      and the new dual-entry live suite joins that same Stage 4 group. No group was added, no
+      <code>approval_versions</code> record was created (the gate pins that list at nine entries), and the approved
+      ledger moves 187 → 188 while verified stays 814.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ledger state</th><th class="num">Count</th></tr></thead>
+        <tbody>
+          <tr><td>ACTIVE_VERIFIED</td><td class="num">814</td></tr>
+          <tr><td>ACTIVE_MODIFIED_APPROVED</td><td class="num">188</td></tr>
+          <tr><td>RETIRED</td><td class="num">58</td></tr>
+          <tr><td>MISSING_UNEXPLAINED</td><td class="num">3</td></tr>
+          <tr><td>MODIFIED_UNEXPLAINED</td><td class="num">0</td></tr>
+          <tr><td>ADDED_PENDING_REVIEW</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre>content manifest: rebuilt after the last suite run and after every text edit in this pass
+  (it tracks this report and the diagnostic probe along with the rest of the tree)
+ledger counts at the pinned state:
+  814 verified  ·  188 approved  ·  58 retired  ·  3 missing-unexplained  ·  0 modified  ·  0 added
+<span class="ok">✓</span> baseline + baseline-governance + governance-six-state
+  Test Files  3 passed (3)   Tests  52 passed (52)
+<span class="ok">✓</span> one new path approved in the existing Stage 4 group, hash checked against disk
+  freellmapi/cloudflare/tests/connect-dual-entry.live.ts → 3c8b6f86…9f7e0e7f
+<span class="ok">✓</span> the two test cleanups applied; no assertion or semantics changed
+  tests/connect-live-github.live.ts — key from randomBytes(32).toString('hex')   → 3 passed (3) (real GitHub)
+  tests/neuromesh-organization-version.test.ts — fixture renamed shapeMissingOneTeam → 16 passed (16)</pre>
+  </section>
+
+  <section>
+    <h2>Agent Lite</h2>
+    <p>
+      Untouched. The only source change in this pass is two descriptive strings in the organization-version module;
+      no routing, policy or approval path was modified, and no security rule was relaxed.
+    </p>
+    <pre><span class="ok">✓</span> tests/secret-redaction.test.ts + tests/autonomous-execution-policy.test.ts
+  Test Files  2 passed (2)   Tests  22 passed (22)
+  (includes “manual (chat) callers keep the explicit grant behaviour — Agent Lite is untouched”)</pre>
+  </section>
+
+  <section>
+    <h2>Publication ordering under out-of-order digests</h2>
+    <p class="lede">mesh-collaboration.test.ts (12 tests) + mesh-sequence-race.test.ts (1 test): 13 passed on this tree.</p>
+    <p><b>Mechanism found in the code and proved deliberately.</b> <code>runMeshCollaboration</code> allocated the coordinator
+      sequence before awaiting a WebCrypto digest (<code>crypto.subtle.digest</code>, whose completion order is not part of its
+      contract). When a probe delayed the first digest by 40&nbsp;ms, the later-sequenced request published first and
+      <code>MeshRuntime.publish</code> rejected the earlier one with <code>sequence_regression</code>:</p>
+    <pre>{"digest_calls":3,"units":[
+  {"unit_id":"unit_core","status":"rejected","reasons":["sequence_regression"]},
+  {"unit_id":"unit_ops","status":"completed","reasons":[]}],
+ "aggregate_status":"complete","conflicts":0}
+
+<span class="warn">→ one contribution survives, no conflict is raised, and an arbitration assertion sees “complete”.</span></pre>
+    <p><b>Fix.</b> The sequence is now resolved inside the callback <code>publish()</code> consumes, in the same synchronous
+      turn as the publish (<code>neuromesh/src/mesh/messages.ts</code>), and every call site supplies that source instead of
+      a pre-drawn number — coordinator, worker-result and critique emissions in
+      <code>neuromesh/src/mesh/collaboration.ts</code>. Arbitration semantics were not changed.</p>
+    <p>The regression test <code>neuromesh/tests/mesh-sequence-race.test.ts</code> delays the first digest and asserts that
+      both contributions survive, both units finish <code>completed</code>, publication order is <code>unit_ops</code> then
+      <code>unit_core</code>, the sequences are <code>[1,2]</code>, and no <code>sequence_regression</code> appears. The old
+      allocator fails it: replaying its ordering at the runtime yields <code>second_code: sequence_regression</code>,
+      <code>accepted: 1</code>. The digest-order probe stays outside the default suite
+      (<code>neuromesh/probe/digest-order.probe.ts</code>, <code>vitest.probe.config.ts</code>).</p>
+    <p>Repetition data from the pre-fix code: 10 sequential and 8 concurrent runs all passed — digest completions stayed in
+      call order on this host, which is why rerunning alone never exposed the race.</p>
+    <pre><span class="ok">✓</span> npx vitest run tests/mesh-sequence-race.test.ts tests/mesh-collaboration.test.ts
+  Test Files  2 passed (2)   Tests  13 passed (13)</pre>
+  </section>
+
+  <section>
+    <h2>Type checks</h2>
+    <pre><span class="ok">✓</span> freellmapi/cloudflare — npm run typecheck (src/worker.ts, src/agent-core/index.ts)
+  exit 0
+<span class="ok">✓</span> neuromesh — npx tsc --noEmit
+  exit 0 (three errors fixed: the critique closure in src/mesh/collaboration.ts, and the digest-spy parameter
+  types in tests/mesh-sequence-race.test.ts, now derived with Parameters&lt;typeof crypto.subtle.digest&gt;)
+<span class="warn">✗</span> freellmapi/cloudflare — npm run typecheck:tests
+  106 errors, baseline 74 (TS2345×45 TS18048×23 TS2532×20 TS2322×7 TS2352×4 TS2719×3 TS2339×2 TS18046×1 TS7016×1)</pre>
+  </section>
+
+  <section>
+    <h2>Not established in this pass</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Why</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>GitHub connector from inside the local Worker</td>
+            <td>workerd DNS in this sandbox</td>
+            <td><span class="pill block">Blocked</span></td>
+          </tr>
+          <tr>
+            <td>Full four-engine acceptance mission (Terminal, Browser, API Tuning, Test Runner, GitHub via connect_execute)</td>
+            <td>Two environmental blockers: no FreePi CLI session (<code>tmux ls</code> reports no server, so the live run fails <code>model_unavailable</code>) and workerd cannot resolve github.com (<code>EAI_AGAIN</code>)</td>
+            <td><span class="pill block">Blocked</span></td>
+          </tr>
+          <tr>
+            <td>Full worker suite</td>
+            <td>Run against this tree: 115 files, 1063 passed, 9 skipped, exit 0</td>
+            <td><span class="pill pass">Pass</span></td>
+          </tr>
+          <tr>
+            <td>Test-typecheck gate (<code>npm run typecheck:tests</code>)</td>
+            <td>Recorded baseline is 74 errors; the tree reports the same 106 as before this pass, all in worker test files this pass never touched, so the gate fails on pre-existing drift. Re-recording its baseline was not part of this pass.</td>
+            <td><span class="pill gap">Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Generated from command output on the working tree, 2026-12-12 UTC. No commit, push, deploy, production or remote database change was made.
+  </footer>
+</div>
+</body>
+</html>

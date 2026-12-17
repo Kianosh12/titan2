@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Pro Fail-Closed — Correction Phase Close-out</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  :root { --ink:#16181d; --muted:#5a6473; --rule:#c9d4e3; --accent:#2b5ea7; --wash:#eef3fa;
+          --code:#f2f4f8; --ok:#1f6b45; --bad:#8f2d2d; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); max-width:82ch; margin:2rem auto 4rem;
+         line-height:1.55; padding:0 1.1rem; font-size:16px; overflow-wrap:anywhere; }
+  h1 { font-size:1.55rem; line-height:1.25; border-bottom:3px solid var(--accent); padding-bottom:.45rem; margin-bottom:1.1rem; }
+  h2 { font-size:1.12rem; color:var(--accent); margin:2rem 0 .6rem; border-top:1px solid var(--rule); padding-top:.7rem; }
+  h3 { font-size:1rem; margin:1.4rem 0 .4rem; }
+  p, ul, ol, table { margin:.55rem 0; }
+  ul, ol { padding-left:1.25rem; }
+  li { margin:.22rem 0; }
+  table { border-collapse:collapse; width:100%; font-family:system-ui, -apple-system, 'Segoe UI', sans-serif;
+          font-size:.79rem; line-height:1.4; table-layout:fixed; }
+  th, td { border:1px solid var(--rule); padding:.4rem .5rem; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--wash); font-weight:600; }
+  tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--code);
+         padding:.08rem .28rem; border-radius:3px; font-size:.84em; }
+  pre { background:var(--code); border:1px solid var(--rule); border-radius:4px; padding:.7rem .8rem;
+        overflow-x:auto; font-size:.78rem; line-height:1.45; break-inside:avoid; }
+  pre code { background:none; padding:0; font-size:1em; }
+  blockquote { margin:.7rem 0; padding:.35rem .8rem; border-left:3px solid var(--accent); color:var(--muted); }
+  strong { color:#0d1220; }
+  h2, h3 { break-after:avoid; page-break-after:avoid; }
+  .ok { color:var(--ok); font-weight:600; }
+  .bad { color:var(--bad); font-weight:600; }
+  .warn { color:var(--warn); font-weight:600; }
+  .lede { color:var(--muted); }
+  @media (max-width: 640px) {
+    body { font-size: 15px; padding: 0 .8rem; }
+    table { table-layout: auto; font-size: .74rem; }
+    th, td { padding: .32rem .38rem; }
+    code { word-break: break-word; }
+    pre { font-size: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+  @media print { body { margin:0; max-width:none; font-size:10.5pt; } table { font-size:8.4pt; }
+                 a { color:inherit; text-decoration:none; } }
+</style>
+</head>
+<body>
+
+<h1>Agent Pro Fail-Closed — Correction Phase Close-out</h1>
+
+<p><strong>Date:</strong> 2026-12-12 (UTC). <strong>Scope:</strong> close-out of the Agent Pro durable-budget
+fail-closed correction in <code>freellmapi/cloudflare</code>: guarded cancellation and ledger gating, local test
+environment teardown, preservation checks. <strong>No</strong> remote migration, deployment, commit, push or
+production mutation was performed, and none of the next six project steps was started.</p>
+
+<h2>1. What this phase delivers</h2>
+
+<p>The correction is applied on the working tree and was verified on the same tree before this close-out. The
+close-out itself does three things: it stops every process the live test brought up, it proves nothing from that
+environment is still running, and it records the one suite that cannot be claimed as passing — the live
+session-isolation test — with its measured precondition.</p>
+
+<table>
+  <tr><th style="width:34%">Item</th><th style="width:18%">State</th><th>Evidence</th></tr>
+  <tr><td>Terminal-status guards (cancellation race)</td><td class="ok">Applied</td>
+      <td><code>src/neuromesh/runner.ts:181</code> <code>TERMINAL_MISSION_STATUSES</code>; guard after the post-claim re-read at <code>:1304</code>; guard after the final re-read at <code>:1790</code></td></tr>
+  <tr><td>Run-mode resolution <code>pro | light | unknown</code></td><td class="ok">Applied</td>
+      <td><code>src/neuromesh/store.ts:224</code>; <code>chat</code> resolves to <code>unknown</code></td></tr>
+  <tr><td>Ledger required unless confirmed Light</td><td class="ok">Applied</td>
+      <td><code>src/worker.ts:878</code> (mode from authoritative host row), <code>:893</code> <code>requireBudgetLedger = mode !== 'light'</code>, <code>:899</code>, <code>:990</code></td></tr>
+  <tr><td>Regression suites on this tree</td><td class="ok">Green (last recorded run)</td>
+      <td>fail-closed suite 22 passed; seven runner/mission suites 52 passed; full suite 119 files, 1114 passed, 9 skipped</td></tr>
+  <tr><td>Live session-isolation suite</td><td class="bad">NOT VERIFIED</td>
+      <td>live model completed the task without invoking the gated Shell tool (section 4)</td></tr>
+</table>
+
+<h2>2. Environment teardown</h2>
+
+<p>Everything below was stopped in this close-out, by explicit PID or process group after inspecting each one first.
+No pattern-wide kill was used, and nothing outside the test environment was signalled.</p>
+
+<table>
+  <tr><th style="width:26%">Target</th><th style="width:38%">Identified as</th><th style="width:14%">Signal</th><th>Result</th></tr>
+  <tr><td>Local Worker (:8787)</td>
+      <td>pids 9373, 9375, 9387, 9388, 9396, 9406, 9416, 9426, 9459 — process group 9372 (<code>wrangler dev --port 8787</code> and its esbuild/workerd children)</td>
+      <td>SIGTERM to the group</td><td class="ok">Exited; only already-dead zombie rows remain</td></tr>
+  <tr><td>tmux session <code>fpe2e</code></td>
+      <td>tmux server pid 10946, created 23:14:08 UTC for the live test</td>
+      <td><code>tmux kill-session -t fpe2e</code></td><td class="ok">Exit 0; no tmux server running</td></tr>
+  <tr><td><code>fpe2e</code> pane CLI</td>
+      <td>pid 10947 <code>free-pi</code>, cwd <code>freellmapi/</code> — the signed-in CLI session</td>
+      <td>SIGTERM, then SIGKILL</td><td class="ok">Exited (the CLI ignored SIGTERM)</td></tr>
+  <tr><td>Orphaned CLI panes from the same setup window</td>
+      <td>pids 11422/11426 (23:15:09), 12143/12147 (23:16:27), 13241/13245 (23:18:19), 13515/13519 (23:18:49) — interactive <code>-bash</code> whose <code>free-pi</code> child sat in <code>/tmp/freepi-workspace</code>; their ptys were already released when the tmux server died</td>
+      <td>SIGKILL on the pane shells and on the CLI children</td><td class="ok">All exited</td></tr>
+</table>
+
+<p class="lede">The interactive pane shells ignored SIGTERM (an interactive bash ignores it), which is why the CLI
+children had to be signalled separately; the <code>free-pi</code> processes sat in their own process groups and were
+killed by PID, not by name.</p>
+
+<h3>Deliberately left running</h3>
+<ul>
+  <li>The project preview on <code>:3000</code> (pid 23795) — not part of the test environment.</li>
+  <li>The job-supervised bridge process — owned by the job supervisor, unrelated to this test.</li>
+</ul>
+
+<h2>3. Proof the test environment is clear</h2>
+
+<pre><code>live wrangler / workerd / tmux / free-pi   none
+listener on :8787                          free
+tmux server                                no server running on /tmp/tmux-1000/default
+respawn sweep (20 s, then a second pass)   none
+preview on :3000 (pid 23795)               listening, untouched</code></pre>
+
+<p>Rows in zombie state from the stopped trees are already-dead children awaiting reap by init; they hold no
+sockets, no ptys and no D1 handles. The respawn sweep was repeated after the last kill, because one pane tree had
+been re-spawned while its parent shell was still alive — after the final pass nothing reappeared.</p>
+
+<h2>4. Live suite: not rerun, not claimed</h2>
+
+<p>The live session-isolation command was not re-executed. Its last run (23:0x UTC, exit 1) failed at a live-model
+precondition, not at a code fault:</p>
+
+<blockquote><code>tests/neuromesh-session-isolation-live.test.ts &gt; Agent Pro — mission-scoped CLI sessions (live)
+&gt; isolates A and B, keeps one conversation per mission, resumes it, and releases it</code><br>
+<code>AssertionError: mission A finished instead of parking on approval (lifecycle=completed); the resume half of
+this test needs a mission that parks: expected 'completed' …</code></blockquote>
+
+<p>The stored mission (<code>GET /v1/neuromesh/missions/msn_34cae612-a924-49b5-8881-589dfb175f56</code>) reports
+<code>lifecycle: completed</code> with one result task: the live model answered the task without invoking the gated
+Shell tool, so the approval gate the test depends on was never reached. That is nondeterministic model behaviour, and
+the test's own header says to report it plainly rather than fake it. <strong>Recorded as NOT VERIFIED.</strong></p>
+
+<p>Before that live-model failure, the same run did exercise the new gate against the local dev Worker, and was
+refused exactly as designed:</p>
+
+<pre><code>Error: mission create failed (503): the durable budget ledger is missing
+(apply migration 0017_mission_budget_ledger.sql); Agent Pro execution is refused</code></pre>
+
+<h2>5. Preserved state</h2>
+
+<h3>Local D1</h3>
+<pre><code>$ npx wrangler d1 migrations list freellmapi --local
+⛅️ wrangler 4.173.1
+Resource location: local
+Use --remote if you want to access the remote instance.
+✅ No migrations to apply!</code></pre>
+<p>That is the local dev database with <code>0017_mission_budget_ledger.sql</code> already applied. No remote
+migration was run in this phase or before it: every D1 command used <code>--local</code>, and no Cloudflare
+credential exists in the workspace to reach the remote instance.</p>
+
+<h3>The four D1 evidence files</h3>
+<table>
+  <tr><th style="width:48%">File</th><th style="width:11%">Size</th><th style="width:21%">SHA-256 (first 16)</th><th>mtime (UTC)</th></tr>
+  <tr><td><code>neuromesh/tests/d1-mesh/evidence/mesh-d1-last-run.json</code></td><td>330 B</td><td><code>ce0d1cef5270e00d</code></td><td>23:07:03</td></tr>
+  <tr><td><code>neuromesh/tests/d1-memory/evidence/memory-d1.json</code></td><td>1130 B</td><td><code>747931c4c3c62c4a</code></td><td>23:07:12</td></tr>
+  <tr><td><code>neuromesh/tests/d1/evidence/durable-d1-last-run.json</code></td><td>495 B</td><td><code>cbc83578c57a84c0</code></td><td>23:07:03</td></tr>
+  <tr><td><code>neuromesh/tests/d1-learning/evidence/learning-d1.json</code></td><td>500 B</td><td><code>f254186907e61ffe</code></td><td>23:07:03</td></tr>
+</table>
+<p>All four are byte-identical to their hashes at the end of the correction run; nothing in this phase wrote to
+them.</p>
+
+<h3>Working tree</h3>
+<ul>
+  <li>HEAD is <code>b3d7f9e</code> ("Workspace starting point") on <code>master</code>, remote
+      <code>https://github.com/Kianosh12/freellmapi.git</code>. No commit or push was made: the correction lives
+      entirely in the working tree, and the repository has no commit that contains it.</li>
+  <li><code>git diff --stat</code> is empty and no source file is newer than
+      <code>neuromesh/.baseline/content-manifest.json</code> — the source has not changed since the last green run,
+      so those results still describe the code on disk.</li>
+</ul>
+
+<h2>6. Verification recorded on this tree</h2>
+
+<table>
+  <tr><th style="width:52%">Check</th><th style="width:26%">Result</th><th>Notes</th></tr>
+  <tr><td><code>npx vitest run --reporter=dot</code> (cloudflare)</td><td class="ok">119 files, 1114 passed, 9 skipped, exit 0</td><td>last recorded full run; tree unchanged since</td></tr>
+  <tr><td>Seven runner/mission regression suites</td><td class="ok">52 passed</td><td>last recorded run</td></tr>
+  <tr><td><code>neuromesh-budget-ledger-fail-closed.test.ts</code></td><td class="ok">22 passed</td><td>HTTP cancellation race, Light resume without 0017, chat → <code>unknown</code> resume refusal</td></tr>
+  <tr><td><code>npm run typecheck</code> / <code>npm run typecheck:tests</code></td><td class="ok">exit 0 / exit 0, 0 known errors</td><td>last recorded run</td></tr>
+  <tr><td>Governance: <code>baseline-governance</code> + <code>governance-six-state</code></td><td class="ok">45 passed</td><td>approvals re-pinned for the two changed files</td></tr>
+  <tr><td>Governance evaluator</td><td class="ok">807 verified / 201 approved / 58 retired / 3 parked, 0 failures</td><td>3 <code>MISSING_UNEXPLAINED</code> paths are pre-existing and unrelated to this phase</td></tr>
+  <tr><td><code>node tools/content-manifest.mjs verify</code></td><td class="ok">ok — recorded = rebuilt, aggregate <code>557c5077…</code></td><td>manifest rebuilt after the last source change</td></tr>
+  <tr><td>Live session-isolation suite</td><td class="bad">NOT VERIFIED</td><td>live-model precondition, section 4</td></tr>
+  <tr><td>Teardown and preservation checks (this phase)</td><td class="ok">pass</td><td>process sweep, :8787, tmux, local D1 list, four hashes, HEAD</td></tr>
+</table>
+
+<h2>7. Rollback path</h2>
+
+<ul>
+  <li><strong>Code.</strong> Every change is additive and defensive: two early returns keyed on
+      <code>TERMINAL_MISSION_STATUSES</code>, one read-only store method, and one decision flag whose default is
+      fail-closed. Removing them restores the pre-correction behaviour at the three cited sites in
+      <code>runner.ts</code>, with no schema, migration or wire-format change to unwind.</li>
+  <li><strong>Data.</strong> <code>0017_mission_budget_ledger.sql</code> is additive (<code>CREATE TABLE IF
+      EXISTS</code>) and exists only in the local dev database; leaving it applied is harmless, and no remote
+      database was touched, so there is nothing to roll back in production.</li>
+  <li><strong>Runtime.</strong> The test environment is already down. If the live suite is ever needed again, its
+      preconditions are a local Worker on :8787 with <code>0017</code> applied locally, and one signed-in CLI tmux
+      session — plus a model that actually invokes the gated Shell tool.</li>
+</ul>
+
+<h2>8. Not done, by instruction</h2>
+<ul>
+  <li>No live-suite rerun against the same nondeterministic approval precondition.</li>
+  <li>No remote application of <code>0017</code>; the remote migration state was not queried (no Cloudflare
+      credential in the workspace).</li>
+  <li>No deploy, commit, push or production mutation.</li>
+  <li>None of the next six project steps was started.</li>
+</ul>
+
+<p><strong>Needs your decision:</strong> whether the live session-isolation test should be reworked to force the gated
+Shell call (for example by seeding a task whose only passing path is a shell tool) instead of relying on model
+behaviour — that is the only way its approval-park half becomes deterministic.</p>
+
+</body>
+</html>

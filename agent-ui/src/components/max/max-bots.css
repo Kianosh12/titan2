@@ -1,0 +1,357 @@
+/* "Many bots" screen (ایجنت مکس). Light surface inside the dark app chrome,
+   matching the Groke bots mockup: white page, soft round controls, organic
+   bot marks and a plain list without dividers. */
+
+/* The bots page is a light surface of its own: no chat padding and no top fade,
+   so it reads as the screen inside the mockup. */
+.chat-body--bots {
+  padding: 0;
+  background: #fff;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.bots {
+  background: #fff;
+  color: #111;
+  min-height: 100%;
+  padding: 10px max(22px, calc((100% - 560px) / 2)) 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  overflow-y: auto;
+}
+
+.bots__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 6px;
+}
+
+.bots__top-spacer {
+  width: 48px;
+  height: 48px;
+}
+
+.bots__actions {
+  display: flex;
+  gap: 14px;
+}
+
+.bots__alert {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border: 1px solid rgba(190, 40, 40, 0.25);
+  border-radius: 14px;
+  background: #fdf2f2;
+  color: #9b1c1c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.app--max-dark .bots__alert {
+  border-color: rgba(255, 120, 120, 0.3);
+  background: rgba(120, 20, 20, 0.35);
+  color: #ffd0d0;
+}
+
+.bots__round {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.bots__round:active { transform: scale(0.96); }
+
+/* The "+" menu: New Bot / Create Group, in the same soft white theme. */
+.bots__plus-wrap { position: relative; }
+
+.bots__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 178px;
+  padding: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 14px 34px rgba(40, 40, 80, 0.16);
+  animation: bots-menu-in 0.14s ease-out;
+}
+
+.bots__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #111;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bots__menu-item svg { flex: none; color: #5b5b66; }
+.bots__menu-item:hover,
+.bots__menu-item:focus-visible { background: #f2f1fa; outline: none; }
+
+/* Group rows in the home list: same 44px slot as the bot marks. */
+.bots__grouprow-mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  line-height: 0;
+}
+
+.bots__grouprow-empty {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #efedff;
+  color: #5b4fe0;
+}
+
+.bots__groupbadge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #6b5cff;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(80, 70, 160, 0.3);
+}
+
+.bots__groupbadge--sm {
+  right: -2px;
+  bottom: -2px;
+  width: 18px;
+  height: 18px;
+}
+
+.app--max-dark .bots__grouprow-empty {
+  background: #2a2c40;
+  color: #b7b0ff;
+}
+
+@keyframes bots-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.bots__featured {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin: 18px 0 26px;
+}
+
+.bots__fav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.bots__fav-name {
+  font-size: 15px;
+  color: #6f7075;
+  letter-spacing: 0.1px;
+}
+
+.bots__mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.bots__badge {
+  position: absolute;
+  right: 6%;
+  bottom: 4%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f7941d;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.bots__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bots__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bots__row:active { opacity: 0.6; }
+
+.bots__row {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+
+.bots--reordering { user-select: none; }
+.bots--reordering .bots__row { cursor: grabbing; }
+.bots--selecting .bots__row { cursor: pointer; }
+
+.bots__row--selected {
+  opacity: 1;
+  background: rgba(124, 92, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px rgba(124, 92, 255, 0.55);
+  cursor: grab;
+  touch-action: none;
+}
+
+.bots__row--selected:active { opacity: 1; }
+
+.bots__row--dragging {
+  opacity: 1;
+  background: rgba(17, 17, 20, 0.06);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(17, 17, 20, 0.12);
+  touch-action: none;
+}
+
+.bots__row--dragging:active { opacity: 1; }
+
+.bots__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.bots__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bots__name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bots__note {
+  font-size: 14px;
+  color: #6f7075;
+  letter-spacing: -0.1px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.bots__time {
+  flex: none;
+  font-size: 13px;
+  color: #6f7075;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .bots { padding: 8px 20px 36px; }
+  .bots__featured { margin: 14px 0 22px; }
+  .bots__name { font-size: 15.5px; }
+  .bots__note { font-size: 13.5px; }
+}
+
+/* ---------- Agent Max: the same screen in dark ---------- */
+/* Only the max surface flips: the app's other modes keep their own theme. */
+.app--max-dark .chat-body--bots { background: #0f1011; }
+
+.app--max-dark .bots {
+  background: #0f1011;
+  color: #f2f2f3;
+}
+
+.app--max-dark .bots__round {
+  background: #1b1d1f;
+  color: #f2f2f3;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.app--max-dark .bots__round:hover { background: #24272a; }
+
+.app--max-dark .bots__fav-name,
+.app--max-dark .bots__note,
+.app--max-dark .bots__time { color: #a2a4a9; }
+
+.app--max-dark .bots__name { color: #f2f2f3; }
+.app--max-dark .bots__badge { box-shadow: 0 0 0 2px #0f1011; }
+
+.app--max-dark .bots__menu {
+  background: rgba(27, 29, 31, 0.95);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.app--max-dark .bots__menu-item { color: #f2f2f3; }
+.app--max-dark .bots__menu-item svg { color: #a2a4a9; }
+.app--max-dark .bots__menu-item:hover,
+.app--max-dark .bots__menu-item:focus-visible { background: #24272a; }
+
+/* A near-black mark would vanish on the dark page; a soft halo keeps it read. */
+.app--max-dark .bots__fav .bots__mark::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 40px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}

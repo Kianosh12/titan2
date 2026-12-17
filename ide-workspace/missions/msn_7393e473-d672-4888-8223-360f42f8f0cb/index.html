@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>داشبورد مالی — نمای کلی</title>
+<style>
+  /* ---- Design tokens: orange palette (explicit hex) ---- */
+  :root {
+    --orange-50:  #FFF7ED;
+    --orange-100: #FFEDD5;
+    --orange-200: #FED7AA;
+    --orange-500: #F97316;
+    --orange-600: #EA580C;
+    --orange-700: #C2410C;
+    --orange-800: #9A3412;
+    --orange-900: #7C2D12;
+
+    --bg: var(--orange-50);
+    --surface: #FFFFFF;
+    --text: var(--orange-900);
+    --text-muted: var(--orange-800);
+    --border: var(--orange-200);
+    --accent: var(--orange-700);
+    --accent-soft: var(--orange-100);
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(124, 45, 18, .08), 0 6px 18px rgba(124, 45, 18, .06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num, .kpi-value, td.amount, .chart-axis-label {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* ---- Header ---- */
+  .app-header {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-bottom: 4px solid var(--orange-500);
+  }
+  .app-header__inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand__dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--orange-500);
+    box-shadow: 0 0 0 4px rgba(255,255,255,.22);
+    flex: 0 0 auto;
+  }
+  h1 { font-size: 1.15rem; margin: 0; color: #FFFFFF; font-weight: 700; }
+  .brand__sub { margin: 0; font-size: .8rem; color: #FFF7ED; }
+
+  .btn-primary {
+    background: var(--orange-700);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--orange-800); }
+  .btn-primary:focus-visible { outline: 3px solid var(--orange-200); outline-offset: 2px; }
+
+  /* ---- Page shell ---- */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
+
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    gap: 4px 12px; margin: 22px 0 10px;
+  }
+  .section-head:first-child { margin-top: 4px; }
+  h2 { font-size: 1rem; margin: 0; color: var(--text); font-weight: 700; }
+  .section-head__note { font-size: .8rem; color: var(--text-muted); margin: 0; }
+
+  /* ---- KPI grid ---- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 12px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 16px 12px;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .kpi-card::before {
+    content: "";
+    position: absolute; inset-inline-start: 0; top: 0; bottom: 0;
+    width: 5px; background: var(--orange-500);
+  }
+  .kpi-label { margin: 0; font-size: .84rem; color: var(--text-muted); font-weight: 600; }
+  .kpi-value {
+    margin: 6px 0 2px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .kpi-unit { font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+  .kpi-delta { margin: 4px 0 0; font-size: .78rem; color: var(--text-muted); }
+  .kpi-delta strong { font-weight: 700; }
+
+  /* ---- Cards (chart / table) ---- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 16px 16px;
+    min-width: 0;
+  }
+  .card__title { margin: 0 0 2px; font-size: .95rem; font-weight: 700; }
+  .card__note { margin: 0 0 8px; font-size: .78rem; color: var(--text-muted); }
+
+  .chart-box { width: 100%; min-width: 0; }
+  .chart-box svg { display: block; width: 100%; height: auto; }
+
+  /* ---- Table ---- */
+  .table-box { width: 100%; min-width: 0; }
+  table.tx { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.tx caption {
+    caption-side: top; text-align: start;
+    font-size: .78rem; color: var(--text-muted); padding-bottom: 6px;
+  }
+  table.tx th, table.tx td {
+    padding: 9px 8px;
+    text-align: start;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  table.tx thead th {
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: .8rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--orange-500);
+  }
+  table.tx tbody tr:last-child td { border-bottom: none; }
+  table.tx tbody tr:nth-child(even) { background: #FFFCF8; }
+  td.amount { font-weight: 700; white-space: normal; }
+  col.col-date { width: 26%; }
+  col.col-desc { width: 44%; }
+  col.col-amount { width: 30%; }
+
+  /* ---- States ---- */
+  .state {
+    border: 1px dashed var(--orange-500);
+    background: var(--orange-50);
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: .88rem;
+  }
+  .state[hidden] { display: none; }
+
+  .footnote { margin: 18px 0 0; font-size: .76rem; color: var(--text-muted); }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 1rem; }
+    .kpi-value { font-size: 1.3rem; }
+    table.tx th, table.tx td { padding: 8px 6px; font-size: .8rem; }
+    .wrap { padding-inline: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header__inner">
+    <div class="brand">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <div>
+        <h1>داشبورد مالی</h1>
+        <p class="brand__sub">نمای کلی درآمد، هزینه و نقدینگی</p>
+      </div>
+    </div>
+    <button class="btn-primary" type="button" id="refresh-btn">به‌روزرسانی نمایش</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="state" id="data-state" role="status" hidden></p>
+
+  <div class="section-head">
+    <h2>شاخص‌های کلیدی</h2>
+    <p class="section-head__note" id="kpi-note"></p>
+  </div>
+  <section class="kpi-grid" id="kpi-grid" aria-label="شاخص‌های کلیدی مالی"></section>
+
+  <div class="section-head">
+    <h2>روند درآمد ماهانه</h2>
+    <p class="section-head__note" id="chart-note"></p>
+  </div>
+  <section class="card">
+    <div class="chart-box" id="chart-box"></div>
+  </section>
+
+  <div class="section-head">
+    <h2>اقلام مالی</h2>
+    <p class="section-head__note">آخرین تراکنش‌های ثبت‌شده در آبان ۱۴۰۴</p>
+  </div>
+  <section class="card table-box">
+    <table class="tx" id="tx-table">
+      <caption>مبالغ به تومان است.</caption>
+      <colgroup>
+        <col class="col-date" /><col class="col-desc" /><col class="col-amount" />
+      </colgroup>
+      <thead>
+        <tr><th scope="col">تاریخ</th><th scope="col">شرح</th><th scope="col">مبلغ</th></tr>
+      </thead>
+      <tbody id="tx-body"></tbody>
+    </table>
+  </section>
+
+  <p class="footnote">دادهٔ نمایشی از فایل نمونهٔ ثابت خوانده می‌شود؛ این داشبورد به هیچ سیستم حسابداری متصل نیست.</p>
+</div>
+
+<script src="data/finance-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var stateEl   = document.getElementById("data-state");
+  var kpiGrid   = document.getElementById("kpi-grid");
+  var kpiNote   = document.getElementById("kpi-note");
+  var chartBox  = document.getElementById("chart-box");
+  var chartNote = document.getElementById("chart-note");
+  var txBody    = document.getElementById("tx-body");
+
+  var data = window.FINANCE_DATA;
+
+  function showState(msg) {
+    stateEl.textContent = msg;
+    stateEl.hidden = false;
+  }
+
+  /* ---------- formatting (presentation only, no money math) ---------- */
+  var grouped = new Intl.NumberFormat("fa-IR");
+  function fmtMoney(n) { return grouped.format(n); }
+  function fmtDelta(n) {
+    var s = Math.abs(n).toLocaleString("fa-IR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return (n >= 0 ? "+" : "−") + s + "٪";
+  }
+
+  /* ---------- empty / missing-fixture state ---------- */
+  if (!data || !Array.isArray(data.kpis) || data.kpis.length === 0) {
+    showState("دادهٔ مالی در دسترس نیست. فایل نمونهٔ داده (data/finance-data.js) بارگذاری نشد.");
+    kpiNote.textContent = "";
+    return;
+  }
+
+  /* ---------- KPI cards ---------- */
+  kpiNote.textContent = data.monthSpan || "";
+
+  var cardsHtml = data.kpis.map(function (k) {
+    var dirWord = k.delta >= 0 ? "افزایش" : "کاهش";
+    return '' +
+      '<article class="kpi-card" data-kpi-id="' + k.id + '">' +
+        '<p class="kpi-label">' + k.label + '</p>' +
+        '<p class="kpi-value"><span class="kpi-amount" data-raw="' + k.value + '">' + fmtMoney(k.value) + '</span> ' +
+          '<span class="kpi-unit">' + data.currency + '</span></p>' +
+        '<p class="kpi-delta">' + dirWord + ' <strong>' + fmtDelta(k.delta) + '</strong> نسبت به دورهٔ قبل</p>' +
+      '</article>';
+  }).join("");
+  kpiGrid.innerHTML = cardsHtml;
+
+  /* ---------- monthly trend chart (inline SVG, accessible name) ---------- */
+  function renderChart(series) {
+    var W = 760, H = 260;
+    var pad = { t: 18, r: 14, b: 36, l: 52 };
+    var innerW = W - pad.l - pad.r;
+    var innerH = H - pad.t - pad.b;
+
+    var values = series.map(function (p) { return p.value; });
+    var max = Math.max.apply(null, values);
+    var min = Math.min.apply(null, values);
+    var span = (max - min) || 1;
+    var top = max + span * 0.18;
+    var bottom = Math.max(0, min - span * 0.18);
+    var range = (top - bottom) || 1;
+
+    function x(i) { return pad.l + (i * innerW) / Math.max(1, series.length - 1); }
+    function y(v) { return pad.t + (1 - (v - bottom) / range) * innerH; }
+
+    var linePts = series.map(function (p, i) { return x(i).toFixed(1) + "," + y(p.value).toFixed(1); });
+    var areaPts = linePts.concat([
+      x(series.length - 1).toFixed(1) + "," + (pad.t + innerH),
+      x(0).toFixed(1) + "," + (pad.t + innerH)
+    ]);
+
+    var gridCount = 4, grid = "", yLabels = "";
+    for (var g = 0; g <= gridCount; g++) {
+      var gy = pad.t + (gridCount - g) * (innerH / gridCount);
+      var gv = bottom + (g * range) / gridCount;
+      grid += '<line x1="' + pad.l + '" y1="' + gy.toFixed(1) + '" x2="' + (pad.l + innerW) + '" y2="' + gy.toFixed(1) + '" stroke="#FED7AA" stroke-width="1" />';
+      yLabels += '<text class="chart-axis-label" x="' + (pad.l - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7C2D12">' + grouped.format(Math.round(gv / 1000000)) + '</text>';
+    }
+
+    var dots = series.map(function (p, i) {
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) + '" r="3.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.5" />';
+    }).join("");
+
+    var xLabels = series.map(function (p, i) {
+      if (i % 2 !== 0 && i !== series.length - 1) { return ""; }
+      return '<text class="chart-axis-label" x="' + x(i).toFixed(1) + '" y="' + (pad.t + innerH + 20) + '" text-anchor="middle" font-size="10" fill="#7C2D12">' + p.label + '</text>';
+    }).join("");
+
+    var svg = '' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" preserveAspectRatio="xMidYMid meet" ' +
+        'aria-label="نمودار خطی روند درآمد ماهانه از ' + series[0].label + ' تا ' + series[series.length - 1].label + ' بر حسب میلیون تومان">' +
+        '<title>روند درآمد ماهانه (میلیون تومان)</title>' +
+        '<desc>مقادیر ماهانه از ' + series[0].label + ' با ' + grouped.format(series[0].value / 1000000) +
+          ' میلیون تومان تا ' + series[series.length - 1].label + ' با ' + grouped.format(series[series.length - 1].value / 1000000) + ' میلیون تومان.</desc>' +
+        grid + yLabels +
+        '<polygon points="' + areaPts.join(" ") + '" fill="rgba(249, 115, 22, 0.16)" />' +
+        '<polyline points="' + linePts.join(" ") + '" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+        dots + xLabels +
+      '</svg>';
+
+    chartBox.innerHTML = svg;
+    chartNote.textContent = "مقادیر به میلیون تومان";
+  }
+
+  if (Array.isArray(data.series) && data.series.length >= 2) {
+    renderChart(data.series);
+  } else {
+    showState("سری زمانی برای رسم نمودار روند موجود نیست.");
+  }
+
+  /* ---------- transactions table ---------- */
+  if (Array.isArray(data.transactions) && data.transactions.length > 0) {
+    txBody.innerHTML = data.transactions.map(function (t) {
+      return '<tr>' +
+        '<td class="date">' + t.date + '</td>' +
+        '<td class="desc">' + t.description + '</td>' +
+        '<td class="amount"><span class="tx-amount" data-raw="' + t.amount + '">' + fmtMoney(t.amount) + '</span></td>' +
+      '</tr>';
+    }).join("");
+  } else {
+    txBody.innerHTML = '';
+    showState("هیچ قلم مالی برای نمایش ثبت نشده است.");
+  }
+
+  /* ---------- refresh: re-renders the same read-only fixture ---------- */
+  document.getElementById("refresh-btn").addEventListener("click", function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "در حال بازخوانی…";
+    window.setTimeout(function () {
+      kpiGrid.innerHTML = cardsHtml;
+      if (Array.isArray(data.series) && data.series.length >= 2) { renderChart(data.series); }
+      btn.disabled = false;
+      btn.textContent = "به‌روزرسانی نمایش";
+    }, 150);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "refresh": "review-gate-invalid-answers-2026-12-08",
+  "basis": "Mission continuation: finish the unified review gate (Host/Contracts/Serialize/OpenAPI wiring, gate cause + provenance in events, tests for every review-answer state, empty-path fix). Approved policy: an empty, stub, incomplete or truncated review answer is not evidence of a product defect and never blocks after a failed retry.",
+  "decision": "accepted",
+  "why": [
+    "host.ts: artifacts are cached whether or not an artifact file store is configured (verification and the review projection were silently losing them); a review task that delivered nothing is recorded as an unanswered review instead of being dropped; advisory review tasks no longer schedule recovery nodes, so an empty review answer cannot rewrite the plan and lose the review identity; a review task the gate kept advisory is exempt from the pass-2 'every task succeeded' rule.",
+    "review-adapter.ts: a status line that is not JSON is 'incomplete' and only an unterminated status object is 'truncated'; REVIEW_TASK_NO_ANSWER_REASON marks a review task that answered nothing.",
+    "neuromesh-review-gate.test.ts: the stub fixture was 41 characters, above the 40-character deliverable floor, so it classified as incomplete instead of stub; it is now a sub-floor sentence. The local document type gained the 'decision' field the assertion already reads. No assertion removed or loosened.",
+    "review-gate.ts and acceptance.ts were written earlier in this task chain and are unchanged in this pass; they are recorded here because the snapshot had not been refreshed since.",
+    "Temporary read-only replay script for the stored missions lived under freellmapi/cloudflare/.tmp and was deleted before this record."
+  ],
+  "not_weakened": "No existing assertion removed or loosened. Full suite after the change: see the mission report (all files, 0 failures).",
+  "snapshot_rerecord": {
+    "why": "The snapshot re-recorded during this task still carried host.ts at 0f642bacb309ebeeb61ef59a62cb34851f404603ac8a4a2aa6dab5d532d602a2 (112158 bytes), the state before the final empty-path fix, so the snapshot disagreed with the hash reviewed here. Every other protected file already matched; re-recording moved exactly this one entry, with no other change.",
+    "prior_snapshot": ".baseline/refresh-2026-12-08-review-gate-prior-snapshot.json",
+    "prior_snapshot_sha256": "a3368a2c819bd607a39958efecd2c96defeb7508a9afaa3d75bffdc9237b5a7f",
+    "snapshot_sha256": "b005fbe9d1a5bf0418f1840ad26b11a7d04728aebe3b90cb4dba92d09556fe5e",
+    "entries_before": 951,
+    "entries_after": 951,
+    "changed_entries": {
+      "freellmapi/cloudflare/src/neuromesh/host.ts": {
+        "from": "0f642bacb309ebeeb61ef59a62cb34851f404603ac8a4a2aa6dab5d532d602a2",
+        "to": "7d85c9e8439624b1ca67e777c234b737b97b8165e79a411233a536aa0a8eccaa"
+      }
+    },
+    "added_entries": 0,
+    "removed_entries": 0
+  },
+  "reviewed_files_sha256": {
+    "freellmapi/cloudflare/src/agent-core/review-gate.ts": "5464dedc7f76da81d414ca312386e7d2683b5c69fb592620405d43d01922e424",
+    "freellmapi/cloudflare/src/neuromesh/acceptance.ts": "0dc2abdb3b24ddafc1711e5f8379fc3ada07ef5279b9abe2a153bce52e8533f6",
+    "freellmapi/cloudflare/src/neuromesh/host.ts": "7d85c9e8439624b1ca67e777c234b737b97b8165e79a411233a536aa0a8eccaa",
+    "freellmapi/cloudflare/src/neuromesh/review-adapter.ts": "09499a375277fba177c5a456a2a058a1f80871c94407524eb482985778ee201a",
+    "freellmapi/cloudflare/tests/neuromesh-review-gate.test.ts": "fcff1f14422edea00823e19ef8a64807ba91d2c2762b78329b1a7b30f9a1ed47"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-max",
+  "private": true,
+  "type": "module",
+  "description": "STORM Agent Max — independent Nora agent engine (Phase 1 foundation)",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  }
+}

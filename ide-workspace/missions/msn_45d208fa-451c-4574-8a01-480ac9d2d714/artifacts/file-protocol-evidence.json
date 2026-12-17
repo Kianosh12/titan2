@@ -1,0 +1,304 @@
+{
+  "target": "file:///tmp/freepi-workspace/missions/msn_45d208fa-451c-4574-8a01-480ac9d2d714/login.html",
+  "checks": [
+    {
+      "id": "file-protocol.mobile.status",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "file-protocol.mobile.protocol",
+      "ok": true,
+      "detail": {
+        "protocol": "file:"
+      }
+    },
+    {
+      "id": "file-protocol.mobile.no-non-file-requests",
+      "ok": true,
+      "detail": {
+        "total": 1,
+        "nonFileRequests": []
+      }
+    },
+    {
+      "id": "file-protocol.mobile.no-console-errors",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "id": "file-protocol.mobile.inline-script-ran",
+      "ok": true,
+      "detail": {
+        "inlineScriptRan": true
+      }
+    },
+    {
+      "id": "file-protocol.mobile.validation-empty-two-invalid",
+      "ok": true,
+      "detail": {
+        "invalidAfterEmpty": [
+          "email",
+          "password"
+        ],
+        "emailErr": "ایمیل را وارد کنید.",
+        "passErr": "رمز عبور را وارد کنید."
+      }
+    },
+    {
+      "id": "file-protocol.mobile.bad-email-only",
+      "ok": true,
+      "detail": {
+        "invalidEmailOnly": [
+          "email"
+        ]
+      }
+    },
+    {
+      "id": "file-protocol.mobile.short-password-only",
+      "ok": true,
+      "detail": {
+        "invalidPassOnly": [
+          "password"
+        ]
+      }
+    },
+    {
+      "id": "file-protocol.mobile.valid-clears",
+      "ok": true,
+      "detail": {
+        "invalidAfterValid": 0,
+        "errTextsAfterValid": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "file-protocol.mobile.direction",
+      "ok": true,
+      "detail": {
+        "html": "rtl",
+        "email": "ltr",
+        "password": "rtl"
+      }
+    },
+    {
+      "id": "file-protocol.mobile.no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 375,
+        "innerWidth": 375
+      }
+    },
+    {
+      "id": "file-protocol.mobile.tap-targets",
+      "ok": true,
+      "detail": {
+        "email": 44,
+        "password": 44,
+        "button": 44
+      }
+    },
+    {
+      "id": "file-protocol.desktop.status",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "file-protocol.desktop.protocol",
+      "ok": true,
+      "detail": {
+        "protocol": "file:"
+      }
+    },
+    {
+      "id": "file-protocol.desktop.no-non-file-requests",
+      "ok": true,
+      "detail": {
+        "total": 1,
+        "nonFileRequests": []
+      }
+    },
+    {
+      "id": "file-protocol.desktop.no-console-errors",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "id": "file-protocol.desktop.inline-script-ran",
+      "ok": true,
+      "detail": {
+        "inlineScriptRan": true
+      }
+    },
+    {
+      "id": "file-protocol.desktop.validation-empty-two-invalid",
+      "ok": true,
+      "detail": {
+        "invalidAfterEmpty": [
+          "email",
+          "password"
+        ],
+        "emailErr": "ایمیل را وارد کنید.",
+        "passErr": "رمز عبور را وارد کنید."
+      }
+    },
+    {
+      "id": "file-protocol.desktop.bad-email-only",
+      "ok": true,
+      "detail": {
+        "invalidEmailOnly": [
+          "email"
+        ]
+      }
+    },
+    {
+      "id": "file-protocol.desktop.short-password-only",
+      "ok": true,
+      "detail": {
+        "invalidPassOnly": [
+          "password"
+        ]
+      }
+    },
+    {
+      "id": "file-protocol.desktop.valid-clears",
+      "ok": true,
+      "detail": {
+        "invalidAfterValid": 0,
+        "errTextsAfterValid": [
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "file-protocol.desktop.direction",
+      "ok": true,
+      "detail": {
+        "html": "rtl",
+        "email": "ltr",
+        "password": "rtl"
+      }
+    },
+    {
+      "id": "file-protocol.desktop.no-horizontal-overflow",
+      "ok": true,
+      "detail": {
+        "scrollWidth": 1280,
+        "innerWidth": 1280
+      }
+    },
+    {
+      "id": "file-protocol.desktop.tap-targets",
+      "ok": true,
+      "detail": {
+        "email": 44,
+        "password": 44,
+        "button": 44
+      }
+    }
+  ],
+  "mobile": {
+    "requests": [
+      {
+        "url": "file:///tmp/freepi-workspace/missions/msn_45d208fa-451c-4574-8a01-480ac9d2d714/login.html",
+        "method": "GET",
+        "type": "document"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "dom": {
+      "protocol": "file:",
+      "inlineScriptRan": true,
+      "dir": {
+        "html": "rtl",
+        "email": "ltr",
+        "password": "rtl"
+      },
+      "invalidAfterEmpty": [
+        "email",
+        "password"
+      ],
+      "emailErr": "ایمیل را وارد کنید.",
+      "passErr": "رمز عبور را وارد کنید.",
+      "invalidEmailOnly": [
+        "email"
+      ],
+      "invalidPassOnly": [
+        "password"
+      ],
+      "invalidAfterValid": 0,
+      "errTextsAfterValid": [
+        "",
+        ""
+      ],
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "heights": {
+        "email": 44,
+        "password": 44,
+        "button": 44
+      }
+    }
+  },
+  "desktop": {
+    "requests": [
+      {
+        "url": "file:///tmp/freepi-workspace/missions/msn_45d208fa-451c-4574-8a01-480ac9d2d714/login.html",
+        "method": "GET",
+        "type": "document"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "dom": {
+      "protocol": "file:",
+      "inlineScriptRan": true,
+      "dir": {
+        "html": "rtl",
+        "email": "ltr",
+        "password": "rtl"
+      },
+      "invalidAfterEmpty": [
+        "email",
+        "password"
+      ],
+      "emailErr": "ایمیل را وارد کنید.",
+      "passErr": "رمز عبور را وارد کنید.",
+      "invalidEmailOnly": [
+        "email"
+      ],
+      "invalidPassOnly": [
+        "password"
+      ],
+      "invalidAfterValid": 0,
+      "errTextsAfterValid": [
+        "",
+        ""
+      ],
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "heights": {
+        "email": 44,
+        "password": 44,
+        "button": 44
+      }
+    }
+  },
+  "failed": [],
+  "passed": 24,
+  "total": 24
+}

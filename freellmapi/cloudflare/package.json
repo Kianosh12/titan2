@@ -1,0 +1,19 @@
+{
+  "name": "freellmapi-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --lib es2022 --types ./worker-configuration.d.ts src/worker.ts src/agent-core/index.ts",
+    "typecheck:tests": "node scripts/check-test-types.mjs",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ssh2": "^1.15.6",
+    "ssh2": "^1.16.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

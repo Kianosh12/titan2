@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>داشبورد حسابداری — نسخه سبک</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#fff; --line:#e2e7f0; --text:#172033; --muted:#5d6879;
+    --accent:#2f6bff; --good:#0e9f6e; --bad:#dc2626; --hover:#eef3ff;
+    --field:#fff; --ring:#c9d6f5;
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1115; --panel:#171a21; --line:#2a2f3d; --text:#e9edf5; --muted:#9aa4b8;
+    --accent:#4f8cff; --good:#34d399; --bad:#f87171; --hover:#1c2231;
+    --field:#10141b; --ring:#33405c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.7 system-ui,Tahoma,sans-serif;transition:background .2s,color .2s}
+  main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  h1{font-size:18px;margin:0 0 4px}
+  h2{font-size:14px;margin:0 0 12px}
+  p.sub{margin:0 0 18px;color:var(--muted);font-size:12px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .k,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  .k{padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .k b{display:block;font-size:16px;margin-top:4px}
+  .lbl{color:var(--muted);font-size:12px}
+  .g{color:var(--good)}.r{color:var(--bad)}
+  .card{padding:14px;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:12px;font-weight:500;background:var(--hover)}
+  tr:last-child td{border-bottom:0}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .msg{color:var(--muted);text-align:center;padding:16px}
+  .err{color:var(--bad)}
+  .ok{color:var(--good)}
+  form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:560px){form{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--muted)}
+  input,select{width:100%;margin-top:4px;padding:8px 10px;font:inherit;font-size:13px;
+    color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px}
+  input:focus,select:focus{outline:2px solid var(--ring);outline-offset:1px}
+  .span2{grid-column:1/-1}
+  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:8px;
+    padding:8px 16px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  #theme{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    padding:6px 12px;font-size:12px;white-space:nowrap}
+  #theme:hover{background:var(--hover)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .foot{margin-top:16px;font-size:12px;color:var(--muted)}
+  a{color:var(--accent);text-decoration:none}
+  .auth-overlay{position:fixed;inset:0;background:rgba(10,14,22,.55);display:flex;
+    align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(3px)}
+  .auth-overlay[hidden]{display:none}
+  .auth-card{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .auth-card h2{margin:0 0 4px;font-size:16px}
+  .auth-card p{margin:0 0 14px;color:var(--muted);font-size:12px}
+  .auth-card .row{margin-bottom:10px}
+  .auth-card button{width:100%;margin-top:4px}
+  .who{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}
+  .who button{margin:0;background:var(--panel);color:var(--text);border:1px solid var(--line);
+    padding:5px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="auth-overlay" id="auth-overlay" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <h2 id="auth-title">ورود به داشبورد</h2>
+    <p>برای دیدن ارقام و ثبت تراکنش وارد شوید.</p>
+    <form id="login-form" novalidate>
+      <div class="row">
+        <label for="u">نام کاربری</label>
+        <input id="u" name="username" autocomplete="username" required />
+      </div>
+      <div class="row">
+        <label for="p">گذرواژه</label>
+        <input id="p" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button id="login-btn" type="submit">ورود</button>
+      <p id="login-msg" class="lbl" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+    </form>
+  </div>
+</div>
+
+<main>
+  <div class="top">
+    <div>
+      <h1>داشبورد حسابداری <span class="lbl">— نسخه سبک</span></h1>
+      <p class="sub" id="status">در حال دریافت…</p>
+    </div>
+    <div class="who">
+      <span id="who"></span>
+      <button id="logout" type="button" hidden>خروج</button>
+      <button id="theme" type="button" aria-label="تغییر تم">🌙 تم تاریک</button>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="شاخص‌ها">
+    <div class="k"><span class="lbl">درآمد</span><b class="g" id="income">—</b></div>
+    <div class="k"><span class="lbl">هزینه</span><b class="r" id="expense">—</b></div>
+    <div class="k"><span class="lbl">سود خالص</span><b id="profit">—</b></div>
+    <div class="k"><span class="lbl">مانده نقدی</span><b id="cash">—</b></div>
+  </section>
+
+  <section class="card" aria-labelledby="new-tx">
+    <h2 id="new-tx">ثبت تراکنش جدید</h2>
+    <form id="tx-form" novalidate>
+      <div>
+        <label for="f-type">نوع</label>
+        <select id="f-type" name="type">
+          <option value="expense">هزینه</option>
+          <option value="income">درآمد</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-amount">مبلغ (ریال)</label>
+        <input id="f-amount" name="amount" inputmode="numeric" placeholder="مثلاً 2500000" required />
+      </div>
+      <div>
+        <label for="f-date">تاریخ</label>
+        <input id="f-date" name="occurredOn" type="date" required />
+      </div>
+      <div>
+        <label for="f-account">حساب</label>
+        <select id="f-account" name="accountId" required></select>
+      </div>
+      <div>
+        <label for="f-category">دسته</label>
+        <select id="f-category" name="categoryId"></select>
+      </div>
+      <div>
+        <label for="f-desc">شرح</label>
+        <input id="f-desc" name="description" maxlength="120" placeholder="اختیاری" />
+      </div>
+      <div class="span2" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button id="submit" type="submit">ثبت در دفتر</button>
+        <span id="form-msg" role="status" aria-live="polite" class="lbl"></span>
+      </div>
+    </form>
+  </section>
+
+  <table aria-label="آخرین تراکنش‌ها">
+    <thead><tr><th>تاریخ</th><th>شرح</th><th>مبلغ</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="3" class="msg">در حال بارگذاری…</td></tr></tbody>
+  </table>
+
+  <p class="foot">داده زنده از <code>/api/overview</code>، <code>/api/transactions</code> و <code>POST /api/transactions</code> · <a href="/dashboard.html">نسخه کامل</a></p>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const nf = new Intl.NumberFormat('fa-IR');
+  const money = (m) => nf.format(Math.round(Number(m || 0))) + ' ریال';
+  let accounts = [];
+  let categories = [];
+
+  // ---------- theme
+  const root = document.documentElement, themeBtn = $('theme');
+  const savedTheme = localStorage.getItem('dash-theme');
+  applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀️ تم روشن' : '🌙 تم تاریک';
+    themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('dash-theme', next);
+    applyTheme(next);
+  });
+
+  // ---------- read side
+  async function load() {
+    $('status').textContent = 'در حال دریافت…';
+    $('status').className = 'sub';
+    try {
+      const [o, t] = await Promise.all([
+        fetch('/api/overview').then(json),
+        fetch('/api/transactions?limit=5').then(json),
+      ]);
+      $('income').textContent = money(o.income_minor);
+      $('expense').textContent = money(o.expense_minor);
+      $('profit').textContent = money(o.net_profit_minor);
+      $('profit').className = o.net_profit_minor >= 0 ? 'g' : 'r';
+      $('cash').textContent = money(o.cash_balance_minor);
+      $('status').textContent = 'به‌روزرسانی شد';
+      renderRows(t.items || []);
+    } catch (e) {
+      $('status').textContent = 'خطا در دریافت داده';
+      $('status').className = 'sub err';
+      $('rows').innerHTML = `<tr><td colspan="3" class="msg err">بارگذاری ناموفق (${e.message})<br><button id="retry" type="button">تلاش دوباره</button></td></tr>`;
+      $('retry').onclick = load;
+    }
+  }
+  function renderRows(items) {
+    $('rows').innerHTML = items.length
+      ? items.map((x) => `<tr><td class="n">${x.occurred_on}</td><td>${x.description ?? '—'}</td>
+          <td class="n ${x.type === 'income' ? 'g' : x.type === 'expense' ? 'r' : ''}">${money(x.amount_minor)}</td></tr>`).join('')
+      : '<tr><td colspan="3" class="msg">تراکنشی نیست</td></tr>';
+  }
+
+  // ---------- metadata for the form
+  async function loadMeta() {
+    const [a, c] = await Promise.all([
+      fetch('/api/accounts').then(json),
+      fetch('/api/categories?active=1').then(json),
+    ]);
+    accounts = a.items || [];
+    categories = c.items || [];
+    $('f-account').innerHTML = accounts
+      .map((x) => `<option value="${x.id}">${x.name}</option>`).join('') || '<option value="">حسابی نیست</option>';
+    refreshCategories();
+  }
+  function refreshCategories() {
+    const type = $('f-type').value;
+    const list = categories.filter((c) => c.type === type);
+    $('f-category').innerHTML = '<option value="">بدون دسته</option>' +
+      list.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+  }
+  $('f-type').addEventListener('change', refreshCategories);
+  $('f-date').value = new Date().toISOString().slice(0, 10);
+
+  // ---------- write side
+  $('tx-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = $('submit'), msg = $('form-msg');
+    const payload = {
+      type: $('f-type').value,
+      amount: $('f-amount').value.trim(),
+      occurredOn: $('f-date').value,
+      accountId: Number($('f-account').value),
+      description: $('f-desc').value.trim(),
+    };
+    const cat = Number($('f-category').value);
+    if (cat) payload.categoryId = cat;
+
+    if (!payload.amount || !/^\d+$/.test(payload.amount)) {
+      msg.className = 'lbl err'; msg.textContent = 'مبلغ باید عدد صحیح (ریال) باشد'; return;
+    }
+    if (!Number.isInteger(payload.accountId) || payload.accountId <= 0) {
+      msg.className = 'lbl err'; msg.textContent = 'حساب را انتخاب کنید'; return;
+    }
+
+    btn.disabled = true;
+    msg.className = 'lbl'; msg.textContent = 'در حال ثبت…';
+    try {
+      const res = await fetch('/api/transactions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = body.error || {};
+        throw new Error(`${err.message || 'خطای نامشخص'}${err.field ? ' — فیلد: ' + err.field : ''}`);
+      }
+      msg.className = 'lbl ok';
+      msg.textContent = `ثبت شد (شناسه ${body.id})`;
+      $('f-amount').value = ''; $('f-desc').value = '';
+      await load();
+    } catch (e) {
+      msg.className = 'lbl err';
+      msg.textContent = 'ثبت نشد: ' + e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function json(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+
+  // ---------- session gate
+  let currentUser = null;
+  const overlay = $('auth-overlay');
+
+  async function boot() {
+    try {
+      const r = await fetch('/api/auth/me');
+      if (r.status === 401) { showLogin(); return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      signedIn(data.user);
+    } catch (e) {
+      showLogin();
+      $('login-msg').className = 'lbl err';
+      $('login-msg').textContent = 'اتصال به سرور برقرار نشد';
+    }
+  }
+
+  function showLogin() {
+    currentUser = null;
+    overlay.hidden = false;
+    $('who').textContent = '';
+    $('logout').hidden = true;
+    $('u').focus();
+  }
+
+  function signedIn(user) {
+    currentUser = user;
+    overlay.hidden = true;
+    $('who').textContent = '👤 ' + user.username;
+    $('logout').hidden = false;
+    load();
+    loadMeta().catch((e) => {
+      $('form-msg').className = 'lbl err';
+      $('form-msg').textContent = 'بارگذاری فرم ناموفق: ' + e.message;
+    });
+  }
+
+  $('login-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = $('login-btn'), msg = $('login-msg');
+    btn.disabled = true;
+    msg.className = 'lbl';
+    msg.textContent = 'در حال ورود…';
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: $('u').value.trim(), password: $('p').value }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error?.message || 'ورود ناموفق');
+      msg.textContent = '';
+      $('p').value = '';
+      signedIn(body.user);
+    } catch (e) {
+      msg.className = 'lbl err';
+      msg.textContent = 'ورود ناموفق: ' + e.message;
+      $('p').value = '';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $('logout').addEventListener('click', async () => {
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    $('rows').innerHTML = '<tr><td colspan="3" class="msg">برای دیدن داده وارد شوید</td></tr>';
+    ['income', 'expense', 'profit', 'cash'].forEach((id) => { $(id).textContent = '—'; });
+    $('status').textContent = 'خارج شده‌اید';
+    showLogin();
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

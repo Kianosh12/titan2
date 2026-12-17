@@ -1,0 +1,31 @@
+{
+  "protectedPaths": [
+    "agent-ui/src",
+    "agent-ui/package.json",
+    "agent-ui/index.html",
+    "freellmapi/cloudflare/src",
+    "freellmapi/cloudflare/tests",
+    "freellmapi/bridge",
+    "freellmapi/cli",
+    "freellmapi/client",
+    "freellmapi/desktop",
+    "freellmapi/docs",
+    "freellmapi/package.json",
+    "package.json",
+    "vite.config.ts",
+    "PLAN.md",
+    "README.md"
+  ],
+  "excludeDirNames": [
+    "node_modules",
+    ".git",
+    "dist",
+    "coverage",
+    ".wrangler",
+    ".turbo",
+    ".cache"
+  ],
+  "baselineFile": ".baseline/workspace-baseline-2026-12-10.json",
+  "baselineHistory": [".baseline/workspace-baseline.json"],
+  "manifestFile": ".baseline/content-manifest.json"
+}

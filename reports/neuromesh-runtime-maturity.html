@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroMesh — Runtime Maturity Acceptance</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  :root { --ink:#16181d; --muted:#5a6473; --rule:#c9d4e3; --accent:#2b5ea7; --wash:#eef3fa; --code:#f2f4f8; --ok:#1f6b45; --bad:#8f2d2d; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--ink); max-width:82ch; margin:2rem auto 4rem;
+         line-height:1.55; padding:0 1.1rem; font-size:16px; overflow-wrap:anywhere; }
+  h1 { font-size:1.55rem; line-height:1.25; border-bottom:3px solid var(--accent); padding-bottom:.45rem; margin-bottom:1.2rem; }
+  h2 { font-size:1.12rem; color:var(--accent); margin:2rem 0 .6rem; border-top:1px solid var(--rule); padding-top:.7rem; }
+  h3 { font-size:1rem; margin:1.4rem 0 .4rem; }
+  p, ul, ol, table { margin:.55rem 0; }
+  ul, ol { padding-left:1.25rem; }
+  li { margin:.22rem 0; }
+  table { border-collapse:collapse; width:100%; font-family:system-ui, -apple-system, 'Segoe UI', sans-serif;
+          font-size:.79rem; line-height:1.4; table-layout:fixed; }
+  th, td { border:1px solid var(--rule); padding:.4rem .5rem; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--wash); font-weight:600; }
+  tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--code);
+         padding:.08rem .28rem; border-radius:3px; font-size:.84em; }
+  pre { background:var(--code); border:1px solid var(--rule); border-radius:4px; padding:.7rem .8rem;
+        overflow-x:auto; font-size:.78rem; line-height:1.45; break-inside:avoid; }
+  pre code { background:none; padding:0; font-size:1em; }
+  blockquote { margin:.7rem 0; padding:.35rem .8rem; border-left:3px solid var(--accent); color:var(--muted); }
+  strong { color:#0d1220; }
+  h2, h3 { break-after:avoid; page-break-after:avoid; }
+  .ok { color:var(--ok); font-weight:600; }
+  .bad { color:var(--bad); font-weight:600; }
+  @media (max-width: 640px) {
+    body { font-size: 15px; padding: 0 .8rem; }
+    table { table-layout: auto; font-size: .74rem; }
+    th, td { padding: .32rem .38rem; }
+    code { word-break: break-word; }
+    pre { font-size: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+  @media print { body { margin:0; max-width:none; font-size:10.5pt; } table { font-size:8.4pt; } a { color:inherit; text-decoration:none; } }
+</style>
+</head>
+<body>
+
+<h1>NeuroMesh — Runtime Maturity Acceptance</h1>
+
+<p><strong>Status:</strong> accepted, with recorded limitations. <strong>Date:</strong> 2026-12-06.
+<strong>Scope:</strong> the existing NeuroMesh engines and their Worker host (<code>freellmapi/cloudflare/src/neuromesh/</code>),
+local D1 only. No deploy, no commit or push, no remote database write, no paid route. The four protected files are
+byte-identical to their established hashes.</p>
+
+<h2>1. Executive summary</h2>
+
+<p>The mission runtime now plans through the NeuroMesh planning engine, executes the resulting graph across teams,
+replans when execution fails, verifies independently, persists checkpoints and restores from them, and reports
+counters that say exactly what they count. Six real missions ran on <code>freepi:particle</code> (zero cost) against
+the local Worker and local D1; five completed, and one was paused after verification, resumed from its stored
+checkpoint and completed without a single provider call. The one failure was a local prerequisite (missing checkpoint
+table), fixed by applying the migration locally.</p>
+
+<p>This is not a rebuild. The planning engine, hierarchical runtime, evaluation evidence port, selection engine and
+canonical digest from <code>neuromesh/src/</code> are the same code paths; the host seam and two core behaviours
+(dependency rewriting in <code>replan</code>, graph-wide scheduling) were repaired.</p>
+
+<h2>2. Capabilities discovered and reused</h2>
+
+<table>
+<thead><tr><th style="width:40%">Component</th><th>Role in the runtime</th></tr></thead>
+<tbody>
+<tr><td><code>neuromesh/src/planning/engine.ts</code></td><td>Brief → strategy → decomposition → model assignment → evaluation, plus <code>replan()</code> with revision history. The host authors no task list.</td></tr>
+<tr><td><code>neuromesh/src/hierarchy/runtime.ts</code></td><td>Task graph execution, team/agent claims, evidence recording, local decisions.</td></tr>
+<tr><td><code>neuromesh/src/hierarchy/evaluation.ts</code></td><td><code>InMemoryEvaluationEvidence</code>, the port producers write evidence into and the verifier reads.</td></tr>
+<tr><td><code>neuromesh/src/intelligence/selection.ts</code></td><td>Hard constraints, scoring and the uncertainty floor; admits only measured evidence, which is why the runtime probe exists.</td></tr>
+<tr><td><code>neuromesh/src/durable/canonical.ts</code></td><td>Canonical JSON + SHA-256 behind the checkpoint digest.</td></tr>
+<tr><td><code>cloudflare/src/neuromesh/host.ts</code></td><td>Mission state machine, pass 1 / pass 2, independent verification, checkpoints.</td></tr>
+<tr><td><code>cloudflare/src/neuromesh/checkpoint.ts</code></td><td>Stages, D1 store, digest validation and now the committed-task listing.</td></tr>
+<tr><td><code>cloudflare/src/neuromesh/telemetry.ts</code></td><td>Call ledger with distinct counters per call kind.</td></tr>
+</tbody>
+</table>
+
+<h2>3. Gaps found and closed</h2>
+
+<p>Every item below was found by running code, not by reading it.</p>
+
+<table>
+<thead><tr><th style="width:30%">Symptom</th><th style="width:32%">Root cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Parallel tasks collided on the unique <code>(mission_id, seq)</code></td><td>Event append read the next sequence, then wrote it.</td><td>Sequence allocation is part of the insert: <code>INSERT … SELECT COALESCE(MAX(seq),0)+1 … WHERE mission_id = ?</code>.</td></tr>
+<tr><td>Planner rejected the only measured route: <code>capability_unassigned: freepi:particle:uncertainty_exceeded</code> (0.574 vs 0.5)</td><td>No availability was reported, so the reliability component was charged at half confidence.</td><td>A completed probe is a runtime availability observation; <code>buildIntelligence</code> returns <code>availability</code> (uncertainty 0.426).</td></tr>
+<tr><td>Research nodes unassignable (<code>unknown_capability</code>)</td><td>The brief required the <code>research</code> dimension, which the probe does not measure.</td><td>Research work maps to the measured <code>reasoning</code> dimension.</td></tr>
+<tr><td><code>node nod_verify_1 depends on unknown nod_out_1</code></td><td><code>engine.replan()</code> removed failed nodes without repointing dependents.</td><td>Dependents are repointed at the replacement node and the rewritten ids go into <code>changed_node_ids</code>.</td></tr>
+<tr><td><code>a task cannot depend on itself</code></td><td>Recovery tasks depended on their removed predecessor and reused ids.</td><td>No dependency, and ids allocate against every existing id.</td></tr>
+<tr><td>Cross-team dependency deadlock</td><td>Teams ran one at a time, so a task could not wait for a later team.</td><td>Scheduling covers the whole graph, dependency-aware and <code>max_parallel</code> bounded; the cycle error names the pending tasks.</td></tr>
+<tr><td>Review tasks failed verification while the mission completed</td><td>Every task was verified against the producer acceptance criteria.</td><td>Criteria are scoped by node kind; <code>verification_finished</code> reports <code>producer_failed</code> and <code>review_failed</code> separately.</td></tr>
+<tr><td><code>zero_cost: false</code> on a run with no calls</td><td><code>channels.size &gt; 0</code> guard made the check vacuously false.</td><td>True whenever every call is on the zero-cost CLI route, including zero calls.</td></tr>
+<tr><td>Checkpoint listing showed no committed work</td><td><code>CheckpointRow</code> had no field for it.</td><td><code>list()</code> returns <code>committed_tasks</code> per checkpoint; the route exposes it.</td></tr>
+<tr><td>Live run failed with <code>no such table: neuromesh_mission_checkpoints</code></td><td>Local D1 had not applied the checkpoint migration.</td><td><code>npx wrangler d1 migrations apply freellmapi --local</code> (local only).</td></tr>
+</tbody>
+</table>
+
+<h2>4. Files changed and why</h2>
+
+<pre><code>cloudflare/src/neuromesh/persistence-adapter.ts   atomic event sequence allocation
+cloudflare/src/neuromesh/capability-probe.ts     availability from a completed probe
+cloudflare/src/neuromesh/adaptive-plan.ts        research→reasoning, recovery deps, id allocation
+cloudflare/src/neuromesh/host.ts                 kind-scoped criteria, producer/review split, failure detail
+cloudflare/src/neuromesh/telemetry.ts            zero-cost semantics
+cloudflare/src/neuromesh/checkpoint.ts           committed_tasks in the listing
+cloudflare/d1/migrations/0009_neuromesh_checkpoints.sql  checkpoint table (local D1 only)
+neuromesh/src/planning/engine.ts                 replan dependency rewrite
+neuromesh/src/hierarchy/runtime.ts               graph-wide scheduling; cycle detail
+cloudflare/tests/neuromesh-host.test.ts          fixture fixes + API-level tests
+cloudflare/tests/phase9-migration-consistency.test.ts  pinned migration list
+neuromesh/.baseline/workspace-baseline.json      re-recorded after drift check</code></pre>
+
+<h2>5. Adaptive planning and multi-team evidence</h2>
+
+<p>Plans come from the planning engine and are committed as events; the host never writes a fixed task list. Real
+mission <code>mission_08d2d2f3-0402-4384-86e4-f0800338c880</code> produced two teams — analysis
+(<code>task_analysis_1..2</code>) and research (<code>task_research_1..3</code>) — and 5/5 tasks succeeded.
+Cross-team review prompts carry the producers' findings with <code>[evidence: evd_…]</code> markers (asserted in the
+host suite). Replanning after failure is proven by the host test that fails a producer, has the recovery task
+delegated to the other team, repoints the verification task and completes through the revision. That evidence is
+<span class="ok">integration-tested</span>, not real-execution-proven: no real provider failure was forced, by design.</p>
+
+<h2>6. Checkpoint restoration evidence</h2>
+
+<p>Interrupted mission <code>mission_10f31268-bec2-4aeb-b7f4-e56eedcfc082</code>:</p>
+
+<pre><code>1 planned        chk_…_1_1  committed=[]
+2 pass1_finished chk_…_1_2  committed=[task_analysis_1, task_analysis_2, task_research_1, task_research_2, task_research_3]
+3 verified       chk_…_1_3  committed=[… same five …]
+4 completed      chk_…_1_4  committed=[… same five …]</code></pre>
+
+<p>Resume reported <code>restored_from: chk_eb-b7f4-e56eedcfc082_1_3</code>, <code>restored_stage: verified</code>,
+all five committed tasks, and the resumed run made <span class="ok">0 probe, 0 producer, 0 verifier, 0 provider
+round trips</span> with <code>memo_hits: 5</code>. No completed work was repeated. The digest guard is pinned by the
+test that tampers the latest checkpoint row and expects <code>checkpoint_digest_mismatch</code>. The closeout
+mission <code>mission_1bd339ae…</code> persisted the same four stages, each listing its committed task ids
+(<code>planned: 0</code>, then <code>pass1_finished</code>, <code>verified</code> and <code>completed: 5</code>).</p>
+
+<h2>7. Independent verification</h2>
+
+<p>Each producer task gets a separate verifier call recorded as independent evidence with the criteria met, a reason
+and the producer evidence ids. The closeout mission <code>mission_1bd339ae-8ad8-4e1f-b487-2a06184999f8</code> ran
+against the current split and recorded <code>verification_finished succeeded | independent_verdicts=5
+producer_failed=0 review_failed=1</code> with verdicts 4 <code>success</code> and 1 review <code>failure</code>;
+the mission completed on producer evidence while the review failure stayed visible and advisory. Earlier:
+<code>mission_69e0121e…</code> shows 3 <code>success</code> and 1 <code>failure</code> (a review task judged against
+its own review objective); <code>mission_e6cc6963…</code>, recorded before scoping, still shows 2 review failures.</p>
+
+<h2>8. Telemetry accuracy</h2>
+
+<p><code>telemetry.ts</code> keeps distinct counters: <code>producer_calls</code>, <code>verifier_calls</code>,
+<code>probe_calls</code>, <code>provider_round_trips</code> (actual <code>ModelChannel.complete()</code> calls),
+<code>memo_hits</code>, <code>retries</code>, <code>failed_calls</code>, and per-route
+<code>route_evidence[{calls, failures, kinds:{probe, producer, verifier}}]</code>.</p>
+
+<ul>
+<li>The earlier report's <code>route_evidence.calls: 1</code> came from a counter that only counted producer artefacts; verifier round trips were not instrumented. Now <code>route_evidence.calls</code> equals <code>provider_round_trips</code>.</li>
+<li><code>mission_08d2d2f3…</code>: 5 producer + 5 verifier + 1 probe = 11 round trips, <code>memo_hits: 5</code>, <code>zero_cost: true</code>.</li>
+<li><code>mission_e6cc6963…</code> and <code>mission_69e0121e…</code>: probe 0 (cached intelligence), 4 + 4 = 8 round trips, <code>zero_cost: true</code>.</li>
+<li><code>mission_1bd339ae…</code>: probe 0 (cached), 5 producer + 5 verifier = 10 round trips, <code>memo_hits: 6</code>, <code>retries: 0</code>, <code>failed_calls: 0</code>, <code>zero_cost: true</code>; <code>route_evidence.calls</code> equals <code>provider_round_trips</code> with <code>kinds {producer: 5, verifier: 5}</code>.</li>
+<li>Restored <code>mission_10f31268…</code>: 0 round trips, 5 memo hits. <code>zero_cost</code> is true when every call used the zero-cost CLI route, including zero-call runs.</li>
+</ul>
+
+<h2>9. Checks on the final tree</h2>
+
+<pre><code>neuromesh/          npx tsc --noEmit                         exit 0
+                    npx vitest run                          629 passed | 2 skipped (631); 62 files passed, 1 skipped
+freellmapi/cloudflare  npx tsc --noEmit                       exit 0
+                    npx vitest run                          691 passed | 10 skipped (701); 67 files passed
+                    npx vitest run tests/neuromesh-host.test.ts  20 passed</code></pre>
+
+<p>The host suite includes API-level tests through <code>handleNeuromeshRequest</code> on the real D1 schema:
+a structured 400 on an invalid create, a cancel through <code>/control</code> read back from <code>/:id</code>, and a
+completed mission read through <code>/result</code> and <code>/checkpoints</code> (stage <code>completed</code> present,
+checkpoint ids unique, <code>zero_cost</code> true, completed checkpoint lists its committed task ids).</p>
+
+<h2>10. Real execution</h2>
+
+<table>
+<thead><tr><th style="width:46%">Mission</th><th style="width:14%">Outcome</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><code>mission_fedcb1ce-c9d6-42c5-bb4b-27e53b6eaf07</code></td><td class="bad">failed</td><td>Local D1 missing <code>neuromesh_mission_checkpoints</code>; fixed by local migration, not a code defect.</td></tr>
+<tr><td><code>mission_08d2d2f3-0402-4384-86e4-f0800338c880</code></td><td class="ok">completed</td><td>2 teams, 5 tasks, 11 round trips, <code>zero_cost: true</code>.</td></tr>
+<tr><td><code>mission_10f31268-bec2-4aeb-b7f4-e56eedcfc082</code></td><td class="ok">completed</td><td>Paused at <code>verified</code>, restored from <code>_1_3</code>, 0 provider calls, <code>memo_hits: 5</code>.</td></tr>
+<tr><td><code>mission_e6cc6963-a1d0-4333-8a1e-594a88b94c0f</code></td><td class="ok">completed</td><td>Probe cached, 4 + 4 round trips, <code>zero_cost: true</code> (2 review failures, pre-scoping).</td></tr>
+<tr><td><code>mission_69e0121e-700a-42f1-8757-674668aac2ad</code></td><td class="ok">completed</td><td>Probe cached, 4 + 4 round trips, scoped verdicts 3 success / 1 review failure.</td></tr>
+<tr><td><code>mission_1bd339ae-8ad8-4e1f-b487-2a06184999f8</code></td><td class="ok">completed</td><td>Closeout run against the current split: 2 teams, 5 tasks, 5 + 5 round trips, probe cached, <code>verification_finished succeeded / producer_failed=0 review_failed=1</code>, <code>zero_cost: true</code>.</td></tr>
+</tbody>
+</table>
+
+<p>All ran on <code>freepi:particle</code> through the CLI bridge; bridge timestamps show the real turns and no failed
+provider call was counted as reasoning failure.</p>
+
+<h2>11. Protected files</h2>
+
+<pre><code>55db5486a5d2a1ee450e6becccea21de57313b0c6d46edf01a4b0e910c9cd8a3  agent-ui/src/hooks/useChatEngine.ts
+6abb62909b89742d1cd487f5e4c8142c15d1a42ab2f0ae70b0467479bf47e8ad  agent-ui/src/api/orchestrator.ts
+2b26b4056e1a06cbfad8df234da52d11324a33ba460d767e496e3ac5d78f5afd  freellmapi/cloudflare/src/agent-core/agent-registry.ts
+81c8e786f3b5b351aa4371aa555dbc0cc7f754131884e07051e535d5cb604d45  freellmapi/cloudflare/src/bridge-hub.ts</code></pre>
+
+<p>These are the Phase 0 baseline values, recomputed on the final tree — the files are byte-identical, so no
+restoration was needed and none was made. The two tracked files differ from an older commit (<code>e984c832</code>)
+only by pre-existing documentation updates that match their code: <code>bridgeInflight</code> returns
+<code>-1</code> when the socket is gone (the cancel docstring says so), and <code>select()</code> documents the
+<code>min_expertise_matches</code> threshold used in the filter. The two <code>agent-ui</code> files have no VCS
+baseline outside this workspace; their hashes equal the Phase 0 values and the Agent UI suite passes
+<span class="ok">160/160</span>, so their docstrings are consistent with tested behaviour.</p>
+
+<h2>12. Limitations and assumptions</h2>
+
+<ul>
+<li>The <code>verification_finished</code> producer/review split is exercised live by <code>mission_1bd339ae…</code> (<code>producer_failed=0 review_failed=1</code>); earlier missions predate it.</li>
+<li>A failing review-task verdict is advisory: the mission can complete while a reviewer's own objective is marked failed (visible as <code>review_failed</code>).</li>
+<li>Pause stops new launches only; in-flight CLI turns are not abortable.</li>
+<li>Replanning in real execution is demonstrated by the integration test, not by a real failed FreePi mission (no real producer failure was forced).</li>
+<li><code>coding</code> and other unprobed dimensions remain unassignable on a measured-only runtime; only reasoning-backed domains are planned (analysis, research).</li>
+<li>No remote D1 migration or deployment was performed; <code>0009</code> is applied locally only.</li>
+<li>Assumed: research tasks require the reasoning dimension because the probe measures instruction following; the checkpoint migration is applied to local D1 only, per the no-remote-writes rule.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "task": "t3",
+  "mission": "msn_182b9820-c4ef-4d2b-b937-6dfbad645835",
+  "artifact_under_test": "missions/msn_182b9820-c4ef-4d2b-b937-6dfbad645835/login.html",
+  "served_url": "http://127.0.0.1:5173/login.html",
+  "served_bytes_measured_by_curl": 8133,
+  "served_marker_check": {
+    "aria-atomic_count": 3,
+    "form_aria-labelledby": true,
+    "error_line_height_1_4": true,
+    "inputmode_present": true,
+    "placeholder_count": 0
+  },
+  "changes_applied": [
+    {
+      "change": "aria-labelledby=\"form-title\" on form#login-form",
+      "why": "form had no accessible name; only the wrapping section did",
+      "applied_via": "edit_file (1 replacement)"
+    },
+    {
+      "change": "aria-atomic=\"true\" on #username-error, #password-error, #form-success",
+      "why": "screen reader should announce each message as a whole unit",
+      "applied_via": "edit_file"
+    },
+    {
+      "change": ".error { line-height: 1.4 }",
+      "why": "fixed real defect: submit button shifted 4.203125px when errors appeared (text line box 23.8px vs min-block-size 19.6px)",
+      "applied_via": "edit_file"
+    }
+  ],
+  "criterion_evidence": {
+    "ac1_labels_alerts_status": {
+      "tool": "browser_eval",
+      "result": {
+        "labels": ["username->ok", "password->ok"],
+        "alerts": 2,
+        "alertIds": ["username-error", "password-error"],
+        "alertAtomic": ["true", "true"],
+        "status": 1,
+        "statusLive": ["polite"],
+        "statusAtomic": ["true"],
+        "formLabelledby": "form-title",
+        "successHiddenAtLoad": true
+      },
+      "verdict": "PASS"
+    },
+    "ac2_focus_and_stable_button": {
+      "tool": "puppeteer / node verify-a11y.mjs",
+      "viewports": [
+        {
+          "viewport": "375x812",
+          "activeElementAfterInvalidSubmit": "username",
+          "ariaInvalid": ["true", "true"],
+          "buttonShiftPx": 0,
+          "buttonHeightPx": 44,
+          "usernameError": "نام کاربری را وارد کنید.",
+          "passwordError": "گذرواژه را وارد کنید."
+        },
+        {
+          "viewport": "1280x800",
+          "activeElementAfterInvalidSubmit": "username",
+          "ariaInvalid": ["true", "true"],
+          "buttonShiftPx": 0,
+          "buttonHeightPx": 44
+        }
+      ],
+      "before_fix_buttonShiftPx": 4.203125,
+      "after_fix_buttonShiftPx": 0,
+      "mobile_error_screenshot": "missions/msn_182b9820-c4ef-4d2b-b937-6dfbad645835/screenshots/a11y-mobile-375-error.png",
+      "mobile_error_screenshot_bytes": 23195,
+      "visual_inspection_performed": false,
+      "visual_inspection_note": "no vision tool authorized in this run; DOM assertions and zero button shift are the executed proof",
+      "verdict": "PASS (geometry + DOM); visual content unverified"
+    },
+    "ac3_describedby_and_invalid": {
+      "tool": "browser_eval",
+      "result": {
+        "username": "username-error:ok",
+        "password": "password-error:ok",
+        "uInvalid": "true",
+        "pInvalid": "true"
+      },
+      "verdict": "PASS"
+    },
+    "ac4_no_console_errors_and_t2_still_green": {
+      "console_errors_browser_eval": [],
+      "console_errors_puppeteer": [],
+      "t2_recheck": {
+        "empty_submit": "two Persian errors, aria-invalid=true both, success banner hidden",
+        "valid_submit": "successHidden=false, successText=\"اطلاعات ورود معتبر است. خوش آمدید.\", errors cleared"
+      },
+      "verdict": "PASS"
+    }
+  },
+  "environment_finding": {
+    "summary": "relative paths do not resolve identically across tools",
+    "workspace_root_file": {"path": "login.html", "bytes": 8222, "has_placeholder": 2, "aria_atomic": 0},
+    "mission_file": {"path": "missions/msn_182b9820-c4ef-4d2b-b937-6dfbad645835/login.html", "bytes": 8133, "aria_atomic": 3},
+    "consequence": "browser_screenshot wrote to workspace-root screenshots/ while dev_server and terminal_exec operate on the mission folder; any claim about the final artifact must cite served bytes or the full mission path"
+  },
+  "open_defect_out_of_scope": {
+    "id": "D-01",
+    "summary": "password of 8 spaces is accepted as valid (no trim / no non-whitespace check)",
+    "source": "t2 browser_eval spacesPassword={u:'',p:'',sh:false}",
+    "status": "open, not fixed by t3 (outside specification)"
+  }
+}

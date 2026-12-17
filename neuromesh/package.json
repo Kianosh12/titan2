@@ -1,0 +1,22 @@
+{
+  "name": "@neuromesh/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NeuroMesh Phase 1 foundation: contracts, registries, prompt layers, organization graph, lifecycle and interfaces for a modular cognitive runtime.",
+  "type": "module",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "baseline": "node tools/record-baseline.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

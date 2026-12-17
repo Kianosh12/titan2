@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-13T03:41:29.024Z",
+  "backend": "local D1 (wrangler dev, .wrangler/state inside tests/d1)",
+  "mission_id": "msn_test",
+  "revisions_observed": [
+    1,
+    2
+  ],
+  "journal_sequences": [
+    1,
+    2
+  ],
+  "checkpoint_digests": [
+    "c163ec78c7c615b1d3cd358becda899a1c5ba436127741ca50c0187a38b1013e",
+    "41343ce8ddf36f5911a6482b12b75178d436bafdf7c157c0e8572ab9061c0760"
+  ],
+  "recovery_state": "recovered",
+  "max_bound_parameters": 17,
+  "restart_count": 1
+}

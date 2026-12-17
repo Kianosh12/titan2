@@ -1,0 +1,17 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.19.1
+2 info using node@v24.22.3
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/tmp/freepi-workspace/missions/msn_8d0379ec-3f01-4874-b4d3-b652e634086b/auth-service/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm test
+7 verbose argv "test"
+8 verbose logfile logs-max:10 dir:/tmp/freepi-workspace/missions/msn_8d0379ec-3f01-4874-b4d3-b652e634086b/auth-service/.npm/_logs/2026-12-14T00_55_28_527Z-
+9 verbose logfile /tmp/freepi-workspace/missions/msn_8d0379ec-3f01-4874-b4d3-b652e634086b/auth-service/.npm/_logs/2026-12-14T00_55_28_527Z-debug-0.log
+10 silly logfile done cleaning log files
+11 verbose cwd /tmp/freepi-workspace/missions/msn_8d0379ec-3f01-4874-b4d3-b652e634086b/auth-service
+12 verbose os Linux 4.19.0-gvisor
+13 verbose node v24.22.3
+14 verbose npm  v11.19.1
+15 verbose exit 0
+16 info ok

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign in</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0f1c;
+    --card: #131a2a;
+    --border: #26314b;
+    --field: #0e1524;
+    --text: #e9eefb;
+    --muted: #93a0ba;
+    --accent: #5b7cfa;
+    --accent-hover: #7391ff;
+    --danger: #ff7187;
+    --ok: #43d99b;
+    --focus-ring: rgba(91, 124, 250, 0.32);
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(820px 460px at 50% -12%, rgba(91, 124, 250, 0.22), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    padding: 32px 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5b7cfa, #8b5cf6);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    margin: 0 0 26px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .field { margin-bottom: 16px; min-width: 0; }
+
+  .field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c8d2e6;
+  }
+
+  .field input:not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field input::placeholder { color: #67728a; }
+
+  .field input:focus,
+  .field input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  .field.invalid input { border-color: var(--danger); }
+
+  .pw-wrap { position: relative; }
+
+  .pw-wrap input { padding-right: 66px; }
+
+  .toggle {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    transform: translateY(-50%);
+    padding: 5px 9px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .toggle:hover { color: var(--text); }
+
+  .toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .error {
+    display: none;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--danger);
+  }
+
+  .error.show { display: block; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 20px;
+    font-size: 13px;
+  }
+
+  .remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .remember input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .link {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .link:hover,
+  .link:focus-visible { text-decoration: underline; }
+
+  button[type="submit"] {
+    width: 100%;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.06s ease;
+  }
+
+  button[type="submit"]:hover { background: var(--accent-hover); }
+
+  button[type="submit"]:active { transform: translateY(1px); }
+
+  button[type="submit"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .status {
+    display: none;
+    margin: 16px 0 0;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.45;
+    border-radius: 9px;
+  }
+
+  .status.show { display: block; }
+
+  .status.ok {
+    color: var(--ok);
+    background: rgba(67, 217, 155, 0.12);
+  }
+
+  .footnote {
+    margin: 20px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 400px) {
+    .card { padding: 26px 20px; }
+    .row { flex-wrap: wrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">F</span>
+      <span class="brand-name">FreeLLMAPI</span>
+    </div>
+
+    <h1>Sign in</h1>
+    <p class="sub">Welcome back. Enter your credentials to continue.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field" id="emailField">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="username"
+          placeholder="you@example.com"
+          aria-describedby="emailError"
+        />
+        <span class="error" id="emailError" role="alert"></span>
+      </div>
+
+      <div class="field" id="passwordField">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            aria-describedby="passwordError"
+          />
+          <button
+            type="button"
+            class="toggle"
+            id="togglePassword"
+            aria-controls="password"
+            aria-pressed="false"
+            aria-label="Show password"
+          >Show</button>
+        </div>
+        <span class="error" id="passwordError" role="alert"></span>
+      </div>
+
+      <div class="row">
+        <label class="remember" for="remember">
+          <input id="remember" name="remember" type="checkbox" />
+          Remember me
+        </label>
+        <a class="link" href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" id="submitBtn">Sign in</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="footnote">
+      Don't have an account? <a class="link" href="#" id="signupLink">Sign up</a>
+    </p>
+  </main>
+
+<script>
+  (function () {
+    'use strict';
+
+    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var MIN_PASSWORD_LENGTH = 8;
+
+    var form = document.getElementById('loginForm');
+    var emailInput = document.getElementById('email');
+    var passwordInput = document.getElementById('password');
+    var emailField = document.getElementById('emailField');
+    var passwordField = document.getElementById('passwordField');
+    var emailError = document.getElementById('emailError');
+    var passwordError = document.getElementById('passwordError');
+    var statusEl = document.getElementById('status');
+    var toggle = document.getElementById('togglePassword');
+    var submitBtn = document.getElementById('submitBtn');
+
+    function setFieldError(field, input, node, message) {
+      node.textContent = message || '';
+      node.classList.toggle('show', Boolean(message));
+      field.classList.toggle('invalid', Boolean(message));
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+
+    function validateEmail(raw) {
+      var value = raw.trim();
+      if (!value) return 'Email is required.';
+      if (!EMAIL_PATTERN.test(value)) return 'Enter a valid email address, e.g. you@example.com.';
+      return '';
+    }
+
+    function validatePassword(raw) {
+      if (!raw) return 'Password is required.';
+      if (raw.length < MIN_PASSWORD_LENGTH) {
+        return 'Password must be at least ' + MIN_PASSWORD_LENGTH + ' characters.';
+      }
+      return '';
+    }
+
+    function clearStatus() {
+      statusEl.textContent = '';
+      statusEl.className = 'status';
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearStatus();
+
+      var emailMsg = validateEmail(emailInput.value);
+      var passwordMsg = validatePassword(passwordInput.value);
+
+      setFieldError(emailField, emailInput, emailError, emailMsg);
+      setFieldError(passwordField, passwordInput, passwordError, passwordMsg);
+
+      if (emailMsg || passwordMsg) {
+        (emailMsg ? emailInput : passwordInput).focus();
+        return;
+      }
+
+      // Nothing is sent: no backend is connected and no credentials are stored.
+      statusEl.textContent =
+        'Signed in as ' + emailInput.value.trim() + ' (demo only — nothing was sent to a server).';
+      statusEl.className = 'status show ok';
+    });
+
+    emailInput.addEventListener('input', function () {
+      if (emailField.classList.contains('invalid')) {
+        setFieldError(emailField, emailInput, emailError, validateEmail(emailInput.value));
+      }
+    });
+
+    passwordInput.addEventListener('input', function () {
+      if (passwordField.classList.contains('invalid')) {
+        setFieldError(passwordField, passwordInput, passwordError, validatePassword(passwordInput.value));
+      }
+    });
+
+    toggle.addEventListener('click', function () {
+      var showing = passwordInput.type === 'text';
+      passwordInput.type = showing ? 'password' : 'text';
+      toggle.textContent = showing ? 'Show' : 'Hide';
+      toggle.setAttribute('aria-pressed', String(!showing));
+      toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      passwordInput.focus();
+    });
+
+    document.getElementById('forgotLink').addEventListener('click', function (event) {
+      event.preventDefault();
+      statusEl.textContent = 'Password reset is not available in this demo.';
+      statusEl.className = 'status show ok';
+    });
+
+    document.getElementById('signupLink').addEventListener('click', function (event) {
+      event.preventDefault();
+      statusEl.textContent = 'Sign-up is not available in this demo.';
+      statusEl.className = 'status show ok';
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ورود</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --fg: #101725;
+    --muted: #5b6577;
+    --line: #d8dfea;
+    --field: #fbfcfe;
+    --primary: #1f2a44;
+    --primary-fg: #ffffff;
+    --danger: #b42318;
+    --focus: rgba(84, 104, 255, 0.28);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0d14;
+      --card: #131924;
+      --fg: #e8edf6;
+      --muted: #9aa6ba;
+      --line: #2a3342;
+      --field: #0f151f;
+      --primary: #e8edf6;
+      --primary-fg: #0a0d14;
+      --danger: #ff8b7d;
+      --focus: rgba(122, 148, 255, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 5vw, 2.5rem);
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 Tahoma, "Segoe UI", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .card {
+    width: 100%;
+    max-width: 24rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(1.15rem, 5vw, 2rem);
+    box-shadow: 0 18px 50px -30px rgba(16, 23, 37, 0.45);
+  }
+  .brand { display: flex; align-items: center; gap: .55rem; margin-bottom: 1rem; }
+  .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--primary); flex: none; }
+  h1 { margin: 0 0 .25rem; font-size: clamp(1.05rem, 4.4vw, 1.25rem); font-weight: 700; letter-spacing: -.01em; }
+  .sub { margin: 0 0 1.35rem; font-size: .86rem; color: var(--muted); }
+  .field { margin-bottom: 1rem; }
+  label { display: block; margin-bottom: .4rem; font-size: .82rem; font-weight: 600; color: var(--muted); }
+  .control { position: relative; display: flex; align-items: center; }
+  input {
+    width: 100%;
+    padding: .7rem .85rem;
+    font: inherit;
+    color: inherit;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder { color: var(--muted); opacity: .75; }
+  input:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 4px var(--focus); }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  #password { padding-inline-start: .85rem; padding-inline-end: 3.6rem; }
+  .toggle {
+    position: absolute;
+    inset-inline-end: .35rem;
+    padding: .35rem .6rem;
+    font: inherit;
+    font-size: .75rem;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .toggle:hover { color: var(--fg); }
+  .toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .error { margin: .35rem 0 0; min-height: 0; font-size: .78rem; color: var(--danger); }
+  .error[hidden] { display: none; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin: .35rem 0 1.15rem; font-size: .82rem; }
+  .remember { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); }
+  .remember input { width: 1rem; height: 1rem; padding: 0; accent-color: var(--primary); }
+  .link { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .link:hover { text-decoration: underline; }
+  .submit {
+    width: 100%;
+    padding: .78rem 1rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--primary-fg);
+    background: var(--primary);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: opacity .15s, transform .06s;
+  }
+  .submit:active { transform: translateY(1px); }
+  .submit:disabled { opacity: .6; cursor: progress; }
+  .result { margin: 1rem 0 0; padding: .7rem .85rem; font-size: .8rem; color: var(--muted); background: var(--field); border: 1px dashed var(--line); border-radius: 11px; }
+  .result[hidden] { display: none; }
+  @media (max-width: 340px) {
+    body { padding: .75rem; }
+    .card { padding: 1rem; border-radius: 16px; }
+    .row { font-size: .78rem; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><span class="dot" aria-hidden="true"></span><span>FreeLLMAPI</span></div>
+  <h1>ورود به حساب</h1>
+  <p class="sub">برای ادامه، ایمیل و گذرواژهٔ خود را وارد کنید.</p>
+
+  <form id="login-form" novalidate>
+    <div class="field">
+      <label for="email">ایمیل</label>
+      <div class="control">
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="username"
+               placeholder="you@example.com" autofocus aria-describedby="email-error" />
+      </div>
+      <p class="error" id="email-error" role="alert" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="password">گذرواژه</label>
+      <div class="control">
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               placeholder="گذرواژه" aria-describedby="password-error" />
+        <button type="button" class="toggle" id="toggle" aria-pressed="false"
+                aria-label="نمایش گذرواژه" aria-controls="password">نمایش</button>
+      </div>
+      <p class="error" id="password-error" role="alert" hidden></p>
+    </div>
+
+    <div class="row">
+      <label class="remember"><input type="checkbox" id="remember" /> مرا به خاطر بسپار</label>
+      <a class="link" href="#" aria-disabled="true" tabindex="-1">گذرواژه را فراموش کردم؟</a>
+    </div>
+
+    <button type="submit" class="submit" id="submit">ورود</button>
+    <p class="result" id="result" role="status" aria-live="polite" hidden></p>
+  </form>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('login-form');
+  var email = document.getElementById('email');
+  var password = document.getElementById('password');
+  var toggle = document.getElementById('toggle');
+  var submit = document.getElementById('submit');
+  var result = document.getElementById('result');
+
+  var attempted = false;
+  var busy = false;
+
+  // Loose on purpose: identifiers such as desktop@localhost are valid logins.
+  function looksLikeEmail(value) {
+    return /^[^\s@]+@[^\s@]+$/.test(value.trim());
+  }
+
+  function validate() {
+    var errors = {};
+    if (!email.value.trim()) {
+      errors.email = 'ایمیل را وارد کنید.';
+    } else if (!looksLikeEmail(email.value)) {
+      errors.email = 'ایمیل معتبر نیست.';
+    }
+    if (!password.value) {
+      errors.password = 'گذرواژه را وارد کنید.';
+    }
+    return errors;
+  }
+
+  function paint() {
+    var errors = validate();
+    [['email', email], ['password', password]].forEach(function (pair) {
+      var key = pair[0];
+      var input = pair[1];
+      var message = attempted ? (errors[key] || '') : '';
+      var line = document.getElementById(key + '-error');
+      line.textContent = message;
+      line.hidden = !message;
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    });
+    return errors;
+  }
+
+  function setToggle(pressed) {
+    toggle.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    toggle.setAttribute('aria-label', pressed ? 'پنهان کردن گذرواژه' : 'نمایش گذرواژه');
+    toggle.textContent = pressed ? 'پنهان' : 'نمایش';
+    password.type = pressed ? 'text' : 'password';
+  }
+
+  toggle.addEventListener('click', function () {
+    setToggle(toggle.getAttribute('aria-pressed') !== 'true');
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (busy) return;
+
+    attempted = true;
+    result.hidden = true;
+
+    var errors = paint();
+    var firstInvalid = errors.email ? email : (errors.password ? password : null);
+    if (firstInvalid) { firstInvalid.focus(); return; }
+
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = 'در حال ورود…';
+
+    // No endpoint is wired on this page: report that instead of faking success.
+    setTimeout(function () {
+      busy = false;
+      submit.disabled = false;
+      submit.textContent = 'ورود';
+      result.textContent = 'این صفحه به بک‌اند وصل نیست: اطلاعات ورود ارسال یا بررسی نشد.';
+      result.hidden = false;
+    }, 600);
+  });
+
+  [email, password].forEach(function (input) {
+    input.addEventListener('input', function () {
+      result.hidden = true;
+      if (attempted) paint();
+    });
+  });
+
+  setToggle(false);
+})();
+</script>
+</body>
+</html>

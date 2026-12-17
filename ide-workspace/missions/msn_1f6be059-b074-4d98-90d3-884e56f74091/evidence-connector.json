@@ -1,0 +1,25 @@
+{
+  "task": "t2",
+  "operation": "connect_discover + connect_execute repo.get",
+  "discover": {
+    "github_connections": [
+      {"connection_id":"conn_1029d2a9-faa6-4480-95cc-f75365588e46","name":"acceptance dns probe 2026-12-12","status":"error","usable":false,"last_error":"github GET /user: network error (Network connection failed: failed to lookup address information: Temporary failure in name resolution)"},
+      {"connection_id":"conn_e9afbbe2-026f-41d6-8a65-3dd5284f37fe","name":"stage4 github read-only (test connection)","status":"error","usable":false,"last_error":"github GET /user: network error (Network connection failed: failed to lookup address information: Temporary failure in name resolution)"},
+      {"connection_id":"conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3","name":"stage4 github read-only","status":"error","usable":false,"last_error":"github GET /user: network error (Network connection failed: failed to lookup address information: Temporary failure in name resolution)"},
+      {"connection_id":"conn_948e9498-6cdd-4fbb-a6f1-9bd313ea3071","name":"stage4 probe 1","status":"error","usable":false,"last_error":"github GET /user: network error (Network connection failed: failed to lookup address information: Temporary failure in name resolution)"},
+      {"connection_id":"conn_659807f8-37fd-4821-8d28-31c3033a3ac7","name":"stage4 live github (test connection)","status":"error","usable":false,"last_error":"github GET /user: network error (Network connection failed: failed to lookup address information: Temporary failure in name resolution)"}
+    ],
+    "non_github_usable": [{"connection_id":"conn_cffb356b-2ae1-4ea9-9132-9992154c5ef7","connector_id":"cli","name":"stage4 cli live (test connection)","status":"connected","usable":true}]
+  },
+  "selected_connection_id": "conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3",
+  "selected_connection_name": "stage4 github read-only",
+  "selected_connection_status": "error",
+  "selected_connection_permission": "restricted",
+  "repo_get": {"ok":false,"connection_id":"conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3","capability":"repo.get","error":{"code":"connection_not_ready","message":"connection 'conn_2b82b918-1fd1-481f-bf6f-4dbe355c6ce3' is 'error'; validate or enable it before executing capabilities","status":409,"retryable":true,"action":"reconnect_service"}},
+  "attempts": 1,
+  "approval_prompt_raised": false,
+  "write_or_mutation_result": false,
+  "error_category": "auth/connection-state (connection not ready)",
+  "retryability": "retryable after reconnect_service",
+  "next_recommended_action": "reconnect_service for the github connection (user-authorized reconnection); DNS resolution to github.com is failing at the network layer"
+}

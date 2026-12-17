@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود به حساب کاربری</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    direction: rtl;
+    font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #1f2937;
+    background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 55%, #eef7f3 100%);
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 28px 24px 22px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+
+  .card-head { text-align: center; margin-bottom: 20px; }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: #2563eb;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  h1 { font-size: 1.25rem; margin: 0 0 6px; color: #111827; }
+
+  .sub { margin: 0; font-size: 0.85rem; color: #6b7280; }
+
+  .field { margin-bottom: 16px; }
+
+  label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 11px 14px;
+    font: inherit;
+    color: #111827;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  input.invalid { border-color: #dc2626; background: #fef2f2; }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 4px 0 18px;
+  }
+
+  .remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #4b5563;
+  }
+
+  .remember input { width: 15px; height: 15px; accent-color: #2563eb; }
+
+  .link { font-size: 0.82rem; color: #2563eb; text-decoration: none; }
+  .link:hover, .link:focus { text-decoration: underline; }
+
+  .btn {
+    width: 100%;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+
+  .btn:hover { background: #1d4ed8; }
+  .btn:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 2px; }
+
+  .error { display: none; margin: 6px 0 0; font-size: 0.8rem; color: #dc2626; }
+  .error.show { display: block; }
+  .form-error { margin-top: 12px; }
+
+  .status {
+    display: none;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+  }
+  .status.show { display: block; }
+
+  .hint { margin: 14px 0 0; text-align: center; font-size: 0.78rem; color: #9ca3af; }
+
+  @media (max-width: 380px) {
+    body { padding: 16px 12px; }
+    .card { padding: 22px 16px 18px; border-radius: 14px; }
+    h1 { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<main class="card" id="login-card">
+  <div class="card-head">
+    <div class="logo" aria-hidden="true">و</div>
+    <h1>ورود به حساب کاربری</h1>
+    <p class="sub">برای ادامه، اطلاعات حساب خود را وارد کنید.</p>
+  </div>
+
+  <form id="login-form" action="#" method="post" novalidate>
+    <div class="field">
+      <label for="username">نام کاربری یا ایمیل</label>
+      <input id="username" name="username" type="email" dir="ltr"
+             autocomplete="username" placeholder="user@example.com"
+             aria-describedby="username-error">
+      <p class="error" id="username-error" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="password">رمز عبور</label>
+      <input id="password" name="password" type="password" dir="ltr"
+             autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید"
+             aria-describedby="password-error">
+      <p class="error" id="password-error" role="alert"></p>
+    </div>
+
+    <div class="row-between">
+      <label class="remember" for="remember">
+        <input id="remember" name="remember" type="checkbox"> مرا به خاطر بسپار
+      </label>
+      <a class="link" href="#" id="forgot-link">فراموشی رمز عبور</a>
+    </div>
+
+    <button type="submit" class="btn" id="submit-btn">ورود</button>
+
+    <p class="error form-error" id="form-error" role="alert"></p>
+    <p class="status" id="form-status" role="status"></p>
+  </form>
+
+  <p class="hint">این فرم نمایشی است و به هیچ سروری متصل نمی‌شود.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('login-form');
+  var username = document.getElementById('username');
+  var password = document.getElementById('password');
+  var usernameError = document.getElementById('username-error');
+  var passwordError = document.getElementById('password-error');
+  var formError = document.getElementById('form-error');
+  var formStatus = document.getElementById('form-status');
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function showError(node, input, message) {
+    node.textContent = message;
+    node.classList.add('show');
+    if (input) {
+      input.classList.add('invalid');
+      input.setAttribute('aria-invalid', 'true');
+    }
+  }
+
+  function clearError(node, input) {
+    node.textContent = '';
+    node.classList.remove('show');
+    if (input) {
+      input.classList.remove('invalid');
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function clearStatus() {
+    formStatus.textContent = '';
+    formStatus.classList.remove('show');
+  }
+
+  function validate() {
+    var ok = true;
+    var userValue = username.value.trim();
+    var passValue = password.value;
+
+    clearError(formError, null);
+    clearStatus();
+
+    if (!userValue) {
+      showError(usernameError, username, 'لطفاً نام کاربری یا ایمیل خود را وارد کنید.');
+      ok = false;
+    } else if (!emailPattern.test(userValue)) {
+      showError(usernameError, username, 'نام کاربری یا ایمیل را به شکل درست وارد کنید (مثال: user@example.com).');
+      ok = false;
+    } else {
+      clearError(usernameError, username);
+    }
+
+    if (!passValue) {
+      showError(passwordError, password, 'لطفاً رمز عبور خود را وارد کنید.');
+      ok = false;
+    } else if (passValue.length < 6) {
+      showError(passwordError, password, 'رمز عبور باید حداقل ۶ نویسه باشد.');
+      ok = false;
+    } else {
+      clearError(passwordError, password);
+    }
+
+    return ok;
+  }
+
+  form.addEventListener('submit', function (event) {
+    // ارسال واقعی به سرور انجام نمی‌شود؛ فقط اعتبارسنجی سمت کاربر.
+    event.preventDefault();
+
+    if (!validate()) {
+      formError.textContent = 'برای ادامه، خطاهای مشخص‌شده را برطرف کنید.';
+      formError.classList.add('show');
+      return;
+    }
+
+    formError.textContent = '';
+    formError.classList.remove('show');
+    formStatus.textContent = 'اطلاعات فرم معتبر است. (این فرم نمایشی است و به سروری متصل نمی‌شود.)';
+    formStatus.classList.add('show');
+  });
+
+  username.addEventListener('input', function () { clearError(usernameError, username); clearError(formError, null); });
+  password.addEventListener('input', function () { clearError(passwordError, password); clearError(formError, null); });
+})();
+</script>
+</body>
+</html>

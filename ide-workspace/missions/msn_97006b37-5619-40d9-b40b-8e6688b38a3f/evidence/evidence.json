@@ -1,0 +1,124 @@
+{
+  "http": {
+    "status": 200,
+    "contentType": "text/html"
+  },
+  "title": "داشبورد — فرم ساده",
+  "desktop": {
+    "dir": "rtl",
+    "computedDir": "rtl",
+    "formCount": 1,
+    "controlCount": 3,
+    "labelled": [
+      {
+        "id": "full-name",
+        "label": "نام و نام خانوادگی",
+        "editable": true
+      },
+      {
+        "id": "email",
+        "label": "ایمیل",
+        "editable": true
+      },
+      {
+        "id": "message",
+        "label": "پیام",
+        "editable": true
+      }
+    ],
+    "allLabelled": true,
+    "allEditable": true,
+    "heights": [
+      44,
+      44,
+      96
+    ],
+    "minHeight": 44,
+    "scrollWidth": 1280,
+    "scrollHeight": 900,
+    "innerWidth": 1280,
+    "labels": [
+      {
+        "text": "داشبورد ساده",
+        "align": "start",
+        "dir": "rtl"
+      },
+      {
+        "text": "فرم اطلاعات",
+        "align": "start",
+        "dir": "rtl"
+      },
+      {
+        "text": "نام و نام خانوادگی",
+        "align": "start",
+        "dir": "rtl"
+      },
+      {
+        "text": "ایمیل",
+        "align": "start",
+        "dir": "rtl"
+      },
+      {
+        "text": "پیام",
+        "align": "start",
+        "dir": "rtl"
+      }
+    ]
+  },
+  "writeReadBack": [
+    {
+      "id": "full-name",
+      "wrote": "probe-full-name",
+      "read": "probe-full-name",
+      "match": true
+    },
+    {
+      "id": "email",
+      "wrote": "probe-email",
+      "read": "probe-email",
+      "match": true
+    },
+    {
+      "id": "message",
+      "wrote": "probe-message",
+      "read": "probe-message",
+      "match": true
+    }
+  ],
+  "emptySubmit": {
+    "errors": [
+      "لطفاً «نام و نام خانوادگی» را وارد کنید.",
+      "لطفاً «ایمیل» را وارد کنید.",
+      "لطفاً «پیام» را وارد کنید."
+    ],
+    "errorCount": 3,
+    "invalidControls": [
+      "full-name",
+      "email",
+      "message"
+    ],
+    "formStatusVisible": true,
+    "formStatusText": "فرم ارسال نشد: 3 فیلد نیاز به اصلاح دارد. پیام خطای هر فیلد در زیر آن نمایش داده می‌شود.",
+    "successVisible": false,
+    "successText": ""
+  },
+  "validSubmit": {
+    "successVisible": true,
+    "successText": "اطلاعات شما در این صفحه پذیرفته شد، اما به هیچ سروری ارسال نشد و هیچ‌جا ذخیره نشد — این فرم فقط سمت کاربر (client-side) است.",
+    "errorCount": 0,
+    "mentionsClientSide": true
+  },
+  "phone": {
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "bodyScrollWidth": 375,
+    "heights": [
+      44,
+      44,
+      96
+    ],
+    "minHeight": 44,
+    "dir": "rtl"
+  },
+  "consoleErrors": []
+}

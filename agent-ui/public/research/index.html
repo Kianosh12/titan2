@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Source Agent Discovery — NeuroMesh</title>
+<meta name="description" content="Research report: 14 open-source agent repositories measured against the NeuroMesh 10 teams / 115 specialties.">
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-tag">NeuroMesh · research report</span>
+    <h1>Open-source agents, measured against <em>115 specialties</em></h1>
+    <p class="lede">
+      Fourteen open-source agent repositories were cloned, read and mapped against the official
+      NeuroMesh Software Engineering Unit. The corpus is large and mostly good — the problem is
+      not volume, it is that nobody built specialists for most of the 115.
+    </p>
+    <div class="hero-meta">
+      <span>Evidence date <b>2026-12-06</b></span>
+      <span>Read-only research <b>nothing installed or imported</b></span>
+      <span>Pinned to <b>cloned commits</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="metrics" role="list">
+    <div class="metric" role="listitem">
+      <div class="num">1,519</div>
+      <div class="cap">definitions read in full</div>
+    </div>
+    <div class="metric" role="listitem">
+      <div class="num">891</div>
+      <div class="cap">unique assets after de-duplication</div>
+    </div>
+    <div class="metric" role="listitem">
+      <div class="num">96<small>/115</small></div>
+      <div class="cap">specialties with at least one source</div>
+    </div>
+    <div class="metric" role="listitem">
+      <div class="num">14.9<small>%</small></div>
+      <div class="cap">coverage of the 5,520-asset target</div>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>What the research found</h2></div>
+    <p class="sec-sub">Five conclusions, in the order they should change decisions.</p>
+
+    <div class="findings">
+      <div class="finding lead">
+        <span class="kicker">Headline</span>
+        <h3>It is a shortage of dedicated coverage, not of text</h3>
+        <p>
+          The corpus is enormous — 831 agent definitions, 185 real skills, 400 tool entries — and
+          mostly high quality. But it is organised around role archetypes (“backend architect”,
+          “security auditor”), not around the 115 specialties. Frontend, Security, AI and Backend are
+          well served; Network engineering, OS internals and Deployment verification have no
+          dedicated agent at all, only passing mentions inside broader agents.
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="kicker">Trust</span>
+        <h3>Automated mapping is a proposal, not a verdict</h3>
+        <p>
+          A judged 20-item sample of the automated mapping measured <strong>70 % exact</strong> and
+          <strong>85 % acceptable</strong> precision. Good enough to direct research; not good enough
+          to import without a human review gate.
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="kicker">Quality</span>
+        <h3>The ecosystem floor is high</h3>
+        <p>
+          No definition scored below 9/35. The constraint is fit, not quality:
+          <strong>4</strong> ADOPT, <strong>305</strong> ADAPT, <strong>679</strong> COMPOSE,
+          <strong>131</strong> REFERENCE, <strong>0</strong> REJECT.
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="kicker">Portability</span>
+        <h3>The assets are portable text</h3>
+        <p>
+          Only about <strong>3 %</strong> hard-depend on a specific runtime (`.claude/`,
+          `subagent_type`, Task API). Adaptation cost is editorial, not architectural.
+        </p>
+      </div>
+
+      <div class="finding">
+        <span class="kicker">Duplication</span>
+        <h3>One mirror inflates the count</h3>
+        <p>
+          228 rows are duplicates across repositories. The biggest single source is
+          <strong>autohandai/awesome-sub-agents</strong>, a mirror of VoltAgent’s list — 170 identical
+          descriptions.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Coverage by team</h2></div>
+    <p class="sec-sub">Specialties with at least one matched source, out of the official structure.</p>
+
+    <div class="teams-head"><span>Team</span><span>Coverage</span><span>Specialties</span><span>Share</span></div>
+    <div class="teams">
+      <div class="team"><span class="name">Network Engineering</span><span class="bar"><i class="md" style="width:88%"></i></span><span class="val">7 / 8</span><span class="pct">88 %</span></div>
+      <div class="team"><span class="name">Operating Systems Engineering</span><span class="bar"><i class="md" style="width:80%"></i></span><span class="val">8 / 10</span><span class="pct">80 %</span></div>
+      <div class="team"><span class="name">AI Engineering</span><span class="bar"><i class="hi" style="width:100%"></i></span><span class="val">8 / 8</span><span class="pct">100 %</span></div>
+      <div class="team"><span class="name">Backend &amp; Distributed Systems</span><span class="bar"><i class="md" style="width:83%"></i></span><span class="val">10 / 12</span><span class="pct">83 %</span></div>
+      <div class="team"><span class="name">Frontend &amp; UI Engineering</span><span class="bar"><i class="hi" style="width:100%"></i></span><span class="val">8 / 8</span><span class="pct">100 %</span></div>
+      <div class="team"><span class="name">Software Security Engineering</span><span class="bar"><i class="hi" style="width:100%"></i></span><span class="val">10 / 10</span><span class="pct">100 %</span></div>
+      <div class="team"><span class="name">Deployment Engineering</span><span class="bar"><i class="md" style="width:80%"></i></span><span class="val">8 / 10</span><span class="pct">80 %</span></div>
+      <div class="team"><span class="name">Test Engineering</span><span class="bar"><i class="md" style="width:78%"></i></span><span class="val">14 / 18</span><span class="pct">78 %</span></div>
+      <div class="team"><span class="name">Software Quality Engineering</span><span class="bar"><i class="md" style="width:88%"></i></span><span class="val">7 / 8</span><span class="pct">88 %</span></div>
+      <div class="team"><span class="name">Architecture Engineering</span><span class="bar"><i class="md" style="width:70%"></i></span><span class="val">16 / 23</span><span class="pct">70 %</span></div>
+    </div>
+
+    <div class="note">
+      Status split across the 115: <strong>GOOD 16</strong> · <strong>PARTIAL 31</strong> ·
+      <strong>THIN 49</strong> · <strong>MENTION ONLY 16</strong> · <strong>NOT FOUND 3</strong>.
+      A zero is a recorded finding, not a missing row — nothing was padded to reach a quota.
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The 19 specialists nobody built</h2></div>
+    <p class="sec-sub">No dedicated source exists. Several are mentioned hundreds of times inside broader agents — the knowledge exists, the specialist does not.</p>
+
+    <div class="gaps">
+      <span class="gap">SDN &amp; NFV</span>
+      <span class="gap">Linux Engineering</span>
+      <span class="gap">Kernel &amp; System Internals</span>
+      <span class="gap">Storage &amp; Data Persistence</span>
+      <span class="gap"><b>Message Brokers &amp; Streaming</b></span>
+      <span class="gap">Linux &amp; Windows Server Deployment</span>
+      <span class="gap">Serverless Deployment</span>
+      <span class="gap">UAT</span>
+      <span class="gap">Stress Testing</span>
+      <span class="gap">Exploratory Testing</span>
+      <span class="gap">Acceptance &amp; Release Validation</span>
+      <span class="gap">Quality Standards</span>
+      <span class="gap">Serverless Architecture</span>
+      <span class="gap">Edge Architecture</span>
+      <span class="gap">Layered Architecture</span>
+      <span class="gap">SOA</span>
+      <span class="gap">AI &amp; Cognitive Architecture</span>
+      <span class="gap">Agentic &amp; Multi-Agent Architecture</span>
+      <span class="gap">Enterprise Architecture</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Read the report</h2></div>
+    <p class="sec-sub">Nine documents. Master report first; the catalogs are the reference.</p>
+
+    <div class="docs">
+      <a class="doc-card" href="01-master-research-report.html">
+        <span class="n">01</span>
+        <h3>Master research report</h3>
+        <p>Method, the 14 repositories, headline numbers, coverage by team, and the findings that should change decisions.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="02-team-agent-catalog.html">
+        <span class="n">02</span>
+        <h3>Team &amp; agent catalog</h3>
+        <p>Every one of the 115 specialties with its matched agents, primary route and suitability score.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="03-agent-source-index.html">
+        <span class="n">03</span>
+        <h3>Agent source index</h3>
+        <p>891 unique assets with source repository, pinned commit and licence.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="04-skills-and-tools-catalog.html">
+        <span class="n">04</span>
+        <h3>Skills &amp; tools catalog</h3>
+        <p>185 skills and 400 tool entries, with what each one actually does.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="05-coverage-and-gap-analysis.html">
+        <span class="n">05</span>
+        <h3>Coverage &amp; gap analysis</h3>
+        <p>The 115-row matrix: assets per specialty against the 49-asset-per-specialty target.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="06-duplicates-and-overlap.html">
+        <span class="n">06</span>
+        <h3>Duplicates &amp; overlap</h3>
+        <p>The autohandai mirror, and 6-30 % word-level overlap between same-domain agents.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="07-recommendations.html">
+        <span class="n">07</span>
+        <h3>Recommendations</h3>
+        <p>Per-specialty verdicts: adopt, adapt, compose or keep as reference.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="08-license-and-dependency-audit.html">
+        <span class="n">08</span>
+        <h3>Licence &amp; dependency audit</h3>
+        <p>What can be imported, what must stay reference-only, and where runtime coupling bites.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="doc-card" href="09-research-evidence.html">
+        <span class="n">09</span>
+        <h3>Research evidence</h3>
+        <p>Machine-readable evidence: sources, scoring rules and per-specialty assets.</p>
+        <span class="go">View →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap site">
+  <span>NeuroMesh Software Engineering Unit · 10 teams / 115 specialties</span>
+  <span>Read-only research · 2026-12-06</span>
+</footer>
+
+</body>
+</html>
